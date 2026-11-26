@@ -1,6 +1,5 @@
 name: Compilação nativa
-on:
-  workflow_dispatch:
+on: [workflow_dispatch]
 
 permissions:
   contents: read
