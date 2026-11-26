@@ -1,0 +1,3481 @@
+import 'dart:collection';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart' show compute;
+import 'package:path_provider/path_provider.dart';
+
+import 'apparatus.dart';
+import 'atlas.dart';
+import 'book_names.dart';
+import 'bundled_library.dart';
+import 'context_search.dart';
+import 'flashcards.dart';
+import 'library.dart';
+import 'interactive_verse.dart';
+import 'local_resource.dart';
+import 'passage_tools.dart';
+import 'reference_reader.dart';
+import 'search_reports.dart';
+import 'search_command.dart';
+import 'search_limits.dart';
+import 'syntax.dart';
+import 'verse_lists.dart';
+import 'wildcard_preview.dart';
+import 'word_matching.dart';
+import 'westminster_morphology.dart';
+import 'uhal.dart';
+import 'bdb.dart';
+import 'lxt.dart';
+import 'hebrew_parsing.dart';
+
+const ink = Color(0xff17253a);
+const accent = Color(0xff17675e);
+const paper = Color(0xfff6f4ed);
+
+enum StudyTool {
+  searchEdition('Escolher edição ativa de pesquisa'),
+  readingEditions('Escolher versões exibidas'),
+  readingOrder('Ordem de exibição das versões'),
+  resultOrder('Inverter ordem dos resultados'),
+  searchLimits('Definir limites da pesquisa'),
+  clearHighlight('Limpar realce dos resultados'),
+  lexicon('Léxicos de grego e hebraico'),
+  references('Referências cruzadas'),
+  notes('Notas de estudo'),
+  chapter('Alternar entre versículo e capítulo'),
+  interlinear('Interlinear reverso'),
+  commentary('Comentário bíblico'),
+  criticalApparatus('Aparato crítico'),
+  copyResults('Copiar resultados'),
+  toggleSearchPanel('Painel de pesquisa'),
+  toggleAnalysisPanel('Painel de análise'),
+  stackedPanels('Painéis em abas'),
+  newWorkspace('Nova aba de estudo'),
+  closeWorkspace('Fechar aba de estudo'),
+  sources('Fontes e informações bibliográficas'),
+  about('Sobre o Scripture Forge'),
+  synopsis('Sinopse dos Evangelhos'),
+  manuscripts('Catálogo de manuscritos'),
+  verseLists('Listas de versículos'),
+  vocabulary('Listas de palavras'),
+  contexts('Palavra-chave em contexto'),
+  atlas('Atlas bíblico'),
+  syntax('Busca sintática'),
+  flashcards('Cartões de vocabulário'),
+  grammar('Gramática grega'),
+  importEdition('Importar arquivo local'),
+  pasteEdition('Importar JSON colado'),
+  localResources('Biblioteca local'),
+  importWestminster('Importar morfologia Westminster (WTS)'),
+  importLxt('Importar Septuaginta Rahlfs (LXT)'),
+  report('Distribuição dos resultados'),
+  bookmarks('Versículos marcados'),
+  commandHelp('Sintaxe dos comandos'),
+  saveWorkspace('Salvar sessão de estudo');
+
+  const StudyTool(this.label);
+  final String label;
+}
+
+enum AnalysisPage {
+  word('Léxico'),
+  references('Referências'),
+  notes('Notas'),
+  interlinear('Interlinear reverso'),
+  commentary('Comentário bíblico');
+
+  const AnalysisPage(this.label);
+  final String label;
+}
+
+class MenuGroup {
+  const MenuGroup(this.label, this.items);
+
+  final String label;
+  final List<Object> items;
+}
+
+const studyMenus = [
+  MenuGroup('Arquivo', [
+    StudyTool.importEdition,
+    StudyTool.importLxt,
+    StudyTool.pasteEdition,
+    StudyTool.saveWorkspace,
+  ]),
+  MenuGroup('Exibir', [
+    StudyTool.readingEditions,
+    StudyTool.readingOrder,
+    StudyTool.resultOrder,
+    MenuGroup('Painel de análise', [
+      StudyTool.lexicon,
+      StudyTool.references,
+      StudyTool.notes,
+    ]),
+    MenuGroup('Painel de leitura', [StudyTool.chapter]),
+  ]),
+  MenuGroup('Pesquisar', [
+    StudyTool.searchEdition,
+    StudyTool.searchLimits,
+    StudyTool.clearHighlight,
+    StudyTool.commandHelp,
+  ]),
+  MenuGroup('Ferramentas', [
+    MenuGroup('Análise do texto', [
+      StudyTool.syntax,
+      StudyTool.contexts,
+      StudyTool.report,
+      StudyTool.vocabulary,
+    ]),
+    MenuGroup('Leitura do texto', [StudyTool.synopsis, StudyTool.interlinear]),
+    MenuGroup('Importação e exportação', [
+      StudyTool.importEdition,
+      StudyTool.pasteEdition,
+      StudyTool.copyResults,
+      StudyTool.verseLists,
+    ]),
+    MenuGroup('Ferramentas de idiomas', [
+      StudyTool.flashcards,
+      StudyTool.grammar,
+    ]),
+  ]),
+  MenuGroup('Recursos', [
+    MenuGroup('Comentários', [StudyTool.commentary]),
+    MenuGroup('Gramáticas gregas', [StudyTool.grammar]),
+    MenuGroup('Mapas', [StudyTool.atlas]),
+    MenuGroup('Crítica textual', [
+      StudyTool.criticalApparatus,
+      StudyTool.manuscripts,
+    ]),
+    StudyTool.references,
+    StudyTool.lexicon,
+    StudyTool.localResources,
+    StudyTool.importWestminster,
+    StudyTool.bookmarks,
+  ]),
+  MenuGroup('Janela', [
+    StudyTool.toggleSearchPanel,
+    StudyTool.toggleAnalysisPanel,
+    StudyTool.stackedPanels,
+    StudyTool.newWorkspace,
+    StudyTool.closeWorkspace,
+  ]),
+  MenuGroup('Ajuda', [
+    StudyTool.commandHelp,
+    StudyTool.sources,
+    StudyTool.about,
+  ]),
+];
+
+typedef Workspace = ({
+  String edition,
+  String reference,
+  String search,
+  String commandText,
+  SearchCommand? command,
+  SearchMode mode,
+  String? book,
+  SearchLimits? limits,
+  bool chapterView,
+  AnalysisPage analysisPage,
+  List<String>? readingEditions,
+});
+
+void main() => runApp(const ScriptureForge());
+
+class ScriptureForge extends StatelessWidget {
+  const ScriptureForge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Scripture Forge',
+      debugShowCheckedModeBanner: false,
+      locale: const Locale('pt', 'BR'),
+      supportedLocales: const [Locale('pt', 'BR')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: accent),
+        scaffoldBackgroundColor: paper,
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+          isDense: true,
+        ),
+      ),
+      home: const StudyScreen(),
+    );
+  }
+}
+
+class StudyScreen extends StatefulWidget {
+  const StudyScreen({super.key});
+
+  @override
+  State<StudyScreen> createState() => _StudyScreenState();
+}
+
+class _StudyScreenState extends State<StudyScreen>
+    with SingleTickerProviderStateMixin {
+  late final Library library;
+  late final GreekApparatus apparatus;
+  final search = TextEditingController();
+  final commandInput = TextEditingController();
+  final commandFocus = FocusNode();
+  final commandHistory = <String>[];
+  final commandVersions = <String, String>{};
+  int historyIndex = -1;
+  String historyDraft = '';
+  SearchCommand? command;
+  String? commandError;
+  AnalysisPage analysisPage = AnalysisPage.word;
+  final workspaces = <Workspace?>[null];
+  final workspaceNames = <int>[1];
+  int activeWorkspace = 0;
+  int nextWorkspaceName = 2;
+  double navigationWidth = 290;
+  double analysisWidth = 340;
+  List<String>? readingEditions;
+  Map<String, dynamic>? savedWorkspace;
+  final notes = <String, String>{};
+  final chapterNotes = <String, String>{};
+  final cards = <String, VocabularyCard>{};
+  bool chapterNoteSelected = false;
+  final imports = <String>[];
+  final localResources = <LocalResource>[];
+  late final Future<String> versionLabel = rootBundle
+      .loadString('version.json')
+      .then((source) => (jsonDecode(source) as Map)['version'] as String);
+  final bookmarks = <String, String>{};
+  final glossary = <String, String>{};
+  String syntaxSource = '';
+  final verseLists = <String, List<String>>{};
+  late final TabController tabs;
+  late final Future<void> loading;
+  late final File stateFile;
+  late final File lxtFile;
+  late final Map<String, dynamic> greekLexicon;
+  bool importingLxt = false;
+  late final File westminsterFile;
+  late final UhalLexicon uhal;
+  late final BdbLexicon bdb;
+  late final Map<String, Map<String, List<String>>> hebrewExamples;
+  WestminsterMorphology? westminster;
+  bool importingWestminster = false;
+  String edition = '';
+  String reference = '';
+  SearchMode mode = SearchMode.passage;
+  String? book;
+  SearchLimits? limits;
+  Verse? lastReadVerse;
+  List<Verse> results = [];
+  bool chapterView = false;
+  final readingAddresses = <String, Map<String, Map<int, Map<int, Verse>>>>{};
+  bool reverseResults = false;
+  bool highlightResults = true;
+  bool showSearchPanel = true;
+  bool showAnalysisPanel = true;
+  bool stackedPanels = false;
+  bool saving = false;
+  Word? selectedWord;
+  String? selectedWordEdition;
+  String? selectedWordReference;
+
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addEarlyKeyEventHandler(handleCommandKey);
+    tabs = TabController(length: 3, vsync: this);
+    loading = load();
+  }
+
+  Future<void> load() async {
+    final bundled = await loadBundledLibrary();
+    library = bundled.library;
+    apparatus = bundled.apparatus;
+    uhal = bundled.uhal;
+    bdb = bundled.bdb;
+    greekLexicon = bundled.greekLexicon;
+    hebrewExamples = bundled.hebrewExamples;
+    edition = library.editions.keys.first;
+    updateSelection();
+    final directory = await getApplicationSupportDirectory();
+    await directory.create(recursive: true);
+    stateFile = File('${directory.path}${Platform.pathSeparator}estudo.json');
+    westminsterFile = File(
+      '${directory.path}${Platform.pathSeparator}westminster.wts',
+    );
+    if (await westminsterFile.exists()) {
+      try {
+        westminster = await compute(
+          WestminsterMorphology.parse,
+          await westminsterFile.readAsString(),
+        );
+      } on FormatException {
+        // A damaged optional module must not prevent opening the library.
+      } on FileSystemException {
+        // The file may have been moved while the library was starting.
+      }
+    }
+    lxtFile = File('${directory.path}${Platform.pathSeparator}lxt.json.gz');
+    if (await lxtFile.exists()) {
+      try {
+        final bytes = await lxtFile.readAsBytes();
+        registerLxt(
+          await compute(parseLxt, (bytes: bytes, lexicon: greekLexicon)),
+        );
+      } on FormatException {
+        // A damaged optional edition can be reimported from Arquivo.
+      } on FileSystemException {
+        // The optional edition may have been removed during startup.
+      }
+    }
+    if (await stateFile.exists()) {
+      final saved = jsonDecode(
+        await stateFile.readAsString(encoding: utf8),
+      ) as Map<String, dynamic>;
+      imports.addAll(List<String>.from(saved['imports'] as List));
+      for (final source in (saved['localResources'] as List? ?? [])) {
+        localResources.add(
+          LocalResource.fromJson(Map<String, dynamic>.from(source as Map)),
+        );
+      }
+      notes.addAll(Map<String, String>.from(saved['notes'] as Map));
+      chapterNotes.addAll(
+        Map<String, String>.from((saved['chapterNotes'] ?? {}) as Map),
+      );
+      final savedCards = (saved['cards'] ?? {}) as Map;
+      for (final entry in savedCards.entries) {
+        cards[entry.key as String] = VocabularyCard.fromJson(
+          Map<String, dynamic>.from(entry.value as Map),
+        );
+      }
+      bookmarks.addAll(
+        Map<String, String>.from((saved['bookmarks'] ?? {}) as Map),
+      );
+      glossary.addAll(
+        Map<String, String>.from((saved['glossary'] ?? {}) as Map),
+      );
+      syntaxSource = (saved['syntaxSource'] as String?) ?? '';
+      final savedLists = (saved['verseLists'] ?? {}) as Map;
+      for (final entry in savedLists.entries) {
+        verseLists[entry.key as String] = List<String>.from(
+          entry.value as List,
+        );
+      }
+      for (final source in imports) {
+        library.importEdition(source);
+      }
+      final session = saved['workspaceSession'];
+      if (session is Map<String, dynamic>) loadWorkspaceSession(session);
+    }
+  }
+
+  Future<void> save(
+    List<String> editions,
+    Map<String, String> annotations,
+    VoidCallback apply, {
+    Map<String, String>? savedBookmarks,
+    Map<String, String>? savedGlossary,
+    Map<String, List<String>>? savedLists,
+    String? savedSyntax,
+    Map<String, String>? savedChapterNotes,
+    Map<String, VocabularyCard>? savedCards,
+    Map<String, dynamic>? workspaceSession,
+    List<LocalResource>? savedResources,
+  }) async {
+    if (saving) return;
+    setState(() => saving = true);
+    try {
+      final temporary = File('${stateFile.path}.tmp');
+      await temporary.writeAsString(
+        jsonEncode({
+          'imports': editions,
+          'notes': annotations,
+          'chapterNotes': savedChapterNotes ?? chapterNotes,
+          'cards': (savedCards ?? cards).map(
+            (key, card) => MapEntry(key, card.toJson()),
+          ),
+          'bookmarks': savedBookmarks ?? bookmarks,
+          'glossary': savedGlossary ?? glossary,
+          'verseLists': savedLists ?? verseLists,
+          'syntaxSource': savedSyntax ?? syntaxSource,
+          'workspaceSession': workspaceSession ?? savedWorkspace,
+          'localResources': (savedResources ?? localResources)
+              .map((resource) => resource.toJson())
+              .toList(),
+        }),
+        encoding: utf8,
+        flush: true,
+      );
+      await temporary.rename(stateFile.path);
+      if (mounted) setState(apply);
+    } on FileSystemException catch (error) {
+      if (mounted) message('Falha ao salvar os dados locais. ${error.message}');
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  void message(String text) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<String?> editText(String title, String initial, String hint) async {
+    var value = initial;
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: SizedBox(
+          width: 540,
+          child: TextFormField(
+            initialValue: initial,
+            onChanged: (text) => value = text,
+            decoration: InputDecoration(hintText: hint),
+            minLines: 6,
+            maxLines: 10,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, value),
+            child: const Text('Salvar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> importPastedJson() async {
+    final source = await editText(
+      'Importar JSON',
+      '',
+      '{"edicao":"Minha edição","versiculos":[{"referencia":"João 1:1","texto":"…"}]}',
+    );
+    if (source == null || !mounted) return;
+    try {
+      await installLocalJson(source);
+    } on FormatException catch (error) {
+      if (mounted) message('Falha na importação. ${error.message}');
+    }
+  }
+
+  void registerLxt(Map<String, Verse> verses) {
+    library.editions[lxtEdition] = verses;
+    library.sources[lxtEdition] = lxtAttribution;
+    readingAddresses.remove(lxtEdition);
+  }
+
+  Future<void> importLxt() async {
+    setState(() => importingLxt = true);
+    try {
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(
+            label: 'Septuaginta Rahlfs',
+            extensions: ['zip', 'gz'],
+            mimeTypes: ['application/zip', 'application/gzip'],
+            uniformTypeIdentifiers: [
+              'public.zip-archive',
+              'org.gnu.gnu-zip-archive',
+            ],
+          ),
+        ],
+      );
+      if (file == null || !mounted) return;
+      final bytes = await file.readAsBytes();
+      final canon = file.name.toLowerCase().endsWith('.zip')
+          ? await rootBundle.loadString('assets/corpora/lxt_sword_canon.json')
+          : null;
+      final module = await compute(prepareLxtImport, (
+        bytes: bytes,
+        lexicon: greekLexicon,
+        canon: canon,
+      ));
+      if (!mounted) return;
+      final temporary = File('${lxtFile.path}.tmp');
+      await temporary.writeAsBytes(module.bytes, flush: true);
+      await temporary.rename(lxtFile.path);
+      if (!mounted) return;
+      setState(() => registerLxt(module.verses));
+      runCommand('LXT');
+      message('Septuaginta LXT instalada na biblioteca local.');
+    } on FormatException catch (error) {
+      if (mounted) message(error.message);
+    } on FileSystemException catch (error) {
+      if (mounted)
+        message('Falha ao abrir ou salvar a Septuaginta. ${error.message}');
+    } on PlatformException catch (error) {
+      if (mounted)
+        message(error.message ?? 'Falha ao abrir o seletor de arquivos.');
+    } finally {
+      if (mounted) setState(() => importingLxt = false);
+    }
+  }
+
+  Future<void> importLocalFile() async {
+    if (saving) return;
+    try {
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(
+            label: 'Edições e recursos de texto',
+            extensions: ['json', 'txt', 'vpl', 'tsv', 'md'],
+            mimeTypes: [
+              'application/json',
+              'text/plain',
+              'text/markdown',
+              'text/tab-separated-values',
+            ],
+            uniformTypeIdentifiers: [
+              'public.json',
+              'public.plain-text',
+              'public.text',
+            ],
+          ),
+        ],
+      );
+      if (file == null || !mounted) return;
+      final extension = file.name.split('.').last.toLowerCase();
+      if (!const {'json', 'txt', 'vpl', 'tsv', 'md'}.contains(extension)) {
+        throw const FormatException(
+          'Selecione um arquivo JSON, VPL ou de texto.',
+        );
+      }
+      final text = decodeLocalText(
+        await file.readAsBytes(),
+        legacyText: extension != 'json',
+      );
+      if (!mounted) return;
+      if (extension == 'json') {
+        await installLocalJson(text);
+        return;
+      }
+      final title = file.name.substring(0, file.name.lastIndexOf('.'));
+      final kind = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Como abrir este arquivo?'),
+          content: Text(file.name),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Obra de referência'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Edição versículo por linha'),
+            ),
+          ],
+        ),
+      );
+      if (kind == null || !mounted) return;
+      if (kind) {
+        await installLocalJson(editionFromVpl(title, text));
+      } else {
+        await installLocalJson(
+          jsonEncode({'tipo': 'obra', 'titulo': title, 'texto': text}),
+        );
+      }
+    } on FormatException catch (error) {
+      if (mounted) message('Falha na importação. ${error.message}');
+    } on FileSystemException catch (error) {
+      if (mounted) message('Não foi possível ler o arquivo. ${error.message}');
+    } on PlatformException catch (error) {
+      if (mounted)
+        message(
+          error.message ??
+              'O seletor de arquivos não conseguiu abrir o arquivo.',
+        );
+    }
+  }
+
+  Future<void> installLocalJson(String source) async {
+    final raw = jsonDecode(source);
+    if (raw is! Map<String, dynamic>)
+      throw const FormatException('O JSON precisa conter um objeto.');
+    if (raw.containsKey('tipo')) {
+      final resource = LocalResource.fromJson(raw);
+      if (localResources.any(
+        (item) => normalize(item.title) == normalize(resource.title),
+      )) {
+        throw FormatException(
+          'Já existe um recurso chamado “${resource.title}”.',
+        );
+      }
+      final updated = [...localResources, resource];
+      await save(
+        imports,
+        notes,
+        () => localResources.add(resource),
+        savedResources: updated,
+      );
+      if (mounted && localResources.contains(resource))
+        message('Recurso salvo na biblioteca local.');
+      return;
+    }
+    final staging = Library()..editions.addAll(library.editions);
+    final name = staging.importEdition(source);
+    await save([...imports, source], notes, () {
+      imports.add(source);
+      library.editions[name] = staging.editions[name]!;
+      if (staging.rightToLeft.contains(name)) library.rightToLeft.add(name);
+      edition = name;
+      search.clear();
+      commandInput.clear();
+      mode = SearchMode.passage;
+      command = null;
+      book = null;
+      limits = null;
+      updateSelection();
+      tabs.animateTo(0);
+    });
+  }
+
+  void openLocalResource(LocalResource resource, {String? entry}) {
+    final paragraphs = entry != null
+        ? entry.split(RegExp(r'\n\s*\n'))
+        : resource.kind == LocalResourceKind.book
+        ? resource.text.split(RegExp(r'\n\s*\n'))
+        : resource.entries.entries
+              .map((item) => '${item.key}\n${item.value}')
+              .toList();
+    showDialog<void>(
+      context: context,
+      builder: (context) => ReferenceReader(
+        title: resource.title,
+        source: '${resource.kind.label} · Arquivo local',
+        paragraphs: Future.value(paragraphs),
+      ),
+    );
+  }
+
+  Future<void> importWestminster() async {
+    setState(() => importingWestminster = true);
+    try {
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(label: 'Morfologia Westminster', extensions: ['wts']),
+        ],
+      );
+      if (file == null || !mounted) return;
+      final source = await file.readAsString();
+      final module = await compute(WestminsterMorphology.parse, source);
+      if (!mounted) return;
+      final temporary = File('${westminsterFile.path}.tmp');
+      await temporary.writeAsString(source, encoding: utf8, flush: true);
+      await temporary.rename(westminsterFile.path);
+      if (!mounted) return;
+      setState(() => westminster = module);
+      message(
+        'Morfologia Westminster definida como fonte principal do hebraico.',
+      );
+    } on FormatException catch (error) {
+      if (mounted) message(error.message);
+    } on FileSystemException catch (error) {
+      if (mounted)
+        message('Falha ao abrir ou salvar o arquivo WTS. ${error.message}');
+    } finally {
+      if (mounted) setState(() => importingWestminster = false);
+    }
+  }
+
+  void showLocalResources() {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Biblioteca local'),
+        content: SizedBox(
+          width: 460,
+          height: 400,
+          child: localResources.isEmpty
+              ? const Center(
+                  child: Text('Importe edições e obras pelo menu Arquivo.'),
+                )
+              : ListView(
+                  children: [
+                    for (final resource in localResources)
+                      ListTile(
+                        title: Text(resource.title),
+                        subtitle: Text(resource.kind.label),
+                        onTap: () {
+                          Navigator.pop(dialogContext);
+                          openLocalResource(resource);
+                        },
+                      ),
+                  ],
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> editNote({required String key, required bool byChapter}) async {
+    final target = byChapter ? chapterNotes : notes;
+    final updated = await editText(
+      byChapter ? 'Nota do capítulo' : 'Nota do versículo',
+      target[key] ?? '',
+      'Registre suas observações.',
+    );
+    if (updated == null || !mounted) return;
+    final annotations = {...target};
+    if (updated.trim().isEmpty) {
+      annotations.remove(key);
+    } else {
+      annotations[key] = updated.trim();
+    }
+    await save(imports, byChapter ? notes : annotations, () {
+      target
+        ..clear()
+        ..addAll(annotations);
+    }, savedChapterNotes: byChapter ? annotations : null);
+  }
+
+  Future<bool> storeCard(String key, VocabularyCard? card) async {
+    if (saving) return false;
+    final updated = {...cards};
+    if (card == null) {
+      updated.remove(key);
+    } else {
+      updated[key] = card;
+    }
+    await save(imports, notes, () {
+      cards
+        ..clear()
+        ..addAll(updated);
+    }, savedCards: updated);
+    return identical(cards[key], card);
+  }
+
+  Future<void> addCard(Word word) async {
+    final key = glossaryKey(word);
+    if (cards.containsKey(key)) return;
+    final prompt = word.lemma.isEmpty ? word.form : word.lemma;
+    final answer = await editText(
+      'Novo cartão · $prompt',
+      word.gloss,
+      'Digite uma glosa ou tradução.',
+    );
+    if (!mounted || answer == null || answer.trim().isEmpty) return;
+    final verse = library.editions[edition]?[reference];
+    final card = VocabularyCard(
+      prompt: prompt,
+      answer: answer.trim(),
+      reference: selectedWordReference ?? verse?.reference ?? '',
+      due: DateTime.now().toUtc(),
+    );
+    if (await storeCard(key, card) && mounted)
+      message('Cartão adicionado ao baralho.');
+  }
+
+  void showFlashcards() {
+    showDialog<void>(
+      context: context,
+      builder: (context) => FlashcardsDialog(cards: cards, saveCard: storeCard),
+    );
+  }
+
+  String glossaryKey(Word word) => word.strong.isNotEmpty
+      ? word.strong
+      : normalize(word.lemma.isEmpty ? word.form : word.lemma);
+
+  Future<void> editGlossary(Word word) async {
+    final key = glossaryKey(word);
+    final updated = await editText(
+      'Entrada do léxico pessoal',
+      glossary[key] ?? '',
+      word.lemma,
+    );
+    if (!mounted || updated == null) return;
+    final snapshot = {...glossary};
+    if (updated.trim().isEmpty) {
+      snapshot.remove(key);
+    } else {
+      snapshot[key] = updated.trim();
+    }
+    await save(imports, notes, () {
+      glossary
+        ..clear()
+        ..addAll(snapshot);
+    }, savedGlossary: snapshot);
+  }
+
+  Future<void> storeVerseList(List<String> references) async {
+    if (references.isEmpty || saving) return;
+    final name = await editText(
+      'Salvar lista de versículos',
+      '',
+      'Nome da lista',
+    );
+    if (!mounted || name == null || name.trim().isEmpty) return;
+    final title = name.trim();
+    if (title == 'Marcadores' || verseLists.containsKey(title)) {
+      message('Escolha um nome que ainda não esteja em uso.');
+      return;
+    }
+    final updated = {...verseLists, title: references};
+    await save(
+      imports,
+      notes,
+      () => verseLists[title] = references,
+      savedLists: updated,
+    );
+  }
+
+  Future<void> showVerseLists() async {
+    if (verseLists.isEmpty && bookmarks.isEmpty) {
+      message(
+        'Salve resultados de pesquisa em uma lista ou marque um versículo.',
+      );
+      return;
+    }
+    final output = await showDialog<({String? reference, List<String>? list})>(
+      context: context,
+      builder: (context) => VerseListsDialog(
+        lists: {
+          if (bookmarks.isNotEmpty) 'Marcadores': bookmarks.values.toList(),
+          ...verseLists,
+        },
+      ),
+    );
+    if (!mounted || output == null) return;
+    if (output.reference case final reference?) {
+      openReference(reference);
+    } else if (output.list case final list?) {
+      await storeVerseList(list);
+    }
+  }
+
+  Workspace captureWorkspace() => (
+    edition: edition,
+    reference: reference,
+    search: search.text,
+    commandText: commandInput.text,
+    command: command,
+    mode: mode,
+    book: book,
+    limits: limits,
+    chapterView: chapterView,
+    analysisPage: analysisPage,
+    readingEditions: readingEditions,
+  );
+
+  Map<String, Object?> encodeWorkspace(Workspace workspace) => {
+    'edition': workspace.edition,
+    'reference': workspace.reference,
+    'search': workspace.search,
+    'commandText': workspace.commandText,
+    'command': workspace.command?.source,
+    'mode': workspace.mode.name,
+    'book': workspace.book,
+    'limits': workspace.limits?.source,
+    'chapterView': workspace.chapterView,
+    'analysisPage': workspace.analysisPage.name,
+    'readingEditions': workspace.readingEditions?.toList(),
+    'lxtParallel': workspace.readingEditions?.contains(lxtEdition) ?? false,
+  };
+
+  Workspace? decodeWorkspace(Object? value) {
+    if (value == null) return null;
+    final data = value as Map<String, dynamic>;
+    final savedEdition = data['edition'] as String;
+    if (!library.editions.containsKey(savedEdition)) return null;
+    final activeCommand = data['command'] as String?;
+    return (
+      edition: savedEdition,
+      reference: data['reference'] as String,
+      search: data['search'] as String,
+      commandText: data['commandText'] as String,
+      command: activeCommand == null
+          ? null
+          : SearchCommand.parse(activeCommand),
+      mode: SearchMode.values.byName(data['mode'] as String),
+      book: data['book'] as String?,
+      limits: data['limits'] is String
+          ? SearchLimits.parse(data['limits'] as String)
+          : null,
+      chapterView: data['chapterView'] as bool,
+      analysisPage: AnalysisPage.values.byName(data['analysisPage'] as String),
+      readingEditions: (data['readingEditions'] as List?)
+          ?.whereType<String>()
+          .where(
+            (name) =>
+                library.editions.containsKey(name) &&
+                (name != lxtEdition || data['lxtParallel'] == true),
+          )
+          .toSet()
+          .toList(),
+    );
+  }
+
+  void loadWorkspaceSession(Map<String, dynamic> synced) {
+    try {
+      final restored = (synced['workspaces'] as List)
+          .map(decodeWorkspace)
+          .toList();
+      final names = List<int>.from(synced['names'] as List);
+      final active = synced['active'] as int;
+      if (restored.isEmpty ||
+          names.length != restored.length ||
+          active < 0 ||
+          active >= restored.length)
+        return;
+      workspaces
+        ..clear()
+        ..addAll(restored);
+      workspaceNames
+        ..clear()
+        ..addAll(names);
+      nextWorkspaceName = names.reduce((a, b) => a > b ? a : b) + 1;
+      activeWorkspace = active;
+      commandHistory.addAll(
+        (synced['history'] as List? ?? []).cast<String>().take(15),
+      );
+      if (synced['historyVersions'] case final Map<String, dynamic> versions)
+        commandVersions.addAll(
+          versions.map((key, value) => MapEntry(key, value as String)),
+        );
+      navigationWidth =
+          (synced['navigationWidth'] as num?)?.toDouble() ?? navigationWidth;
+      analysisWidth =
+          (synced['analysisWidth'] as num?)?.toDouble() ?? analysisWidth;
+      savedWorkspace = synced;
+      restoreWorkspace(restored[active]);
+    } on FormatException {
+      // An unreadable command in a saved session must not block the library.
+    } on TypeError {
+      // Older or incomplete session data can be omitted safely.
+    } on ArgumentError {
+      // Skip modes or tabs that are no longer available.
+    }
+  }
+
+  Future<void> saveWorkspaceSession() async {
+    if (saving) return;
+    final session = <String, dynamic>{
+      'workspaces': [
+        for (var i = 0; i < workspaces.length; i++)
+          if (i == activeWorkspace)
+            encodeWorkspace(captureWorkspace())
+          else if (workspaces[i] case final workspace?)
+            encodeWorkspace(workspace)
+          else
+            null,
+      ],
+      'names': [...workspaceNames],
+      'active': activeWorkspace,
+      'history': [...commandHistory],
+      'historyVersions': commandVersions,
+      'navigationWidth': navigationWidth,
+      'analysisWidth': analysisWidth,
+    };
+    await save(
+      imports,
+      notes,
+      () => savedWorkspace = session,
+      workspaceSession: session,
+    );
+    if (mounted && identical(savedWorkspace, session))
+      message('Sessão de estudo salva.');
+  }
+
+  void restoreWorkspace(Workspace? workspace) {
+    edition = workspace?.edition ?? library.editions.keys.first;
+    reference = workspace?.reference ?? '';
+    search.text = workspace?.search ?? '';
+    commandInput.text = workspace?.commandText ?? '';
+    command = workspace?.command;
+    mode = workspace?.mode ?? SearchMode.passage;
+    book = workspace?.book;
+    limits = workspace?.limits;
+    lastReadVerse = null;
+    chapterView = workspace?.chapterView ?? false;
+    analysisPage = workspace?.analysisPage ?? AnalysisPage.word;
+    readingEditions = workspace?.readingEditions;
+    commandError = null;
+    updateSelection();
+  }
+
+  void selectWorkspace(int index) {
+    if (index == activeWorkspace) return;
+    setState(() {
+      workspaces[activeWorkspace] = captureWorkspace();
+      activeWorkspace = index;
+      restoreWorkspace(workspaces[index]);
+    });
+  }
+
+  void addWorkspace() {
+    setState(() {
+      workspaces[activeWorkspace] = captureWorkspace();
+      workspaces.add(null);
+      workspaceNames.add(nextWorkspaceName++);
+      activeWorkspace = workspaces.length - 1;
+      restoreWorkspace(null);
+      tabs.animateTo(0);
+    });
+  }
+
+  void closeWorkspace(int index) {
+    if (workspaces.length == 1) return;
+    setState(() {
+      workspaces[activeWorkspace] = captureWorkspace();
+      workspaces.removeAt(index);
+      workspaceNames.removeAt(index);
+      if (index < activeWorkspace) {
+        activeWorkspace--;
+      } else if (index == activeWorkspace) {
+        if (activeWorkspace >= workspaces.length) activeWorkspace--;
+        restoreWorkspace(workspaces[activeWorkspace]);
+      }
+    });
+  }
+
+  void rememberCommand(String source) {
+    if (source.isEmpty) return;
+    commandHistory.remove(source);
+    commandHistory.insert(0, source);
+    commandVersions[source] = edition;
+    if (commandHistory.length > 15) {
+      commandVersions.remove(commandHistory.removeLast());
+    }
+  }
+
+  String? commandEdition(String input) {
+    final explicit = RegExp(
+      r'^v\s+(.+)$',
+      caseSensitive: false,
+    ).firstMatch(input);
+    final key = normalize(explicit?.group(1) ?? input);
+    final known = editionCodes.entries
+        .where((entry) => entry.value.toLowerCase() == key)
+        .firstOrNull
+        ?.key;
+    if (known != null && library.editions.containsKey(known)) return known;
+    return library.editions.keys
+        .where((name) => normalize(name) == key)
+        .firstOrNull;
+  }
+
+  void recallCommand(String input, {bool execute = false}) {
+    final version = commandVersions[input];
+    if (version != null &&
+        version != edition &&
+        library.editions.containsKey(version)) {
+      setState(() {
+        edition = version;
+        book = null;
+        limits = null;
+        updateSelection();
+      });
+    }
+    if (execute) {
+      runCommand(input);
+    } else {
+      commandInput.value = TextEditingValue(
+        text: input,
+        selection: TextSelection.collapsed(offset: input.length),
+      );
+    }
+  }
+
+  void cycleHistory(int direction) {
+    if (commandHistory.isEmpty) return;
+    if (historyIndex == -1) historyDraft = commandInput.text;
+    historyIndex = (historyIndex + direction).clamp(
+      -1,
+      commandHistory.length - 1,
+    );
+    recallCommand(
+      historyIndex == -1 ? historyDraft : commandHistory[historyIndex],
+    );
+  }
+
+  void clearCommandLine() {
+    commandInput.clear();
+    setState(() {
+      commandError = null;
+      historyIndex = -1;
+    });
+  }
+
+  bool runDisplayCommand(String text) {
+    final match = RegExp(
+      r'^(display|d|parallel|p)(?:\s+(.+))?$',
+      caseSensitive: false,
+    ).firstMatch(text);
+    if (match == null) return false;
+    final parallel = ['p', 'parallel'].contains(match[1]!.toLowerCase());
+    final args = match[2];
+    if (args == null)
+      throw const FormatException('Informe as siglas das edições.');
+    final chosen = parallel
+        ? <String>{}
+        : (readingEditions ?? defaultEditionOrder).toSet();
+    for (final item in args.split(RegExp(r'\s+'))) {
+      if (item.toLowerCase() == 'clear') {
+        chosen.clear();
+        continue;
+      }
+      if (item.toLowerCase() == 'all') {
+        chosen.addAll(library.editions.keys);
+        continue;
+      }
+      final language = switch (normalize(item)) {
+        'grego' || 'greek' => const [
+          'Grego · Robinson–Pierpont',
+          'Grego · Patriarcal de 1904',
+          lxtEdition,
+        ],
+        'hebraico' || 'hebrew' => const [wlcEdition, bhtEdition],
+        'ingles' || 'english' => const ['World English Bible'],
+        'portugues' || 'portuguese' => const ['Bíblia Portuguesa Mundial'],
+        _ => null,
+      };
+      if (language != null) {
+        chosen.addAll(language.where(library.editions.containsKey));
+        continue;
+      }
+      final remove = item.startsWith('-');
+      final name = commandEdition(
+        item.startsWith(RegExp(r'[+-]')) ? item.substring(1) : item,
+      );
+      if (name == null) throw FormatException('Edição desconhecida: $item.');
+      if (remove) {
+        chosen.remove(name);
+      } else {
+        chosen.add(name);
+      }
+    }
+    setState(() {
+      readingEditions = chosen.toList();
+      commandError = null;
+      rememberCommand(text);
+      if (parallel) {
+        chapterView = false;
+        tabs.animateTo(1);
+      }
+    });
+    return true;
+  }
+
+  String expandCommandReference(String text) {
+    final qualified = RegExp(r'^(\S+)\s+(.+\d:\d+)$').firstMatch(text);
+    if (qualified != null) {
+      final version = commandEdition(qualified[1]!);
+      if (version != null) {
+        final citation = canonicalCitation(qualified[2]!);
+        if (version != lxtEdition &&
+            edition != lxtEdition &&
+            library.wlcEditions.contains(version) !=
+                library.wlcEditions.contains(edition)) {
+          final key = normalize(citation);
+          if (library.wlcEditions.contains(version)) {
+            return library.wlcVersification[key] ?? citation;
+          }
+          final wlc = library.wlcVersification.entries
+              .where((entry) => normalize(entry.value) == key)
+              .firstOrNull;
+          return library.editions[edition]?[wlc?.key]?.reference ?? citation;
+        }
+        return citation;
+      }
+    }
+    final numeric = RegExp(r'^(\d+)(?::(\d+))?$').firstMatch(text);
+    final last = currentVerse ?? lastReadVerse;
+    if (numeric == null || last?.address == null) return text;
+    return numeric[2] == null
+        ? '${last!.chapter}:$text'
+        : '${last!.book} $text';
+  }
+
+  void runCommand(String input) {
+    final text = input.trim();
+    historyIndex = -1;
+    if (commandEdition(text) case final selected?) {
+      setState(() {
+        edition = selected;
+        book = null;
+        limits = null;
+        if (selected != lxtEdition &&
+            !(readingEditions ?? defaultEditionOrder).contains(selected)) {
+          readingEditions = [
+            ...(readingEditions ?? defaultEditionOrder),
+            selected,
+          ];
+        }
+        commandInput.text = text;
+        commandError = null;
+        rememberCommand(text);
+        updateSelection();
+      });
+      return;
+    }
+    if (RegExp(r'^v\s+', caseSensitive: false).hasMatch(text)) {
+      setState(() => commandError = 'Edição não encontrada.');
+      return;
+    }
+    if (const ['clear', 'c'].contains(text.toLowerCase())) {
+      clearCommandLine();
+      return;
+    }
+    final limit = RegExp(
+      r'^(?:l|limits)(?:\s+(.+))?$',
+      caseSensitive: false,
+    ).firstMatch(text);
+    try {
+      if (runDisplayCommand(text)) return;
+      if (limit != null) {
+        final filter = limit[1];
+        final name = filter == null
+            ? null
+            : searchBooks
+                  .where(
+                    (candidate) =>
+                        normalize(candidate) ==
+                        normalize(biblicalBook(filter) ?? filter),
+                  )
+                  .firstOrNull;
+        final range = filter != null && name == null
+            ? SearchLimits.parse(filter)
+            : null;
+        setState(() {
+          book = name;
+          limits = range;
+          commandError = null;
+          commandInput.text = text;
+          rememberCommand(text);
+          updateSelection();
+        });
+        return;
+      }
+      final expanded = expandCommandReference(text);
+      final parsed = SearchCommand.parse(expanded);
+      final wholeChapter =
+          !SearchCommand.isExplicit(expanded) &&
+          RegExp(r'^.+\s+\d+$').hasMatch(canonicalCitation(expanded));
+      setState(() {
+        command = parsed;
+        highlightResults = true;
+        commandError = null;
+        search.clear();
+        commandInput.text = text;
+        chapterView = wholeChapter;
+        rememberCommand(text);
+        updateSelection();
+        if (currentVerse != null &&
+            !SearchCommand.isExplicit(expanded) &&
+            RegExp(r'\d').hasMatch(expanded)) {
+          tabs.animateTo(1);
+        }
+      });
+    } on FormatException catch (error) {
+      setState(() => commandError = error.message);
+    }
+  }
+
+  void showCommandHelp() {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Linha de comando'),
+        scrollable: true,
+        content: const Text(
+          'REFERÊNCIAS\n'
+          'João 1:1 abre o versículo. João 1 abre o capítulo.\n'
+          'João 1:1-5 abre um intervalo. Digite 2:3 ou 5 para usar o último livro ou capítulo.\n'
+          'WLC Salmos 3:2 converte a referência quando houver equivalência conhecida.\n\n'
+          'BUSCAS\n'
+          '.luz vida exige ambos. /luz vida aceita qualquer um. !trevas exclui o termo.\n'
+          '.port* e .wom{ae}n usam curingas e conjuntos de caracteres.\n'
+          "'luz * vida aceita uma palavra entre os termos. 'luz *3 vida aceita até três.\n"
+          "'jesus !o cristo exclui uma palavra naquela posição.\n"
+          'A busca .fé obras;3 encontra os termos a até três versículos de distância.\n'
+          ';no princípio criou;2 permite que a frase atravesse versículos.\n'
+          '(.graça).3(/fé obras) combina buscas em versículos próximos.\n'
+          '~^No princípio é uma expressão regular sensível a maiúsculas.\n'
+          'lema:λόγος, .*@G3056 e .λόγος@N-* consultam edições anotadas.\n\n'
+          'ATALHOS\n'
+          'l nt ou limits Rom 1:1-10 limita a busca. l limpa os limites.\n'
+          'WEB muda a edição ativa. display clear BPM WLC organiza a leitura.\n'
+          'parallel BPM WEB WLC abre as edições no painel central.\n'
+          'Use ↑ e ↓ para o histórico, Esc para limpar e F2 para focar o campo.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void updateSelection() {
+    if (command case final active?) {
+      results = active.search(
+        library,
+        edition,
+        book: book,
+        within: limits?.contains,
+      );
+    } else if (mode == SearchMode.passage &&
+        SearchCommand.isExplicit(search.text)) {
+      try {
+        results = SearchCommand.parse(search.text)
+            .search(library, edition, book: book, within: limits?.contains);
+      } on FormatException {
+        results = [];
+      }
+    } else {
+      results = library.search(
+        edition,
+        mode == SearchMode.passage
+            ? canonicalCitation(search.text)
+            : search.text,
+        mode: mode,
+        book: book,
+      );
+    }
+    if (command == null && limits != null) {
+      final scope = limits!;
+      results = results.where(scope.contains).toList();
+    }
+    if (reverseResults) results = results.reversed.toList();
+    if (results.every((verse) => verse.key != reference)) {
+      reference = results.isEmpty ? '' : results.first.key;
+    }
+    lastReadVerse = currentVerse ?? lastReadVerse;
+    selectedWord = null;
+  }
+
+  void findWord(String query, SearchMode searchMode, String wordEdition) {
+    setState(() {
+      edition = wordEdition;
+      search.text = query;
+      mode = searchMode;
+      command = null;
+      book = null;
+      limits = null;
+      updateSelection();
+      tabs.animateTo(0);
+    });
+  }
+
+  void openReference(
+    String citation, {
+    String? preferredEdition,
+    bool fromReading = false,
+  }) {
+    citation = canonicalCitation(citation);
+    final key = normalize(citation);
+    String? target;
+    final current = preferredEdition ?? edition;
+    if (library.editions[current]!.containsKey(key)) {
+      target = current;
+    } else {
+      for (final entry in library.editions.entries) {
+        if (entry.value.containsKey(key)) {
+          target = entry.key;
+          break;
+        }
+      }
+    }
+    if (target == null) {
+      message('Esta referência está indisponível na biblioteca.');
+      return;
+    }
+    setState(() {
+      edition = target!;
+      search.text = citation;
+      mode = SearchMode.passage;
+      command = null;
+      book = null;
+      limits = null;
+      reference = key;
+      if (fromReading) {
+        commandInput.text = citation;
+        commandError = null;
+      } else {
+        chapterView = false;
+      }
+      updateSelection();
+      tabs.animateTo(1);
+    });
+  }
+
+  void showSynopsis() {
+    showDialog<void>(
+      context: context,
+      builder: (context) =>
+          SynopsisDialog(library: library, initialEdition: edition),
+    );
+  }
+
+  Future<void> copySearchResults() => copyText(
+    results.map((verse) => '${verse.reference}\t${verse.text}').join('\n'),
+    'Concordância copiada como TSV.',
+  );
+
+  Future<void> copyText(String value, String feedback) async {
+    await Clipboard.setData(ClipboardData(text: value));
+    if (mounted) message(feedback);
+  }
+
+  Future<void> toggleBookmark(Verse verse) async {
+    final updated = {...bookmarks};
+    if (updated.remove(verse.key) == null) {
+      updated[verse.key] = verse.reference;
+    }
+    await save(imports, notes, () {
+      bookmarks
+        ..clear()
+        ..addAll(updated);
+    }, savedBookmarks: updated);
+  }
+
+  void showBookmarks() {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Versículos marcados'),
+        content: SizedBox(
+          width: 400,
+          height: 360,
+          child: bookmarks.isEmpty
+              ? const Center(child: Text('Nenhum versículo marcado.'))
+              : ListView(
+                  children: [
+                    for (final entry in bookmarks.entries)
+                      ListTile(
+                        title: Text(entry.value),
+                        onTap: () {
+                          Navigator.pop(context);
+                          openReference(entry.value);
+                        },
+                      ),
+                  ],
+                ),
+        ),
+        actions: [
+          if (currentVerse case final verse?)
+            TextButton(
+              onPressed: saving
+                  ? null
+                  : () {
+                      Navigator.pop(context);
+                      toggleBookmark(verse);
+                    },
+              child: Text(
+                bookmarks.containsKey(verse.key)
+                    ? 'Remover marcador atual'
+                    : 'Marcar versículo atual',
+              ),
+            ),
+          TextButton(
+            onPressed: bookmarks.isEmpty
+                ? null
+                : () => copyText(
+                    bookmarks.values.join('\n'),
+                    'Referências copiadas.',
+                  ),
+            child: const Text('Copiar referências'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> showAtlas() async {
+    final currentlyReading = reference.isEmpty ? null : reference;
+    final loadingAtlas = loadAtlas();
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (context) => FutureBuilder<AtlasData>(
+        future: loadingAtlas,
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            return AtlasDialog(
+              data: snapshot.data!,
+              currentReference: currentlyReading,
+            );
+          }
+          return AlertDialog(
+            title: const Text('Atlas bíblico'),
+            content: snapshot.hasError
+                ? const Text('Falha ao carregar o atlas.')
+                : const Center(
+                    widthFactor: 1,
+                    heightFactor: 1,
+                    child: CircularProgressIndicator(),
+                  ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Fechar'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    if (mounted && selected != null) openReference(selected);
+  }
+
+  Future<void> showSyntax() async {
+    while (mounted) {
+      if (syntaxSource.isNotEmpty) {
+        final sentences = parseConllu(syntaxSource);
+        final selected = await showDialog<String>(
+          context: context,
+          builder: (context) => SyntaxDialog(sentences: sentences),
+        );
+        if (!mounted || selected == null) return;
+        if (selected.isNotEmpty) {
+          openReference(selected);
+          return;
+        }
+      }
+      if (saving) return;
+      final input = await editText(
+        'Importar corpus CoNLL-U',
+        syntaxSource,
+        'Cole o conteúdo de um corpus CoNLL-U. Use # ref = Gênesis 1:1 para vincular uma frase.',
+      );
+      if (!mounted || input == null) return;
+      try {
+        parseConllu(input);
+        await save(
+          imports,
+          notes,
+          () => syntaxSource = input,
+          savedSyntax: input,
+        );
+        if (syntaxSource != input) return;
+      } on FormatException catch (error) {
+        message(error.message);
+        return;
+      }
+    }
+  }
+
+  Future<void> showContexts() async {
+    final citation = await showDialog<String>(
+      context: context,
+      builder: (context) => ContextSearchDialog(
+        corpus: library.editions[edition]!.values.where(
+          (verse) => book == null || verse.book == book,
+        ),
+        initial: search.text,
+        rtl: library.rightToLeft.contains(edition),
+      ),
+    );
+    if (mounted && citation != null) openReference(citation);
+  }
+
+  void showVocabulary() {
+    final corpus = library.editions[edition]!;
+    final sources = <String, Iterable<Verse>>{
+      'Resultados da pesquisa': results,
+      'Edição atual': corpus.values,
+      for (final name
+          in corpus.values
+              .map((verse) => verse.book)
+              .where((name) => name.isNotEmpty)
+              .toSet())
+        'Livro · $name': corpus.values.where((verse) => verse.book == name),
+      for (final entry in verseLists.entries)
+        'Lista · ${entry.key}': entry.value
+            .map((ref) => corpus[normalize(ref)])
+            .whereType<Verse>(),
+    };
+    showDialog<void>(
+      context: context,
+      builder: (context) => VocabularyDialog(sources: sources),
+    );
+  }
+
+  void showSearchReport() {
+    showDialog<void>(
+      context: context,
+      builder: (context) => SearchReportDialog(
+        matches: results,
+        corpus: library.editions[edition]!.values,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeEarlyKeyEventHandler(handleCommandKey);
+    search.dispose();
+    commandInput.dispose();
+    commandFocus.dispose();
+    tabs.dispose();
+    super.dispose();
+  }
+
+  Verse? get currentVerse => library.editions[edition]?[reference];
+
+  Set<String> get searchBooks => library.editions[edition]!.values
+      .map((verse) => verse.book)
+      .where((name) => name.isNotEmpty)
+      .toSet();
+
+  void setSearchBook(String? name) => setState(() {
+    book = name;
+    limits = null;
+    updateSelection();
+  });
+
+  Future<void> configureSearchLimits() async {
+    final selection = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Limitar pesquisa por livro'),
+        children: [
+          for (final name in ['', ...searchBooks])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, name),
+              child: Text(name.isEmpty ? 'Todos os livros' : name),
+            ),
+        ],
+      ),
+    );
+    if (mounted && selection != null) {
+      setSearchBook(selection.isEmpty ? null : selection);
+    }
+  }
+
+  void openAnalysisPage(AnalysisPage page) => setState(() {
+    analysisPage = page;
+    showAnalysisPanel = true;
+    tabs.animateTo(2);
+  });
+
+  void showSources() => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Fontes e informações bibliográficas'),
+      scrollable: true,
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final entry in library.sources.entries)
+            ListTile(title: Text(entry.key), subtitle: Text(entry.value)),
+          const ListTile(
+            title: Text('Anotações hebraicas'),
+            subtitle: Text('Open Scriptures Hebrew Bible · CC BY 4.0'),
+          ),
+          const ListTile(title: Text(uhalName), subtitle: Text(uhalCredit)),
+          const ListTile(title: Text(bdbName), subtitle: Text(bdbCredit)),
+          const ListTile(
+            title: Text('Comentário bíblico'),
+            subtitle: Text('Robert Jamieson, A. R. Fausset e David Brown'),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Fechar'),
+        ),
+      ],
+    ),
+  );
+
+  void selectTool(StudyTool tool) {
+    switch (tool) {
+      case StudyTool.resultOrder:
+        setState(() {
+          reverseResults = !reverseResults;
+          results = results.reversed.toList();
+        });
+      case StudyTool.searchLimits:
+        configureSearchLimits();
+      case StudyTool.clearHighlight:
+        setState(() => highlightResults = false);
+      case StudyTool.lexicon:
+        openAnalysisPage(AnalysisPage.word);
+      case StudyTool.references:
+        openAnalysisPage(AnalysisPage.references);
+      case StudyTool.notes:
+        openAnalysisPage(AnalysisPage.notes);
+      case StudyTool.chapter:
+        setState(() {
+          chapterView = !chapterView;
+          tabs.animateTo(1);
+        });
+      case StudyTool.interlinear:
+        openAnalysisPage(AnalysisPage.interlinear);
+      case StudyTool.commentary:
+        openAnalysisPage(AnalysisPage.commentary);
+      case StudyTool.criticalApparatus:
+        if (currentVerse case final verse?) apparatus.show(context, verse);
+      case StudyTool.copyResults:
+        copySearchResults();
+      case StudyTool.toggleSearchPanel:
+        setState(() => showSearchPanel = !showSearchPanel);
+      case StudyTool.toggleAnalysisPanel:
+        setState(() => showAnalysisPanel = !showAnalysisPanel);
+      case StudyTool.stackedPanels:
+        setState(() => stackedPanels = !stackedPanels);
+      case StudyTool.newWorkspace:
+        addWorkspace();
+      case StudyTool.closeWorkspace:
+        closeWorkspace(activeWorkspace);
+      case StudyTool.sources:
+        showSources();
+      case StudyTool.about:
+        versionLabel.then((version) {
+          if (mounted)
+            showAboutDialog(
+              context: context,
+              applicationName: 'Scripture Forge',
+              applicationVersion: version,
+              applicationIcon: const Icon(Icons.auto_stories_outlined),
+              children: const [
+                Text('Auxiliar de leitura, pesquisa e estudo bíblico.'),
+              ],
+            );
+        });
+      case StudyTool.searchEdition:
+        configureSearchEdition();
+      case StudyTool.readingEditions:
+        configureReadingEditions();
+      case StudyTool.readingOrder:
+        configureReadingOrder();
+      case StudyTool.synopsis:
+        showSynopsis();
+      case StudyTool.manuscripts:
+        apparatus.showCatalogue(context);
+      case StudyTool.verseLists:
+        showVerseLists();
+      case StudyTool.atlas:
+        showAtlas();
+      case StudyTool.flashcards:
+        showFlashcards();
+      case StudyTool.grammar:
+        showGreekGrammar(context);
+      case StudyTool.syntax:
+        showSyntax();
+      case StudyTool.contexts:
+        showContexts();
+      case StudyTool.vocabulary:
+        showVocabulary();
+      case StudyTool.importLxt:
+        importLxt();
+      case StudyTool.importEdition:
+        importLocalFile();
+      case StudyTool.pasteEdition:
+        importPastedJson();
+      case StudyTool.importWestminster:
+        importWestminster();
+      case StudyTool.localResources:
+        showLocalResources();
+      case StudyTool.report:
+        showSearchReport();
+      case StudyTool.bookmarks:
+        showBookmarks();
+      case StudyTool.commandHelp:
+        showCommandHelp();
+      case StudyTool.saveWorkspace:
+        saveWorkspaceSession();
+    }
+  }
+
+  bool toolEnabled(StudyTool tool) => switch (tool) {
+    StudyTool.importEdition ||
+    StudyTool.pasteEdition ||
+    StudyTool.saveWorkspace => !saving,
+    StudyTool.report || StudyTool.copyResults => results.isNotEmpty,
+    StudyTool.resultOrder => results.length > 1,
+    StudyTool.importWestminster => !importingWestminster,
+    StudyTool.importLxt => !importingLxt,
+    StudyTool.clearHighlight => activeWildcard() != null && results.isNotEmpty,
+    StudyTool.chapter => currentVerse?.chapter.isNotEmpty ?? false,
+    StudyTool.interlinear || StudyTool.commentary => currentVerse != null,
+    StudyTool.criticalApparatus =>
+      currentVerse != null && apparatus.covers(currentVerse!.reference),
+    StudyTool.closeWorkspace => workspaces.length > 1,
+    StudyTool.toggleSearchPanel || StudyTool.toggleAnalysisPanel =>
+      !stackedPanels && MediaQuery.sizeOf(context).width >= 1060,
+    StudyTool.stackedPanels => MediaQuery.sizeOf(context).width >= 1060,
+    _ => true,
+  };
+
+  bool? toolChecked(StudyTool tool) => switch (tool) {
+    StudyTool.toggleSearchPanel => showSearchPanel,
+    StudyTool.toggleAnalysisPanel => showAnalysisPanel,
+    StudyTool.stackedPanels => stackedPanels,
+    StudyTool.resultOrder => reverseResults,
+    _ => null,
+  };
+
+  Widget menuItem(Object item) => switch (item) {
+    MenuGroup(:final label, :final items) => SubmenuButton(
+      menuChildren: items.map(menuItem).toList(),
+      child: Text(label),
+    ),
+    final StudyTool tool => MenuItemButton(
+      onPressed: toolEnabled(tool) ? () => selectTool(tool) : null,
+      leadingIcon: switch (toolChecked(tool)) {
+        true => const Icon(Icons.check_box),
+        false => const Icon(Icons.check_box_outline_blank),
+        null => null,
+      },
+      child: Text(tool.label),
+    ),
+    _ => throw ArgumentError.value(item),
+  };
+
+  Widget desktopMenus() => ColoredBox(
+    color: const Color(0xffedf1f4),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: MenuBar(
+        style: const MenuStyle(
+          backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+          elevation: WidgetStatePropertyAll(0),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder()),
+          padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
+        ),
+        children: studyMenus.map(menuItem).toList(),
+      ),
+    ),
+  );
+
+  Future<void> showMobileMenu() async {
+    var group = const MenuGroup('Menu', studyMenus);
+    while (mounted) {
+      final selected = await showDialog<Object>(
+        context: context,
+        builder: (context) => SimpleDialog(
+          title: Text(group.label),
+          children: [
+            for (final item in group.items)
+              ListTile(
+                title: Text(switch (item) {
+                  MenuGroup(:final label) => label,
+                  final StudyTool tool => tool.label,
+                  _ => throw ArgumentError.value(item),
+                }),
+                trailing: item is MenuGroup
+                    ? const Icon(Icons.chevron_right)
+                    : null,
+                enabled: item is! StudyTool || toolEnabled(item),
+                onTap: () => Navigator.pop(context, item),
+              ),
+          ],
+        ),
+      );
+      if (!mounted || selected == null) return;
+      if (selected is MenuGroup) {
+        group = selected;
+      } else if (selected is StudyTool) {
+        selectTool(selected);
+        return;
+      }
+    }
+  }
+
+  Widget workspaceStrip() => Material(
+    color: const Color(0xffe3e9ee),
+    child: SizedBox(
+      height: 43,
+      child: Row(
+        children: [
+          Expanded(
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              children: [
+                for (var i = 0; i < workspaces.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 5),
+                    child: Material(
+                      color: activeWorkspace == i
+                          ? Colors.white
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(6),
+                      child: Row(
+                        children: [
+                          TextButton(
+                            onPressed: () => selectWorkspace(i),
+                            child: Text('Estudo ${workspaceNames[i]}'),
+                          ),
+                          if (workspaces.length > 1)
+                            IconButton(
+                              tooltip: 'Fechar estudo ${workspaceNames[i]}',
+                              onPressed: () => closeWorkspace(i),
+                              icon: const Icon(Icons.close, size: 16),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: addWorkspace,
+            tooltip: 'Nova aba de estudo',
+            icon: const Icon(Icons.add),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget resizeHandle(ValueChanged<double> onDelta) => MouseRegion(
+    cursor: SystemMouseCursors.resizeColumn,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onHorizontalDragUpdate: (event) => onDelta(event.delta.dx),
+      child: const SizedBox(
+        width: 9,
+        child: Center(child: VerticalDivider(width: 1, thickness: 1)),
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final wideScreen = MediaQuery.sizeOf(context).width >= 1060;
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: ink,
+        foregroundColor: Colors.white,
+        toolbarHeight: wideScreen ? 42 : 54,
+        title: FutureBuilder<String>(
+          future: versionLabel,
+          builder: (context, snapshot) => Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Flexible(
+                child: Text(
+                  'Scripture Forge',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              if (snapshot.data case final version?)
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Text(
+                    version,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xffd8e4ec),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        leading: const Icon(Icons.auto_stories_outlined),
+        actions: [
+          if (!wideScreen)
+            FutureBuilder<void>(
+              future: loading,
+              builder: (context, snapshot) => IconButton(
+                tooltip: 'Menu',
+                icon: const Icon(Icons.menu),
+                onPressed:
+                    snapshot.connectionState == ConnectionState.done &&
+                        !snapshot.hasError
+                    ? showMobileMenu
+                    : null,
+              ),
+            ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: FutureBuilder<void>(
+        future: loading,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text('Falha ao abrir a biblioteca. ${snapshot.error}'),
+              ),
+            );
+          }
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return SafeArea(
+            child: CallbackShortcuts(
+              bindings: {
+                const SingleActivator(LogicalKeyboardKey.keyL, control: true):
+                    focusCommand,
+                const SingleActivator(LogicalKeyboardKey.keyL, meta: true):
+                    focusCommand,
+                const SingleActivator(LogicalKeyboardKey.f2): focusCommand,
+              },
+              child: Focus(
+                autofocus: true,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final wide = constraints.maxWidth >= 1060;
+                    final leftWidth = wide
+                        ? navigationWidth.clamp(
+                            235.0,
+                            constraints.maxWidth * .36,
+                          )
+                        : navigationWidth;
+                    final rightWidth = wide
+                        ? analysisWidth.clamp(
+                            275.0,
+                            constraints.maxWidth - leftWidth - 345,
+                          )
+                        : analysisWidth;
+                    return Column(
+                      children: [
+                        if (wide) desktopMenus(),
+                        workspaceStrip(),
+                        Expanded(
+                          child: wide && !stackedPanels
+                              ? Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    if (showSearchPanel) ...[
+                                      SizedBox(
+                                        width: leftWidth,
+                                        child: navigation(),
+                                      ),
+                                      resizeHandle(
+                                        (delta) => setState(() {
+                                          navigationWidth = (leftWidth + delta)
+                                              .clamp(
+                                                235.0,
+                                                constraints.maxWidth * .36,
+                                              );
+                                        }),
+                                      ),
+                                    ],
+                                    Expanded(child: reading()),
+                                    if (showAnalysisPanel) ...[
+                                      resizeHandle(
+                                        (delta) => setState(() {
+                                          analysisWidth = (rightWidth - delta)
+                                              .clamp(
+                                                275.0,
+                                                constraints.maxWidth -
+                                                    leftWidth -
+                                                    345,
+                                              );
+                                        }),
+                                      ),
+                                      SizedBox(
+                                        width: rightWidth,
+                                        child: analysis(),
+                                      ),
+                                    ],
+                                  ],
+                                )
+                              : Column(
+                                  children: [
+                                    Material(
+                                      color: Colors.white,
+                                      child: TabBar(
+                                        controller: tabs,
+                                        tabs: const [
+                                          Tab(
+                                            text: 'Pesquisa',
+                                            icon: Icon(Icons.search),
+                                          ),
+                                          Tab(
+                                            text: 'Leitura',
+                                            icon: Icon(
+                                              Icons.menu_book_outlined,
+                                            ),
+                                          ),
+                                          Tab(
+                                            text: 'Análise',
+                                            icon: Icon(Icons.subject),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: TabBarView(
+                                        controller: tabs,
+                                        children: [
+                                          navigation(),
+                                          reading(),
+                                          analysis(),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget heading(String title, {double size = 24}) => Text(
+    title,
+    style: TextStyle(color: ink, fontSize: size, fontWeight: FontWeight.w700),
+  );
+
+  void focusCommand() {
+    if (!showSearchPanel) setState(() => showSearchPanel = true);
+    if (stackedPanels || MediaQuery.sizeOf(context).width < 1060) {
+      tabs.animateTo(0);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) commandFocus.requestFocus();
+    });
+  }
+
+  KeyEventResult handleCommandKey(KeyEvent event) {
+    if (!commandFocus.hasFocus || event is! KeyDownEvent) {
+      return KeyEventResult.ignored;
+    }
+    final keyboard = HardwareKeyboard.instance;
+    if (keyboard.isControlPressed ||
+        keyboard.isMetaPressed ||
+        keyboard.isShiftPressed ||
+        keyboard.isAltPressed) {
+      return KeyEventResult.ignored;
+    }
+    switch (event.logicalKey) {
+      case LogicalKeyboardKey.arrowUp:
+        cycleHistory(1);
+      case LogicalKeyboardKey.arrowDown:
+        cycleHistory(-1);
+      case LogicalKeyboardKey.escape:
+        clearCommandLine();
+      default:
+        return KeyEventResult.ignored;
+    }
+    return KeyEventResult.handled;
+  }
+
+  Widget commandLine() => TextField(
+    controller: commandInput,
+    focusNode: commandFocus,
+    textInputAction: TextInputAction.search,
+    onEditingComplete: commandFocus.requestFocus,
+    onSubmitted: runCommand,
+    onChanged: (_) {
+      if (commandError != null) setState(() => commandError = null);
+    },
+    decoration: InputDecoration(
+      labelText: 'Linha de comando',
+      hintText: "João 1:1 · .luz vida",
+      errorText: commandError,
+      errorMaxLines: 3,
+      prefixIcon: commandHistory.isEmpty
+          ? const Icon(Icons.terminal)
+          : PopupMenuButton<String>(
+              tooltip: 'Histórico de comandos',
+              onSelected: (value) => recallCommand(value, execute: true),
+              itemBuilder: (context) => [
+                for (final item in commandHistory)
+                  PopupMenuItem(
+                    value: item,
+                    child: Text(item, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              icon: const Icon(Icons.history),
+            ),
+      suffixIcon: IconButton(
+        tooltip: 'Executar comando',
+        onPressed: () => runCommand(commandInput.text),
+        icon: const Icon(Icons.arrow_forward),
+      ),
+    ),
+  );
+
+  WordWildcard? activeWildcard() => highlightResults ? searchWildcard() : null;
+
+  WordWildcard? searchWildcard() {
+    final input =
+        command?.source ?? (mode == SearchMode.passage ? search.text : '');
+    final pattern = WordWildcard.patternIn(input);
+    if (pattern != null) return WordWildcard(pattern);
+    final term = input.startsWith('.') ? input.substring(1) : input;
+    return term.isNotEmpty && hebrewLetters(term) == term
+        ? WordWildcard(term)
+        : null;
+  }
+
+  Widget wildcardPreview() => ValueListenableBuilder<TextEditingValue>(
+    valueListenable: commandInput,
+    builder: (context, value, child) {
+      final input =
+          commandFocus.hasFocus || command != null || search.text.isEmpty
+          ? value.text
+          : mode == SearchMode.passage
+          ? search.text
+          : '';
+      final pattern = WordWildcard.patternIn(input);
+      if (pattern == null) return const SizedBox.shrink();
+      return WildcardPreview(
+        corpus: library.editions[edition]!,
+        pattern: pattern,
+        book: book,
+        limits: limits,
+        rtl: library.rightToLeft.contains(edition),
+        onSelect: (form) => runCommand('.$form'),
+      );
+    },
+  );
+
+  void inspectWord(
+    Verse verse,
+    String source,
+    Word word, {
+    required bool tapped,
+  }) {
+    if (!tapped && analysisPage != AnalysisPage.word) return;
+    if (identical(selectedWord, word) &&
+        selectedWordEdition == source &&
+        selectedWordReference == verse.reference &&
+        !tapped)
+      return;
+    setState(() {
+      selectedWord = word;
+      selectedWordEdition = source;
+      selectedWordReference = verse.reference;
+      analysisPage = AnalysisPage.word;
+      if (tapped) {
+        showAnalysisPanel = true;
+        tabs.animateTo(2);
+      }
+    });
+  }
+
+  void searchHebrewWord(String source, String letters) {
+    setState(() {
+      if (edition != source) {
+        edition = source;
+        book = null;
+        limits = null;
+      }
+    });
+    runCommand(letters);
+    tabs.animateTo(0);
+  }
+
+  Widget verseText(
+    Verse verse,
+    String source,
+    WordWildcard? wildcard, {
+    double size = 23,
+  }) => InteractiveVerse(
+    key: ValueKey((source, verse.key)),
+    verse: verse,
+    rtl: library.rightToLeft.contains(source),
+    style: TextStyle(
+      fontSize: size,
+      height: 1.55,
+      fontFamily: 'serif',
+      color: ink,
+    ),
+    wildcard: source == edition ? wildcard : null,
+    onHebrewSearch: library.rightToLeft.contains(source)
+        ? (letters) => searchHebrewWord(source, letters)
+        : null,
+    onWord: (word, {required tapped}) =>
+        inspectWord(verse, source, word, tapped: tapped),
+  );
+
+  Widget resultTool(String label, IconData icon, VoidCallback? action) =>
+      IconButton(
+        tooltip: label,
+        iconSize: 18,
+        padding: EdgeInsets.zero,
+        style: IconButton.styleFrom(
+          minimumSize: const Size(28, 36),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        onPressed: action,
+        icon: Icon(icon),
+      );
+
+  Widget navigation() {
+    final matches = results;
+    final selected = currentVerse == null ? -1 : matches.indexOf(currentVerse!);
+    final wildcard = activeWildcard();
+    return ColoredBox(
+      color: Colors.white,
+      child: CustomScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  heading('Pesquisa', size: 19),
+                  const SizedBox(height: 10),
+                  commandLine(),
+                  wildcardPreview(),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String>(
+                    key: ValueKey((edition, book)),
+                    initialValue: book ?? '',
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Livro'),
+                    items: [
+                      const DropdownMenuItem(
+                        value: '',
+                        child: Text('Todos os livros'),
+                      ),
+                      for (final name in searchBooks)
+                        DropdownMenuItem(
+                          value: name,
+                          child: Text(name, overflow: TextOverflow.ellipsis),
+                        ),
+                    ],
+                    onChanged: (value) =>
+                        setSearchBook(value == '' ? null : value),
+                  ),
+                  const SizedBox(height: 12),
+                  if (limits case final scope?)
+                    Text('Limites · ${scope.source}'),
+                  if (command?.source.isNotEmpty == true ||
+                      search.text.isNotEmpty)
+                    TextButton.icon(
+                      onPressed: () => setState(() {
+                        command = null;
+                        commandInput.clear();
+                        search.clear();
+                        mode = SearchMode.passage;
+                        updateSelection();
+                      }),
+                      icon: const Icon(Icons.close),
+                      label: const Text('Limpar comando ativo'),
+                    ),
+                  const SizedBox(height: 8),
+                  const Divider(),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          matches.length == 1
+                              ? '1 versículo'
+                              : '${matches.length} versículos',
+                        ),
+                      ),
+                      resultTool(
+                        'Resultado anterior',
+                        Icons.chevron_left,
+                        selected > 0
+                            ? () => selectResult(matches[selected - 1])
+                            : null,
+                      ),
+                      resultTool(
+                        'Próximo resultado',
+                        Icons.chevron_right,
+                        selected >= 0 && selected + 1 < matches.length
+                            ? () => selectResult(matches[selected + 1])
+                            : null,
+                      ),
+                      resultTool(
+                        'Distribuição dos resultados',
+                        Icons.bar_chart,
+                        matches.isEmpty ? null : showSearchReport,
+                      ),
+                      resultTool(
+                        'Salvar resultados em lista',
+                        Icons.playlist_add,
+                        matches.isEmpty || saving
+                            ? null
+                            : () => storeVerseList(
+                                matches
+                                    .map((verse) => verse.reference)
+                                    .toList(),
+                              ),
+                      ),
+                      resultTool(
+                        'Copiar concordância',
+                        Icons.content_copy,
+                        matches.isEmpty ? null : copySearchResults,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (matches.isEmpty)
+            const SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(child: Text('Nenhum versículo encontrado.')),
+            )
+          else
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              sliver: SliverList.builder(
+                itemCount: matches.length,
+                itemBuilder: (context, index) {
+                  final verse = matches[index];
+                  final key = normalize(verse.reference);
+                  return ListTile(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    selected: reference == key,
+                    selectedTileColor: const Color(0xffe6f2ee),
+                    title: Text(
+                      verse.reference,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    subtitle: Text.rich(
+                      wildcard == null
+                          ? TextSpan(text: verse.text)
+                          : verseExcerpt(verse.text, wildcard),
+                      textDirection: library.rightToLeft.contains(edition)
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () => setState(() {
+                      reference = key;
+                      selectedWord = null;
+                      tabs.animateTo(1);
+                    }),
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // The local BibleWorks configuration prioritizes Portuguese, Hebrew,
+  // Greek and English. These editions cover those languages in this library.
+  static const defaultEditionOrder = [
+    'Bíblia Portuguesa Mundial',
+    wlcEdition,
+    bhtEdition,
+    'Grego · Patriarcal de 1904',
+    'Grego · Robinson–Pierpont',
+    'World English Bible',
+  ];
+
+  List<String> get visibleEditions => [
+    ...{...(readingEditions ?? defaultEditionOrder), edition},
+  ];
+
+  Future<void> configureSearchEdition() async {
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Edição ativa de pesquisa'),
+        children: [
+          for (final name in {...visibleEditions, ...library.editions.keys})
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, name),
+              child: Row(
+                children: [
+                  Icon(
+                    name == edition
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                  ),
+                  const SizedBox(width: 12),
+                  Flexible(child: Text(name)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (!mounted || selected == null || selected == edition) return;
+    setState(() {
+      edition = selected;
+      book = null;
+      limits = null;
+      updateSelection();
+    });
+  }
+
+  Future<void> configureReadingEditions() async {
+    final chosen = (readingEditions ?? defaultEditionOrder).toSet();
+    final selection = await showDialog<List<String>>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: const Text('Versões de pesquisa e leitura'),
+          content: SizedBox(
+            width: 460,
+            height: 410,
+            child: ListView(
+              children: [
+                for (final name in library.editions.keys)
+                  CheckboxListTile(
+                    title: Text(name),
+                    subtitle: name == edition
+                        ? const Text('Edição ativa de pesquisa')
+                        : null,
+                    value: name == edition || chosen.contains(name),
+                    onChanged: name == edition
+                        ? null
+                        : (value) => refresh(() {
+                            if (value == true) {
+                              chosen.add(name);
+                            } else {
+                              chosen.remove(name);
+                            }
+                          }),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, chosen.toList()),
+              child: const Text('Aplicar'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (mounted && selection != null) {
+      setState(() => readingEditions = selection);
+    }
+  }
+
+  Future<void> configureReadingOrder() async {
+    final ordered = [...(readingEditions ?? defaultEditionOrder)];
+    final selection = await showDialog<List<String>>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: const Text('Ordem das versões na coluna central'),
+          content: SizedBox(
+            width: 460,
+            height: 410,
+            child: ReorderableListView(
+              buildDefaultDragHandles: false,
+              onReorderItem: (from, to) => refresh(() {
+                ordered.insert(to, ordered.removeAt(from));
+              }),
+              children: [
+                for (var i = 0; i < ordered.length; i++)
+                  ListTile(
+                    key: ValueKey(ordered[i]),
+                    title: Text(ordered[i]),
+                    leading: Text('${i + 1}'),
+                    trailing: ReorderableDragStartListener(
+                      index: i,
+                      child: const Tooltip(
+                        message: 'Arrastar para reordenar',
+                        child: Icon(Icons.drag_handle),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, ordered),
+              child: const Text('Aplicar'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (mounted && selection != null) {
+      setState(() => readingEditions = selection);
+    }
+  }
+
+  static const editionCodes = {
+    'Bíblia Portuguesa Mundial': 'BPM',
+    'World English Bible': 'WEB',
+    wlcEdition: 'WLC',
+    lxtEdition: 'LXT',
+    bhtEdition: 'BHT',
+    'Grego · Robinson–Pierpont': 'RP',
+    'Grego · Patriarcal de 1904': 'PAT',
+  };
+
+  String editionCode(String name) {
+    if (editionCodes[name] case final known?) return known;
+    final initials = RegExp(r'\p{L}[\p{L}\p{N}]*', unicode: true)
+        .allMatches(name)
+        .take(4)
+        .map((part) => String.fromCharCode(part[0]!.runes.first).toUpperCase())
+        .join();
+    return initials.isEmpty ? name : initials;
+  }
+
+  Map<String, Map<int, Map<int, Verse>>> addressesFor(String name) =>
+      readingAddresses.putIfAbsent(name, () {
+        final index = <String, Map<int, Map<int, Verse>>>{};
+        for (final verse in library.editions[name]!.values) {
+          final address = verse.address;
+          if (address == null) continue;
+          final chapter = int.tryParse(address[2]!);
+          final number = int.tryParse(address[3]!);
+          if (chapter == null || number == null) continue;
+          final chapters = index.putIfAbsent(address[1]!, SplayTreeMap.new);
+          final verses = chapters.putIfAbsent(chapter, SplayTreeMap.new);
+          verses[number] = verse;
+        }
+        return index;
+      });
+
+  void navigateReading(Verse verse, {String? version}) {
+    openReference(
+      verse.reference,
+      preferredEdition: version,
+      fromReading: true,
+    );
+  }
+
+  void changeReadingEdition(String version) {
+    if (version == edition) return;
+    final current = currentVerse;
+    final corpus = library.editions[version]!;
+    final sameVerse = corpus[reference];
+    if (sameVerse != null) {
+      navigateReading(sameVerse, version: version);
+      return;
+    }
+    final book = current == null ? null : addressesFor(version)[current.book];
+    final chapter = int.tryParse(current?.address?[2] ?? '');
+    final nearby = book?[chapter];
+    final first =
+        nearby?.values.first ??
+        book?.values.first.values.first ??
+        corpus.values.first;
+    navigateReading(first, version: version);
+    if (current != null) {
+      message(
+        '${current.reference} não consta nessa edição. Aberto: ${first.reference}.',
+      );
+    }
+  }
+
+  Widget readingSelector<T>({
+    required String label,
+    required String tooltip,
+    required Iterable<T> options,
+    T? selected,
+    required String Function(T) text,
+    required ValueChanged<T> onSelected,
+  }) => MenuAnchor(
+    style: const MenuStyle(maximumSize: WidgetStatePropertyAll(Size(290, 360))),
+    menuChildren: [
+      for (final item in options)
+        MenuItemButton(
+          leadingIcon: item == selected
+              ? const Icon(Icons.check, size: 16)
+              : null,
+          onPressed: () => onSelected(item),
+          child: Text(text(item)),
+        ),
+    ],
+    builder: (context, controller, child) => Tooltip(
+      message: tooltip,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          foregroundColor: ink,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          minimumSize: const Size(44, 42),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        onPressed: options.isEmpty
+            ? null
+            : () => controller.isOpen ? controller.close() : controller.open(),
+        child: child!,
+      ),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+        const Icon(Icons.arrow_drop_down, size: 18),
+      ],
+    ),
+  );
+
+  Widget readingNavigation(Verse? verse) {
+    final index = addressesFor(edition);
+    final bookName = verse?.address?[1];
+    final chapterNumber = int.tryParse(verse?.address?[2] ?? '');
+    final verseNumber = int.tryParse(verse?.address?[3] ?? '');
+    final chapters = index[bookName] ?? const <int, Map<int, Verse>>{};
+    final verses = chapters[chapterNumber] ?? const <int, Verse>{};
+    final followingBook = bookName == null
+        ? null
+        : index.keys.skipWhile((name) => name != bookName).skip(1).firstOrNull;
+    final followingChapter = chapterNumber == null
+        ? null
+        : chapters.keys.where((number) => number > chapterNumber).firstOrNull;
+    final nextChapter = followingChapter != null
+        ? chapters[followingChapter]!.values.first
+        : index[followingBook]?.values.first.values.first;
+    final followingVerse = verseNumber == null
+        ? null
+        : verses.keys.where((number) => number > verseNumber).firstOrNull;
+    final nextVerse = verses[followingVerse] ?? nextChapter;
+    return Material(
+      color: const Color(0xffedf1f4),
+      child: SizedBox(
+        width: double.infinity,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: chapterView
+                    ? 'Voltar ao versículo'
+                    : 'Mostrar capítulo inteiro',
+                isSelected: chapterView,
+                onPressed: verse == null || verse.chapter.isEmpty
+                    ? null
+                    : () => setState(() => chapterView = !chapterView),
+                icon: const Icon(Icons.menu_book_outlined),
+                selectedIcon: const Icon(Icons.menu_book),
+              ),
+              readingSelector<String>(
+                label: editionCode(edition),
+                tooltip: 'Versão de pesquisa · $edition',
+                options: {...visibleEditions, ...library.editions.keys},
+                selected: edition,
+                text: (name) => '${editionCode(name)} · $name',
+                onSelected: changeReadingEdition,
+              ),
+              readingSelector<String>(
+                label: bookName ?? 'Livro',
+                tooltip: 'Selecionar livro',
+                options: index.keys,
+                selected: bookName,
+                text: (name) => name,
+                onSelected: (name) =>
+                    navigateReading(index[name]!.values.first.values.first),
+              ),
+              readingSelector<int>(
+                label: chapterNumber?.toString() ?? 'Capítulo',
+                tooltip: 'Selecionar capítulo',
+                options: chapters.keys,
+                selected: chapterNumber,
+                text: (number) => number.toString(),
+                onSelected: (number) =>
+                    navigateReading(chapters[number]!.values.first),
+              ),
+              resultTool(
+                'Próximo capítulo',
+                Icons.chevron_right,
+                nextChapter == null ? null : () => navigateReading(nextChapter),
+              ),
+              readingSelector<int>(
+                label: verseNumber?.toString() ?? 'Versículo',
+                tooltip: 'Selecionar versículo',
+                options: verses.keys,
+                selected: verseNumber,
+                text: (number) => number.toString(),
+                onSelected: (number) => navigateReading(verses[number]!),
+              ),
+              resultTool(
+                'Próximo versículo',
+                Icons.chevron_right,
+                nextVerse == null ? null : () => navigateReading(nextVerse),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget reading() => Column(
+    children: [
+      readingNavigation(currentVerse),
+      Expanded(child: readingContent()),
+    ],
+  );
+
+  Widget readingContent() {
+    if (reference.isEmpty)
+      return const Center(child: Text('Selecione um versículo na pesquisa.'));
+    final wildcard = activeWildcard();
+    final verse = library.editions[edition]![reference]!;
+    final versions = visibleEditions;
+    final greekReadings = {
+      for (final entry in library.editions.entries)
+        if (entry.key == 'Grego · Robinson–Pierpont' ||
+            entry.key == 'Grego · Patriarcal de 1904')
+          if (entry.value[reference] case final reading?) entry.key: reading,
+    };
+    return ListView(
+      key: ValueKey((edition, reference, chapterView)),
+      padding: const EdgeInsets.all(24),
+      children: [
+        Text(
+          verse.reference,
+          style: const TextStyle(
+            fontSize: 36,
+            color: ink,
+            fontFamily: 'serif',
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (apparatus.covers(verse.reference))
+              IconButton(
+                tooltip: 'Aparato crítico',
+                onPressed: () => apparatus.show(context, verse),
+                icon: const Icon(Icons.receipt_long_outlined),
+              ),
+            if (greekReadings.length == 2)
+              IconButton(
+                tooltip: 'Variantes entre edições gregas',
+                onPressed: () =>
+                    showGreekVariants(context, verse, greekReadings),
+                icon: const Icon(Icons.difference_outlined),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        if (chapterView && verse.chapter.isNotEmpty) ...[
+          heading(verse.chapter),
+          const SizedBox(height: 8),
+          heading(edition, size: 16),
+          for (final line
+              in addressesFor(
+                    edition,
+                  )[verse.book]?[int.tryParse(verse.address![2]!)]?.values ??
+                  const <Verse>[])
+            Container(
+              color: line.key == reference ? const Color(0xffe6f2ee) : null,
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                textDirection: library.rightToLeft.contains(edition)
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 4,
+                    ),
+                    child: Text(line.address![3]!),
+                  ),
+                  Expanded(child: verseText(line, edition, wildcard, size: 20)),
+                ],
+              ),
+            ),
+        ] else ...[
+          if (versions.contains(lxtEdition) &&
+              library.editions[lxtEdition]?[reference] != null)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 10),
+              child: Text(
+                'A numeração da Septuaginta pode divergir das outras edições.',
+              ),
+            ),
+          if (library.wlcEditions.any(
+            (name) =>
+                versions.contains(name) &&
+                library.editions[name]!.containsKey(reference),
+          ))
+            const Padding(
+              padding: EdgeInsets.only(bottom: 10),
+              child: Text(
+                'Comparação pela referência impressa. A numeração hebraica pode divergir da usada nas traduções.',
+              ),
+            ),
+          for (final name in versions)
+            if (library.editions[name]![reference] case final parallel?)
+              Card(
+                elevation: 0,
+                color: Colors.white,
+                margin: const EdgeInsets.only(bottom: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Color(0xffdfded7)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: accent,
+                        ),
+                      ),
+                      if (library.sources[name] case final source?)
+                        Text(
+                          source,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      const SizedBox(height: 10),
+                      verseText(parallel, name, wildcard),
+                      if (parallel.words.isNotEmpty) ...[
+                        if (library.rightToLeft.contains(name))
+                          const Padding(
+                            padding: EdgeInsets.only(top: 8),
+                            child: Text(
+                              'Anotações: Open Scriptures Hebrew Bible · CC BY 4.0',
+                            ),
+                          ),
+                        if (mapAnnotatedWords(parallel).isEmpty)
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            children: [
+                              for (final word in parallel.words)
+                                ChoiceChip(
+                                  label: Text(word.form),
+                                  selected: identical(selectedWord, word),
+                                  onSelected: (_) => inspectWord(
+                                    parallel,
+                                    name,
+                                    word,
+                                    tapped: true,
+                                  ),
+                                ),
+                            ],
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+        ],
+      ],
+    );
+  }
+
+  void selectResult(Verse verse) {
+    setState(() {
+      reference = verse.key;
+      selectedWord = null;
+    });
+  }
+
+  Widget crossReferences() {
+    final mapped = library.wlcEditions.contains(edition)
+        ? library.wlcVersification[reference]
+        : null;
+    final key = mapped == null ? reference : normalize(mapped);
+    final web = library.crossReferences[key] ?? const <String>[];
+    final treasury = library.treasuryReferences[key] ?? const <String>[];
+    if (web.isEmpty && treasury.isEmpty) {
+      return Text(
+        reference.isEmpty
+            ? 'Selecione um versículo para consultar as referências.'
+            : 'Nenhuma referência cruzada disponível.',
+      );
+    }
+
+    void navigate(String citation) {
+      openReference(citation, preferredEdition: 'World English Bible');
+    }
+
+    void showAll() {
+      final groups = <Widget>[
+        if (treasury.isNotEmpty) ...[
+          const ListTile(title: Text('Treasury of Scripture Knowledge')),
+          for (final citation in treasury)
+            ListTile(
+              dense: true,
+              title: Text(citation),
+              onTap: () {
+                Navigator.pop(context);
+                navigate(citation);
+              },
+            ),
+        ],
+        if (web.isNotEmpty) ...[
+          const ListTile(title: Text('World English Bible')),
+          for (final citation in web)
+            ListTile(
+              dense: true,
+              title: Text(citation),
+              onTap: () {
+                Navigator.pop(context);
+                navigate(citation);
+              },
+            ),
+        ],
+      ];
+      showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Referências cruzadas'),
+          content: SizedBox(
+            width: 390,
+            height: 440,
+            child: ListView(children: groups),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Fechar'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        heading('Referências cruzadas', size: 20),
+        if (mapped != null) Text('Referência equivalente na KJV · $mapped'),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          children: [
+            for (final citation in {...web, ...treasury}.take(6))
+              ActionChip(
+                label: Text(citation),
+                onPressed: () => navigate(citation),
+              ),
+          ],
+        ),
+        TextButton(
+          onPressed: showAll,
+          child: const Text('Ver referências por fonte'),
+        ),
+        const Divider(),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+
+  List<Widget> uhalDetails(UhalEntry entry) {
+    final sections = entry.text.split('\n\nSenses\n\n');
+    final senseHeader = RegExp(r'^Sense ([^:]+):$', multiLine: true);
+    final details = sections.length == 1 ? '' : sections.skip(1).join('\n\n');
+    final headers = senseHeader.allMatches(details).toList();
+    return [
+      for (var i = 0; i < headers.length; i++) ...[
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            'Sentido ${headers[i][1]}',
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+        ),
+        SelectableText(
+          details
+              .substring(
+                headers[i].end,
+                i + 1 == headers.length ? details.length : headers[i + 1].start,
+              )
+              .trim()
+              .replaceAllMapped(
+                RegExp(r'(^|\n)(Definition|Glosses|Explanation|Citations):\s*'),
+                (match) =>
+                    '${match[1]}${const {'Definition': 'Definição', 'Glosses': 'Glosas', 'Explanation': 'Explicação', 'Citations': 'Citações'}[match[2]]}: ',
+              )
+              .replaceAll('\n\n', '\n'),
+        ),
+      ],
+      ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: Text(
+          headers.isEmpty ? 'Dados do verbete' : 'Dados e fonte do verbete',
+        ),
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: SelectableText(
+              headers.isEmpty ? entry.text : sections.first,
+            ),
+          ),
+          const Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(uhalCredit),
+          ),
+        ],
+      ),
+    ];
+  }
+
+  Widget analysis() {
+    final word = selectedWord;
+    final uhalEntry = word == null ? null : uhal.lookup(word.strong);
+    final bdbEntries = bdb.lookup(word?.strong ?? '').toList();
+    final usage = word == null ? null : hebrewExamples[word.strong];
+    final verbalLemma = word == null ? '' : hebrewLetters(word.lemma);
+    final root = uhalEntry == null
+        ? null
+        : RegExp(
+            r'^BDB Root:\s*([^\n]+)',
+            multiLine: true,
+          ).firstMatch(uhalEntry.text)?.group(1);
+    final annotationVerse =
+        selectedWordEdition == wlcEdition && selectedWordReference != null
+        ? (library.editions[wlcEdition]?[normalize(selectedWordReference!)])
+        : null;
+    final readings = word == null || annotationVerse == null
+        ? const <WestminsterReading>[]
+        : westminster?.readingsFor(annotationVerse, word) ??
+              const <WestminsterReading>[];
+    final current = library.editions[edition]?[reference];
+    final chapter = current?.chapter ?? '';
+    final byChapter = chapterNoteSelected && chapter.isNotEmpty;
+    final noteKey = byChapter ? normalize(chapter) : reference;
+    final note = (byChapter ? chapterNotes : notes)[noteKey];
+    return ColoredBox(
+      color: Colors.white,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 8, 10, 3),
+            child: Wrap(
+              spacing: 5,
+              runSpacing: 3,
+              children: [
+                for (final page in AnalysisPage.values)
+                  ChoiceChip(
+                    key: ValueKey(page),
+                    selected: analysisPage == page,
+                    showCheckmark: false,
+                    label: Text(page.label),
+                    visualDensity: VisualDensity.compact,
+                    onSelected: (_) => setState(() => analysisPage = page),
+                  ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Expanded(
+            child: ListView(
+              key: ValueKey(analysisPage),
+              padding: const EdgeInsets.all(17),
+              children: [
+                if (analysisPage == AnalysisPage.interlinear ||
+                    analysisPage == AnalysisPage.commentary) ...[
+                  heading(analysisPage.label, size: 20),
+                  const SizedBox(height: 10),
+                  if (current == null)
+                    const Text(
+                      'Selecione um versículo para consultar este recurso.',
+                    )
+                  else if (analysisPage == AnalysisPage.interlinear)
+                    InterlinearPanel(
+                      key: ValueKey((edition, reference)),
+                      verse: current,
+                    )
+                  else
+                    CommentaryPanel(
+                      key: ValueKey((edition, reference)),
+                      verse: current,
+                      citation: library.wlcEditions.contains(edition)
+                          ? library.wlcVersification[reference]
+                          : null,
+                    ),
+                ],
+                if (analysisPage == AnalysisPage.word) ...[
+                  heading('Análise lexical'),
+                  const SizedBox(height: 16),
+                  if (word == null)
+                    const Text(
+                      'Aponte ou toque em uma palavra anotada no painel de leitura.',
+                    )
+                  else ...[
+                    if (selectedWordReference case final citation?)
+                      Text(
+                        citation,
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
+                    if (selectedWordEdition case final source?)
+                      Text(
+                        source,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    heading(word.form, size: 32),
+                    if (word.lemma.isNotEmpty)
+                      SelectableText(
+                        [
+                          'Lema · ${word.lemma}',
+                          if (word.transliteration.isNotEmpty)
+                            word.transliteration,
+                          if (word.strong.isNotEmpty) word.strong,
+                        ].join(' · '),
+                      ),
+                    if (root != null)
+                      SelectableText('Raiz (índice BDB do UHAL) · $root')
+                    else if (usage != null &&
+                        (verbalLemma.length == 3 || verbalLemma.length == 4))
+                      SelectableText('Raiz verbal · $verbalLemma'),
+                    const Divider(height: 24),
+                    Text(
+                      'Morfologia da forma',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    if (readings.isNotEmpty) ...[
+                      Text(
+                        '$westminsterMorphologyName'
+                        '${westminster?.version == null ? '' : ' · ${westminster!.version}'}',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      for (final reading in readings)
+                        ListTile(
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          title: SelectableText(reading.lemma),
+                          subtitle: SelectableText(
+                            [
+                              ...describeHebrewParsing(
+                                reading.code,
+                                westminster: true,
+                              ),
+                              reading.code,
+                            ].join('\n'),
+                          ),
+                        ),
+                    ] else ...[
+                      if (annotationVerse != null)
+                        const Text('Morfologia · Open Scriptures Hebrew Bible'),
+                      if (annotationVerse != null || uhalEntry != null)
+                        for (final description in describeHebrewParsing(
+                          word.morphology,
+                        ))
+                          SelectableText(description),
+                      if (word.morphology.isNotEmpty) Text(word.morphology),
+                    ],
+                    if (word.strong.isNotEmpty || word.gloss.isNotEmpty) ...[
+                      const Divider(height: 24),
+                      Text(
+                        word.strong.isNotEmpty
+                            ? 'Strong · ${word.strong}'
+                            : 'Glosa da edição',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      if (word.gloss.isNotEmpty) SelectableText(word.gloss),
+                    ],
+                    if (bdbEntries.isNotEmpty) ...[
+                      const Divider(height: 24),
+                      Text(
+                        bdbName,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      Text(
+                        bdbCredit,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      if (bdbEntries.length > 1)
+                        Text('Verbetes associados ao número ${word.strong}'),
+                      for (final article in bdbEntries) ...[
+                        const SizedBox(height: 8),
+                        if (bdbEntries.length > 1)
+                          Text(
+                            'Verbete · ${article.id}',
+                            style: Theme.of(context).textTheme.labelLarge,
+                          ),
+                        for (final paragraph in article.paragraphs)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: SelectableText(paragraph),
+                          ),
+                      ],
+                    ],
+                    if (uhalEntry case final entry?) ...[
+                      const Divider(height: 24),
+                      Text(
+                        uhalName,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      ...uhalDetails(entry),
+                    ],
+                    if (usage != null) ...[
+                      const Divider(height: 24),
+                      Text(
+                        'Ocorrências por tema verbal',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      const Text('Exemplos do corpus hebraico WLC'),
+                      for (final group in usage.entries) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          group.key,
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
+                        Wrap(
+                          children: [
+                            for (final citation in group.value)
+                              TextButton(
+                                onPressed: () => openReference(
+                                  citation,
+                                  preferredEdition: wlcEdition,
+                                ),
+                                child: Text(citation),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ],
+                    for (final resource in localResources)
+                      if (resource.forWord(word) case final entry?) ...[
+                        const Divider(height: 24),
+                        TextButton(
+                          onPressed: () =>
+                              openLocalResource(resource, entry: entry),
+                          child: Text(resource.title),
+                        ),
+                      ],
+                    const Divider(height: 24),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.search),
+                      label: const Text('Buscar ocorrências'),
+                      onPressed: () {
+                        final source = selectedWordEdition!;
+                        if (word.strong.isNotEmpty) {
+                          findWord(word.strong, SearchMode.strong, source);
+                        } else {
+                          findWord(word.lemma, SearchMode.lemma, source);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    if (word.strong.isNotEmpty || word.lemma.isNotEmpty)
+                      TextButton.icon(
+                        onPressed: () {
+                          final source = library.editions[selectedWordEdition]!;
+                          showInflections(context, source.values, word);
+                        },
+                        icon: const Icon(Icons.list_alt_outlined),
+                        label: const Text('Formas e frequência'),
+                      ),
+                    const Divider(height: 24),
+                    if (glossary[glossaryKey(word)] case final personal?)
+                      SelectableText(personal),
+                    TextButton.icon(
+                      onPressed: saving ? null : () => editGlossary(word),
+                      icon: const Icon(Icons.edit_outlined),
+                      label: const Text('Léxico pessoal'),
+                    ),
+                    TextButton.icon(
+                      onPressed: saving || cards.containsKey(glossaryKey(word))
+                          ? null
+                          : () => addCard(word),
+                      icon: const Icon(Icons.style_outlined),
+                      label: Text(
+                        cards.containsKey(glossaryKey(word))
+                            ? 'Já está no baralho'
+                            : 'Criar cartão',
+                      ),
+                    ),
+                  ],
+                ],
+                if (analysisPage == AnalysisPage.references) ...[
+                  crossReferences(),
+                  if (current != null)
+                    for (final resource in localResources)
+                      if (resource.forVerse(current) case final entry?)
+                        TextButton.icon(
+                          onPressed: () =>
+                              openLocalResource(resource, entry: entry),
+                          icon: const Icon(Icons.comment_outlined),
+                          label: Text(resource.title),
+                        ),
+                ],
+                if (analysisPage == AnalysisPage.notes) ...[
+                  heading('Notas de estudo', size: 20),
+                  const SizedBox(height: 10),
+                  if (reference.isEmpty)
+                    const Text(
+                      'Selecione um versículo para registrar uma nota.',
+                    )
+                  else ...[
+                    if (chapter.isNotEmpty) ...[
+                      SegmentedButton<bool>(
+                        segments: const [
+                          ButtonSegment(value: false, label: Text('Versículo')),
+                          ButtonSegment(value: true, label: Text('Capítulo')),
+                        ],
+                        showSelectedIcon: false,
+                        selected: {byChapter},
+                        onSelectionChanged: (selection) => setState(
+                          () => chapterNoteSelected = selection.single,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    if (byChapter)
+                      Text(
+                        chapter,
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
+                    SelectableText(
+                      note ?? 'Ainda não há uma nota para esta referência.',
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: saving
+                          ? null
+                          : () => editNote(key: noteKey, byChapter: byChapter),
+                      icon: const Icon(Icons.edit_outlined),
+                      label: Text(
+                        note == null ? 'Adicionar nota' : 'Editar nota',
+                      ),
+                    ),
+                  ],
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

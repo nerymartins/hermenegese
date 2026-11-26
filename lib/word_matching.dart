@@ -1,0 +1,87 @@
+import 'library.dart';
+import 'token_condition.dart';
+
+final surfaceWords = RegExp(
+  r"[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*",
+  unicode: true,
+);
+final _singleWildcard = RegExp(
+  r"^[./]([\p{L}\p{N}\p{M}*?\[\]{}\x27’-]+)$",
+  unicode: true,
+);
+
+final _hebrewLetter = RegExp(r'[\u05d0-\u05ea\u05ef-\u05f2]');
+
+String hebrewLetters(String surface) =>
+    _hebrewLetter.allMatches(surface).map((match) => match.group(0)!).join();
+
+class WordWildcard {
+  WordWildcard(this.pattern) : _matcher = wordPattern(pattern);
+
+  static String? patternIn(String input) {
+    final term = _singleWildcard.firstMatch(input.trim())?.group(1);
+    if (term == null || !hasWordPattern(term)) return null;
+    try {
+      wordPattern(term);
+      return term;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  final String pattern;
+  final RegExp _matcher;
+
+  bool matches(String surface) => _matcher.hasMatch(normalize(surface));
+
+  Iterable<RegExpMatch> matchingWords(String text) =>
+      surfaceWords.allMatches(text).where((match) => matches(match.group(0)!));
+}
+
+typedef WildcardForm = ({String form, int occurrences, int verses});
+
+List<WildcardForm> expandWildcard(Iterable<String> texts, String pattern) {
+  final wildcard = WordWildcard(pattern);
+  final counts = <String, (int occurrences, int verses)>{};
+  for (final text in texts) {
+    final seen = <String>{};
+    for (final word in wildcard.matchingWords(text)) {
+      final form = word.group(0)!.toLowerCase();
+      final previous = counts[form] ?? (0, 0);
+      counts[form] = (previous.$1 + 1, previous.$2 + (seen.add(form) ? 1 : 0));
+    }
+  }
+  return [
+    for (final entry in counts.entries)
+      (form: entry.key, occurrences: entry.value.$1, verses: entry.value.$2),
+  ]..sort((a, b) {
+    final primary = normalize(a.form).compareTo(normalize(b.form));
+    return primary == 0 ? a.form.compareTo(b.form) : primary;
+  });
+}
+
+typedef AnnotatedWord = ({int start, int end, Word word});
+
+List<AnnotatedWord> mapAnnotatedWords(Verse verse) {
+  if (!verse.hasPositionalWords) return [];
+  final tokens = surfaceWords.allMatches(verse.text).iterator;
+  final annotated = <AnnotatedWord>[];
+  for (final word in verse.words) {
+    if (!tokens.moveNext()) return [];
+    final token = tokens.current;
+    final expected = surfaceWords
+        .allMatches(word.form)
+        .map((match) => normalize(match.group(0)!))
+        .join();
+    var actual = normalize(token.group(0)!);
+    var end = token.end;
+    while (actual.length < expected.length && expected.startsWith(actual)) {
+      if (!tokens.moveNext()) return [];
+      actual += normalize(tokens.current.group(0)!);
+      end = tokens.current.end;
+    }
+    if (actual != expected) return [];
+    annotated.add((start: token.start, end: end, word: word));
+  }
+  return annotated;
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "edicao": "Português · tradução de estudo",
+    "versiculos": [
+      {"referencia":"João 1:1","texto":"No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus."},
+      {"referencia":"João 1:2","texto":"Ela estava no princípio com Deus."},
+      {"referencia":"João 1:3","texto":"Todas as coisas vieram a existir por meio dela, e sem ela nada do que existe veio a existir."},
+      {"referencia":"João 1:4","texto":"Nela estava a vida, e a vida era a luz da humanidade."},
+      {"referencia":"João 1:5","texto":"A luz brilha nas trevas, e as trevas não a venceram."},
+      {"referencia":"João 1:14","texto":"A Palavra se fez carne e habitou entre nós. Vimos sua glória, glória como a do Filho único vindo do Pai, cheio de graça e verdade."}
+    ]
+  },
+  {
+    "edicao": "Grego · texto de estudo",
+    "versiculos": [
+      {"referencia":"João 1:1","texto":"Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.","palavras":[
+        {"forma":"Ἐν","lema":"ἐν","glosa":"em","morfologia":"Preposição com dativo"},
+        {"forma":"ἀρχῇ","lema":"ἀρχή","glosa":"princípio","morfologia":"Substantivo feminino, dativo singular"},
+        {"forma":"ἦν","lema":"εἰμί","glosa":"era, estava","morfologia":"Verbo, imperfeito indicativo ativo, 3ª pessoa singular"},
+        {"forma":"λόγος","lema":"λόγος","glosa":"palavra, discurso","morfologia":"Substantivo masculino, nominativo singular"},
+        {"forma":"θεόν","lema":"θεός","glosa":"Deus","morfologia":"Substantivo masculino, acusativo singular"},
+        {"forma":"θεὸς","lema":"θεός","glosa":"Deus","morfologia":"Substantivo masculino, nominativo singular"}]},
+      {"referencia":"João 1:2","texto":"Οὗτος ἦν ἐν ἀρχῇ πρὸς τὸν θεόν.","palavras":[
+        {"forma":"ἦν","lema":"εἰμί","glosa":"era, estava","morfologia":"Verbo, imperfeito indicativo ativo, 3ª pessoa singular"},
+        {"forma":"ἀρχῇ","lema":"ἀρχή","glosa":"princípio","morfologia":"Substantivo feminino, dativo singular"},
+        {"forma":"θεόν","lema":"θεός","glosa":"Deus","morfologia":"Substantivo masculino, acusativo singular"}]},
+      {"referencia":"João 1:3","texto":"πάντα δι’ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἓν ὃ γέγονεν."},
+      {"referencia":"João 1:4","texto":"ἐν αὐτῷ ζωὴ ἦν, καὶ ἡ ζωὴ ἦν τὸ φῶς τῶν ἀνθρώπων."},
+      {"referencia":"João 1:5","texto":"καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν."},
+      {"referencia":"João 1:14","texto":"Καὶ ὁ λόγος σὰρξ ἐγένετο, καὶ ἐσκήνωσεν ἐν ἡμῖν, καὶ ἐθεασάμεθα τὴν δόξαν αὐτοῦ, δόξαν ὡς μονογενοῦς παρὰ πατρός, πλήρης χάριτος καὶ ἀληθείας.","palavras":[
+        {"forma":"λόγος","lema":"λόγος","glosa":"palavra, discurso","morfologia":"Substantivo masculino, nominativo singular"},
+        {"forma":"σὰρξ","lema":"σάρξ","glosa":"carne","morfologia":"Substantivo feminino, nominativo singular"},
+        {"forma":"ἐσκήνωσεν","lema":"σκηνόω","glosa":"habitou","morfologia":"Verbo, aoristo indicativo ativo, 3ª pessoa singular"}]}
+    ]
+  }
+]

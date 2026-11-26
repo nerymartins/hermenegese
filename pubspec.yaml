@@ -1,0 +1,22 @@
+name: scripture_forge
+description: Auxiliar exegético para leitura, pesquisa e análise bíblica.
+publish_to: none
+version: 0.9.11+20
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.1"
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.11.1
+  file_selector: ^1.1.0
+  path_provider: ^2.1.5
+  archive: ^3.6.1
+  xml: ^6.6.1
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/biblioteca.json
+    - assets/corpora/
+    - assets/interlinear/
+    - assets/reference/

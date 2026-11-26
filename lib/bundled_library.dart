@@ -1,0 +1,138 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:flutter/services.dart';
+
+import 'apparatus.dart';
+import 'library.dart';
+import 'uhal.dart';
+import 'bdb.dart';
+import 'hebrew_parsing.dart';
+
+const wlcEdition = 'Hebraico · Westminster Leningrad Codex';
+const bhtEdition = 'Bíblia Hebraica Transliterada (BHT)';
+
+const _corpora = [
+  (
+    id: 'porbrbsl',
+    name: 'Bíblia Portuguesa Mundial',
+    rtl: false,
+    source: 'eBible.org · domínio público',
+  ),
+  (
+    id: 'engwebp',
+    name: 'World English Bible',
+    rtl: false,
+    source: 'eBible.org · domínio público',
+  ),
+  (
+    id: 'hebwlc',
+    name: wlcEdition,
+    rtl: true,
+    source: 'Westminster Hebrew Institute · domínio público',
+  ),
+  (
+    id: 'bht',
+    name: bhtEdition,
+    rtl: false,
+    source: 'Westminster Leningrad Codex · transliteração SBL Academic',
+  ),
+  (
+    id: 'rp2018',
+    name: 'Grego · Robinson–Pierpont',
+    rtl: false,
+    source: 'Robinson–Pierpont · domínio público',
+  ),
+  (
+    id: 'grcbyz',
+    name: 'Grego · Patriarcal de 1904',
+    rtl: false,
+    source: 'eBible.org · domínio público',
+  ),
+];
+
+Future<
+  ({
+    Library library,
+    GreekApparatus apparatus,
+    UhalLexicon uhal,
+    BdbLexicon bdb,
+    Map<String, dynamic> greekLexicon,
+    Map<String, Map<String, List<String>>> hebrewExamples,
+  })
+>
+loadBundledLibrary() async {
+  final files = {
+    for (final id in [
+      ..._corpora.map((corpus) => corpus.id),
+      'strongs',
+      'hebrew_strongs',
+      'uhal',
+      'bdb',
+      'hebrew_morphology',
+      'cross_references',
+      'tsk_references',
+      'wlc_versification',
+      'greek_apparatus',
+    ])
+      id: (await rootBundle.load('assets/corpora/$id.json.gz')).buffer
+          .asUint8List(),
+  };
+  final sample = await rootBundle.loadString('assets/biblioteca.json');
+  return Isolate.run(() {
+    Object? read(String id) => jsonDecode(utf8.decode(gzip.decode(files[id]!)));
+    final lexicon = read('strongs') as Map<String, dynamic>;
+    final hebrewLexicon = read('hebrew_strongs') as Map<String, dynamic>;
+    final hebrewMorphology = read('hebrew_morphology') as Map<String, dynamic>;
+    final library = Library();
+    void loadReferences(String id, Map<String, List<String>> target) {
+      final source = read(id) as Map<String, dynamic>;
+      for (final entry in source.entries) {
+        target[normalize(entry.key)] = List<String>.from(entry.value as List);
+      }
+    }
+
+    loadReferences('cross_references', library.crossReferences);
+    loadReferences('tsk_references', library.treasuryReferences);
+    final mapping = read('wlc_versification') as Map<String, dynamic>;
+    for (final entry in mapping.entries) {
+      library.wlcVersification[normalize(entry.key)] = entry.value as String;
+    }
+    for (final corpus in _corpora) {
+      library.addCorpus(
+        corpus.name,
+        read(corpus.id) as List,
+        rtl: corpus.rtl,
+        source: corpus.source,
+        lexicon: corpus.rtl ? hebrewLexicon : lexicon,
+        annotations: corpus.rtl ? hebrewMorphology : const {},
+      );
+    }
+    library.wlcEditions.addAll([wlcEdition, bhtEdition]);
+    // Keep existing study notes and manually tagged examples usable.
+    for (final entry in jsonDecode(sample) as List) {
+      library.importEdition(jsonEncode(entry));
+    }
+    return (
+      library: library,
+      greekLexicon: lexicon,
+      hebrewExamples: indexHebrewVerbExamples(
+        library.editions[wlcEdition]!.values.expand(
+          (verse) => verse.words.map(
+            (word) => (
+              reference: verse.reference,
+              strong: word.strong,
+              code: word.morphology,
+            ),
+          ),
+        ),
+      ),
+      bdb: BdbLexicon(read('bdb') as Map<String, dynamic>),
+      uhal: UhalLexicon(read('uhal') as Map<String, dynamic>),
+      apparatus: GreekApparatus(
+        read('greek_apparatus') as Map<String, dynamic>,
+      ),
+    );
+  });
+}

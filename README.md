@@ -1,0 +1,297 @@
+# Scripture Forge
+
+Auxiliar exegético em português para pesquisar versículos, comparar edições,
+examinar formas do texto original e guardar notas por referência. A interface
+apresenta três painéis no desktop e três abas em telas estreitas. A biblioteca
+e as notas ficam no dispositivo e podem ser usadas offline.
+
+## Área de trabalho
+
+No desktop, a barra reúne **Arquivo**, **Exibir**, **Pesquisar**,
+**Ferramentas**, **Recursos**, **Janela** e **Ajuda**. Arraste os divisores
+para ajustar a largura dos painéis. Em **Pesquisar**, escolha a edição
+ativa e os limites da consulta. Em **Exibir**, escolha as versões exibidas
+e a ordem em que aparecem no painel de leitura. Em **Recursos**, acesse
+os léxicos, as referências cruzadas e a biblioteca local. Em **Janela**,
+alterne para painéis em abas ou ajuste quais painéis aparecem lado a lado.
+Em telas estreitas, as mesmas categorias ficam no botão **Menu**.
+
+O ícone no topo da leitura alterna entre o capítulo inteiro da edição ativa
+e as versões em paralelo do versículo. Use as setas ao lado da sigla da
+versão, do livro, do capítulo e do versículo para abrir uma passagem. As setas de avanço ao lado dos
+números abrem o próximo capítulo ou versículo da edição ativa. As setas
+de resultado ficam no painel de pesquisa, junto do relatório. Ao escolher outra versão, o leitor
+mantém a referência impressa quando ela existe nessa edição.
+
+O botão **Nova aba de estudo** abre uma área independente, com edição de
+pesquisa, filtros, consulta, referência, vista de leitura e edições exibidas
+próprias. Use **Arquivo → Salvar sessão de estudo** para restaurar as abas e os
+ajustes de largura na próxima abertura.
+
+### Linha de comando
+
+Digite a consulta e pressione **Enter**. **Ctrl+L** ou **⌘L** foca a linha.
+
+| Entrada | Resultado |
+| --- | --- |
+| `João 1:1` ou `Joh 1:1` | Localiza a referência na edição de pesquisa. |
+| `João 1`, `João 1:1-5` ou `Gen 1:30-2:2` | Lista os versículos do capítulo ou intervalo. |
+| `.luz vida` | Exige as duas palavras, em qualquer ordem. |
+| `/luz vida` | Aceita uma ou ambas as palavras. |
+| `'no princípio` | Exige uma sequência contígua de palavras. |
+| `.luz (/vida verdade) -trevas` | Combina grupos e exclui versículos com o último termo. |
+| `(.luz).(/vida verdade)!(.trevas)` | Liga grupos com ponto para E, barra para OU e exclamação para exclusão. |
+| `.port*`, `.l?z` ou `'na port*` | Aplica curingas dentro de palavras, inclusive em expressões contíguas. |
+| `WEB`, `WLC`, `BHT` ou `v Minha edição` | Muda a edição pesquisada. Os códigos da biblioteca incluem BPM, WEB, WLC, BHT, RP e PAT. |
+| `lema:λόγος`, `strong:G3056`, `morf:V-AAI*` | Busca etiquetas da edição ativa. |
+| `;no princípio criou;2` | Busca uma frase em ordem que pode atravessar até dois versículos. |
+| `'fé *3 obras` | Aceita até três palavras entre os termos. Um `*` isolado exige uma palavra. |
+| `'jesus !o cristo` | Exclui uma palavra naquela posição da frase. |
+| `.fé obras;3` | Busca os dois termos a até três versículos de distância no mesmo livro. |
+| `(.graça).3(/fé obras)` | Combina grupos próximos e exibe as correspondências do segundo grupo. |
+| `.wom{ae}n`, `.wom[a-e]n` | Usa conjuntos ou intervalos de caracteres. |
+| `~^No princípio` | Pesquisa uma expressão regular com distinção entre maiúsculas e minúsculas. |
+| `.*@G3056`, `.λόγος@N-*`, `.01254` | Consulta Strong ou morfologia nas edições anotadas. |
+| `2:3` ou `5` | Usa o último livro ou capítulo visitado. |
+| `WLC Salmos 3:2` | Consulta a referência em outra numeração quando existe uma equivalência WLC. |
+| `l Joh`, `limits Rom 1:1-10`, `l nt` ou `l` | Limita por livro, intervalos ou testamento, ou remove o limite. |
+| `display clear BPM WLC` ou `parallel BPM WEB WLC` | Organiza as edições no painel central. |
+
+No campo de pesquisa, **↑** e **↓** recuperam comandos do histórico. **Esc**
+limpa o campo e **F2** volta o foco para ele.
+
+A pesquisa por texto, referência e etiquetas usa a linha de comando.
+O submenu **Ferramentas → Análise do texto** dá acesso à busca sintática
+e à palavra-chave em contexto.
+
+Ao digitar `.port*`, o painel de pesquisa mostra uma prévia das formas e um
+botão para abrir a lista completa. A lista preserva os acentos e informa as
+ocorrências e os versículos de cada forma na edição e no livro selecionados.
+Selecione uma forma para pesquisá-la. Ao executar o curinga, os resultados
+destacam as correspondências no versículo e no trecho de contexto.
+
+No léxico, aponte para uma palavra no texto hebraico WLC ou grego
+Robinson–Pierpont anotado. O painel acompanha a palavra e mostra o lema,
+a morfologia, o número de Strong e os verbetes disponíveis. Em telas de toque,
+toque na palavra.
+
+## Primeiros passos
+
+1. Selecione uma edição e, se desejar, restrinja a pesquisa a um livro.
+2. Digite uma referência, como `João 1:1`, ou um trecho, como `princípio`.
+3. Abra um resultado para comparar edições ou ler o capítulo na edição selecionada.
+4. Selecione uma forma anotada no grego Robinson–Pierpont ou no hebraico WLC
+   para consultar o lema, o verbete de Strong e o código morfológico. Use **Buscar ocorrências**
+   para abrir a concordância.
+5. Escolha **Versículo** ou **Capítulo** em **Notas de estudo**. Use
+   **Adicionar nota** para registrar observações. Para excluir uma nota, limpe
+   seu texto e salve. Use **Marcar versículo** para guardar a referência.
+
+No modo **Palavras e operadores**, use espaços para exigir todos os termos,
+`|` para alternativas, `-` para excluir e aspas duplas para uma expressão.
+Por exemplo, `luz vida | "boa notícia" -trevas` busca uma de duas combinações.
+As buscas por lema e Strong usam correspondência exata. A busca morfológica aceita
+um prefixo de código como `V-AAI` no grego ou `HVq` no hebraico.
+Os botões ao lado da contagem abrem a frequência de palavras e copiam
+a concordância em TSV. O painel de leitura apresenta o hebraico da direita para a
+esquerda. A comparação usa a numeração de cada edição e indica quando a
+versificação hebraica pode divergir da das traduções.
+
+## Biblioteca de domínio público
+
+| Idioma | Edição | Cobertura |
+| --- | --- | --- |
+| Português | [Bíblia Portuguesa Mundial](https://ebible.org/details.php?id=porbrbsl) | Bíblia e deuterocanônicos/apócrifos da edição |
+| Inglês | [World English Bible](https://www.ebible.org/find/details.php?id=engwebp) | Bíblia, edição de 66 livros |
+| Hebraico e aramaico | [Westminster Leningrad Codex](https://ebible.org/bible/details.php?id=hebwlc) | Bíblia Hebraica |
+| Hebraico e aramaico transliterados | Bíblia Hebraica Transliterada (BHT) | Texto integral do WLC, em estilo SBL Academic |
+| Grego | [Novo Testamento Patriarcal de 1904](https://ebible.org/details.php?id=grcbyz) | Novo Testamento |
+| Grego | [Robinson–Pierpont](https://github.com/byztxt/byzantine-majority-text) | Novo Testamento, 7.953 versículos com morfologia alinhada |
+
+A BHT mantém a versificação do WLC e pode ser lida e pesquisada em alfabeto
+latino. A transliteração é automática e usa `yhwh` para o tetragrama.
+
+Os léxicos de Strong estão em inglês. As etiquetas hebraicas abrangem 23.202
+versículos alinhados ao WLC e são uma camada de anotação do Open Scriptures
+Hebrew Bible Project, sob CC BY 4.0. O texto hebraico está em domínio público. A [documentação dos códigos
+morfológicos](https://github.com/byztxt/robinson-documentation) descreve o significado
+de cada código. As edições de estudo originais de João 1:1–5 e 1:14 também
+permanecem disponíveis.
+
+Os corpora são incluídos no aplicativo e funcionam offline. Veja as
+[fontes e instruções de preparação](assets/corpora/SOURCES.md).
+
+## Morfologia hebraica Westminster
+
+Em **Recursos → Importar morfologia Westminster (WTS)**, selecione o arquivo
+`.wts` de uma cópia de uso autorizado. Para o arquivo `morph416.zip`, extraia
+`morph416.wts` antes de importar. O arquivo fica na pasta de dados do
+aplicativo e é carregado automaticamente nas próximas aberturas.
+
+Na aba **Análise**, o Westminster tem prioridade para a morfologia e os lemas
+do texto hebraico WLC quando a sequência de letras do versículo coincide.
+O Open Scriptures Hebrew Bible cobre os demais casos e continua a fornecer
+as etiquetas do índice de busca. A base Westminster é obtida separadamente
+nas condições do [Groves Center](https://grovescenter.org/file-downloads/).
+
+O **UHAL** oferece verbetes em inglês para palavras hebraicas e aramaicas
+identificadas pelo número de Strong. Na aba **Análise**, os sentidos
+do UHAL aparecem no painel, junto de seções separadas para lema, morfologia
+por extenso e glosa de Strong. As referências por tema verbal são exemplos
+clicáveis extraídos da morfologia do corpus hebraico WLC. O recurso está
+disponível offline.
+
+A **Análise lexical** também exibe o **Brown–Driver–Briggs (BDB)** em
+uma seção separada. O BDB usa a transcrição abreviada em inglês do Open
+Scriptures e pode ser consultado offline.
+
+## Septuaginta de Alfred Rahlfs (LXT)
+
+Digite **LXT** na linha de comando ou escolha a Septuaginta na lista de
+versões de pesquisa depois de instalar o módulo. A referência usa a
+numeração do módulo CrossWire, que pode divergir das demais edições.
+As etiquetas de morfologia Packard e os números de Strong disponíveis
+no módulo alimentam a análise lexical.
+
+Para instalar no Windows ou Linux, obtenha o [módulo CrossWire LXX 3.2](https://crosswire.org/sword/modules/ModInfo.jsp?modName=LXX)
+sob as condições de uso não comercial. Em **Arquivo → Importar Septuaginta
+Rahlfs (LXT)**, escolha diretamente o arquivo `LXX.zip`. O importador também
+aceita o formato `lxt.json.gz` da versão anterior. O texto é armazenado na
+pasta local do aplicativo.
+Ao trocar de edição de pesquisa, a LXT sai da leitura paralela, a menos que
+tenha sido escolhida explicitamente em **Exibir → Escolher versões exibidas**.
+
+
+## Ferramentas exegéticas
+
+| Ferramenta | Uso e cobertura |
+| --- | --- |
+| Sinopse | Abra **Sinopse dos Evangelhos** no menu de ferramentas. Selecione um dos 15 paralelos iniciais ou informe até quatro referências separadas por ponto e vírgula. Os intervalos personalizados ficam no mesmo capítulo, como `Marcos 1:9-11`. |
+| Interlinear reverso | Abra a aba **Interlinear reverso** no painel de análise. A ferramenta mostra os pares da Berean Bible, em ordem do inglês, com forma original e transliteração. A numeração segue a Berean Bible. |
+| Referências cruzadas | O painel de análise mostra vínculos do Treasury of Scripture Knowledge e da World English Bible. Na edição hebraica, o aplicativo aplica equivalências integrais conhecidas do WLC para a KJV. A seleção de um vínculo abre a World English Bible onde a referência estiver disponível. |
+| Aparato crítico | Consulte as notas de variantes por versículo e, em 50 passagens, os testemunhos manuscritos. As notas são as da edição Dodson–Green de 2026 baseada em Robinson–Pierpont 2026. A edição grega etiquetada do leitor usa Robinson–Pierpont 2018. |
+| Catálogo de manuscritos | Consulte 125 testemunhos citados pelo aparato, com siglas, datação e acervo quando disponíveis. |
+| Léxico pessoal | Acrescente uma observação local a um número de Strong ou lema pelo painel de análise. |
+| Listas de versículos | Salve resultados, combine listas e marcadores por união, interseção ou diferença e copie a lista resultante. |
+| Notas por capítulo | Selecione **Capítulo** em **Notas de estudo**. As notas de capítulo são compartilhadas pelos versículos com o mesmo rótulo de capítulo e ficam separadas das notas de versículo. |
+| Cartões de vocabulário | Use **Criar cartão** ao selecionar uma palavra anotada. Abra o baralho pelo menu de ferramentas para revisar, editar ou remover cartões. A revisão correta agenda intervalos de 1, 3, 7, 14 e 30 dias. Um erro reinicia a sequência e agenda nova revisão em 10 minutos. |
+| Palavra-chave em contexto | Pesquise uma expressão na edição ativa. Escolha a quantidade de palavras de cada lado, abra a referência ou copie os resultados em TSV. |
+| Relatório de pesquisa | O botão de distribuição junto à contagem agrupa versículos encontrados por livro, capítulo ou versículo. Mostra valores absolutos ou proporções do grupo na edição e exporta TSV. |
+| Listas de palavras | Compare resultados, livros e listas de versículos por forma, lema ou Strong. Consulte contagens e exporte a união, a interseção ou a diferença. |
+| Formas e frequência | Abra pelo painel de análise de uma palavra anotada para contar suas formas e códigos morfológicos na edição. |
+| Busca sintática | Importe um corpus local em CoNLL-U. Pesquise relações de dependência por rótulo, lema do núcleo e lema dependente. Use `# ref = João 1:1` para vincular uma frase ao leitor. |
+| Atlas bíblico | Explore o Mediterrâneo e o Oriente Próximo, pesquise 1.274 topônimos e abra as referências associadas. A base apresenta pontos indicativos e marca localizações aproximadas. |
+| Obras de referência | Leia o comentário bíblico Jamieson–Fausset–Brown na aba **Comentário bíblico**, pela referência e a gramática grega de James Strong pelo menu de ferramentas. Ambas estão em inglês e disponíveis offline. |
+| Variantes entre edições gregas | Compare Robinson–Pierpont 2018 e o Patriarcal de 1904 com realce de diferenças por palavra ou pontuação. |
+
+### Cobertura em relação ao BibleWorks 10
+
+| Área | Cobertura do Scripture Forge |
+| --- | --- |
+| Análise sintática | Consulta de dependências diretas em corpus CoNLL-U importado. Falta um corpus sintático bíblico incluído e consultas estruturais sobre várias dependências. |
+| Estudo textual | Aparato grego, sinopse, variantes entre edições, catálogo de manuscritos e interlinear reverso Berean. Faltam fac-símiles navegáveis por versículo, módulos comerciais, alinhamento palavra a palavra para outras traduções e uma sinopse exaustiva. |
+| Biblioteca e atlas | Cinco versões principais, dois léxicos de Strong, o comentário JFB, uma gramática grega e atlas de localidades. Faltam gramáticas hebraicas, outros comentários e léxicos, biblioteca fotográfica, camadas históricas e coleções extrabíblicas. |
+| Organização e ensino | Notas por versículo e capítulo, cartões de vocabulário com revisão espaçada, léxico pessoal, listas, concordância, relatórios e exportação TSV. Faltam editor de texto rico, leitura em voz alta e gerenciador de links. |
+| Versificação | Equivalências integrais conhecidas WLC–KJV para referências cruzadas e comentário. A comparação geral de edições usa as referências impressas. |
+
+## Importar edições e obras locais
+
+Use **Arquivo → Importar arquivo local** para escolher um arquivo. Para usar
+materiais adquiridos separadamente, selecione um arquivo ou uma exportação que
+sua licença permita usar no aplicativo. Os dados são lidos e guardados no
+dispositivo. Use **Importar JSON colado** se tiver o conteúdo no clipboard.
+Módulos compilados ou protegidos do BibleWorks exigem uma exportação autorizada
+para um dos formatos abaixo.
+
+### Edições bíblicas
+
+O formato versículo por linha (VPL) usa uma referência seguida do texto,
+como no *Version Database Compiler* do BibleWorks. O Scripture Forge aceita
+`.txt`, `.vpl` e `.tsv`, finais de linha LF ou CRLF, comentários de linha
+iniciados com `//` e UTF-8 por padrão. UTF-16 com BOM e Windows-1252
+também são aceitos na importação.
+Para grego e hebraico, escolha a opção Unicode quando exportar.
+
+```text
+// Exemplo de formato, com texto próprio
+Gen 1:1 Texto do primeiro versículo.
+Joh 1:1 Texto de outro versículo.
+```
+
+Também é possível importar uma edição anotada em JSON:
+
+```json
+{
+  "edicao": "Minha edição",
+  "versiculos": [
+    {
+      "referencia": "João 1:1",
+      "texto": "Ἐν ἀρχῇ ἦν ὁ λόγος.",
+      "palavras": [
+        {
+          "forma": "λόγος",
+          "lema": "λόγος",
+          "glosa": "palavra, discurso",
+          "morfologia": "N-NSM",
+          "strong": "G3056"
+        }
+      ]
+    }
+  ]
+}
+```
+
+O campo `palavras` é opcional. Edições JSON em hebraico ou árabe podem
+incluir `"direcao":"rtl"`. Cada edição precisa de um nome exclusivo e de
+referências sem duplicatas. A edição importada fica disponível no seletor
+de pesquisa e na comparação de edições.
+
+### Comentários, léxicos e livros
+
+Use os seguintes formatos JSON. Também é possível abrir um arquivo de texto
+ou Markdown como obra de referência em texto simples.
+
+```json
+{"tipo":"comentario","titulo":"Meu comentário","entradas":{"Joh 1:1":"Observação sobre o texto."}}
+```
+
+```json
+{"tipo":"lexico","titulo":"Meu léxico","entradas":{"G3056":"Verbete associado ao número de Strong."}}
+```
+
+```json
+{"tipo":"obra","titulo":"Minha obra","texto":"Primeiro parágrafo.\n\nSegundo parágrafo."}
+```
+
+Abra esses recursos em **Arquivo → Biblioteca local**. Os comentários
+também aparecem em **Referências** quando há uma entrada para o versículo
+ou capítulo atual. Os léxicos aparecem em **Léxico** ao selecionar uma
+palavra com número de Strong, lema ou forma correspondente.
+
+## Executar e compilar
+
+Instale o [Flutter stable 3.50.1 ou posterior](https://docs.flutter.dev/install) e configure as
+[ferramentas da plataforma](https://docs.flutter.dev/platform-integration).
+Execute `flutter doctor -v` para diagnosticar a configuração e `flutter pub get`
+para baixar as dependências.
+
+| Destino | Ambiente de compilação | Comando |
+| --- | --- | --- |
+| Linux | Linux com Clang, CMake, Ninja e GTK 3 | `flutter build linux` |
+| Windows | Windows com Visual Studio e a carga de trabalho C++ para desktop | `flutter build windows` |
+| macOS | macOS com Xcode | `flutter build macos` |
+| Android | Android SDK 36, NDK 28.2.13676358 e JDK 21 | `flutter build apk` |
+| iPhone | macOS com Xcode | `flutter build ios --release --no-codesign` |
+
+Para executar em desenvolvimento, use `flutter run -d <dispositivo>`. Para
+distribuir no iPhone, configure a equipe e a assinatura no Xcode e use
+[`flutter build ipa`](https://docs.flutter.dev/deployment/ios).
+Para publicar no Google Play, configure a assinatura Android e use
+`flutter build appbundle`.
+
+O workflow **Compilação nativa** pode ser disparado manualmente no GitHub
+Actions para verificar as cinco compilações. A compilação iOS nele é sem assinatura.
+Os arquivos gerados ficam disponíveis na seção **Artifacts** da execução.
+O pacote iOS sem assinatura serve para verificar a compilação. A instalação
+em um iPhone exige assinatura e provisionamento. O APK da configuração inicial
+usa uma chave de depuração para testes em dispositivos Android.
