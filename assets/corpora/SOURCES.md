@@ -158,3 +158,11 @@ os códigos Strong e as referências estruturadas. O índice offline
 seleciona glosas, definições, comentários, domínios e referências.
 Para regenerá-lo a partir dos cinco JSON em português, execute
 `python tools/prepare_ubs.py /pasta/dos/json`.
+
+## Bíblia Grega Transliterada (BGT)
+
+Derivada localmente da Septuaginta LXT de Rahlfs (CrossWire LXX 3.2) e
+do Novo Testamento Bizantino (Robinson–Pierpont 2005). A transliteração
+do aplicativo usa caracteres latinos, preserva a pontuação, as referências
+impressas e as etiquetas lexicais e morfológicas das fontes.
+O Antigo Testamento segue as condições não comerciais do módulo LXT.

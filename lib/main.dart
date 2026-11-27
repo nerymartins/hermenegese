@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:file_selector/file_selector.dart';
@@ -29,6 +30,7 @@ import 'word_matching.dart';
 import 'westminster_morphology.dart';
 import 'uhal.dart';
 import 'ubs_lexicon.dart';
+import 'greek_transliteration.dart';
 import 'bdb.dart';
 import 'lxt.dart';
 import 'hebrew_parsing.dart';
@@ -40,6 +42,8 @@ const paper = Color(0xfff6f4ed);
 enum StudyTool {
   searchEdition('Escolher edição ativa de pesquisa'),
   readingEditions('Escolher versões exibidas'),
+  enabledEditions('Habilitar versões bíblicas'),
+  textSources('Habilitar fontes de texto'),
   readingOrder('Ordem de exibição das versões'),
   resultOrder('Inverter ordem dos resultados'),
   searchLimits('Definir limites da pesquisa'),
@@ -109,6 +113,8 @@ const studyMenus = [
   ]),
   MenuGroup('Exibir', [
     StudyTool.readingEditions,
+    StudyTool.enabledEditions,
+    StudyTool.textSources,
     StudyTool.readingOrder,
     StudyTool.resultOrder,
     MenuGroup('Painel de análise', [
@@ -207,7 +213,7 @@ class ScriptureForge extends StatelessWidget {
           isDense: true,
         ),
       ),
-      home: const StudyScreen(),
+      home: const SelectionArea(child: StudyScreen()),
     );
   }
 }
@@ -262,9 +268,24 @@ class _StudyScreenState extends State<StudyScreen>
     'uhal': 'Unlocked Hebrew & Aramaic Lexicon (UHAL)',
     'ubsHebrew': 'UBS · Hebraico e aramaico',
     'ubsGreek': 'UBS · Grego do Novo Testamento',
+    'hebrewDomains': 'UBS · Domínios lexicais hebraicos',
+    'hebrewContexts': 'UBS · Domínios contextuais hebraicos',
+    'greekDomains': 'UBS · Domínios lexicais gregos',
     'personal': 'Léxico pessoal',
+    'westminster': 'Morfologia Westminster',
+    'commentary': 'Comentário Jamieson–Fausset–Brown',
+    'interlinear': 'Interlinear reverso Berean',
+    'grammar': 'Gramática grega de James Strong',
+    'webRefs': 'Referências cruzadas · World English Bible',
+    'treasuryRefs': 'Referências cruzadas · Treasury of Scripture Knowledge',
   };
   final hiddenLexicalSources = <String>{};
+  final disabledEditions = <String>{};
+  Iterable<String> get enabledEditions =>
+      library.editions.keys.where(editionEnabled);
+  bool editionEnabled(String? name) =>
+      library.editions.containsKey(name) && !disabledEditions.contains(name);
+
   late final UbsLexicon ubs;
   late final File preferencesFile;
   Map<String, Object?>? lastSearchSnapshot;
@@ -347,9 +368,11 @@ class _StudyScreenState extends State<StudyScreen>
     if (await lxtFile.exists()) {
       try {
         final bytes = await lxtFile.readAsBytes();
-        registerLxt(
-          await compute(parseLxt, (bytes: bytes, lexicon: greekLexicon)),
-        );
+        final verses = await compute(parseLxt, (
+          bytes: bytes,
+          lexicon: greekLexicon,
+        ));
+        registerLxt(verses, await buildBgt(verses));
       } on FormatException {
         // A damaged optional edition can be reimported from Arquivo.
       } on FileSystemException {
@@ -409,40 +432,52 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Future<void> loadPreferences() async {
-    if (!await preferencesFile.exists()) {
-      if (hasActiveSearch)
-        lastSearchSnapshot = encodeWorkspace(captureWorkspace());
-      return;
-    }
     try {
-      final data = jsonDecode(
-        await preferencesFile.readAsString(),
-      ) as Map<String, dynamic>;
-      hiddenLexicalSources.addAll(
-        (data['hiddenLexicalSources'] as List? ?? []).whereType<String>(),
-      );
-      if (!data.containsKey('lastSearch')) return;
-      final saved = decodeWorkspace(data['lastSearch']);
-      if (saved == null) {
-        command = null;
-        commandInput.clear();
-        search.clear();
-        reference = '';
-        updateSelection();
-        return;
+      if (await preferencesFile.exists()) {
+        final data = jsonDecode(
+          await preferencesFile.readAsString(),
+        ) as Map<String, dynamic>;
+        hiddenLexicalSources.addAll(
+          (data['hiddenLexicalSources'] as List? ?? []).whereType<String>(),
+        );
+        disabledEditions.addAll(
+          (data['disabledEditions'] as List? ?? []).whereType<String>(),
+        );
+        if (data.containsKey('lastSearch')) {
+          final saved = decodeWorkspace(data['lastSearch']);
+          lastSearchSnapshot = saved == null ? null : encodeWorkspace(saved);
+          command = saved?.command;
+          commandInput.text = saved?.commandText ?? '';
+          search.text = saved?.search ?? '';
+          if (saved != null) {
+            edition = saved.edition;
+            reference = saved.reference;
+            mode = saved.mode;
+            book = saved.book;
+            limits = saved.limits;
+            chapterView = saved.chapterView;
+          }
+        }
+        if (data['readingEditions'] case final List selected) {
+          readingEditions = selected
+              .whereType<String>()
+              .map(currentEditionName)
+              .whereType<String>()
+              .toList();
+        }
+        if (data['reading'] case final Map reading) {
+          final source = currentEditionName(reading['edition'] as String?);
+          final key = reading['reference'] as String?;
+          if (source != null &&
+              key != null &&
+              editionEnabled(source) &&
+              library.editions[source]!.containsKey(key)) {
+            readingSource = source == edition ? null : source;
+            reference = key;
+            chapterView = reading['chapterView'] == true;
+          }
+        }
       }
-      lastSearchSnapshot = encodeWorkspace(saved);
-      edition = saved.edition;
-      readingSource = null;
-      reference = saved.reference;
-      search.text = saved.search;
-      commandInput.text = saved.commandText;
-      command = saved.command;
-      mode = saved.mode;
-      book = saved.book;
-      limits = saved.limits;
-      chapterView = saved.chapterView;
-      updateSelection();
     } on FormatException {
       // Leave the restored workspace usable if preferences are damaged.
     } on TypeError {
@@ -450,11 +485,34 @@ class _StudyScreenState extends State<StudyScreen>
     } on FileSystemException {
       // Missing preferences do not prevent access to the library.
     }
+    if (!editionEnabled(edition) && enabledEditions.firstOrNull != null) {
+      final previousReading = readingEdition;
+      edition = enabledEditions.first;
+      if (editionEnabled(previousReading)) readingSource = previousReading;
+      book = null;
+    }
+    if (currentVerse == null) {
+      readingSource = null;
+      reference = editionEnabled(edition)
+          ? library.editions[edition]!.keys.firstOrNull ?? ''
+          : '';
+    }
+    updateSelection(preserveReading: true);
+    if (lastSearchSnapshot == null && hasActiveSearch) {
+      lastSearchSnapshot = encodeWorkspace(captureWorkspace());
+    }
   }
 
   void savePreferences() {
     final data = jsonEncode({
       'lastSearch': lastSearchSnapshot,
+      'readingEditions': readingEditions,
+      'disabledEditions': disabledEditions.toList(),
+      'reading': {
+        'edition': readingEdition,
+        'reference': reference,
+        'chapterView': chapterView,
+      },
       'hiddenLexicalSources': hiddenLexicalSources.toList(),
     });
     preferenceWrites = preferenceWrites.then((_) async {
@@ -562,10 +620,23 @@ class _StudyScreenState extends State<StudyScreen>
     }
   }
 
-  void registerLxt(Map<String, Verse> verses) {
+  Future<Map<String, Verse>> buildBgt(Map<String, Verse> oldTestament) {
+    final newTestament = library.editions[rp2005Edition]!;
+    return Isolate.run(
+      () => transliteratedBible(oldTestament.values, newTestament.values),
+    );
+  }
+
+  void registerLxt(
+    Map<String, Verse> verses,
+    Map<String, Verse> transliterated,
+  ) {
     library.editions[lxtEdition] = verses;
     library.sources[lxtEdition] = lxtAttribution;
     readingAddresses.remove(lxtEdition);
+    library.editions[bgtEdition] = transliterated;
+    library.sources[bgtEdition] = 'Transliteração grega em alfabeto latino · AT: Rahlfs (LXT) · NT: Robinson–Pierpont 2005 (NTB)';
+    readingAddresses.remove(bgtEdition);
   }
 
   Future<void> importLxt() async {
@@ -599,7 +670,9 @@ class _StudyScreenState extends State<StudyScreen>
       await temporary.writeAsBytes(module.bytes, flush: true);
       await temporary.rename(lxtFile.path);
       if (!mounted) return;
-      setState(() => registerLxt(module.verses));
+      final bgt = await buildBgt(module.verses);
+      if (!mounted) return;
+      setState(() => registerLxt(module.verses, bgt));
       runCommand('LXT');
       message('Septuaginta LXT instalada na biblioteca local.');
     } on FormatException catch (error) {
@@ -738,6 +811,10 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   void openLocalResource(LocalResource resource, {String? entry}) {
+    if (!showLexicalSource('local:${resource.title}')) {
+      message('Esta fonte está desabilitada.');
+      return;
+    }
     final paragraphs = entry != null
         ? entry.split(RegExp(r'\n\s*\n'))
         : resource.kind == LocalResourceKind.book
@@ -988,8 +1065,11 @@ class _StudyScreenState extends State<StudyScreen>
     'lxtParallel': workspace.readingEditions?.contains(lxtEdition) ?? false,
   };
 
-  String? currentEditionName(String? name) =>
-      name == 'Grego · Robinson–Pierpont 2005' ? rp2005Edition : name;
+  String? currentEditionName(String? name) => switch (name) {
+    'Grego · Robinson–Pierpont' ||
+    'Grego · Robinson–Pierpont 2005' => rp2005Edition,
+    _ => name,
+  };
 
   Workspace? decodeWorkspace(Object? value) {
     if (value == null) return null;
@@ -1170,14 +1250,14 @@ class _StudyScreenState extends State<StudyScreen>
       caseSensitive: false,
     ).firstMatch(input);
     final key = normalize(explicit?.group(1) ?? input);
+    if (const ['rp', 'rp2005'].contains(key) && editionEnabled(rp2005Edition))
+      return rp2005Edition;
     final known = editionCodes.entries
         .where((entry) => entry.value.toLowerCase() == key)
         .firstOrNull
         ?.key;
-    if (known != null && library.editions.containsKey(known)) return known;
-    return library.editions.keys
-        .where((name) => normalize(name) == key)
-        .firstOrNull;
+    if (known != null && editionEnabled(known)) return known;
+    return enabledEditions.where((name) => normalize(name) == key).firstOrNull;
   }
 
   void recallCommand(String input, {bool execute = false}) {
@@ -1241,13 +1321,13 @@ class _StudyScreenState extends State<StudyScreen>
         continue;
       }
       if (item.toLowerCase() == 'all') {
-        chosen.addAll(library.editions.keys);
+        chosen.addAll(enabledEditions);
         continue;
       }
       final language = switch (normalize(item)) {
         'grego' || 'greek' => const [
-          'Grego · Robinson–Pierpont',
           rp2005Edition,
+          bgtEdition,
           'Grego · Patriarcal de 1904',
           lxtEdition,
         ],
@@ -1257,7 +1337,7 @@ class _StudyScreenState extends State<StudyScreen>
         _ => null,
       };
       if (language != null) {
-        chosen.addAll(language.where(library.editions.containsKey));
+        chosen.addAll(language.where(editionEnabled));
         continue;
       }
       final remove = item.startsWith('-');
@@ -1280,6 +1360,7 @@ class _StudyScreenState extends State<StudyScreen>
         tabs.animateTo(1);
       }
     });
+    savePreferences();
     return true;
   }
 
@@ -1289,8 +1370,8 @@ class _StudyScreenState extends State<StudyScreen>
       final version = commandEdition(qualified[1]!);
       if (version != null) {
         final citation = canonicalCitation(qualified[2]!);
-        if (version != lxtEdition &&
-            edition != lxtEdition &&
+        if (!const [lxtEdition, bgtEdition].contains(version) &&
+            !const [lxtEdition, bgtEdition].contains(edition) &&
             library.wlcEditions.contains(version) !=
                 library.wlcEditions.contains(edition)) {
           final key = normalize(citation);
@@ -1322,13 +1403,6 @@ class _StudyScreenState extends State<StudyScreen>
         edition = selected;
         book = null;
         limits = null;
-        if (selected != lxtEdition &&
-            !(readingEditions ?? defaultEditionOrder).contains(selected)) {
-          readingEditions = [
-            ...(readingEditions ?? defaultEditionOrder),
-            selected,
-          ];
-        }
         commandInput.text = command?.source ?? text;
         commandError = null;
         rememberCommand(text);
@@ -1441,7 +1515,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   void updateSelection({bool preserveReading = false}) {
     if (!preserveReading) readingSource = null;
-    if (!hasActiveSearch) {
+    if (!hasActiveSearch || !editionEnabled(edition)) {
       results = [];
     } else if (command case final active?) {
       results = active.search(
@@ -1509,11 +1583,12 @@ class _StudyScreenState extends State<StudyScreen>
     final key = normalize(citation);
     String? target;
     final current = preferredEdition ?? edition;
-    if (library.editions[current]!.containsKey(key)) {
+    if (editionEnabled(current) &&
+        library.editions[current]!.containsKey(key)) {
       target = current;
     } else {
       for (final entry in library.editions.entries) {
-        if (entry.value.containsKey(key)) {
+        if (editionEnabled(entry.key) && entry.value.containsKey(key)) {
           target = entry.key;
           break;
         }
@@ -1531,6 +1606,7 @@ class _StudyScreenState extends State<StudyScreen>
       if (!fromReading) chapterView = false;
       tabs.animateTo(1);
     });
+    savePreferences();
   }
 
   void showSynopsis() {
@@ -1748,7 +1824,9 @@ class _StudyScreenState extends State<StudyScreen>
     super.dispose();
   }
 
-  Verse? get currentVerse => library.editions[readingEdition]?[reference];
+  Verse? get currentVerse => editionEnabled(readingEdition)
+      ? (library.editions[readingEdition]?[reference])
+      : null;
 
   Set<String> get searchBooks => library.editions[edition]!.values
       .map((verse) => verse.book)
@@ -1847,6 +1925,7 @@ class _StudyScreenState extends State<StudyScreen>
           chapterView = !chapterView;
           tabs.animateTo(1);
         });
+        savePreferences();
       case StudyTool.interlinear:
         openAnalysisPage(AnalysisPage.interlinear);
       case StudyTool.commentary:
@@ -1884,6 +1963,10 @@ class _StudyScreenState extends State<StudyScreen>
         configureSearchEdition();
       case StudyTool.readingEditions:
         configureReadingEditions();
+      case StudyTool.enabledEditions:
+        configureEnabledEditions();
+      case StudyTool.textSources:
+        configureLexicalSources();
       case StudyTool.readingOrder:
         configureReadingOrder();
       case StudyTool.synopsis:
@@ -1942,6 +2025,7 @@ class _StudyScreenState extends State<StudyScreen>
     StudyTool.toggleSearchPanel || StudyTool.toggleAnalysisPanel =>
       !stackedPanels && MediaQuery.sizeOf(context).width >= 1060,
     StudyTool.stackedPanels => MediaQuery.sizeOf(context).width >= 1060,
+    StudyTool.grammar => showLexicalSource('grammar'),
     _ => true,
   };
 
@@ -2502,7 +2586,7 @@ class _StudyScreenState extends State<StudyScreen>
                           commandInput.clear();
                           search.clear();
                           mode = SearchMode.passage;
-                          updateSelection();
+                          updateSelection(preserveReading: true);
                         });
                         saveSearchPreference();
                       },
@@ -2615,14 +2699,19 @@ class _StudyScreenState extends State<StudyScreen>
     'Bíblia Portuguesa Mundial',
     wlcEdition,
     bhtEdition,
+    rp2005Edition,
     'Grego · Patriarcal de 1904',
-    'Grego · Robinson–Pierpont',
     'World English Bible',
   ];
 
-  List<String> get visibleEditions => [
-    ...{...(readingEditions ?? defaultEditionOrder), edition},
-  ];
+  List<String> get visibleEditions {
+    final selected = readingEditions;
+    if (selected == null) {
+      return {...defaultEditionOrder, edition}.where(editionEnabled).toList();
+    }
+    if (selected.isEmpty) return [if (editionEnabled(edition)) edition];
+    return selected.where(editionEnabled).toList();
+  }
 
   Future<void> configureSearchEdition() async {
     final selected = await showDialog<String>(
@@ -2630,7 +2719,7 @@ class _StudyScreenState extends State<StudyScreen>
       builder: (context) => SimpleDialog(
         title: const Text('Edição ativa de pesquisa'),
         children: [
-          for (final name in {...visibleEditions, ...library.editions.keys})
+          for (final name in {...visibleEditions, ...enabledEditions})
             SimpleDialogOption(
               onPressed: () => Navigator.pop(context, name),
               child: Row(
@@ -2655,6 +2744,30 @@ class _StudyScreenState extends State<StudyScreen>
       limits = null;
       updateSelection();
     });
+    saveSearchPreference();
+  }
+
+  Future<void> configureEnabledEditions() async {
+    final disabled = {...disabledEditions};
+    final chosen = await showHiddenItems('Habilitar versões bíblicas', {
+      for (final name in library.editions.keys) name: name,
+    }, disabled);
+    if (!mounted || chosen == null) return;
+    setState(() {
+      disabledEditions
+        ..clear()
+        ..addAll(chosen);
+      if (!editionEnabled(edition) && enabledEditions.firstOrNull != null) {
+        edition = enabledEditions.first;
+        book = null;
+      }
+      if (!editionEnabled(readingSource)) readingSource = null;
+      updateSelection(preserveReading: true);
+      if (currentVerse == null && editionEnabled(edition)) {
+        reference = library.editions[edition]!.keys.first;
+      }
+    });
+    saveSearchPreference();
   }
 
   Future<void> configureReadingEditions() async {
@@ -2669,7 +2782,7 @@ class _StudyScreenState extends State<StudyScreen>
             height: 410,
             child: ListView(
               children: [
-                for (final name in library.editions.keys)
+                for (final name in enabledEditions)
                   CheckboxListTile(
                     title: Text(name),
                     subtitle: name == edition
@@ -2704,11 +2817,14 @@ class _StudyScreenState extends State<StudyScreen>
     );
     if (mounted && selection != null) {
       setState(() => readingEditions = selection);
+      savePreferences();
     }
   }
 
   Future<void> configureReadingOrder() async {
-    final ordered = [...(readingEditions ?? defaultEditionOrder)];
+    final ordered = (readingEditions ?? defaultEditionOrder)
+        .where(editionEnabled)
+        .toList();
     final selection = await showDialog<List<String>>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -2754,6 +2870,7 @@ class _StudyScreenState extends State<StudyScreen>
     );
     if (mounted && selection != null) {
       setState(() => readingEditions = selection);
+      savePreferences();
     }
   }
 
@@ -2763,8 +2880,8 @@ class _StudyScreenState extends State<StudyScreen>
     wlcEdition: 'WLC',
     lxtEdition: 'LXT',
     bhtEdition: 'BHT',
-    'Grego · Robinson–Pierpont': 'RP',
-    rp2005Edition: 'RP2005',
+    rp2005Edition: 'NTB',
+    bgtEdition: 'BGT',
     'Grego · Patriarcal de 1904': 'PAT',
   };
 
@@ -2815,6 +2932,7 @@ class _StudyScreenState extends State<StudyScreen>
     });
     if (sameVerse != null) {
       navigateReading(sameVerse, version: version);
+      saveSearchPreference();
       return;
     }
     final sameBook = current == null
@@ -2827,6 +2945,7 @@ class _StudyScreenState extends State<StudyScreen>
         sameBook?.values.first.values.first ??
         corpus.values.first;
     navigateReading(first, version: version);
+    saveSearchPreference();
     if (current != null) {
       message(
         '${current.reference} não consta nessa edição. Aberto: ${first.reference}.',
@@ -2878,7 +2997,9 @@ class _StudyScreenState extends State<StudyScreen>
   );
 
   Widget readingNavigation(Verse? verse) {
-    final index = addressesFor(readingEdition);
+    final index = editionEnabled(readingEdition)
+        ? addressesFor(readingEdition)
+        : const <String, Map<int, Map<int, Verse>>>{};
     final bookName = verse?.address?[1];
     final chapterNumber = int.tryParse(verse?.address?[2] ?? '');
     final verseNumber = int.tryParse(verse?.address?[3] ?? '');
@@ -2914,14 +3035,17 @@ class _StudyScreenState extends State<StudyScreen>
                 isSelected: chapterView,
                 onPressed: verse == null || verse.chapter.isEmpty
                     ? null
-                    : () => setState(() => chapterView = !chapterView),
+                    : () {
+                        setState(() => chapterView = !chapterView);
+                        savePreferences();
+                      },
                 icon: const Icon(Icons.menu_book_outlined),
                 selectedIcon: const Icon(Icons.menu_book),
               ),
               readingSelector<String>(
                 label: editionCode(edition),
                 tooltip: 'Versão de pesquisa · $edition',
-                options: {...visibleEditions, ...library.editions.keys},
+                options: {...visibleEditions, ...enabledEditions},
                 selected: edition,
                 text: (name) => '${editionCode(name)} · $name',
                 onSelected: changeReadingEdition,
@@ -2981,10 +3105,10 @@ class _StudyScreenState extends State<StudyScreen>
     if (verse == null)
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
     final wildcard = activeWildcard();
-    final versions = {...visibleEditions, readingEdition};
+    final versions = visibleEditions;
     final greekReadings = {
       for (final entry in library.editions.entries)
-        if (entry.key == 'Grego · Robinson–Pierpont' ||
+        if (entry.key == rp2005Edition ||
             entry.key == 'Grego · Patriarcal de 1904')
           if (entry.value[reference] case final reading?) entry.key: reading,
     };
@@ -3143,6 +3267,7 @@ class _StudyScreenState extends State<StudyScreen>
       reference = verse.key;
       selectedWord = null;
     });
+    savePreferences();
   }
 
   Widget crossReferences() {
@@ -3150,8 +3275,12 @@ class _StudyScreenState extends State<StudyScreen>
         ? library.wlcVersification[reference]
         : null;
     final key = mapped == null ? reference : normalize(mapped);
-    final web = library.crossReferences[key] ?? const <String>[];
-    final treasury = library.treasuryReferences[key] ?? const <String>[];
+    final web = showLexicalSource('webRefs')
+        ? library.crossReferences[key] ?? const <String>[]
+        : const <String>[];
+    final treasury = showLexicalSource('treasuryRefs')
+        ? library.treasuryReferences[key] ?? const <String>[]
+        : const <String>[];
     if (web.isEmpty && treasury.isEmpty) {
       return Text(
         reference.isEmpty
@@ -3286,53 +3415,62 @@ class _StudyScreenState extends State<StudyScreen>
     ];
   }
 
+  Future<Set<String>?> showHiddenItems(
+    String title,
+    Map<String, String> sources,
+    Set<String> hidden,
+  ) => showDialog<Set<String>>(
+    context: context,
+    builder: (context) => StatefulBuilder(
+      builder: (context, refresh) => AlertDialog(
+        title: Text(title),
+        content: SizedBox(
+          width: 460,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final source in sources.entries)
+                  CheckboxListTile(
+                    title: Text(source.value),
+                    value: !hidden.contains(source.key),
+                    onChanged: (enabled) => refresh(() {
+                      if (enabled == true) {
+                        hidden.remove(source.key);
+                      } else {
+                        hidden.add(source.key);
+                      }
+                    }),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, hidden),
+            child: const Text('Aplicar'),
+          ),
+        ],
+      ),
+    ),
+  );
+
   Future<void> configureLexicalSources() async {
     final hidden = {...hiddenLexicalSources};
     final sources = {
       ...lexicalSources,
       for (final resource in localResources)
-        if (resource.kind == LocalResourceKind.lexicon)
-          'local:${resource.title}': resource.title,
+        'local:${resource.title}': resource.title,
     };
-    final selection = await showDialog<Set<String>>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, refresh) => AlertDialog(
-          title: const Text('Fontes da aba Léxico'),
-          content: SizedBox(
-            width: 460,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final source in sources.entries)
-                    CheckboxListTile(
-                      title: Text(source.value),
-                      value: !hidden.contains(source.key),
-                      onChanged: (enabled) => refresh(() {
-                        if (enabled == true) {
-                          hidden.remove(source.key);
-                        } else {
-                          hidden.add(source.key);
-                        }
-                      }),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancelar'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, hidden),
-              child: const Text('Aplicar'),
-            ),
-          ],
-        ),
-      ),
+    final selection = await showHiddenItems(
+      'Habilitar fontes de texto',
+      sources,
+      hidden,
     );
     if (!mounted || selection == null) return;
     setState(
@@ -3344,7 +3482,11 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   void showUbsDomains() {
-    var catalog = UbsDomainCatalog.hebrew;
+    final catalogs = UbsDomainCatalog.values
+        .where((catalog) => showLexicalSource(catalog.key))
+        .toList();
+    if (catalogs.isEmpty) return;
+    var catalog = catalogs.first;
     var query = '';
     showDialog<void>(
       context: context,
@@ -3368,7 +3510,7 @@ class _StudyScreenState extends State<StudyScreen>
                     isExpanded: true,
                     value: catalog,
                     items: [
-                      for (final item in UbsDomainCatalog.values)
+                      for (final item in catalogs)
                         DropdownMenuItem(value: item, child: Text(item.label)),
                     ],
                     onChanged: (item) => refresh(() => catalog = item!),
@@ -3438,9 +3580,10 @@ class _StudyScreenState extends State<StudyScreen>
               ListTile(title: SelectableText(sense.definition)),
             if (sense.comment.isNotEmpty)
               ListTile(title: SelectableText(sense.comment)),
-            for (final code in sense.domains)
-              if (ubs.domains[catalog]?[code] case final domain?)
-                ListTile(title: Text('Domínio $code · ${domain.first}')),
+            if (showLexicalSource(catalog.key))
+              for (final code in sense.domains)
+                if (ubs.domains[catalog]?[code] case final domain?)
+                  ListTile(title: Text('Domínio $code · ${domain.first}')),
             if (sense.references.isNotEmpty)
               ExpansionTile(
                 title: Text('Referências · ${sense.references.length}'),
@@ -3450,6 +3593,35 @@ class _StudyScreenState extends State<StudyScreen>
         ),
     ],
   ];
+
+  Widget lexicalSearchText(String value, VoidCallback search) => Tooltip(
+    message: 'Clique duas vezes para pesquisar as formas',
+    child: GestureDetector(onDoubleTap: search, child: Text(value)),
+  );
+
+  void searchLexicalForm(Word word, {String? root}) {
+    final source = selectedWordEdition;
+    if (source == null || !editionEnabled(source)) return;
+    if (root == null) {
+      findWord(word.lemma, SearchMode.lemma, source);
+      return;
+    }
+    final codes = {
+      ...uhal.strongForRoot(root),
+      if (word.strong.isNotEmpty) word.strong,
+    };
+    if (codes.isEmpty) {
+      findWord(word.lemma, SearchMode.lemma, source);
+      return;
+    }
+    setState(() {
+      edition = source;
+      limits = null;
+      book = null;
+    });
+    runCommand('/${codes.map((code) => 'strong:$code').join(' ')}');
+    tabs.animateTo(0);
+  }
 
   Widget analysis() {
     final word = selectedWord;
@@ -3474,17 +3646,15 @@ class _StudyScreenState extends State<StudyScreen>
         : const <({String id, List<String> paragraphs})>[];
     final usage = word == null ? null : hebrewExamples[word.strong];
     final verbalLemma = word == null ? '' : hebrewLetters(word.lemma);
-    final root = uhalEntry == null
-        ? null
-        : RegExp(
-            r'^BDB Root:\s*([^\n]+)',
-            multiLine: true,
-          ).firstMatch(uhalEntry.text)?.group(1);
+    final root = word == null ? null : uhal.rootFor(word.strong);
     final annotationVerse =
         selectedWordEdition == wlcEdition && selectedWordReference != null
         ? (library.editions[wlcEdition]?[normalize(selectedWordReference!)])
         : null;
-    final readings = word == null || annotationVerse == null
+    final readings =
+        word == null ||
+            annotationVerse == null ||
+            !showLexicalSource('westminster')
         ? const <WestminsterReading>[]
         : westminster?.readingsFor(annotationVerse, word) ??
               const <WestminsterReading>[];
@@ -3516,6 +3686,15 @@ class _StudyScreenState extends State<StudyScreen>
               ],
             ),
           ),
+          if (analysisPage != AnalysisPage.word)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: configureLexicalSources,
+                icon: const Icon(Icons.tune),
+                label: const Text('Fontes'),
+              ),
+            ),
           const Divider(height: 1),
           Expanded(
             child: ListView(
@@ -3530,19 +3709,23 @@ class _StudyScreenState extends State<StudyScreen>
                     const Text(
                       'Selecione um versículo para consultar este recurso.',
                     )
-                  else if (analysisPage == AnalysisPage.interlinear)
+                  else if (analysisPage == AnalysisPage.interlinear &&
+                      showLexicalSource('interlinear'))
                     InterlinearPanel(
                       key: ValueKey((edition, reference)),
                       verse: current,
                     )
-                  else
+                  else if (analysisPage == AnalysisPage.commentary &&
+                      showLexicalSource('commentary'))
                     CommentaryPanel(
                       key: ValueKey((edition, reference)),
                       verse: current,
                       citation: library.wlcEditions.contains(readingEdition)
                           ? library.wlcVersification[reference]
                           : null,
-                    ),
+                    )
+                  else
+                    const Text('Esta fonte está desabilitada.'),
                 ],
                 if (analysisPage == AnalysisPage.word) ...[
                   heading('Análise lexical'),
@@ -3553,8 +3736,9 @@ class _StudyScreenState extends State<StudyScreen>
                         label: const Text('Fontes'),
                         onPressed: configureLexicalSources,
                       ),
-                      if (showLexicalSource('ubsHebrew') ||
-                          showLexicalSource('ubsGreek'))
+                      if (UbsDomainCatalog.values.any(
+                        (catalog) => showLexicalSource(catalog.key),
+                      ))
                         TextButton(
                           onPressed: showUbsDomains,
                           child: const Text('Domínios UBS'),
@@ -3579,7 +3763,7 @@ class _StudyScreenState extends State<StudyScreen>
                       ),
                     heading(word.form, size: 32),
                     if (word.lemma.isNotEmpty)
-                      SelectableText(
+                      lexicalSearchText(
                         [
                           'Lema · ${word.lemma}',
                           if (word.transliteration.isNotEmpty)
@@ -3588,12 +3772,19 @@ class _StudyScreenState extends State<StudyScreen>
                               showLexicalSource('strong'))
                             word.strong,
                         ].join(' · '),
+                        () => searchLexicalForm(word),
                       ),
                     if (root != null)
-                      SelectableText('Raiz (índice BDB do UHAL) · $root')
+                      lexicalSearchText(
+                        'Raiz (índice BDB do UHAL) · $root',
+                        () => searchLexicalForm(word, root: root),
+                      )
                     else if (usage != null &&
                         (verbalLemma.length == 3 || verbalLemma.length == 4))
-                      SelectableText('Raiz verbal · $verbalLemma'),
+                      lexicalSearchText(
+                        'Raiz verbal · $verbalLemma',
+                        () => searchLexicalForm(word, root: verbalLemma),
+                      ),
                     const Divider(height: 24),
                     Text(
                       'Morfologia da forma',
@@ -3609,7 +3800,10 @@ class _StudyScreenState extends State<StudyScreen>
                         ListTile(
                           dense: true,
                           contentPadding: EdgeInsets.zero,
-                          title: SelectableText(reading.lemma),
+                          title: lexicalSearchText(
+                            reading.lemma,
+                            () => searchLexicalForm(word),
+                          ),
                           subtitle: SelectableText(
                             [
                               ...describeHebrewParsing(
@@ -3767,13 +3961,14 @@ class _StudyScreenState extends State<StudyScreen>
                   crossReferences(),
                   if (current != null)
                     for (final resource in localResources)
-                      if (resource.forVerse(current) case final entry?)
-                        TextButton.icon(
-                          onPressed: () =>
-                              openLocalResource(resource, entry: entry),
-                          icon: const Icon(Icons.comment_outlined),
-                          label: Text(resource.title),
-                        ),
+                      if (showLexicalSource('local:${resource.title}'))
+                        if (resource.forVerse(current) case final entry?)
+                          TextButton.icon(
+                            onPressed: () =>
+                                openLocalResource(resource, entry: entry),
+                            icon: const Icon(Icons.comment_outlined),
+                            label: Text(resource.title),
+                          ),
                 ],
                 if (analysisPage == AnalysisPage.notes) ...[
                   heading('Notas de estudo', size: 20),

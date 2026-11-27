@@ -47,12 +47,6 @@ const _corpora = [
     source: 'Maurice A. Robinson e William G. Pierpont · Byzantine Textform 2005 · domínio público',
   ),
   (
-    id: 'rp2018',
-    name: 'Grego · Robinson–Pierpont',
-    rtl: false,
-    source: 'Robinson–Pierpont · domínio público',
-  ),
-  (
     id: 'grcbyz',
     name: 'Grego · Patriarcal de 1904',
     rtl: false,

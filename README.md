@@ -29,7 +29,7 @@ próprias. Use **Arquivo → Salvar sessão de estudo** para restaurar as abas e
 ajustes de largura na próxima abertura.
 
 A consulta e seus resultados permanecem ativos ao navegar pela leitura.
-Use **Limpar comando ativo** para apagá-la. Digite **RP2005** para selecionar
+Use **Limpar comando ativo** para apagá-la. Digite **NTB** para selecionar
 o **Novo Testamento Bizantino** de Robinson e Pierpont (2005). A edição
 também pode ser marcada em **Exibir → Escolher versões exibidas**.
 
@@ -111,7 +111,7 @@ versificação hebraica pode divergir da das traduções.
 | Hebraico e aramaico | [Westminster Leningrad Codex](https://ebible.org/bible/details.php?id=hebwlc) | Bíblia Hebraica |
 | Hebraico e aramaico transliterados | Bíblia Hebraica Transliterada (BHT) | Texto integral do WLC, em estilo SBL Academic |
 | Grego | [Novo Testamento Patriarcal de 1904](https://ebible.org/details.php?id=grcbyz) | Novo Testamento |
-| Grego | [Robinson–Pierpont](https://github.com/byztxt/byzantine-majority-text) | Novo Testamento, 7.953 versículos com morfologia alinhada |
+| Grego | [Novo Testamento Bizantino](https://github.com/biblicalhumanities/Byzantine-Textform-Robinson-Pierpont-2005) | Novo Testamento, 7.953 versículos com morfologia alinhada |
 
 A BHT mantém a versificação do WLC e pode ser lida e pesquisada em alfabeto
 latino. A transliteração é automática e usa `yhwh` para o tetragrama.
@@ -173,6 +173,16 @@ abre os catálogos lexicais e contextuais. As preferências e a última busca
 são salvas automaticamente. Uma biblioteca sem busca anterior abre com a
 lista de resultados vazia.
 
+A **Bíblia Grega Transliterada (BGT)** é gerada ao carregar o módulo local
+LXT. Usa a Septuaginta de Rahlfs no Antigo Testamento e o Novo Testamento
+Bizantino de 2005 no Novo Testamento. O texto é apresentado em alfabeto
+latino, com análise lexical ligada às etiquetas do original.
+
+O leitor restaura a última passagem e as versões exibidas. Em **Exibir**,
+use **Habilitar versões bíblicas** e **Habilitar fontes de texto**. Na aba
+**Léxico**, dê dois cliques no lema para pesquisar as formas flexionadas,
+ou na raiz para pesquisar a família identificada no índice UHAL.
+
 ## Ferramentas exegéticas
 
 | Ferramenta | Uso e cobertura |
@@ -180,7 +190,7 @@ lista de resultados vazia.
 | Sinopse | Abra **Sinopse dos Evangelhos** no menu de ferramentas. Selecione um dos 15 paralelos iniciais ou informe até quatro referências separadas por ponto e vírgula. Os intervalos personalizados ficam no mesmo capítulo, como `Marcos 1:9-11`. |
 | Interlinear reverso | Abra a aba **Interlinear reverso** no painel de análise. A ferramenta mostra os pares da Berean Bible, em ordem do inglês, com forma original e transliteração. A numeração segue a Berean Bible. |
 | Referências cruzadas | O painel de análise mostra vínculos do Treasury of Scripture Knowledge e da World English Bible. Na edição hebraica, o aplicativo aplica equivalências integrais conhecidas do WLC para a KJV. A seleção de um vínculo abre a World English Bible onde a referência estiver disponível. |
-| Aparato crítico | Consulte as notas de variantes por versículo e, em 50 passagens, os testemunhos manuscritos. As notas são as da edição Dodson–Green de 2026 baseada em Robinson–Pierpont 2026. A edição grega etiquetada do leitor usa Robinson–Pierpont 2018. |
+| Aparato crítico | Consulte as notas de variantes por versículo e, em 50 passagens, os testemunhos manuscritos. As notas são as da edição Dodson–Green de 2026 baseada em Robinson–Pierpont 2026. O NTB do leitor usa Robinson–Pierpont 2005. |
 | Catálogo de manuscritos | Consulte 125 testemunhos citados pelo aparato, com siglas, datação e acervo quando disponíveis. |
 | Léxico pessoal | Acrescente uma observação local a um número de Strong ou lema pelo painel de análise. |
 | Listas de versículos | Salve resultados, combine listas e marcadores por união, interseção ou diferença e copie a lista resultante. |
@@ -193,7 +203,7 @@ lista de resultados vazia.
 | Busca sintática | Importe um corpus local em CoNLL-U. Pesquise relações de dependência por rótulo, lema do núcleo e lema dependente. Use `# ref = João 1:1` para vincular uma frase ao leitor. |
 | Atlas bíblico | Explore o Mediterrâneo e o Oriente Próximo, pesquise 1.274 topônimos e abra as referências associadas. A base apresenta pontos indicativos e marca localizações aproximadas. |
 | Obras de referência | Leia o comentário bíblico Jamieson–Fausset–Brown na aba **Comentário bíblico**, pela referência e a gramática grega de James Strong pelo menu de ferramentas. Ambas estão em inglês e disponíveis offline. |
-| Variantes entre edições gregas | Compare Robinson–Pierpont 2018 e o Patriarcal de 1904 com realce de diferenças por palavra ou pontuação. |
+| Variantes entre edições gregas | Compare o Novo Testamento Bizantino (2005) e o Patriarcal de 1904 com realce de diferenças por palavra ou pontuação. |
 
 ### Cobertura em relação ao BibleWorks 10
 
