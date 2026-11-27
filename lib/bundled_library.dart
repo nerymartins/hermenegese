@@ -10,6 +10,7 @@ import 'uhal.dart';
 import 'bdb.dart';
 import 'hebrew_parsing.dart';
 
+const rp2005Edition = 'Novo Testamento Bizantino';
 const wlcEdition = 'Hebraico · Westminster Leningrad Codex';
 const bhtEdition = 'Bíblia Hebraica Transliterada (BHT)';
 
@@ -37,6 +38,12 @@ const _corpora = [
     name: bhtEdition,
     rtl: false,
     source: 'Westminster Leningrad Codex · transliteração SBL Academic',
+  ),
+  (
+    id: 'rp2005',
+    name: rp2005Edition,
+    rtl: false,
+    source: 'Maurice A. Robinson e William G. Pierpont · Byzantine Textform 2005 · domínio público',
   ),
   (
     id: 'rp2018',

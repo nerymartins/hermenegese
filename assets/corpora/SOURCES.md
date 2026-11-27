@@ -130,3 +130,13 @@ A comparação no painel usa as referências impressas.
 O importador ZIP usa a tabela de numeração `lxt_sword_canon.json`, derivada
 do PySword 0.2.8. A licença MIT está em `lxt_sword_canon.LICENSE`. A tabela
 contém apenas nomes e contagens por capítulo.
+
+## Robinson–Pierpont 2005
+
+*The New Testament in the Original Greek: Byzantine Textform*, compilado e
+organizado por Maurice A. Robinson e William G. Pierpont, Chilton Book
+Publishing, 2005. Texto grego e análise de domínio público. A fonte
+eletrônica é a [transcrição acentuada e anotada](https://github.com/biblicalhumanities/Byzantine-Textform-Robinson-Pierpont-2005/tree/0f77a817afe1f3f1eb24f77bda7f1664c22c898b),
+com atualizações e integração de Ulrik Sandborg-Petersen.
+Para reconstruir, passe `byzantine-textform-2005.txt` a
+`python tools/prepare_rp2005.py`. Os números TVM adicionais são omitidos.

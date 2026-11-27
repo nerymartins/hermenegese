@@ -28,6 +28,11 @@ pesquisa, filtros, consulta, referência, vista de leitura e edições exibidas
 próprias. Use **Arquivo → Salvar sessão de estudo** para restaurar as abas e os
 ajustes de largura na próxima abertura.
 
+A consulta e seus resultados permanecem ativos ao navegar pela leitura.
+Use **Limpar comando ativo** para apagá-la. Digite **RP2005** para selecionar
+o **Novo Testamento Bizantino** de Robinson e Pierpont (2005). A edição
+também pode ser marcada em **Exibir → Escolher versões exibidas**.
+
 ### Linha de comando
 
 Digite a consulta e pressione **Enter**. **Ctrl+L** ou **⌘L** foca a linha.
@@ -57,8 +62,8 @@ Digite a consulta e pressione **Enter**. **Ctrl+L** ou **⌘L** foca a linha.
 | `l Joh`, `limits Rom 1:1-10`, `l nt` ou `l` | Limita por livro, intervalos ou testamento, ou remove o limite. |
 | `display clear BPM WLC` ou `parallel BPM WEB WLC` | Organiza as edições no painel central. |
 
-No campo de pesquisa, **↑** e **↓** recuperam comandos do histórico. **Esc**
-limpa o campo e **F2** volta o foco para ele.
+No campo de pesquisa, **↑** e **↓** recuperam comandos do histórico. **F2** volta
+o foco para o campo.
 
 A pesquisa por texto, referência e etiquetas usa a linha de comando.
 O submenu **Ferramentas → Análise do texto** dá acesso à busca sintática

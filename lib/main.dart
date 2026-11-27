@@ -172,6 +172,7 @@ const studyMenus = [
 
 typedef Workspace = ({
   String edition,
+  String? readingSource,
   String reference,
   String search,
   String commandText,
@@ -266,6 +267,8 @@ class _StudyScreenState extends State<StudyScreen>
   bool importingWestminster = false;
   String edition = '';
   String reference = '';
+  String? readingSource;
+  String get readingEdition => readingSource ?? edition;
   SearchMode mode = SearchMode.passage;
   String? book;
   SearchLimits? limits;
@@ -633,9 +636,8 @@ class _StudyScreenState extends State<StudyScreen>
       if (staging.rightToLeft.contains(name)) library.rightToLeft.add(name);
       edition = name;
       search.clear();
-      commandInput.clear();
+      commandInput.text = command?.source ?? commandInput.text;
       mode = SearchMode.passage;
-      command = null;
       book = null;
       limits = null;
       updateSelection();
@@ -774,7 +776,7 @@ class _StudyScreenState extends State<StudyScreen>
       'Digite uma glosa ou tradução.',
     );
     if (!mounted || answer == null || answer.trim().isEmpty) return;
-    final verse = library.editions[edition]?[reference];
+    final verse = currentVerse;
     final card = VocabularyCard(
       prompt: prompt,
       answer: answer.trim(),
@@ -865,6 +867,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   Workspace captureWorkspace() => (
     edition: edition,
+    readingSource: readingSource,
     reference: reference,
     search: search.text,
     commandText: commandInput.text,
@@ -880,6 +883,7 @@ class _StudyScreenState extends State<StudyScreen>
   Map<String, Object?> encodeWorkspace(Workspace workspace) => {
     'edition': workspace.edition,
     'reference': workspace.reference,
+    'readingSource': workspace.readingSource,
     'search': workspace.search,
     'commandText': workspace.commandText,
     'command': workspace.command?.source,
@@ -892,15 +896,21 @@ class _StudyScreenState extends State<StudyScreen>
     'lxtParallel': workspace.readingEditions?.contains(lxtEdition) ?? false,
   };
 
+  String? currentEditionName(String? name) =>
+      name == 'Grego · Robinson–Pierpont 2005' ? rp2005Edition : name;
+
   Workspace? decodeWorkspace(Object? value) {
     if (value == null) return null;
     final data = value as Map<String, dynamic>;
-    final savedEdition = data['edition'] as String;
-    if (!library.editions.containsKey(savedEdition)) return null;
+    final savedEdition = currentEditionName(data['edition'] as String?);
+    if (savedEdition == null || !library.editions.containsKey(savedEdition)) {
+      return null;
+    }
     final activeCommand = data['command'] as String?;
     return (
       edition: savedEdition,
       reference: data['reference'] as String,
+      readingSource: currentEditionName(data['readingSource'] as String?),
       search: data['search'] as String,
       commandText: data['commandText'] as String,
       command: activeCommand == null
@@ -915,6 +925,8 @@ class _StudyScreenState extends State<StudyScreen>
       analysisPage: AnalysisPage.values.byName(data['analysisPage'] as String),
       readingEditions: (data['readingEditions'] as List?)
           ?.whereType<String>()
+          .map(currentEditionName)
+          .whereType<String>()
           .where(
             (name) =>
                 library.editions.containsKey(name) &&
@@ -999,6 +1011,8 @@ class _StudyScreenState extends State<StudyScreen>
   void restoreWorkspace(Workspace? workspace) {
     edition = workspace?.edition ?? library.editions.keys.first;
     reference = workspace?.reference ?? '';
+    final source = workspace?.readingSource;
+    readingSource = library.editions.containsKey(source) ? source : null;
     search.text = workspace?.search ?? '';
     commandInput.text = workspace?.commandText ?? '';
     command = workspace?.command;
@@ -1010,7 +1024,7 @@ class _StudyScreenState extends State<StudyScreen>
     analysisPage = workspace?.analysisPage ?? AnalysisPage.word;
     readingEditions = workspace?.readingEditions;
     commandError = null;
-    updateSelection();
+    updateSelection(preserveReading: true);
   }
 
   void selectWorkspace(int index) {
@@ -1109,7 +1123,7 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   void clearCommandLine() {
-    commandInput.clear();
+    commandInput.text = command?.source ?? '';
     setState(() {
       commandError = null;
       historyIndex = -1;
@@ -1141,6 +1155,7 @@ class _StudyScreenState extends State<StudyScreen>
       final language = switch (normalize(item)) {
         'grego' || 'greek' => const [
           'Grego · Robinson–Pierpont',
+          rp2005Edition,
           'Grego · Patriarcal de 1904',
           lxtEdition,
         ],
@@ -1221,7 +1236,7 @@ class _StudyScreenState extends State<StudyScreen>
             selected,
           ];
         }
-        commandInput.text = text;
+        commandInput.text = command?.source ?? text;
         commandError = null;
         rememberCommand(text);
         updateSelection();
@@ -1260,7 +1275,7 @@ class _StudyScreenState extends State<StudyScreen>
           book = name;
           limits = range;
           commandError = null;
-          commandInput.text = text;
+          commandInput.text = command?.source ?? text;
           rememberCommand(text);
           updateSelection();
         });
@@ -1316,7 +1331,7 @@ class _StudyScreenState extends State<StudyScreen>
           'l nt ou limits Rom 1:1-10 limita a busca. l limpa os limites.\n'
           'WEB muda a edição ativa. display clear BPM WLC organiza a leitura.\n'
           'parallel BPM WEB WLC abre as edições no painel central.\n'
-          'Use ↑ e ↓ para o histórico, Esc para limpar e F2 para focar o campo.',
+          'Use ↑ e ↓ para o histórico e F2 para focar o campo. Para apagar a consulta, use Limpar comando ativo.',
         ),
         actions: [
           TextButton(
@@ -1328,7 +1343,8 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  void updateSelection() {
+  void updateSelection({bool preserveReading = false}) {
+    if (!preserveReading) readingSource = null;
     if (command case final active?) {
       results = active.search(
         library,
@@ -1359,7 +1375,8 @@ class _StudyScreenState extends State<StudyScreen>
       results = results.where(scope.contains).toList();
     }
     if (reverseResults) results = results.reversed.toList();
-    if (results.every((verse) => verse.key != reference)) {
+    if ((!preserveReading || currentVerse == null) &&
+        results.every((verse) => verse.key != reference)) {
       reference = results.isEmpty ? '' : results.first.key;
     }
     lastReadVerse = currentVerse ?? lastReadVerse;
@@ -1403,20 +1420,11 @@ class _StudyScreenState extends State<StudyScreen>
       return;
     }
     setState(() {
-      edition = target!;
-      search.text = citation;
-      mode = SearchMode.passage;
-      command = null;
-      book = null;
-      limits = null;
+      readingSource = target == edition ? null : target;
       reference = key;
-      if (fromReading) {
-        commandInput.text = citation;
-        commandError = null;
-      } else {
-        chapterView = false;
-      }
-      updateSelection();
+      selectedWord = null;
+      lastReadVerse = currentVerse;
+      if (!fromReading) chapterView = false;
       tabs.animateTo(1);
     });
   }
@@ -1636,7 +1644,7 @@ class _StudyScreenState extends State<StudyScreen>
     super.dispose();
   }
 
-  Verse? get currentVerse => library.editions[edition]?[reference];
+  Verse? get currentVerse => library.editions[readingEdition]?[reference];
 
   Set<String> get searchBooks => library.editions[edition]!.values
       .map((verse) => verse.book)
@@ -2332,7 +2340,9 @@ class _StudyScreenState extends State<StudyScreen>
 
   Widget navigation() {
     final matches = results;
-    final selected = currentVerse == null ? -1 : matches.indexOf(currentVerse!);
+    final selected = currentVerse == null
+        ? -1
+        : matches.indexWhere((verse) => verse.key == reference);
     final wildcard = activeWildcard();
     return ColoredBox(
       color: Colors.white,
@@ -2470,11 +2480,10 @@ class _StudyScreenState extends State<StudyScreen>
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    onTap: () => setState(() {
-                      reference = key;
-                      selectedWord = null;
+                    onTap: () {
+                      selectResult(verse);
                       tabs.animateTo(1);
-                    }),
+                    },
                   );
                 },
               ),
@@ -2538,7 +2547,7 @@ class _StudyScreenState extends State<StudyScreen>
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, refresh) => AlertDialog(
-          title: const Text('Versões de pesquisa e leitura'),
+          title: const Text('Escolher versões exibidas'),
           content: SizedBox(
             width: 460,
             height: 410,
@@ -2548,18 +2557,18 @@ class _StudyScreenState extends State<StudyScreen>
                   CheckboxListTile(
                     title: Text(name),
                     subtitle: name == edition
-                        ? const Text('Edição ativa de pesquisa')
+                        ? const Text(
+                            'Visível enquanto for a edição de pesquisa',
+                          )
                         : null,
-                    value: name == edition || chosen.contains(name),
-                    onChanged: name == edition
-                        ? null
-                        : (value) => refresh(() {
-                            if (value == true) {
-                              chosen.add(name);
-                            } else {
-                              chosen.remove(name);
-                            }
-                          }),
+                    value: chosen.contains(name),
+                    onChanged: (value) => refresh(() {
+                      if (value == true) {
+                        chosen.add(name);
+                      } else {
+                        chosen.remove(name);
+                      }
+                    }),
                   ),
               ],
             ),
@@ -2639,6 +2648,7 @@ class _StudyScreenState extends State<StudyScreen>
     lxtEdition: 'LXT',
     bhtEdition: 'BHT',
     'Grego · Robinson–Pierpont': 'RP',
+    rp2005Edition: 'RP2005',
     'Grego · Patriarcal de 1904': 'PAT',
   };
 
@@ -2671,7 +2681,7 @@ class _StudyScreenState extends State<StudyScreen>
   void navigateReading(Verse verse, {String? version}) {
     openReference(
       verse.reference,
-      preferredEdition: version,
+      preferredEdition: version ?? readingEdition,
       fromReading: true,
     );
   }
@@ -2681,16 +2691,24 @@ class _StudyScreenState extends State<StudyScreen>
     final current = currentVerse;
     final corpus = library.editions[version]!;
     final sameVerse = corpus[reference];
+    setState(() {
+      edition = version;
+      book = null;
+      limits = null;
+      updateSelection();
+    });
     if (sameVerse != null) {
       navigateReading(sameVerse, version: version);
       return;
     }
-    final book = current == null ? null : addressesFor(version)[current.book];
+    final sameBook = current == null
+        ? null
+        : addressesFor(version)[current.book];
     final chapter = int.tryParse(current?.address?[2] ?? '');
-    final nearby = book?[chapter];
+    final nearby = sameBook?[chapter];
     final first =
         nearby?.values.first ??
-        book?.values.first.values.first ??
+        sameBook?.values.first.values.first ??
         corpus.values.first;
     navigateReading(first, version: version);
     if (current != null) {
@@ -2744,7 +2762,7 @@ class _StudyScreenState extends State<StudyScreen>
   );
 
   Widget readingNavigation(Verse? verse) {
-    final index = addressesFor(edition);
+    final index = addressesFor(readingEdition);
     final bookName = verse?.address?[1];
     final chapterNumber = int.tryParse(verse?.address?[2] ?? '');
     final verseNumber = int.tryParse(verse?.address?[3] ?? '');
@@ -2843,11 +2861,11 @@ class _StudyScreenState extends State<StudyScreen>
   );
 
   Widget readingContent() {
-    if (reference.isEmpty)
+    final verse = currentVerse;
+    if (verse == null)
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
     final wildcard = activeWildcard();
-    final verse = library.editions[edition]![reference]!;
-    final versions = visibleEditions;
+    final versions = {...visibleEditions, readingEdition};
     final greekReadings = {
       for (final entry in library.editions.entries)
         if (entry.key == 'Grego · Robinson–Pierpont' ||
@@ -2855,7 +2873,7 @@ class _StudyScreenState extends State<StudyScreen>
           if (entry.value[reference] case final reading?) entry.key: reading,
     };
     return ListView(
-      key: ValueKey((edition, reference, chapterView)),
+      key: ValueKey((readingEdition, reference, chapterView)),
       padding: const EdgeInsets.all(24),
       children: [
         Text(
@@ -2889,7 +2907,7 @@ class _StudyScreenState extends State<StudyScreen>
         if (chapterView && verse.chapter.isNotEmpty) ...[
           heading(verse.chapter),
           const SizedBox(height: 8),
-          heading(edition, size: 16),
+          heading(readingEdition, size: 16),
           for (final line
               in addressesFor(
                     edition,
@@ -2900,7 +2918,7 @@ class _StudyScreenState extends State<StudyScreen>
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                textDirection: library.rightToLeft.contains(edition)
+                textDirection: library.rightToLeft.contains(readingEdition)
                     ? TextDirection.rtl
                     : TextDirection.ltr,
                 children: [
@@ -2911,7 +2929,9 @@ class _StudyScreenState extends State<StudyScreen>
                     ),
                     child: Text(line.address![3]!),
                   ),
-                  Expanded(child: verseText(line, edition, wildcard, size: 20)),
+                  Expanded(
+                    child: verseText(line, readingEdition, wildcard, size: 20),
+                  ),
                 ],
               ),
             ),
@@ -3002,13 +3022,15 @@ class _StudyScreenState extends State<StudyScreen>
 
   void selectResult(Verse verse) {
     setState(() {
+      readingSource = null;
+      lastReadVerse = verse;
       reference = verse.key;
       selectedWord = null;
     });
   }
 
   Widget crossReferences() {
-    final mapped = library.wlcEditions.contains(edition)
+    final mapped = library.wlcEditions.contains(readingEdition)
         ? library.wlcVersification[reference]
         : null;
     final key = mapped == null ? reference : normalize(mapped);
@@ -3168,7 +3190,7 @@ class _StudyScreenState extends State<StudyScreen>
         ? const <WestminsterReading>[]
         : westminster?.readingsFor(annotationVerse, word) ??
               const <WestminsterReading>[];
-    final current = library.editions[edition]?[reference];
+    final current = currentVerse;
     final chapter = current?.chapter ?? '';
     final byChapter = chapterNoteSelected && chapter.isNotEmpty;
     final noteKey = byChapter ? normalize(chapter) : reference;
@@ -3219,7 +3241,7 @@ class _StudyScreenState extends State<StudyScreen>
                     CommentaryPanel(
                       key: ValueKey((edition, reference)),
                       verse: current,
-                      citation: library.wlcEditions.contains(edition)
+                      citation: library.wlcEditions.contains(readingEdition)
                           ? library.wlcVersification[reference]
                           : null,
                     ),
