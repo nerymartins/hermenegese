@@ -167,6 +167,12 @@ Ao trocar de edição de pesquisa, a LXT sai da leitura paralela, a menos que
 tenha sido escolhida explicitamente em **Exibir → Escolher versões exibidas**.
 
 
+Os dicionários **UBS** em português aparecem na aba **Léxico**. Use
+**Fontes** para habilitar ou ocultar Strong e cada dicionário. **Domínios UBS**
+abre os catálogos lexicais e contextuais. As preferências e a última busca
+são salvas automaticamente. Uma biblioteca sem busca anterior abre com a
+lista de resultados vazia.
+
 ## Ferramentas exegéticas
 
 | Ferramenta | Uso e cobertura |

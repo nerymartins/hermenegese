@@ -28,6 +28,7 @@ import 'wildcard_preview.dart';
 import 'word_matching.dart';
 import 'westminster_morphology.dart';
 import 'uhal.dart';
+import 'ubs_lexicon.dart';
 import 'bdb.dart';
 import 'lxt.dart';
 import 'hebrew_parsing.dart';
@@ -255,6 +256,22 @@ class _StudyScreenState extends State<StudyScreen>
   final verseLists = <String, List<String>>{};
   late final TabController tabs;
   late final Future<void> loading;
+  static const lexicalSources = {
+    'strong': 'Strong',
+    'bdb': 'Brown–Driver–Briggs (BDB)',
+    'uhal': 'Unlocked Hebrew & Aramaic Lexicon (UHAL)',
+    'ubsHebrew': 'UBS · Hebraico e aramaico',
+    'ubsGreek': 'UBS · Grego do Novo Testamento',
+    'personal': 'Léxico pessoal',
+  };
+  final hiddenLexicalSources = <String>{};
+  late final UbsLexicon ubs;
+  late final File preferencesFile;
+  Map<String, Object?>? lastSearchSnapshot;
+  Future<void> preferenceWrites = Future.value();
+
+  bool showLexicalSource(String id) => !hiddenLexicalSources.contains(id);
+
   late final File stateFile;
   late final File lxtFile;
   late final Map<String, dynamic> greekLexicon;
@@ -299,6 +316,7 @@ class _StudyScreenState extends State<StudyScreen>
     library = bundled.library;
     apparatus = bundled.apparatus;
     uhal = bundled.uhal;
+    ubs = bundled.ubs;
     bdb = bundled.bdb;
     greekLexicon = bundled.greekLexicon;
     hebrewExamples = bundled.hebrewExamples;
@@ -307,6 +325,9 @@ class _StudyScreenState extends State<StudyScreen>
     final directory = await getApplicationSupportDirectory();
     await directory.create(recursive: true);
     stateFile = File('${directory.path}${Platform.pathSeparator}estudo.json');
+    preferencesFile = File(
+      '${directory.path}${Platform.pathSeparator}preferencias.json',
+    );
     westminsterFile = File(
       '${directory.path}${Platform.pathSeparator}westminster.wts',
     );
@@ -374,6 +395,77 @@ class _StudyScreenState extends State<StudyScreen>
       final session = saved['workspaceSession'];
       if (session is Map<String, dynamic>) loadWorkspaceSession(session);
     }
+    await loadPreferences();
+  }
+
+  bool get hasActiveSearch =>
+      command?.source.isNotEmpty == true || search.text.trim().isNotEmpty;
+
+  void saveSearchPreference() {
+    lastSearchSnapshot = hasActiveSearch
+        ? encodeWorkspace(captureWorkspace())
+        : null;
+    savePreferences();
+  }
+
+  Future<void> loadPreferences() async {
+    if (!await preferencesFile.exists()) {
+      if (hasActiveSearch)
+        lastSearchSnapshot = encodeWorkspace(captureWorkspace());
+      return;
+    }
+    try {
+      final data = jsonDecode(
+        await preferencesFile.readAsString(),
+      ) as Map<String, dynamic>;
+      hiddenLexicalSources.addAll(
+        (data['hiddenLexicalSources'] as List? ?? []).whereType<String>(),
+      );
+      if (!data.containsKey('lastSearch')) return;
+      final saved = decodeWorkspace(data['lastSearch']);
+      if (saved == null) {
+        command = null;
+        commandInput.clear();
+        search.clear();
+        reference = '';
+        updateSelection();
+        return;
+      }
+      lastSearchSnapshot = encodeWorkspace(saved);
+      edition = saved.edition;
+      readingSource = null;
+      reference = saved.reference;
+      search.text = saved.search;
+      commandInput.text = saved.commandText;
+      command = saved.command;
+      mode = saved.mode;
+      book = saved.book;
+      limits = saved.limits;
+      chapterView = saved.chapterView;
+      updateSelection();
+    } on FormatException {
+      // Leave the restored workspace usable if preferences are damaged.
+    } on TypeError {
+      // Older preference files may be incomplete.
+    } on FileSystemException {
+      // Missing preferences do not prevent access to the library.
+    }
+  }
+
+  void savePreferences() {
+    final data = jsonEncode({
+      'lastSearch': lastSearchSnapshot,
+      'hiddenLexicalSources': hiddenLexicalSources.toList(),
+    });
+    preferenceWrites = preferenceWrites.then((_) async {
+      try {
+        final temporary = File('${preferencesFile.path}.tmp');
+        await temporary.writeAsString(data, flush: true);
+        await temporary.rename(preferencesFile.path);
+      } on FileSystemException {
+        if (mounted) message('Não foi possível salvar as preferências locais.');
+      }
+    });
   }
 
   Future<void> save(
@@ -1224,6 +1316,7 @@ class _StudyScreenState extends State<StudyScreen>
   void runCommand(String input) {
     final text = input.trim();
     historyIndex = -1;
+    if (text.isEmpty) return;
     if (commandEdition(text) case final selected?) {
       setState(() {
         edition = selected;
@@ -1241,6 +1334,7 @@ class _StudyScreenState extends State<StudyScreen>
         rememberCommand(text);
         updateSelection();
       });
+      if (hasActiveSearch) saveSearchPreference();
       return;
     }
     if (RegExp(r'^v\s+', caseSensitive: false).hasMatch(text)) {
@@ -1279,6 +1373,7 @@ class _StudyScreenState extends State<StudyScreen>
           rememberCommand(text);
           updateSelection();
         });
+        if (hasActiveSearch) saveSearchPreference();
         return;
       }
       final expanded = expandCommandReference(text);
@@ -1301,6 +1396,7 @@ class _StudyScreenState extends State<StudyScreen>
           tabs.animateTo(1);
         }
       });
+      saveSearchPreference();
     } on FormatException catch (error) {
       setState(() => commandError = error.message);
     }
@@ -1345,7 +1441,9 @@ class _StudyScreenState extends State<StudyScreen>
 
   void updateSelection({bool preserveReading = false}) {
     if (!preserveReading) readingSource = null;
-    if (command case final active?) {
+    if (!hasActiveSearch) {
+      results = [];
+    } else if (command case final active?) {
       results = active.search(
         library,
         edition,
@@ -1387,6 +1485,11 @@ class _StudyScreenState extends State<StudyScreen>
     setState(() {
       edition = wordEdition;
       search.text = query;
+      commandInput.text = switch (searchMode) {
+        SearchMode.strong => 'strong:$query',
+        SearchMode.lemma => 'lema:$query',
+        _ => query,
+      };
       mode = searchMode;
       command = null;
       book = null;
@@ -1394,6 +1497,7 @@ class _StudyScreenState extends State<StudyScreen>
       updateSelection();
       tabs.animateTo(0);
     });
+    saveSearchPreference();
   }
 
   void openReference(
@@ -1651,11 +1755,14 @@ class _StudyScreenState extends State<StudyScreen>
       .where((name) => name.isNotEmpty)
       .toSet();
 
-  void setSearchBook(String? name) => setState(() {
-    book = name;
-    limits = null;
-    updateSelection();
-  });
+  void setSearchBook(String? name) {
+    setState(() {
+      book = name;
+      limits = null;
+      updateSelection();
+    });
+    if (hasActiveSearch) saveSearchPreference();
+  }
 
   Future<void> configureSearchLimits() async {
     final selection = await showDialog<String>(
@@ -1698,6 +1805,10 @@ class _StudyScreenState extends State<StudyScreen>
             subtitle: Text('Open Scriptures Hebrew Bible · CC BY 4.0'),
           ),
           const ListTile(title: Text(uhalName), subtitle: Text(uhalCredit)),
+          const ListTile(
+            title: Text('Léxicos e domínios UBS'),
+            subtitle: Text(ubsCredit),
+          ),
           const ListTile(title: Text(bdbName), subtitle: Text(bdbCredit)),
           const ListTile(
             title: Text('Comentário bíblico'),
@@ -2385,74 +2496,79 @@ class _StudyScreenState extends State<StudyScreen>
                   if (command?.source.isNotEmpty == true ||
                       search.text.isNotEmpty)
                     TextButton.icon(
-                      onPressed: () => setState(() {
-                        command = null;
-                        commandInput.clear();
-                        search.clear();
-                        mode = SearchMode.passage;
-                        updateSelection();
-                      }),
+                      onPressed: () {
+                        setState(() {
+                          command = null;
+                          commandInput.clear();
+                          search.clear();
+                          mode = SearchMode.passage;
+                          updateSelection();
+                        });
+                        saveSearchPreference();
+                      },
                       icon: const Icon(Icons.close),
                       label: const Text('Limpar comando ativo'),
                     ),
-                  const SizedBox(height: 8),
-                  const Divider(),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          matches.length == 1
-                              ? '1 versículo'
-                              : '${matches.length} versículos',
+                  if (hasActiveSearch) ...[
+                    const SizedBox(height: 8),
+                    const Divider(),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            matches.length == 1
+                                ? '1 versículo'
+                                : '${matches.length} versículos',
+                          ),
                         ),
-                      ),
-                      resultTool(
-                        'Resultado anterior',
-                        Icons.chevron_left,
-                        selected > 0
-                            ? () => selectResult(matches[selected - 1])
-                            : null,
-                      ),
-                      resultTool(
-                        'Próximo resultado',
-                        Icons.chevron_right,
-                        selected >= 0 && selected + 1 < matches.length
-                            ? () => selectResult(matches[selected + 1])
-                            : null,
-                      ),
-                      resultTool(
-                        'Distribuição dos resultados',
-                        Icons.bar_chart,
-                        matches.isEmpty ? null : showSearchReport,
-                      ),
-                      resultTool(
-                        'Salvar resultados em lista',
-                        Icons.playlist_add,
-                        matches.isEmpty || saving
-                            ? null
-                            : () => storeVerseList(
-                                matches
-                                    .map((verse) => verse.reference)
-                                    .toList(),
-                              ),
-                      ),
-                      resultTool(
-                        'Copiar concordância',
-                        Icons.content_copy,
-                        matches.isEmpty ? null : copySearchResults,
-                      ),
-                    ],
-                  ),
+                        resultTool(
+                          'Resultado anterior',
+                          Icons.chevron_left,
+                          selected > 0
+                              ? () => selectResult(matches[selected - 1])
+                              : null,
+                        ),
+                        resultTool(
+                          'Próximo resultado',
+                          Icons.chevron_right,
+                          selected >= 0 && selected + 1 < matches.length
+                              ? () => selectResult(matches[selected + 1])
+                              : null,
+                        ),
+                        resultTool(
+                          'Distribuição dos resultados',
+                          Icons.bar_chart,
+                          matches.isEmpty ? null : showSearchReport,
+                        ),
+                        resultTool(
+                          'Salvar resultados em lista',
+                          Icons.playlist_add,
+                          matches.isEmpty || saving
+                              ? null
+                              : () => storeVerseList(
+                                  matches
+                                      .map((verse) => verse.reference)
+                                      .toList(),
+                                ),
+                        ),
+                        resultTool(
+                          'Copiar concordância',
+                          Icons.content_copy,
+                          matches.isEmpty ? null : copySearchResults,
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
-          if (matches.isEmpty)
+          if (hasActiveSearch && matches.isEmpty)
             const SliverFillRemaining(
               hasScrollBody: false,
               child: Center(child: Text('Nenhum versículo encontrado.')),
             )
-          else
+          else if (matches.isNotEmpty)
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
               sliver: SliverList.builder(
@@ -3170,10 +3286,192 @@ class _StudyScreenState extends State<StudyScreen>
     ];
   }
 
+  Future<void> configureLexicalSources() async {
+    final hidden = {...hiddenLexicalSources};
+    final sources = {
+      ...lexicalSources,
+      for (final resource in localResources)
+        if (resource.kind == LocalResourceKind.lexicon)
+          'local:${resource.title}': resource.title,
+    };
+    final selection = await showDialog<Set<String>>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: const Text('Fontes da aba Léxico'),
+          content: SizedBox(
+            width: 460,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final source in sources.entries)
+                    CheckboxListTile(
+                      title: Text(source.value),
+                      value: !hidden.contains(source.key),
+                      onChanged: (enabled) => refresh(() {
+                        if (enabled == true) {
+                          hidden.remove(source.key);
+                        } else {
+                          hidden.add(source.key);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, hidden),
+              child: const Text('Aplicar'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || selection == null) return;
+    setState(
+      () => hiddenLexicalSources
+        ..clear()
+        ..addAll(selection),
+    );
+    savePreferences();
+  }
+
+  void showUbsDomains() {
+    var catalog = UbsDomainCatalog.hebrew;
+    var query = '';
+    showDialog<void>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) {
+          final entries = ubs.domains[catalog]!.entries
+              .where(
+                (entry) =>
+                    normalize('${entry.key} ${entry.value.first}')
+                        .contains(query),
+              )
+              .toList();
+          return AlertDialog(
+            title: const Text('Domínios semânticos UBS'),
+            content: SizedBox(
+              width: 510,
+              height: 450,
+              child: Column(
+                children: [
+                  DropdownButton<UbsDomainCatalog>(
+                    isExpanded: true,
+                    value: catalog,
+                    items: [
+                      for (final item in UbsDomainCatalog.values)
+                        DropdownMenuItem(value: item, child: Text(item.label)),
+                    ],
+                    onChanged: (item) => refresh(() => catalog = item!),
+                  ),
+                  TextField(
+                    decoration: const InputDecoration(
+                      labelText: 'Filtrar domínios',
+                    ),
+                    onChanged: (value) =>
+                        refresh(() => query = normalize(value)),
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: entries.length,
+                      itemBuilder: (context, index) {
+                        final entry = entries[index];
+                        return ExpansionTile(
+                          key: ValueKey((catalog, entry.key)),
+                          title: Text('${entry.key} · ${entry.value.first}'),
+                          children: [
+                            for (final paragraph in entry.value.skip(1))
+                              ListTile(title: SelectableText(paragraph)),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Fechar'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  List<Widget> ubsDetails(List<UbsEntry> entries, UbsDomainCatalog catalog) => [
+    const Divider(height: 24),
+    Text(
+      catalog == UbsDomainCatalog.greek
+          ? 'UBS · Grego do Novo Testamento'
+          : 'UBS · Hebraico e aramaico',
+      style: Theme.of(context).textTheme.titleSmall,
+    ),
+    Text(ubsCredit, style: Theme.of(context).textTheme.bodySmall),
+    for (final entry in entries) ...[
+      const SizedBox(height: 6),
+      SelectableText(
+        entry.lemma,
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      for (final sense in entry.senses)
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(
+            sense.glosses.isEmpty ? 'Definição' : sense.glosses.join('; '),
+          ),
+          children: [
+            if (sense.definition.isNotEmpty)
+              ListTile(title: SelectableText(sense.definition)),
+            if (sense.comment.isNotEmpty)
+              ListTile(title: SelectableText(sense.comment)),
+            for (final code in sense.domains)
+              if (ubs.domains[catalog]?[code] case final domain?)
+                ListTile(title: Text('Domínio $code · ${domain.first}')),
+            if (sense.references.isNotEmpty)
+              ExpansionTile(
+                title: Text('Referências · ${sense.references.length}'),
+                children: [SelectableText(sense.references.join(' · '))],
+              ),
+          ],
+        ),
+    ],
+  ];
+
   Widget analysis() {
     final word = selectedWord;
-    final uhalEntry = word == null ? null : uhal.lookup(word.strong);
-    final bdbEntries = bdb.lookup(word?.strong ?? '').toList();
+    final uhalEntry = word == null || !showLexicalSource('uhal')
+        ? null
+        : uhal.lookup(word.strong);
+    final isHebrew =
+        word != null &&
+        (word.strong.startsWith('H') ||
+            library.rightToLeft.contains(selectedWordEdition));
+    final ubsCatalog = isHebrew
+        ? UbsDomainCatalog.hebrew
+        : UbsDomainCatalog.greek;
+    final ubsEntries =
+        word == null || !showLexicalSource(isHebrew ? 'ubsHebrew' : 'ubsGreek')
+        ? const <UbsEntry>[]
+        : isHebrew
+        ? ubs.hebrew.lookup(word, aramaic: word.morphology.startsWith('A'))
+        : ubs.greek.lookup(word);
+    final bdbEntries = showLexicalSource('bdb')
+        ? bdb.lookup(word?.strong ?? '').toList()
+        : const <({String id, List<String> paragraphs})>[];
     final usage = word == null ? null : hebrewExamples[word.strong];
     final verbalLemma = word == null ? '' : hebrewLetters(word.lemma);
     final root = uhalEntry == null
@@ -3248,6 +3546,21 @@ class _StudyScreenState extends State<StudyScreen>
                 ],
                 if (analysisPage == AnalysisPage.word) ...[
                   heading('Análise lexical'),
+                  Wrap(
+                    children: [
+                      TextButton.icon(
+                        icon: const Icon(Icons.tune),
+                        label: const Text('Fontes'),
+                        onPressed: configureLexicalSources,
+                      ),
+                      if (showLexicalSource('ubsHebrew') ||
+                          showLexicalSource('ubsGreek'))
+                        TextButton(
+                          onPressed: showUbsDomains,
+                          child: const Text('Domínios UBS'),
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 16),
                   if (word == null)
                     const Text(
@@ -3271,7 +3584,9 @@ class _StudyScreenState extends State<StudyScreen>
                           'Lema · ${word.lemma}',
                           if (word.transliteration.isNotEmpty)
                             word.transliteration,
-                          if (word.strong.isNotEmpty) word.strong,
+                          if (word.strong.isNotEmpty &&
+                              showLexicalSource('strong'))
+                            word.strong,
                         ].join(' · '),
                       ),
                     if (root != null)
@@ -3315,7 +3630,8 @@ class _StudyScreenState extends State<StudyScreen>
                           SelectableText(description),
                       if (word.morphology.isNotEmpty) Text(word.morphology),
                     ],
-                    if (word.strong.isNotEmpty || word.gloss.isNotEmpty) ...[
+                    if (showLexicalSource('strong') &&
+                        (word.strong.isNotEmpty || word.gloss.isNotEmpty)) ...[
                       const Divider(height: 24),
                       Text(
                         word.strong.isNotEmpty
@@ -3336,7 +3652,11 @@ class _StudyScreenState extends State<StudyScreen>
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       if (bdbEntries.length > 1)
-                        Text('Verbetes associados ao número ${word.strong}'),
+                        Text(
+                          showLexicalSource('strong')
+                              ? 'Verbetes associados ao número ${word.strong}'
+                              : 'Verbetes associados',
+                        ),
                       for (final article in bdbEntries) ...[
                         const SizedBox(height: 8),
                         if (bdbEntries.length > 1)
@@ -3359,6 +3679,8 @@ class _StudyScreenState extends State<StudyScreen>
                       ),
                       ...uhalDetails(entry),
                     ],
+                    if (ubsEntries.isNotEmpty)
+                      ...ubsDetails(ubsEntries, ubsCatalog),
                     if (usage != null) ...[
                       const Divider(height: 24),
                       Text(
@@ -3387,14 +3709,15 @@ class _StudyScreenState extends State<StudyScreen>
                       ],
                     ],
                     for (final resource in localResources)
-                      if (resource.forWord(word) case final entry?) ...[
-                        const Divider(height: 24),
-                        TextButton(
-                          onPressed: () =>
-                              openLocalResource(resource, entry: entry),
-                          child: Text(resource.title),
-                        ),
-                      ],
+                      if (showLexicalSource('local:${resource.title}'))
+                        if (resource.forWord(word) case final entry?) ...[
+                          const Divider(height: 24),
+                          TextButton(
+                            onPressed: () =>
+                                openLocalResource(resource, entry: entry),
+                            child: Text(resource.title),
+                          ),
+                        ],
                     const Divider(height: 24),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.search),
@@ -3419,8 +3742,9 @@ class _StudyScreenState extends State<StudyScreen>
                         label: const Text('Formas e frequência'),
                       ),
                     const Divider(height: 24),
-                    if (glossary[glossaryKey(word)] case final personal?)
-                      SelectableText(personal),
+                    if (showLexicalSource('personal'))
+                      if (glossary[glossaryKey(word)] case final personal?)
+                        SelectableText(personal),
                     TextButton.icon(
                       onPressed: saving ? null : () => editGlossary(word),
                       icon: const Icon(Icons.edit_outlined),

@@ -140,3 +140,21 @@ eletrônica é a [transcrição acentuada e anotada](https://github.com/biblical
 com atualizações e integração de Ulrik Sandborg-Petersen.
 Para reconstruir, passe `byzantine-textform-2005.txt` a
 `python tools/prepare_rp2005.py`. Os números TVM adicionais são omitidos.
+
+## Dicionários e domínios semânticos UBS em português
+
+United Bible Societies, 2023. O *UBS Dictionary of Biblical Hebrew* deriva
+do *Semantic Dictionary of Biblical Hebrew* (© UBS 2000–2023). O *UBS
+Dictionary of the Greek New Testament* deriva do *Semantic Dictionary of
+Biblical Greek* (© UBS 2018–2023) e do léxico de Johannes P. Louw e Eugene A.
+Nida (© UBS 1988, 1989). Fonte: [UBS Open License](https://github.com/ubsicap/ubs-open-license).
+O índice traduzido permanece sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+A edição hebraica v0.9.4 usa o arquivo em português que acompanhava o
+acervo local. O dicionário grego v1.0 e os três catálogos de domínios foram
+traduzidos automaticamente com Argos inglês–português 1.9. As traduções
+automáticas ainda precisam de revisão humana. Foram preservados os lemas,
+os códigos Strong e as referências estruturadas. O índice offline
+seleciona glosas, definições, comentários, domínios e referências.
+Para regenerá-lo a partir dos cinco JSON em português, execute
+`python tools/prepare_ubs.py /pasta/dos/json`.

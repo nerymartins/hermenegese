@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'apparatus.dart';
 import 'library.dart';
 import 'uhal.dart';
+import 'ubs_lexicon.dart';
 import 'bdb.dart';
 import 'hebrew_parsing.dart';
 
@@ -64,6 +65,7 @@ Future<
     Library library,
     GreekApparatus apparatus,
     UhalLexicon uhal,
+    UbsLexicon ubs,
     BdbLexicon bdb,
     Map<String, dynamic> greekLexicon,
     Map<String, Map<String, List<String>>> hebrewExamples,
@@ -76,6 +78,7 @@ loadBundledLibrary() async {
       'strongs',
       'hebrew_strongs',
       'uhal',
+      'ubs_pt',
       'bdb',
       'hebrew_morphology',
       'cross_references',
@@ -136,6 +139,7 @@ loadBundledLibrary() async {
         ),
       ),
       bdb: BdbLexicon(read('bdb') as Map<String, dynamic>),
+      ubs: UbsLexicon(read('ubs_pt') as Map<String, dynamic>),
       uhal: UhalLexicon(read('uhal') as Map<String, dynamic>),
       apparatus: GreekApparatus(
         read('greek_apparatus') as Map<String, dynamic>,
