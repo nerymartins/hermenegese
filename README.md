@@ -183,6 +183,12 @@ use **Habilitar versões bíblicas** e **Habilitar fontes de texto**. Na aba
 **Léxico**, dê dois cliques no lema para pesquisar as formas flexionadas,
 ou na raiz para pesquisar a família identificada no índice UHAL.
 
+Passe o cursor sobre o nome de uma versão no leitor para consultar sua
+origem e seus créditos na aba **Léxico**. Dê dois cliques no título para
+torná-la a edição de pesquisa. Na **BHT**, aponte para uma forma
+transliterada para consultar a anotação da palavra hebraica correspondente
+quando há alinhamento com o WLC.
+
 ## Ferramentas exegéticas
 
 | Ferramenta | Uso e cobertura |

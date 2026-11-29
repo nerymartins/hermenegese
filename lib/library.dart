@@ -192,6 +192,21 @@ class Library {
       if (editions.containsKey(name)) {
         throw FormatException('Já existe uma edição chamada "$name".');
       }
+      final metadata = [
+        for (final field in [
+          'fonte',
+          'source',
+          'autor',
+          'editora',
+          'licenca',
+          'copyright',
+          'url',
+          'adaptacao',
+        ])
+          if (json[field] case final String value when value.trim().isNotEmpty)
+            value.trim(),
+      ];
+      if (metadata.isNotEmpty) sources[name] = metadata.join('\n');
       editions[name] = verses;
       if (json['direcao'] == 'rtl') rightToLeft.add(name);
       return name;

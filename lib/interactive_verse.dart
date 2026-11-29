@@ -38,6 +38,7 @@ class InteractiveVerse extends StatefulWidget {
     required this.onWord,
     this.wildcard,
     this.onHebrewSearch,
+    this.originalHebrew,
   });
 
   final Verse verse;
@@ -46,6 +47,7 @@ class InteractiveVerse extends StatefulWidget {
   final void Function(Word word, {required bool tapped}) onWord;
   final WordWildcard? wildcard;
   final ValueChanged<String>? onHebrewSearch;
+  final Verse? originalHebrew;
 
   @override
   State<InteractiveVerse> createState() => _InteractiveVerseState();
@@ -67,14 +69,17 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
   @override
   void didUpdateWidget(InteractiveVerse oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.verse, widget.verse)) {
+    if (!identical(oldWidget.verse, widget.verse) ||
+        !identical(oldWidget.originalHebrew, widget.originalHebrew)) {
       clearGestures();
       bind();
     }
   }
 
   void bind() {
-    words = mapAnnotatedWords(widget.verse);
+    words = widget.originalHebrew != null
+        ? alignHebrewTransliteration(widget.verse, widget.originalHebrew!)
+        : mapAnnotatedWords(widget.verse);
     interactiveWords = [
       for (final entry in words)
         (start: entry.start, end: entry.end, word: entry.word as Word?),

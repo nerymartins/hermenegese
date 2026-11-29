@@ -85,3 +85,56 @@ List<AnnotatedWord> mapAnnotatedWords(Verse verse) {
   }
   return annotated;
 }
+
+/// Links Latin reading spans to the original Word objects from the WLC.
+List<AnnotatedWord> alignHebrewTransliteration(Verse latin, Verse hebrew) {
+  final annotations = mapAnnotatedWords(hebrew);
+  if (annotations.isEmpty) return [];
+  final groups = RegExp(r'\S+');
+  final originals = groups
+      .allMatches(hebrew.text)
+      .where(
+        (group) =>
+            group[0] != 'פ' &&
+            group[0] != 'ס' &&
+            hebrewLetters(group[0]!).isNotEmpty,
+      )
+      .toList();
+  final rendered = groups
+      .allMatches(latin.text)
+      .where((group) => surfaceWords.hasMatch(group[0]!))
+      .toList();
+  if (originals.length != rendered.length) return [];
+
+  final aligned = <AnnotatedWord>[];
+  var annotation = 0;
+  for (final (index, original) in originals.indexed) {
+    final originalWords = surfaceWords
+        .allMatches(hebrew.text, original.start)
+        .takeWhile((word) => word.start < original.end)
+        .toList();
+    final renderedGroup = rendered[index];
+    final latinWords = surfaceWords
+        .allMatches(latin.text, renderedGroup.start)
+        .takeWhile((word) => word.start < renderedGroup.end)
+        .toList();
+    if (originalWords.length != latinWords.length && originalWords.length != 1)
+      continue;
+    for (final (position, token) in originalWords.indexed) {
+      while (annotation < annotations.length &&
+          annotations[annotation].end <= token.start) {
+        annotation++;
+      }
+      if (annotation >= annotations.length ||
+          annotations[annotation].start > token.start)
+        continue;
+      final written = latinWords[position];
+      aligned.add((
+        start: written.start,
+        end: originalWords.length == 1 ? latinWords.last.end : written.end,
+        word: annotations[annotation].word,
+      ));
+    }
+  }
+  return aligned;
+}

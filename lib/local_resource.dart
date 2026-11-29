@@ -75,7 +75,12 @@ String lexicalKey(String text) {
 
 final _verseLine = RegExp(r'^(.+?)\s+(\d+:\d+)\s+(.+)$');
 
-String editionFromVpl(String title, String data) {
+String editionFromVpl(
+  String title,
+  String data, {
+  String? source,
+  String? adaptation,
+}) {
   final verses = <Map<String, String>>[];
   final seen = <String>{};
   for (final (index, original) in const LineSplitter().convert(data).indexed) {
@@ -100,6 +105,8 @@ String editionFromVpl(String title, String data) {
   final rtl = RegExp(r'[\u0590-\u08ff]');
   return jsonEncode({
     'edicao': title,
+    if (source != null) 'fonte': source,
+    if (adaptation != null) 'adaptacao': adaptation,
     if (verses.take(8).every((verse) => rtl.hasMatch(verse['texto']!)))
       'direcao': 'rtl',
     'versiculos': verses,

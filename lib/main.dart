@@ -31,6 +31,7 @@ import 'westminster_morphology.dart';
 import 'uhal.dart';
 import 'ubs_lexicon.dart';
 import 'greek_transliteration.dart';
+import 'edition_provenance.dart';
 import 'bdb.dart';
 import 'lxt.dart';
 import 'hebrew_parsing.dart';
@@ -322,6 +323,7 @@ class _StudyScreenState extends State<StudyScreen>
   bool saving = false;
   Word? selectedWord;
   String? selectedWordEdition;
+  String? inspectedEdition;
   String? selectedWordReference;
 
   @override
@@ -458,6 +460,10 @@ class _StudyScreenState extends State<StudyScreen>
             chapterView = saved.chapterView;
           }
         }
+        final savedEdition = currentEditionName(
+          data['searchEdition'] as String?,
+        );
+        if (editionEnabled(savedEdition)) edition = savedEdition!;
         if (data['readingEditions'] case final List selected) {
           readingEditions = selected
               .whereType<String>()
@@ -506,6 +512,7 @@ class _StudyScreenState extends State<StudyScreen>
   void savePreferences() {
     final data = jsonEncode({
       'lastSearch': lastSearchSnapshot,
+      'searchEdition': edition,
       'readingEditions': readingEditions,
       'disabledEditions': disabledEditions.toList(),
       'reading': {
@@ -750,7 +757,15 @@ class _StudyScreenState extends State<StudyScreen>
       );
       if (kind == null || !mounted) return;
       if (kind) {
-        await installLocalJson(editionFromVpl(title, text));
+        await installLocalJson(
+          editionFromVpl(
+            title,
+            text,
+            source: 'Arquivo local: ${file.name}',
+            adaptation:
+                'Referências normalizadas pelo importador. $adaptationCredit',
+          ),
+        );
       } else {
         await installLocalJson(
           jsonEncode({'tipo': 'obra', 'titulo': title, 'texto': text}),
@@ -799,6 +814,8 @@ class _StudyScreenState extends State<StudyScreen>
       imports.add(source);
       library.editions[name] = staging.editions[name]!;
       if (staging.rightToLeft.contains(name)) library.rightToLeft.add(name);
+      if (staging.sources[name] case final source?)
+        library.sources[name] = source;
       edition = name;
       search.clear();
       commandInput.text = command?.source ?? commandInput.text;
@@ -1553,6 +1570,7 @@ class _StudyScreenState extends State<StudyScreen>
     }
     lastReadVerse = currentVerse ?? lastReadVerse;
     selectedWord = null;
+    inspectedEdition = null;
   }
 
   void findWord(String query, SearchMode searchMode, String wordEdition) {
@@ -1602,6 +1620,7 @@ class _StudyScreenState extends State<StudyScreen>
       readingSource = target == edition ? null : target;
       reference = key;
       selectedWord = null;
+      inspectedEdition = null;
       lastReadVerse = currentVerse;
       if (!fromReading) chapterView = false;
       tabs.animateTo(1);
@@ -2468,12 +2487,14 @@ class _StudyScreenState extends State<StudyScreen>
     required bool tapped,
   }) {
     if (!tapped && analysisPage != AnalysisPage.word) return;
-    if (identical(selectedWord, word) &&
+    if (inspectedEdition == null &&
+        identical(selectedWord, word) &&
         selectedWordEdition == source &&
         selectedWordReference == verse.reference &&
         !tapped)
       return;
     setState(() {
+      inspectedEdition = null;
       selectedWord = word;
       selectedWordEdition = source;
       selectedWordReference = verse.reference;
@@ -2505,6 +2526,9 @@ class _StudyScreenState extends State<StudyScreen>
   }) => InteractiveVerse(
     key: ValueKey((source, verse.key)),
     verse: verse,
+    originalHebrew: source == bhtEdition
+        ? (library.editions[wlcEdition]?[verse.key])
+        : null,
     rtl: library.rightToLeft.contains(source),
     style: TextStyle(
       fontSize: size,
@@ -2516,8 +2540,12 @@ class _StudyScreenState extends State<StudyScreen>
     onHebrewSearch: library.rightToLeft.contains(source)
         ? (letters) => searchHebrewWord(source, letters)
         : null,
-    onWord: (word, {required tapped}) =>
-        inspectWord(verse, source, word, tapped: tapped),
+    onWord: (word, {required tapped}) => inspectWord(
+      verse,
+      source == bhtEdition ? wlcEdition : source,
+      word,
+      tapped: tapped,
+    ),
   );
 
   Widget resultTool(String label, IconData icon, VoidCallback? action) =>
@@ -3100,6 +3128,64 @@ class _StudyScreenState extends State<StudyScreen>
     ],
   );
 
+  Widget readingEditionTitle(String name) => MouseRegion(
+    cursor: SystemMouseCursors.click,
+    onEnter: (_) => inspectEdition(name),
+    child: GestureDetector(
+      onTap: () => inspectEdition(name, reveal: true),
+      onDoubleTap: () {
+        changeReadingEdition(name);
+        inspectEdition(name);
+      },
+      child: Text(
+        name,
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          color: accent,
+        ),
+      ),
+    ),
+  );
+
+  void inspectEdition(String name, {bool reveal = false}) {
+    if (inspectedEdition == name &&
+        analysisPage == AnalysisPage.word &&
+        !reveal)
+      return;
+    setState(() {
+      inspectedEdition = name;
+      analysisPage = AnalysisPage.word;
+      showAnalysisPanel = true;
+      if (reveal && MediaQuery.sizeOf(context).width < 1060) tabs.animateTo(2);
+    });
+  }
+
+  List<Widget> editionDetails(String name) {
+    final record = editionProvenance[name];
+    return [
+      heading(name, size: 20),
+      const SizedBox(height: 10),
+      SelectableText(
+        record?.source ??
+            library.sources[name] ??
+            'Edição local. O arquivo importado não informa a origem.',
+      ),
+      if (record != null) ...[
+        const SizedBox(height: 12),
+        const Text(
+          'Origem e download',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
+        for (final url in record.downloads) SelectableText(url),
+        const Divider(height: 24),
+        SelectableText(record.preparation),
+        const SizedBox(height: 6),
+        const SelectableText(adaptationCredit),
+      ],
+    ];
+  }
+
   Widget readingContent() {
     final verse = currentVerse;
     if (verse == null)
@@ -3147,7 +3233,7 @@ class _StudyScreenState extends State<StudyScreen>
         if (chapterView && verse.chapter.isNotEmpty) ...[
           heading(verse.chapter),
           const SizedBox(height: 8),
-          heading(readingEdition, size: 16),
+          readingEditionTitle(readingEdition),
           for (final line
               in addressesFor(
                     edition,
@@ -3210,28 +3296,10 @@ class _StudyScreenState extends State<StudyScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: accent,
-                        ),
-                      ),
-                      if (library.sources[name] case final source?)
-                        Text(
-                          source,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      const SizedBox(height: 10),
+                      readingEditionTitle(name),
+                      const SizedBox(height: 8),
                       verseText(parallel, name, wildcard),
                       if (parallel.words.isNotEmpty) ...[
-                        if (library.rightToLeft.contains(name))
-                          const Padding(
-                            padding: EdgeInsets.only(top: 8),
-                            child: Text(
-                              'Anotações: Open Scriptures Hebrew Bible · CC BY 4.0',
-                            ),
-                          ),
                         if (mapAnnotatedWords(parallel).isEmpty)
                           Wrap(
                             spacing: 8,
@@ -3266,6 +3334,7 @@ class _StudyScreenState extends State<StudyScreen>
       lastReadVerse = verse;
       reference = verse.key;
       selectedWord = null;
+      inspectedEdition = null;
     });
     savePreferences();
   }
@@ -3746,7 +3815,9 @@ class _StudyScreenState extends State<StudyScreen>
                     ],
                   ),
                   const SizedBox(height: 16),
-                  if (word == null)
+                  if (inspectedEdition case final name?)
+                    ...editionDetails(name)
+                  else if (word == null)
                     const Text(
                       'Aponte ou toque em uma palavra anotada no painel de leitura.',
                     )
