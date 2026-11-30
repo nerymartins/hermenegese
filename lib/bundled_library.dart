@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:flutter/services.dart';
 
 import 'apparatus.dart';
+import 'book_names.dart';
 import 'library.dart';
 import 'uhal.dart';
 import 'ubs_lexicon.dart';
@@ -78,6 +79,7 @@ loadBundledLibrary() async {
       'cross_references',
       'tsk_references',
       'wlc_versification',
+      'lxx_versification',
       'greek_apparatus',
     ])
       id: (await rootBundle.load('assets/corpora/$id.json.gz')).buffer
@@ -102,6 +104,13 @@ loadBundledLibrary() async {
     final mapping = read('wlc_versification') as Map<String, dynamic>;
     for (final entry in mapping.entries) {
       library.wlcVersification[normalize(entry.key)] = entry.value as String;
+    }
+    final lxxMapping = read('lxx_versification') as Map<String, dynamic>;
+    for (final item in lxxMapping.entries) {
+      library.lxxVersification[normalize(canonicalCitation(item.key))] = [
+        for (final target in (item.value as List).cast<String>())
+          normalize(canonicalCitation(target)),
+      ];
     }
     for (final corpus in _corpora) {
       library.addCorpus(

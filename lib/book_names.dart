@@ -145,3 +145,10 @@ final _bookCodes = {
 };
 String? usfmBookCode(String book) =>
     _usfmAlternatives[book] ?? _bookCodes[book];
+
+final _citationBooks = Map.fromIterables(
+  _bookNames.split('\n').map((row) => row.split('|').first),
+  'Gn Êx Lv Nm Dt Js Jz Rt 1Sm 2Sm 1Rs 2Rs 1Cr 2Cr Ed Ne Et Jó Sl Pv Ec Ct Is Jr Lm Ez Dn Os Jl Am Ob Jn Mq Na Hc Sf Ag Zc Ml Mt Mc Lc Jo At Rm 1Co 2Co Gl Ef Fp Cl 1Ts 2Ts 1Tm 2Tm Tt Fm Hb Tg 1Pe 2Pe 1Jo 2Jo 3Jo Jd Ap Tb Jt EtGr Sb Eclo Br DnGr 1Mc 2Mc 3Mc 4Mc 1Esd 4Esd OrMan SlSal CapJer OrAz Sus Bel 1En Odes SlAd'
+      .split(' '),
+);
+String citationBookCode(String book) => _citationBooks[book] ?? book;

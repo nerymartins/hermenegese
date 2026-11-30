@@ -1,4 +1,4 @@
-# Scripture Forge
+# Scripture Forge · Manual de uso
 
 Auxiliar exegético em português para pesquisar versículos, comparar edições,
 examinar formas do texto original e guardar notas por referência. A interface
@@ -21,7 +21,7 @@ e as versões em paralelo do versículo. Use as setas ao lado da sigla da
 versão, do livro, do capítulo e do versículo para abrir uma passagem. As setas de avanço ao lado dos
 números abrem o próximo capítulo ou versículo da edição ativa. As setas
 de resultado ficam no painel de pesquisa, junto do relatório. Ao escolher outra versão, o leitor
-mantém a referência impressa quando ela existe nessa edição.
+mantém a passagem equivalente quando há mapeamento entre as numerações.
 
 O botão **Nova aba de estudo** abre uma área independente, com edição de
 pesquisa, filtros, consulta, referência, vista de leitura e edições exibidas
@@ -32,6 +32,39 @@ A consulta e seus resultados permanecem ativos ao navegar pela leitura.
 Use **Limpar comando ativo** para apagá-la. Digite **NTB** para selecionar
 o **Novo Testamento Bizantino** de Robinson e Pierpont (2005). A edição
 também pode ser marcada em **Exibir → Escolher versões exibidas**.
+
+### Abas da coluna direita
+
+Em **Exibir → Abas da coluna direita**, marque ou desmarque Léxico,
+Referências, Notas, Interlinear reverso, Comentário bíblico e Gramática.
+Pressione e segure uma aba e arraste-a sobre outra para mudar sua posição.
+A ordem e a visibilidade são lembradas. A aba **Gramática** abre *Greek in
+a Nutshell*, de James Strong, em inglês, com filtro de parágrafos.
+Abra **Ajuda → Manual de uso** para consultar e pesquisar este guia offline.
+
+### Copiar versículos e citações
+
+- Selecione parte do texto de um versículo com o mouse ou os controles de
+  toque. Use **Copiar**, **Ctrl+C** ou **⌘C** para copiar o trecho com a referência.
+- Use o botão de aspas na versão desejada para copiar o versículo inteiro
+  ou abrir uma sequência. Na visão de capítulo, clique no número do
+  versículo inicial. Escolha **Último versículo** e depois **Copiar tudo**.
+  Também é possível selecionar um trecho na prévia da sequência e copiar.
+- A citação inclui aspas curvas, abreviatura do livro, capítulo, versículo
+  e sigla da versão. Para uma sequência, a meia-risca indica o intervalo.
+
+Exemplo: “Se eu lhes falei de coisas terrenas e vocês não creem, como
+crerão se eu lhes falar das celestiais? Ninguém subiu ao céu, senão aquele
+que desceu do céu, o Filho do Homem, que está no céu” (Jo 3:12–13 BPM)
+
+### Numeração das edições paralelas
+
+O endereço no topo pertence à edição principal de leitura. Quando uma edição
+paralela tem um endereço equivalente diferente, seu capítulo e versículo
+aparecem em vermelho junto ao título. Por exemplo, **Gn 31:55** na BPM
+corresponde a **32:1** no WLC. A comparação usa as tabelas do WLC e da
+Septuaginta nos trechos cobertos. Edições sem tabela usam a referência impressa.
+A referência da citação acompanha a edição copiada.
 
 ### Linha de comando
 
@@ -47,7 +80,7 @@ Digite a consulta e pressione **Enter**. **Ctrl+L** ou **⌘L** foca a linha.
 | `.luz (/vida verdade) -trevas` | Combina grupos e exclui versículos com o último termo. |
 | `(.luz).(/vida verdade)!(.trevas)` | Liga grupos com ponto para E, barra para OU e exclamação para exclusão. |
 | `.port*`, `.l?z` ou `'na port*` | Aplica curingas dentro de palavras, inclusive em expressões contíguas. |
-| `WEB`, `WLC`, `BHT` ou `v Minha edição` | Muda a edição pesquisada. Os códigos da biblioteca incluem BPM, WEB, WLC, BHT, RP e PAT. |
+| `WEB`, `WLC`, `BHT` ou `v Minha edição` | Muda a edição pesquisada. Os códigos da biblioteca incluem BPM, WEB, WLC, BHT, NTB, BGT, LXT e PAT. |
 | `lema:λόγος`, `strong:G3056`, `morf:V-AAI*` | Busca etiquetas da edição ativa. |
 | `;no princípio criou;2` | Busca uma frase em ordem que pode atravessar até dois versículos. |
 | `'fé *3 obras` | Aceita até três palavras entre os termos. Um `*` isolado exige uma palavra. |
@@ -99,8 +132,7 @@ As buscas por lema e Strong usam correspondência exata. A busca morfológica ac
 um prefixo de código como `V-AAI` no grego ou `HVq` no hebraico.
 Os botões ao lado da contagem abrem a frequência de palavras e copiam
 a concordância em TSV. O painel de leitura apresenta o hebraico da direita para a
-esquerda. A comparação usa a numeração de cada edição e indica quando a
-versificação hebraica pode divergir da das traduções.
+esquerda. A comparação encontra os equivalentes conhecidos e mostra a numeração de cada edição.
 
 ## Biblioteca de domínio público
 

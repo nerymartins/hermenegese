@@ -12,3 +12,9 @@ Inclua os arquivos da tarefa. Mantenha arquivos de uso pessoal, módulos
 bíblicos licenciados para instalação local, credenciais e saídas de
 compilação fora do commit. Preserve alterações alheias à tarefa.
 Se o envio falhar, informe o impedimento e o commit local, quando houver.
+
+# Manual de uso
+
+O README.md é a fonte do manual disponível em Ajuda → Manual de uso.
+Atualize as instruções no mesmo commit sempre que adicionar ou modificar
+uma função ou interação visível ao usuário.

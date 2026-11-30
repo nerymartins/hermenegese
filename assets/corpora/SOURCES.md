@@ -166,3 +166,21 @@ do Novo Testamento Bizantino (Robinson–Pierpont 2005). A transliteração
 do aplicativo usa caracteres latinos, preserva a pontuação, as referências
 impressas e as etiquetas lexicais e morfológicas das fontes.
 O Antigo Testamento segue as condições não comerciais do módulo LXT.
+
+## Equivalências de numeração da Septuaginta
+
+A tabela de endereços LXX usa o dataset
+[MT ↔ LXX verse pairing do Open Scriptorium](https://github.com/OpenScriptorium/lxx-morph/tree/master/db/seeds/mt_alignment),
+sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+O dataset deriva em parte de **TVTMS (Tyndale Versification Traditions
+Mapping System)**, criado pelo [STEPBible.org / Tyndale House Cambridge](https://github.com/STEPBible/STEPBible-Data)
+e disponibilizado sob CC BY 4.0.
+O conversor retém apenas endereços numéricos, seleciona as variantes
+correspondentes à edição e divide Esdras B em Esdras e Neemias.
+As referências de destino usam a numeração KJV. O arquivo convertido
+não contém o texto da Bíblia ou o alinhamento de palavras.
+
+SHA-256 de verse_pairs.jsonl:
+3a91c571f1f32545f78397a256fdfa5124bcbcbc42902411a8a93209dcb2e985.
+
+    python3 tools/prepare_lxx_versification.py verse_pairs.jsonl assets/corpora/lxx_versification.json.gz

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'library.dart';
 import 'search_command.dart';
 import 'word_matching.dart';
+import 'verse_quote.dart';
 
 const matchStyle = TextStyle(
   backgroundColor: Color(0xffffeb3b),
@@ -54,6 +55,7 @@ class InteractiveVerse extends StatefulWidget {
     required this.rtl,
     required this.style,
     required this.onWord,
+    required this.editionCode,
     this.hits = const [],
     this.onHebrewSearch,
     this.originalHebrew,
@@ -61,6 +63,7 @@ class InteractiveVerse extends StatefulWidget {
 
   final Verse verse;
   final bool rtl;
+  final String editionCode;
   final TextStyle style;
   final void Function(Word word, {required bool tapped}) onWord;
   final List<HitRange> hits;
@@ -199,10 +202,15 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
       cursor = marker.end;
     }
     spans.addAll(highlightSpans(text, cursor, text.length, widget.hits));
-    return SelectableText.rich(
-      TextSpan(children: spans),
-      textDirection: widget.rtl ? TextDirection.rtl : TextDirection.ltr,
-      style: widget.style,
+    return QuotationSelection(
+      quotation: VerseQuotation([widget.verse], widget.editionCode),
+      builder: (onSelectionChanged, contextMenuBuilder) => SelectableText.rich(
+        TextSpan(children: spans),
+        textDirection: widget.rtl ? TextDirection.rtl : TextDirection.ltr,
+        style: widget.style,
+        onSelectionChanged: onSelectionChanged,
+        contextMenuBuilder: contextMenuBuilder,
+      ),
     );
   }
 }

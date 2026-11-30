@@ -27,6 +27,7 @@ import 'search_command.dart';
 import 'search_limits.dart';
 import 'syntax.dart';
 import 'verse_lists.dart';
+import 'verse_quote.dart';
 import 'wildcard_preview.dart';
 import 'word_matching.dart';
 import 'westminster_morphology.dart';
@@ -90,6 +91,7 @@ enum StudyTool {
   report('Distribuição dos resultados'),
   bookmarks('Versículos marcados'),
   commandHelp('Sintaxe dos comandos'),
+  manual('Manual de uso'),
   saveWorkspace('Salvar sessão de estudo');
 
   const StudyTool(this.label);
@@ -101,7 +103,8 @@ enum AnalysisPage {
   references('Referências'),
   notes('Notas'),
   interlinear('Interlinear reverso'),
-  commentary('Comentário bíblico');
+  commentary('Comentário bíblico'),
+  grammar('Gramática');
 
   const AnalysisPage(this.label);
   final String label;
@@ -139,11 +142,7 @@ const studyMenus = [
     StudyTool.textSources,
     StudyTool.readingOrder,
     StudyTool.resultOrder,
-    MenuGroup('Painel de análise', [
-      StudyTool.lexicon,
-      StudyTool.references,
-      StudyTool.notes,
-    ]),
+    MenuGroup('Abas da coluna direita', AnalysisPage.values),
     MenuGroup('Painel de leitura', [StudyTool.chapter]),
   ]),
   MenuGroup('Pesquisar', [
@@ -193,6 +192,7 @@ const studyMenus = [
     StudyTool.closeWorkspace,
   ]),
   MenuGroup('Ajuda', [
+    StudyTool.manual,
     StudyTool.commandHelp,
     StudyTool.sources,
     StudyTool.about,
@@ -261,6 +261,10 @@ class _StudyScreenState extends State<StudyScreen>
   SearchCommand? command;
   String? commandError;
   AnalysisPage analysisPage = AnalysisPage.word;
+  List<AnalysisPage> analysisOrder = [...AnalysisPage.values];
+  final hiddenAnalysisPages = <AnalysisPage>{};
+  Iterable<AnalysisPage> get visibleAnalysisPages =>
+      analysisOrder.where((page) => !hiddenAnalysisPages.contains(page));
   final workspaces = <Workspace?>[null];
   final workspaceNames = <int>[1];
   int activeWorkspace = 0;
@@ -465,6 +469,22 @@ class _StudyScreenState extends State<StudyScreen>
         final data = jsonDecode(
           await preferencesFile.readAsString(),
         ) as Map<String, dynamic>;
+        final byName = AnalysisPage.values.asNameMap();
+        if (data['analysisOrder'] case final List savedOrder) {
+          analysisOrder = {
+            ...savedOrder
+                .whereType<String>()
+                .map((name) => byName[name])
+                .nonNulls,
+            ...AnalysisPage.values,
+          }.toList();
+        }
+        if (data['hiddenAnalysisPages'] case final List hidden) {
+          hiddenAnalysisPages.addAll(
+            hidden.whereType<String>().map((name) => byName[name]).nonNulls,
+          );
+        }
+        keepAnalysisPageVisible();
         hiddenLexicalSources.addAll(
           (data['hiddenLexicalSources'] as List? ?? []).whereType<String>(),
         );
@@ -547,6 +567,10 @@ class _StudyScreenState extends State<StudyScreen>
         'chapterView': chapterView,
       },
       'hiddenLexicalSources': hiddenLexicalSources.toList(),
+      'analysisOrder': analysisOrder.map((page) => page.name).toList(),
+      'hiddenAnalysisPages': hiddenAnalysisPages
+          .map((page) => page.name)
+          .toList(),
     });
     preferenceWrites = preferenceWrites.then((_) async {
       try {
@@ -664,6 +688,7 @@ class _StudyScreenState extends State<StudyScreen>
     Map<String, Verse> verses,
     Map<String, Verse> transliterated,
   ) {
+    library.lxxEditions.addAll([lxtEdition, bgtEdition]);
     library.editions[lxtEdition] = verses;
     library.sources[lxtEdition] = lxtAttribution;
     readingAddresses.remove(lxtEdition);
@@ -1320,6 +1345,7 @@ class _StudyScreenState extends State<StudyScreen>
     lastReadVerse = null;
     chapterView = workspace?.chapterView ?? false;
     analysisPage = workspace?.analysisPage ?? AnalysisPage.word;
+    keepAnalysisPageVisible();
     readingEditions = workspace?.readingEditions;
     commandError = null;
     updateSelection(preserveReading: true);
@@ -1496,18 +1522,10 @@ class _StudyScreenState extends State<StudyScreen>
       final version = commandEdition(qualified[1]!);
       if (version != null) {
         final citation = canonicalCitation(qualified[2]!);
-        if (!const [lxtEdition, bgtEdition].contains(version) &&
-            !const [lxtEdition, bgtEdition].contains(edition) &&
-            library.wlcEditions.contains(version) !=
-                library.wlcEditions.contains(edition)) {
-          final key = normalize(citation);
-          if (library.wlcEditions.contains(version)) {
-            return library.wlcVersification[key] ?? citation;
-          }
-          final wlc = library.wlcVersification.entries
-              .where((entry) => normalize(entry.value) == key)
-              .firstOrNull;
-          return library.editions[edition]?[wlc?.key]?.reference ?? citation;
+        final verse = library.editions[version]?[normalize(citation)];
+        if (verse != null) {
+          return library.equivalentVerse(verse, version, edition)?.reference ??
+              citation;
         }
         return citation;
       }
@@ -1991,11 +2009,43 @@ class _StudyScreenState extends State<StudyScreen>
     }
   }
 
-  void openAnalysisPage(AnalysisPage page) => setState(() {
-    analysisPage = page;
-    showAnalysisPanel = true;
-    tabs.animateTo(2);
-  });
+  void keepAnalysisPageVisible() {
+    if (hiddenAnalysisPages.contains(analysisPage)) {
+      analysisPage = visibleAnalysisPages.firstOrNull ?? analysisPage;
+    }
+  }
+
+  void toggleAnalysisPage(AnalysisPage page) {
+    setState(() {
+      if (hiddenAnalysisPages.remove(page)) {
+        if (visibleAnalysisPages.length == 1) analysisPage = page;
+      } else {
+        hiddenAnalysisPages.add(page);
+        keepAnalysisPageVisible();
+      }
+    });
+    savePreferences();
+  }
+
+  void moveAnalysisPage(AnalysisPage page, AnalysisPage target) {
+    final newIndex = analysisOrder.indexOf(target);
+    setState(() {
+      analysisOrder.remove(page);
+      analysisOrder.insert(newIndex, page);
+    });
+    savePreferences();
+  }
+
+  void openAnalysisPage(AnalysisPage page) {
+    final wasHidden = hiddenAnalysisPages.contains(page);
+    setState(() {
+      hiddenAnalysisPages.remove(page);
+      analysisPage = page;
+      showAnalysisPanel = true;
+      tabs.animateTo(2);
+    });
+    if (wasHidden) savePreferences();
+  }
 
   void showSources() => showDialog<void>(
     context: context,
@@ -2110,7 +2160,9 @@ class _StudyScreenState extends State<StudyScreen>
       case StudyTool.flashcards:
         showFlashcards();
       case StudyTool.grammar:
-        showGreekGrammar(context);
+        openAnalysisPage(AnalysisPage.grammar);
+      case StudyTool.manual:
+        showUserManual(context);
       case StudyTool.syntax:
         showSyntax();
       case StudyTool.contexts:
@@ -2172,7 +2224,6 @@ class _StudyScreenState extends State<StudyScreen>
     StudyTool.toggleSearchPanel || StudyTool.toggleAnalysisPanel =>
       !stackedPanels && MediaQuery.sizeOf(context).width >= 1060,
     StudyTool.stackedPanels => MediaQuery.sizeOf(context).width >= 1060,
-    StudyTool.grammar => showLexicalSource('grammar'),
     _ => true,
   };
 
@@ -2188,6 +2239,12 @@ class _StudyScreenState extends State<StudyScreen>
     MenuGroup(:final label, :final items) => SubmenuButton(
       menuChildren: items.map(menuItem).toList(),
       child: Text(label),
+    ),
+    final AnalysisPage page => CheckboxMenuButton(
+      value: !hiddenAnalysisPages.contains(page),
+      closeOnActivate: false,
+      onChanged: (_) => toggleAnalysisPage(page),
+      child: Text(page.label),
     ),
     final StudyTool tool => MenuItemButton(
       onPressed: toolEnabled(tool) ? () => selectTool(tool) : null,
@@ -2230,11 +2287,18 @@ class _StudyScreenState extends State<StudyScreen>
                 title: Text(switch (item) {
                   MenuGroup(:final label) => label,
                   final StudyTool tool => tool.label,
+                  final AnalysisPage page => page.label,
                   _ => throw ArgumentError.value(item),
                 }),
-                trailing: item is MenuGroup
-                    ? const Icon(Icons.chevron_right)
-                    : null,
+                trailing: switch (item) {
+                  MenuGroup() => const Icon(Icons.chevron_right),
+                  final AnalysisPage page => Icon(
+                    hiddenAnalysisPages.contains(page)
+                        ? Icons.check_box_outline_blank
+                        : Icons.check_box,
+                  ),
+                  _ => null,
+                },
                 enabled: item is! StudyTool || toolEnabled(item),
                 onTap: () => Navigator.pop(context, item),
               ),
@@ -2244,6 +2308,8 @@ class _StudyScreenState extends State<StudyScreen>
       if (!mounted || selected == null) return;
       if (selected is MenuGroup) {
         group = selected;
+      } else if (selected is AnalysisPage) {
+        toggleAnalysisPage(selected);
       } else if (selected is StudyTool) {
         selectTool(selected);
         return;
@@ -2595,7 +2661,12 @@ class _StudyScreenState extends State<StudyScreen>
     String source,
     SearchHighlight? highlight,
   ) {
-    if (highlight == null || !resultKeys.contains(verse.key)) return [];
+    if (highlight == null ||
+        !library
+            .equivalentVerses(verse, source, edition)
+            .any((match) => resultKeys.contains(match.key))) {
+      return [];
+    }
     final direct = highlight.ranges(verse);
     if (source == bhtEdition &&
         (library.rightToLeft.contains(edition) ||
@@ -2688,7 +2759,9 @@ class _StudyScreenState extends State<StudyScreen>
     Word word, {
     required bool tapped,
   }) {
-    if (!tapped && analysisPage != AnalysisPage.word) return;
+    if (hiddenAnalysisPages.contains(AnalysisPage.word) ||
+        !tapped && analysisPage != AnalysisPage.word)
+      return;
     if (inspectedEdition == null &&
         identical(selectedWord, word) &&
         selectedWordEdition == source &&
@@ -2728,6 +2801,7 @@ class _StudyScreenState extends State<StudyScreen>
   }) => InteractiveVerse(
     key: ValueKey((source, verse.key)),
     verse: verse,
+    editionCode: editionCode(source),
     originalHebrew: source == bhtEdition
         ? (library.editions[wlcEdition]?[verse.key])
         : null,
@@ -3155,7 +3229,9 @@ class _StudyScreenState extends State<StudyScreen>
     if (version == edition) return;
     final current = currentVerse;
     final corpus = library.editions[version]!;
-    final sameVerse = corpus[reference];
+    final sameVerse = current == null
+        ? null
+        : library.equivalentVerse(current, readingEdition, version);
     setState(() {
       edition = version;
       book = null;
@@ -3353,6 +3429,7 @@ class _StudyScreenState extends State<StudyScreen>
   );
 
   void inspectEdition(String name, {bool reveal = false}) {
+    if (hiddenAnalysisPages.contains(AnalysisPage.word)) return;
     if (inspectedEdition == name &&
         analysisPage == AnalysisPage.word &&
         !reveal)
@@ -3400,6 +3477,112 @@ class _StudyScreenState extends State<StudyScreen>
     ];
   }
 
+  void showPassageQuotation(Verse start, String source) {
+    final chapters = addressesFor(source)[start.book];
+    final number = int.tryParse(start.address?[2] ?? '');
+    if (chapters == null || number == null) return;
+    final following = [start];
+    final candidates = chapters.entries
+        .where((entry) => entry.key >= number)
+        .expand((entry) => entry.value.values)
+        .skipWhile((verse) => verse.key != start.key)
+        .skip(1)
+        .take(149);
+    for (final next in candidates) {
+      final previous = following.last;
+      final previousChapter = int.parse(previous.address![2]!);
+      final previousNumber = int.parse(previous.address![3]!);
+      final nextChapter = int.parse(next.address![2]!);
+      final nextNumber = int.parse(next.address![3]!);
+      final consecutive = nextChapter == previousChapter
+          ? nextNumber == previousNumber + 1
+          : nextChapter == previousChapter + 1 && nextNumber == 1;
+      if (!consecutive) break;
+      following.add(next);
+    }
+
+    var last = 0;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, update) {
+          final quotation = VerseQuotation(
+            following.take(last + 1).toList(),
+            editionCode(source),
+          );
+          return AlertDialog(
+            title: Text('Copiar texto · ${editionCode(source)}'),
+            content: SizedBox(
+              width: 520,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('Início: ${start.reference}'),
+                  DropdownButtonFormField<int>(
+                    isExpanded: true,
+                    initialValue: last,
+                    decoration: const InputDecoration(
+                      labelText: 'Último versículo',
+                    ),
+                    items: [
+                      for (final (index, verse) in following.indexed)
+                        DropdownMenuItem(
+                          value: index,
+                          child: Text(verse.reference),
+                        ),
+                    ],
+                    onChanged: (value) => update(() => last = value ?? 0),
+                  ),
+                  const SizedBox(height: 12),
+                  Flexible(
+                    child: SingleChildScrollView(
+                      child: QuotationSelection(
+                        key: ValueKey(last),
+                        quotation: quotation,
+                        builder: (onSelectionChanged, contextMenuBuilder) =>
+                            SelectableText(
+                              quotation.text,
+                              textDirection:
+                                  library.rightToLeft.contains(source)
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
+                              onSelectionChanged: onSelectionChanged,
+                              contextMenuBuilder: contextMenuBuilder,
+                            ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Fechar'),
+              ),
+              FilledButton.icon(
+                onPressed: () async {
+                  await quotation.copy();
+                  if (dialogContext.mounted) Navigator.pop(dialogContext);
+                  if (mounted) message('Citação copiada.');
+                },
+                icon: const Icon(Icons.copy),
+                label: const Text('Copiar tudo'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget copyPassageButton(Verse verse, String source) => IconButton(
+    tooltip: 'Copiar versículo ou intervalo',
+    icon: const Icon(Icons.format_quote, size: 20),
+    onPressed: () => showPassageQuotation(verse, source),
+  );
+
   Widget readingContent() {
     final verse = currentVerse;
     if (verse == null)
@@ -3428,6 +3611,7 @@ class _StudyScreenState extends State<StudyScreen>
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
+            if (chapterView) copyPassageButton(verse, readingEdition),
             if (apparatus.covers(verse.reference))
               IconButton(
                 tooltip: 'Aparato crítico',
@@ -3467,7 +3651,13 @@ class _StudyScreenState extends State<StudyScreen>
                       horizontal: 7,
                       vertical: 4,
                     ),
-                    child: Text(line.address![3]!),
+                    child: InkWell(
+                      onTap: () => showPassageQuotation(line, readingEdition),
+                      child: Tooltip(
+                        message: 'Copiar a partir de ${line.reference}',
+                        child: Text(line.address![3]!),
+                      ),
+                    ),
                   ),
                   Expanded(
                     child: verseText(line, readingEdition, highlight, size: 20),
@@ -3476,27 +3666,12 @@ class _StudyScreenState extends State<StudyScreen>
               ),
             ),
         ] else ...[
-          if (versions.contains(lxtEdition) &&
-              library.editions[lxtEdition]?[reference] != null)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 10),
-              child: Text(
-                'A numeração da Septuaginta pode divergir das outras edições.',
-              ),
-            ),
-          if (library.wlcEditions.any(
-            (name) =>
-                versions.contains(name) &&
-                library.editions[name]!.containsKey(reference),
-          ))
-            const Padding(
-              padding: EdgeInsets.only(bottom: 10),
-              child: Text(
-                'Comparação pela referência impressa. A numeração hebraica pode divergir da usada nas traduções.',
-              ),
-            ),
           for (final name in versions)
-            if (library.editions[name]![reference] case final parallel?)
+            for (final parallel in library.equivalentVerses(
+              verse,
+              readingEdition,
+              name,
+            ))
               Card(
                 elevation: 0,
                 color: Colors.white,
@@ -3510,8 +3685,24 @@ class _StudyScreenState extends State<StudyScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      readingEditionTitle(name),
-                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(child: readingEditionTitle(name)),
+                          if (parallel.key != verse.key)
+                            Tooltip(
+                              message: 'Referência equivalente nesta edição',
+                              child: Text(
+                                '${parallel.book == verse.book ? '' : '\${citationBookCode(parallel.book)} '}'
+                                '${parallel.address?[2]}:${parallel.address?[3]}',
+                                style: const TextStyle(
+                                  color: Color(0xffac2424),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          copyPassageButton(parallel, name),
+                        ],
+                      ),
                       verseText(parallel, name, highlight),
                       if (parallel.words.isNotEmpty) ...[
                         if (mapAnnotatedWords(parallel).isEmpty)
@@ -3906,7 +4097,41 @@ class _StudyScreenState extends State<StudyScreen>
     tabs.animateTo(0);
   }
 
+  Widget analysisTab(AnalysisPage page) {
+    final label = ChoiceChip(
+      selected: analysisPage == page,
+      showCheckmark: false,
+      label: Text(page.label),
+      visualDensity: VisualDensity.compact,
+      onSelected: (_) => setState(() => analysisPage = page),
+    );
+    return DragTarget<AnalysisPage>(
+      key: ValueKey(page),
+      onWillAcceptWithDetails: (details) => details.data != page,
+      onAcceptWithDetails: (details) => moveAnalysisPage(details.data, page),
+      builder: (context, candidates, rejected) =>
+          LongPressDraggable<AnalysisPage>(
+            data: page,
+            maxSimultaneousDrags: 1,
+            feedback: Material(child: Chip(label: Text(page.label))),
+            childWhenDragging: Opacity(opacity: .4, child: label),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: candidates.isEmpty ? null : const Color(0xffc3e4dc),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: label,
+            ),
+          ),
+    );
+  }
+
   Widget analysis() {
+    if (visibleAnalysisPages.isEmpty) {
+      return const Center(
+        child: Text('Ative uma aba em Exibir → Abas da coluna direita.'),
+      );
+    }
     final word = selectedWord;
     final uhalEntry = word == null || !showLexicalSource('uhal')
         ? null
@@ -3957,15 +4182,7 @@ class _StudyScreenState extends State<StudyScreen>
               spacing: 5,
               runSpacing: 3,
               children: [
-                for (final page in AnalysisPage.values)
-                  ChoiceChip(
-                    key: ValueKey(page),
-                    selected: analysisPage == page,
-                    showCheckmark: false,
-                    label: Text(page.label),
-                    visualDensity: VisualDensity.compact,
-                    onSelected: (_) => setState(() => analysisPage = page),
-                  ),
+                for (final page in visibleAnalysisPages) analysisTab(page),
               ],
             ),
           ),
@@ -4007,6 +4224,11 @@ class _StudyScreenState extends State<StudyScreen>
                   else
                     const Text('Esta fonte está desabilitada.'),
                 ],
+                if (analysisPage == AnalysisPage.grammar)
+                  if (showLexicalSource('grammar'))
+                    const GrammarPanel()
+                  else
+                    const Text('Esta fonte está desabilitada.'),
                 if (analysisPage == AnalysisPage.word) ...[
                   heading('Análise lexical'),
                   Wrap(

@@ -129,6 +129,76 @@ class Library {
   final treasuryReferences = <String, List<String>>{};
   final wlcEditions = <String>{};
   final wlcVersification = <String, String>{};
+  final lxxEditions = <String>{};
+  final lxxVersification = <String, List<String>>{};
+
+  late final _wlcByStandard = _indexReferences(
+    wlcVersification.map((key, value) => MapEntry(key, [normalize(value)])),
+  );
+  late final _lxxByStandard = _indexReferences(lxxVersification);
+  late final _lxxBooks = {
+    for (final key in lxxVersification.keys) _bookKey(key),
+  };
+
+  String _bookKey(String reference) {
+    final end = reference.lastIndexOf(' ');
+    return end < 0 ? reference : reference.substring(0, end);
+  }
+
+  Map<String, List<String>> _indexReferences(
+    Map<String, List<String>> references,
+  ) {
+    final index = <String, List<String>>{};
+    for (final item in references.entries) {
+      for (final key in item.value) {
+        (index[key] ??= []).add(item.key);
+      }
+    }
+    return index;
+  }
+
+  List<Verse> equivalentVerses(Verse verse, String source, String target) {
+    final corpus = editions[target];
+    if (corpus == null) return [];
+    final fromHebrew = wlcEditions.contains(source);
+    final toHebrew = wlcEditions.contains(target);
+    final fromLxx = lxxEditions.contains(source);
+    final toLxx = lxxEditions.contains(target);
+    if (fromHebrew == toHebrew && fromLxx == toLxx) {
+      return [if (corpus[verse.key] case final reading?) reading];
+    }
+
+    final standard = fromLxx
+        ? lxxVersification[verse.key] ??
+              (_lxxBooks.contains(normalize(verse.book))
+                  ? const <String>[]
+                  : [verse.key])
+        : fromHebrew && wlcVersification.containsKey(verse.key)
+        ? [normalize(wlcVersification[verse.key]!)]
+        : fromHebrew && _wlcByStandard.containsKey(verse.key)
+        ? const <String>[]
+        : [verse.key];
+    final keys = <String>{
+      for (final key in standard)
+        if (toLxx)
+          ...(_lxxByStandard[key] ??
+              (_lxxBooks.contains(_bookKey(key)) ? const <String>[] : [key]))
+        else if (toHebrew) ...[
+          if (_wlcByStandard[key] case final hebrew?)
+            ...hebrew
+          else if (!wlcVersification.containsKey(key))
+            key,
+        ] else
+          key,
+    };
+    return [
+      for (final key in keys)
+        if (corpus[key] case final reading?) reading,
+    ];
+  }
+
+  Verse? equivalentVerse(Verse verse, String source, String target) =>
+      equivalentVerses(verse, source, target).firstOrNull;
 
   List<Verse> passage(String edition, String citation) {
     final match = RegExp(r'^(.* \d+:)(\d+)(?:[-–](\d+))?$')
