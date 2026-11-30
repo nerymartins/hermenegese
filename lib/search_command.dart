@@ -26,7 +26,9 @@ int _distance(String input) {
 }
 
 class SearchCommand {
-  const SearchCommand(this.source, this._query);
+  const SearchCommand(this.source, this._query, [this.highlights]);
+
+  final SearchHighlight? highlights;
 
   static bool isExplicit(String input) => RegExp(
     r"^(?:[./('’;~]|(?:lema|strong|morf):)",
@@ -40,6 +42,7 @@ class SearchCommand {
       return SearchCommand(
         text,
         _onVerse((verse) => verse.tokenSet.contains(text)),
+        SearchHighlight.tokens([_tokenCondition(text)]),
       );
     }
     final strongOnly = RegExp(r'^\.(0?)([1-9]\d*)$').firstMatch(text);
@@ -52,6 +55,7 @@ class SearchCommand {
           (verse) =>
               verse.words.any((word) => match((form: word.form, word: word))),
         ),
+        SearchHighlight.tokens([match]),
       );
     }
     final prefix = text[0];
@@ -63,15 +67,18 @@ class SearchCommand {
       return SearchCommand(
         text,
         _onVerse((verse) => regex.hasMatch(verse.text)),
+        SearchHighlight.regex(regex),
       );
     }
     if (const ["'", '’', ';'].contains(prefix)) {
       return SearchCommand(
         text,
         _phrase(text.substring(1), linear: prefix == ';'),
+        SearchHighlight.tokens(_phraseHighlights(text.substring(1)).toList()),
       );
     }
-    if (!isExplicit(text)) return SearchCommand(text, null);
+    if (!isExplicit(text))
+      return SearchCommand(text, null, SearchHighlight.literal(text));
     final parser = _CommandParser(
       prefix == '.' || prefix == '/' ? text.substring(1) : text,
     );
@@ -83,7 +90,11 @@ class SearchCommand {
         'Há um parêntese de fechamento sem abertura.',
       );
     }
-    return SearchCommand(text, query);
+    return SearchCommand(
+      text,
+      query,
+      SearchHighlight.tokens(parser.highlights),
+    );
   }
 
   final String source;
@@ -325,6 +336,18 @@ class _CommandParser {
 
   final List<String> tokens;
   int index = 0;
+  final highlights = <_TokenPredicate>[];
+  bool collecting = true;
+  void _readWithHighlight(bool enabled, void Function() read) {
+    final previous = collecting;
+    collecting = previous && enabled;
+    try {
+      read();
+    } finally {
+      collecting = previous;
+    }
+  }
+
   bool get atEnd => index >= tokens.length;
   String? get next => atEnd ? null : tokens[index];
 
@@ -355,7 +378,8 @@ class _CommandParser {
       final distance = int.tryParse(next ?? '') == null
           ? 0
           : _distance(tokens[index++]);
-      final right = readParenthesized(0);
+      late final _Query right;
+      _readWithHighlight(operator != '!', () => right = readParenthesized(0));
       final previous = left;
       left = (verses) {
         final first = previous(verses);
@@ -403,7 +427,9 @@ class _CommandParser {
           phrase.add(value);
         }
       }
-      group = _phrase(phrase.join(' '), linear: mode == ';');
+      final input = phrase.join(' ');
+      group = _phrase(input, linear: mode == ';');
+      if (collecting) highlights.addAll(_phraseHighlights(input));
     } else {
       group = readGroup(any: mode == '/', depth: depth + 1);
     }
@@ -437,9 +463,10 @@ class _CommandParser {
           const [')', '-', '.', '/', '!', "'", ';'].contains(token)) {
         throw const FormatException('Digite um termo ou grupo de pesquisa.');
       }
-      final term = token == '('
-          ? readParenthesized(depth)
-          : _term(tokens[index++]);
+      late final _Query term;
+      _readWithHighlight(!negate, () {
+        term = token == '(' ? readParenthesized(depth) : _term(tokens[index++]);
+      });
       (negate ? excluded : included).add(term);
     }
     if (included.isEmpty && excluded.isEmpty) {
@@ -498,8 +525,13 @@ class _CommandParser {
   }
 
   _Query _term(String raw) {
-    if (raw.startsWith('"')) return _phrase(raw.substring(1, raw.length - 1));
+    if (raw.startsWith('"')) {
+      final phrase = raw.substring(1, raw.length - 1);
+      if (collecting) highlights.addAll(_phraseHighlights(phrase));
+      return _phrase(phrase);
+    }
     final match = _tokenCondition(raw);
+    if (collecting) highlights.add(match);
     final annotated = _isAnnotated(raw);
     if (!annotated && !hasWordPattern(raw)) {
       final key = normalize(
@@ -512,5 +544,95 @@ class _CommandParser {
           ? verse.words.any((word) => match((form: word.form, word: word)))
           : verse.tokens.any((form) => match((form: form, word: null))),
     );
+  }
+}
+
+Iterable<_TokenPredicate> _phraseHighlights(String phrase) sync* {
+  for (final term
+      in phrase
+          .replaceFirst(RegExp(r';\s*\d+\s*$'), '')
+          .trim()
+          .split(RegExp(r'\s+'))) {
+    if (!term.startsWith('!') && !RegExp(r'^\*\d+$').hasMatch(term)) {
+      yield _tokenCondition(term);
+    }
+  }
+}
+
+typedef HitRange = ({int start, int end});
+
+class SearchHighlight {
+  const SearchHighlight.tokens(this.tokens) : expression = null, needle = null;
+  const SearchHighlight.regex(this.expression)
+    : tokens = const [],
+      needle = null;
+  factory SearchHighlight.boolean(String text) => SearchHighlight.tokens([
+    for (final term in RegExp(
+      r'-?"[^"]+"|[\p{L}\p{N}\p{M}]+|-',
+      unicode: true,
+    ).allMatches(text))
+      if (!term[0]!.startsWith('-') &&
+          (term.start == 0 || text[term.start - 1] != '-'))
+        for (final word in surfaceWords.allMatches(term[0]!))
+          TokenCondition(TokenField.form, word[0]!).matches,
+  ]);
+
+  SearchHighlight.literal(String text)
+    : needle = normalize(text),
+      expression = null,
+      tokens = const [];
+
+  final List<_TokenPredicate> tokens;
+  final RegExp? expression;
+  final String? needle;
+
+  List<HitRange> ranges(Verse verse, {List<AnnotatedWord>? annotations}) {
+    final text = verse.text;
+    if (expression case final regex?) {
+      return [
+        for (final hit in regex.allMatches(text))
+          if (hit.start != hit.end) (start: hit.start, end: hit.end),
+      ];
+    }
+    if (needle case final value? when value.isNotEmpty) {
+      // Map each folded code point back to the original UTF-16 span so
+      // Hebrew vowel points and Greek accents stay inside the highlight.
+      final folded = StringBuffer();
+      final offsets = <HitRange>[];
+      for (final unit in RegExp(
+        r'\s+|[^\s\p{M}]\p{M}*|\p{M}+',
+        unicode: true,
+      ).allMatches(text)) {
+        final raw = unit[0]!;
+        final space = raw.trim().isEmpty;
+        if (space && offsets.isEmpty) continue;
+        final part = space ? ' ' : normalize(raw);
+        folded.write(part);
+        offsets.addAll(
+          List.filled(part.length, (start: unit.start, end: unit.end)),
+        );
+      }
+      final normalized = folded.toString();
+      return [
+        for (final hit in RegExp(RegExp.escape(value)).allMatches(normalized))
+          (start: offsets[hit.start].start, end: offsets[hit.end - 1].end),
+      ];
+    }
+    if (tokens.isEmpty) return [];
+    final linked = annotations ?? mapAnnotatedWords(verse);
+    var index = 0;
+    final hits = <HitRange>[];
+    for (final surface in surfaceWords.allMatches(text)) {
+      while (index < linked.length && linked[index].end <= surface.start) {
+        index++;
+      }
+      final word = index < linked.length && linked[index].start <= surface.start
+          ? linked[index].word
+          : null;
+      if (tokens.any((test) => test((form: surface[0]!, word: word)))) {
+        hits.add((start: surface.start, end: surface.end));
+      }
+    }
+    return hits;
   }
 }

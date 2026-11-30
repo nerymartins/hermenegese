@@ -1,0 +1,75 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+
+import 'local_resource.dart';
+import 'resource_formats.dart';
+
+const builtInExports = {
+  TextKind.commentary: ['Jamieson, Fausset e Brown (1871)'],
+  TextKind.lexicon: ['Strong grego', 'Strong hebraico'],
+  TextKind.book: ['Gramática grega de James Strong'],
+};
+
+Future<LocalResource> loadBuiltInExport(TextKind kind, String title) async {
+  Future<Map<String, dynamic>> read(String path) async {
+    final data = await rootBundle.load(path);
+    final bytes = data.buffer.asUint8List(
+      data.offsetInBytes,
+      data.lengthInBytes,
+    );
+    return jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
+  }
+
+  final document = <String, dynamic>{
+    'tipo': kind.resourceKind!.code,
+    'titulo': title,
+  };
+  switch (kind) {
+    case TextKind.lexicon:
+      final hebrew = title == 'Strong hebraico';
+      final prefix = hebrew ? 'H' : 'G';
+      final data = await read(
+        hebrew
+            ? 'assets/corpora/hebrew_strongs.json.gz'
+            : 'assets/corpora/strongs.json.gz',
+      );
+      document['entradas'] = {
+        for (final entry in data.entries)
+          '$prefix${entry.key}': (entry.value as List)
+              .whereType<String>()
+              .where((part) => part.trim().isNotEmpty)
+              .join('\n'),
+      };
+      document['fonte'] = 'James Strong · domínio público';
+    case TextKind.commentary:
+      final entries = <String, String>{};
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      for (final path in manifest.listAssets()) {
+        if (!path.startsWith('assets/reference/') || !path.endsWith('.json.gz'))
+          continue;
+        final book = path.substring(
+          'assets/reference/'.length,
+          path.length - '.json.gz'.length,
+        );
+        final data = await read(path);
+        if (data['index'] is! Map) continue;
+        final texts = data['text'] as List;
+        for (final entry in (data['index'] as Map).entries) {
+          entries['$book ${entry.key}'] = texts[entry.value as int] as String;
+        }
+      }
+      document['entradas'] = entries;
+      document['fonte'] = 'Módulo JFB 3.0 CrossWire · domínio público';
+    case TextKind.book:
+      document['texto'] = await rootBundle.loadString(
+        'assets/reference/greek-grammar.txt',
+      );
+      document['fonte'] =
+          'Greek in a Nutshell · James Strong · domínio público';
+    case TextKind.bible:
+      throw const FormatException('Escolha uma edição da biblioteca.');
+  }
+  return LocalResource.fromJson(document);
+}

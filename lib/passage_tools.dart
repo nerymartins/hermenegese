@@ -5,7 +5,10 @@ import 'dart:isolate';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'book_names.dart';
+import 'greek_transliteration.dart';
 import 'library.dart';
+import 'word_matching.dart';
 
 const gospelParallels = {
   'João Batista': 'Mateus 3:1-12; Marcos 1:1-8; Lucas 3:1-18; João 1:19-28',
@@ -218,55 +221,80 @@ class _SynopsisDialogState extends State<SynopsisDialog> {
   }
 }
 
-Future<List<List<String>>> loadInterlinear(Verse verse) async {
-  final address = verse.reference.split(' ').last;
-  final path = 'assets/interlinear/${verse.book}.json.gz';
+Future<(String, List<List<String>>)> loadInterlinear(String citation) async {
+  final separator = citation.lastIndexOf(' ');
+  if (separator == -1) return ('', <List<String>>[]);
+  final code = usfmBookCode(citation.substring(0, separator));
+  if (code == null) return ('', <List<String>>[]);
+  final address = citation.substring(separator + 1);
+  final path = 'assets/interlinear/pt/$code.json.gz';
   final assets = await AssetManifest.loadFromAssetBundle(rootBundle);
-  if (!assets.listAssets().contains(path)) return [];
+  if (!assets.listAssets().contains(path)) return ('', <List<String>>[]);
   final data = await rootBundle.load(path);
   final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
   return Isolate.run(() {
-    final chapters =
+    final verses =
         jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
-    return [
-      for (final row in (chapters[address] as List?) ?? [])
-        List<String>.from(row as List),
-    ];
+    final verse = verses[address] as List?;
+    if (verse == null) return ('', <List<String>>[]);
+    return (
+      verse[0] as String,
+      [for (final row in verse[1] as List) List<String>.from(row as List)],
+    );
   });
 }
 
 class InterlinearPanel extends StatefulWidget {
-  const InterlinearPanel({super.key, required this.verse});
+  const InterlinearPanel({
+    super.key,
+    required this.citation,
+    this.hebrew,
+    this.transliteratedHebrew,
+  });
 
-  final Verse verse;
+  final String citation;
+  final Verse? hebrew, transliteratedHebrew;
 
   @override
   State<InterlinearPanel> createState() => _InterlinearPanelState();
 }
 
 class _InterlinearPanelState extends State<InterlinearPanel> {
-  late final loading = loadInterlinear(widget.verse);
+  late final loading = loadInterlinear(widget.citation);
+  late final hebrewRoman = {
+    if (widget.hebrew != null && widget.transliteratedHebrew != null)
+      for (final link in alignHebrewTransliteration(
+        widget.transliteratedHebrew!,
+        widget.hebrew!,
+      ))
+        normalize(link.word.form): widget.transliteratedHebrew!.text.substring(
+          link.start,
+          link.end,
+        ),
+  };
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<List<String>>>(
+  Widget build(
+    BuildContext context,
+  ) => FutureBuilder<(String, List<List<String>>)>(
     future: loading,
     builder: (context, snapshot) {
-      if (snapshot.hasError) {
+      if (snapshot.hasError)
         return const Text('Falha ao carregar os dados interlineares.');
-      }
-      final rows = snapshot.data;
-      if (rows == null) return const Center(child: CircularProgressIndicator());
-      if (rows.isEmpty) {
-        return const Text(
-          'Não há alinhamento para esta referência na Berean Bible.',
-        );
-      }
+      final data = snapshot.data;
+      if (data == null) return const Center(child: CircularProgressIndicator());
+      final (text, rows) = data;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.verse.reference),
-          const Text('Berean Bible · ordem do inglês e numeração Berean'),
+          Text(widget.citation),
+          const Text(
+            'Bíblia Livre · alinhamento da Bíblia Interlinear (BLIVRE)',
+          ),
+          if (text.isNotEmpty) SelectableText(text),
           const SizedBox(height: 12),
+          if (rows.isEmpty)
+            const Text('Não há palavras alinhadas para esta referência.'),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -278,12 +306,20 @@ class _InterlinearPanelState extends State<InterlinearPanel> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          row[2],
+                        SelectableText(
+                          row[0],
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        Text(row[0], style: const TextStyle(fontSize: 18)),
-                        if (row[1].isNotEmpty) Text(row[1]),
+                        SelectableText(
+                          row[1],
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                        if (row[2].startsWith('G'))
+                          SelectableText(transliterateGreek(row[1]))
+                        else if (hebrewRoman[normalize(row[1])]
+                            case final roman?)
+                          SelectableText(roman),
+                        if (row[2].isNotEmpty) SelectableText(row[2]),
                       ],
                     ),
                   ),

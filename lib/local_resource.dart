@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'book_names.dart';
 import 'library.dart';
 
+const adaptationCredit =
+    'adaptado por Hugo Martins do site estudosadventistas.com.br com auxílio de inteligência virtual';
+
 enum LocalResourceKind {
   commentary('comentario', 'Comentário'),
   lexicon('lexico', 'Léxico'),
@@ -15,6 +18,7 @@ enum LocalResourceKind {
 class LocalResource {
   LocalResource.fromJson(Map<String, dynamic> json)
     : title = requiredText(json['titulo'], 'titulo'),
+      source = json['fonte'] is String ? (json['fonte'] as String).trim() : '',
       kind = LocalResourceKind.values.firstWhere(
         (kind) => kind.code == normalize(requiredText(json['tipo'], 'tipo')),
         orElse: () => throw const FormatException(
@@ -42,7 +46,7 @@ class LocalResource {
     }
   }
 
-  final String title;
+  final String title, source;
   final LocalResourceKind kind;
   final entries = <String, String>{};
   String text = '';
@@ -50,6 +54,7 @@ class LocalResource {
   Map<String, dynamic> toJson() => {
     'titulo': title,
     'tipo': kind.code,
+    if (source.isNotEmpty) 'fonte': source,
     if (kind == LocalResourceKind.book) 'texto': text else 'entradas': entries,
   };
 

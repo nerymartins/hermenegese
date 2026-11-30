@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'apparatus.dart';
 import 'atlas.dart';
 import 'book_names.dart';
+import 'bundled_exports.dart';
 import 'bundled_library.dart';
 import 'context_search.dart';
 import 'flashcards.dart';
@@ -20,6 +21,7 @@ import 'interactive_verse.dart';
 import 'local_resource.dart';
 import 'passage_tools.dart';
 import 'reference_reader.dart';
+import 'resource_formats.dart';
 import 'search_reports.dart';
 import 'search_command.dart';
 import 'search_limits.dart';
@@ -73,7 +75,14 @@ enum StudyTool {
   syntax('Busca sintática'),
   flashcards('Cartões de vocabulário'),
   grammar('Gramática grega'),
-  importEdition('Importar arquivo local'),
+  importEdition('Bíblia'),
+  importLexicon('Léxico'),
+  importCommentary('Comentário'),
+  importBook('Obra de referência'),
+  exportEdition('Bíblia'),
+  exportLexicon('Léxico'),
+  exportCommentary('Comentário'),
+  exportBook('Obra de referência'),
   pasteEdition('Importar JSON colado'),
   localResources('Biblioteca local'),
   importWestminster('Importar morfologia Westminster (WTS)'),
@@ -105,13 +114,25 @@ class MenuGroup {
   final List<Object> items;
 }
 
+const importMenu = MenuGroup('Importar', [
+  StudyTool.importEdition,
+  StudyTool.importLexicon,
+  StudyTool.importCommentary,
+  StudyTool.importBook,
+  StudyTool.importLxt,
+  StudyTool.importWestminster,
+  StudyTool.pasteEdition,
+]);
+
+const exportMenu = MenuGroup('Exportar', [
+  StudyTool.exportEdition,
+  StudyTool.exportLexicon,
+  StudyTool.exportCommentary,
+  StudyTool.exportBook,
+]);
+
 const studyMenus = [
-  MenuGroup('Arquivo', [
-    StudyTool.importEdition,
-    StudyTool.importLxt,
-    StudyTool.pasteEdition,
-    StudyTool.saveWorkspace,
-  ]),
+  MenuGroup('Arquivo', [importMenu, exportMenu, StudyTool.saveWorkspace]),
   MenuGroup('Exibir', [
     StudyTool.readingEditions,
     StudyTool.enabledEditions,
@@ -140,8 +161,8 @@ const studyMenus = [
     ]),
     MenuGroup('Leitura do texto', [StudyTool.synopsis, StudyTool.interlinear]),
     MenuGroup('Importação e exportação', [
-      StudyTool.importEdition,
-      StudyTool.pasteEdition,
+      importMenu,
+      exportMenu,
       StudyTool.copyResults,
       StudyTool.verseLists,
     ]),
@@ -275,7 +296,7 @@ class _StudyScreenState extends State<StudyScreen>
     'personal': 'Léxico pessoal',
     'westminster': 'Morfologia Westminster',
     'commentary': 'Comentário Jamieson–Fausset–Brown',
-    'interlinear': 'Interlinear reverso Berean',
+    'interlinear': 'Interlinear reverso · Bíblia Livre',
     'grammar': 'Gramática grega de James Strong',
     'webRefs': 'Referências cruzadas · World English Bible',
     'treasuryRefs': 'Referências cruzadas · Treasury of Scripture Knowledge',
@@ -317,6 +338,7 @@ class _StudyScreenState extends State<StudyScreen>
   final readingAddresses = <String, Map<String, Map<int, Map<int, Verse>>>>{};
   bool reverseResults = false;
   bool highlightResults = true;
+  Set<String> resultKeys = {};
   bool showSearchPanel = true;
   bool showAnalysisPanel = true;
   bool stackedPanels = false;
@@ -380,6 +402,10 @@ class _StudyScreenState extends State<StudyScreen>
       } on FileSystemException {
         // The optional edition may have been removed during startup.
       }
+    }
+    if (!library.editions.containsKey(bgtEdition)) {
+      library.editions[bgtEdition] = await buildBgt(const {});
+      library.sources[bgtEdition] = 'Transliteração grega em alfabeto latino · NT: Robinson–Pierpont 2005 (NTB)';
     }
     if (await stateFile.exists()) {
       final saved = jsonDecode(
@@ -695,82 +721,46 @@ class _StudyScreenState extends State<StudyScreen>
     }
   }
 
-  Future<void> importLocalFile() async {
-    if (saving) return;
+  Future<void> importLocalFile(TextKind kind) async {
     try {
       final file = await openFile(
-        acceptedTypeGroups: const [
+        acceptedTypeGroups: [
           XTypeGroup(
-            label: 'Edições e recursos de texto',
-            extensions: ['json', 'txt', 'vpl', 'tsv', 'md'],
+            label: kind.label,
+            extensions: [...kind.inputs, 'gz', 'zip'],
             mimeTypes: [
               'application/json',
               'text/plain',
+              'text/csv',
               'text/markdown',
               'text/tab-separated-values',
+              'application/xml',
+              'text/xml',
+              'application/gzip',
+              'application/zip',
+              'application/octet-stream',
             ],
             uniformTypeIdentifiers: [
               'public.json',
               'public.plain-text',
-              'public.text',
+              'public.comma-separated-values-text',
+              'public.tab-separated-values-text',
+              'public.xml',
+              'public.zip-archive',
+              'org.gnu.gnu-zip-archive',
+              'public.data',
             ],
           ),
         ],
       );
       if (file == null || !mounted) return;
-      final extension = file.name.split('.').last.toLowerCase();
-      if (!const {'json', 'txt', 'vpl', 'tsv', 'md'}.contains(extension)) {
-        throw const FormatException(
-          'Selecione um arquivo JSON, VPL ou de texto.',
-        );
-      }
-      final text = decodeLocalText(
-        await file.readAsBytes(),
-        legacyText: extension != 'json',
-      );
-      if (!mounted) return;
-      if (extension == 'json') {
-        await installLocalJson(text);
-        return;
-      }
-      final title = file.name.substring(0, file.name.lastIndexOf('.'));
-      final kind = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Como abrir este arquivo?'),
-          content: Text(file.name),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancelar'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Obra de referência'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Edição versículo por linha'),
-            ),
-          ],
-        ),
-      );
-      if (kind == null || !mounted) return;
-      if (kind) {
-        await installLocalJson(
-          editionFromVpl(
-            title,
-            text,
-            source: 'Arquivo local: ${file.name}',
-            adaptation:
-                'Referências normalizadas pelo importador. $adaptationCredit',
-          ),
-        );
-      } else {
-        await installLocalJson(
-          jsonEncode({'tipo': 'obra', 'titulo': title, 'texto': text}),
-        );
-      }
+      final bytes = await file.readAsBytes();
+      final source = await compute(importResourceFile, (
+        kind: kind,
+        name: file.name,
+        bytes: bytes,
+      ));
+      if (mounted) await installLocalJson(source);
     } on FormatException catch (error) {
       if (mounted) message('Falha na importação. ${error.message}');
     } on FileSystemException catch (error) {
@@ -778,9 +768,126 @@ class _StudyScreenState extends State<StudyScreen>
     } on PlatformException catch (error) {
       if (mounted)
         message(
-          error.message ??
-              'O seletor de arquivos não conseguiu abrir o arquivo.',
+          error.message ?? 'Não foi possível abrir o seletor de arquivos.',
         );
+    }
+  }
+
+  Future<void> exportText(TextKind kind) async {
+    final sources = <String, LocalResource?>{
+      if (kind == TextKind.bible)
+        for (final name in library.editions.keys) name: null
+      else ...{
+        for (final name in builtInExports[kind]!) name: null,
+        for (final resource in localResources)
+          if (resource.kind == kind.resourceKind) resource.title: resource,
+      },
+    };
+    if (sources.isEmpty) {
+      message('Importe um recurso deste tipo para exportá-lo.');
+      return;
+    }
+    var title = sources.containsKey(edition) ? edition : sources.keys.first;
+    var format = kind.outputs.first;
+    var compression = TextCompression.none;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Exportar ${kind.label.toLowerCase()}'),
+        content: SizedBox(
+          width: 460,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DropdownButtonFormField(
+                initialValue: title,
+                isExpanded: true,
+                decoration: const InputDecoration(labelText: 'Texto'),
+                items: [
+                  for (final name in sources.keys)
+                    DropdownMenuItem(
+                      value: name,
+                      child: Text(name, overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (value) => title = value!,
+              ),
+              DropdownButtonFormField(
+                initialValue: format,
+                decoration: const InputDecoration(labelText: 'Formato'),
+                items: [
+                  for (final value in kind.outputs)
+                    DropdownMenuItem(
+                      value: value,
+                      child: Text(value.toUpperCase()),
+                    ),
+                ],
+                onChanged: (value) => format = value!,
+              ),
+              DropdownButtonFormField(
+                initialValue: compression,
+                decoration: const InputDecoration(labelText: 'Compactação'),
+                items: [
+                  for (final value in TextCompression.values)
+                    DropdownMenuItem(value: value, child: Text(value.label)),
+                ],
+                onChanged: (value) => compression = value!,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Exportar'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      final base = title
+          .replaceAll(RegExp(r'[<>:"/\\|?*\x00-\x1f]'), '_')
+          .replaceFirst(RegExp(r'[. ]+$'), '');
+      final name = '$base.$format';
+      final fileName = '$name${compression.suffix}';
+      final text = kind != TextKind.bible
+          ? serializeLocalResource(
+              sources[title] ?? await loadBuiltInExport(kind, title),
+              format,
+            )
+          : serializeBible(
+              title,
+              library.editions[title]!.values,
+              format,
+              rtl: library.rightToLeft.contains(title),
+              source: library.sources[title],
+            );
+      final bytes = await compute(
+        (input) => encodeResourceFile(input.$1, input.$2, input.$3),
+        (name, text, compression),
+      );
+      if (!mounted) return;
+      if (Platform.isAndroid || Platform.isIOS) {
+        final saved = await const MethodChannel('scripture_forge/export')
+            .invokeMethod<bool>('save', {'name': fileName, 'bytes': bytes});
+        if (saved != true) return;
+      } else {
+        final location = await getSaveLocation(suggestedName: fileName);
+        if (location == null) return;
+        await XFile.fromData(bytes, name: fileName).saveTo(location.path);
+      }
+      if (mounted) message('Arquivo exportado.');
+    } on FormatException catch (error) {
+      if (mounted) message('Falha na exportação. ${error.message}');
+    } on FileSystemException catch (error) {
+      if (mounted) message('Falha ao salvar. ${error.message}');
+    } on PlatformException catch (error) {
+      if (mounted) message(error.message ?? 'Falha ao salvar o arquivo.');
     }
   }
 
@@ -843,7 +950,9 @@ class _StudyScreenState extends State<StudyScreen>
       context: context,
       builder: (context) => ReferenceReader(
         title: resource.title,
-        source: '${resource.kind.label} · Arquivo local',
+        source: resource.source.isEmpty
+            ? '${resource.kind.label} · Arquivo local'
+            : resource.source,
         paragraphs: Future.value(paragraphs),
       ),
     );
@@ -1564,6 +1673,7 @@ class _StudyScreenState extends State<StudyScreen>
       results = results.where(scope.contains).toList();
     }
     if (reverseResults) results = results.reversed.toList();
+    resultKeys = {for (final verse in results) verse.key};
     if ((!preserveReading || currentVerse == null) &&
         results.every((verse) => verse.key != reference)) {
       reference = results.isEmpty ? '' : results.first.key;
@@ -1584,6 +1694,7 @@ class _StudyScreenState extends State<StudyScreen>
       };
       mode = searchMode;
       command = null;
+      highlightResults = true;
       book = null;
       limits = null;
       updateSelection();
@@ -2009,7 +2120,21 @@ class _StudyScreenState extends State<StudyScreen>
       case StudyTool.importLxt:
         importLxt();
       case StudyTool.importEdition:
-        importLocalFile();
+        importLocalFile(TextKind.bible);
+      case StudyTool.importLexicon:
+        importLocalFile(TextKind.lexicon);
+      case StudyTool.importCommentary:
+        importLocalFile(TextKind.commentary);
+      case StudyTool.importBook:
+        importLocalFile(TextKind.book);
+      case StudyTool.exportEdition:
+        exportText(TextKind.bible);
+      case StudyTool.exportLexicon:
+        exportText(TextKind.lexicon);
+      case StudyTool.exportCommentary:
+        exportText(TextKind.commentary);
+      case StudyTool.exportBook:
+        exportText(TextKind.book);
       case StudyTool.pasteEdition:
         importPastedJson();
       case StudyTool.importWestminster:
@@ -2029,13 +2154,16 @@ class _StudyScreenState extends State<StudyScreen>
 
   bool toolEnabled(StudyTool tool) => switch (tool) {
     StudyTool.importEdition ||
+    StudyTool.importLexicon ||
+    StudyTool.importCommentary ||
+    StudyTool.importBook ||
     StudyTool.pasteEdition ||
     StudyTool.saveWorkspace => !saving,
     StudyTool.report || StudyTool.copyResults => results.isNotEmpty,
     StudyTool.resultOrder => results.length > 1,
     StudyTool.importWestminster => !importingWestminster,
     StudyTool.importLxt => !importingLxt,
-    StudyTool.clearHighlight => activeWildcard() != null && results.isNotEmpty,
+    StudyTool.clearHighlight => activeHighlight() != null && results.isNotEmpty,
     StudyTool.chapter => currentVerse?.chapter.isNotEmpty ?? false,
     StudyTool.interlinear || StudyTool.commentary => currentVerse != null,
     StudyTool.criticalApparatus =>
@@ -2445,17 +2573,91 @@ class _StudyScreenState extends State<StudyScreen>
     ),
   );
 
-  WordWildcard? activeWildcard() => highlightResults ? searchWildcard() : null;
+  SearchHighlight? activeHighlight() {
+    if (!highlightResults || !hasActiveSearch || results.isEmpty) return null;
+    if (command case final active?) return active.highlights;
+    final input = search.text.trim();
+    if (input.isEmpty) return null;
+    return switch (mode) {
+      SearchMode.passage =>
+        SearchCommand.isExplicit(input)
+            ? SearchCommand.parse(input).highlights
+            : SearchHighlight.literal(input),
+      SearchMode.boolean => SearchHighlight.boolean(input),
+      SearchMode.lemma => SearchCommand.parse('lema:$input').highlights,
+      SearchMode.morphology => SearchCommand.parse('morf:$input*').highlights,
+      SearchMode.strong => SearchCommand.parse('strong:$input').highlights,
+    };
+  }
 
-  WordWildcard? searchWildcard() {
-    final input =
-        command?.source ?? (mode == SearchMode.passage ? search.text : '');
-    final pattern = WordWildcard.patternIn(input);
-    if (pattern != null) return WordWildcard(pattern);
-    final term = input.startsWith('.') ? input.substring(1) : input;
-    return term.isNotEmpty && hebrewLetters(term) == term
-        ? WordWildcard(term)
-        : null;
+  List<HitRange> readingHits(
+    Verse verse,
+    String source,
+    SearchHighlight? highlight,
+  ) {
+    if (highlight == null || !resultKeys.contains(verse.key)) return [];
+    final direct = highlight.ranges(verse);
+    if (source == bhtEdition &&
+        (library.rightToLeft.contains(edition) ||
+            library.wlcEditions.contains(edition))) {
+      final original = library.editions[wlcEdition]?[verse.key];
+      if (original == null) return direct;
+      final originalHits = highlight.ranges(original);
+      final words = mapAnnotatedWords(original);
+      final matched = {
+        for (final part in words)
+          if (originalHits.any(
+            (hit) => hit.start < part.end && hit.end > part.start,
+          ))
+            part.word,
+      };
+      return [
+        for (final link in alignHebrewTransliteration(verse, original))
+          if (matched.contains(link.word)) (start: link.start, end: link.end),
+      ];
+    }
+    if (source == bgtEdition && source != edition) {
+      final original = [lxtEdition, rp2005Edition]
+          .map((name) => library.editions[name]?[verse.key])
+          .nonNulls
+          .where(
+            (candidate) => transliterateGreek(candidate.text) == verse.text,
+          )
+          .firstOrNull;
+      if (original == null) return direct;
+      final originalHits = highlight.ranges(original);
+      final written = surfaceWords.allMatches(verse.text).toList();
+      final greek = surfaceWords.allMatches(original.text).toList();
+      if (written.length != greek.length) return direct;
+      return [
+        for (final (index, token) in greek.indexed)
+          if (originalHits.any(
+            (hit) => hit.start < token.end && hit.end > token.start,
+          ))
+            (start: written[index].start, end: written[index].end),
+      ];
+    }
+    return direct;
+  }
+
+  Widget buildInterlinear(Verse verse) {
+    final hebrewReading = library.wlcEditions.contains(readingEdition);
+    final citation = hebrewReading
+        ? library.wlcVersification[verse.key] ?? verse.reference
+        : verse.reference;
+    final hebrewKey = hebrewReading
+        ? verse.key
+        : library.wlcVersification.entries
+                  .where((item) => normalize(item.value) == verse.key)
+                  .firstOrNull
+                  ?.key ??
+              verse.key;
+    return InterlinearPanel(
+      key: ValueKey((readingEdition, reference)),
+      citation: citation,
+      hebrew: library.editions[wlcEdition]?[hebrewKey],
+      transliteratedHebrew: library.editions[bhtEdition]?[hebrewKey],
+    );
   }
 
   Widget wildcardPreview() => ValueListenableBuilder<TextEditingValue>(
@@ -2521,7 +2723,7 @@ class _StudyScreenState extends State<StudyScreen>
   Widget verseText(
     Verse verse,
     String source,
-    WordWildcard? wildcard, {
+    SearchHighlight? highlight, {
     double size = 23,
   }) => InteractiveVerse(
     key: ValueKey((source, verse.key)),
@@ -2536,7 +2738,7 @@ class _StudyScreenState extends State<StudyScreen>
       fontFamily: 'serif',
       color: ink,
     ),
-    wildcard: source == edition ? wildcard : null,
+    hits: readingHits(verse, source, highlight),
     onHebrewSearch: library.rightToLeft.contains(source)
         ? (letters) => searchHebrewWord(source, letters)
         : null,
@@ -2566,7 +2768,7 @@ class _StudyScreenState extends State<StudyScreen>
     final selected = currentVerse == null
         ? -1
         : matches.indexWhere((verse) => verse.key == reference);
-    final wildcard = activeWildcard();
+    final highlight = activeHighlight();
     return ColoredBox(
       color: Colors.white,
       child: CustomScrollView(
@@ -2699,9 +2901,10 @@ class _StudyScreenState extends State<StudyScreen>
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     subtitle: Text.rich(
-                      wildcard == null
-                          ? TextSpan(text: verse.text)
-                          : verseExcerpt(verse.text, wildcard),
+                      verseExcerpt(
+                        verse.text,
+                        highlight?.ranges(verse) ?? const [],
+                      ),
                       textDirection: library.rightToLeft.contains(edition)
                           ? TextDirection.rtl
                           : TextDirection.ltr,
@@ -2728,6 +2931,7 @@ class _StudyScreenState extends State<StudyScreen>
     wlcEdition,
     bhtEdition,
     rp2005Edition,
+    bgtEdition,
     'Grego · Patriarcal de 1904',
     'World English Bible',
   ];
@@ -3167,9 +3371,11 @@ class _StudyScreenState extends State<StudyScreen>
       heading(name, size: 20),
       const SizedBox(height: 10),
       SelectableText(
-        record?.source ??
-            library.sources[name] ??
-            'Edição local. O arquivo importado não informa a origem.',
+        name == bgtEdition && !library.editions.containsKey(lxtEdition)
+            ? library.sources[name]!
+            : record?.source ??
+                  library.sources[name] ??
+                  'Edição local. O arquivo importado não informa a origem.',
       ),
       if (record != null) ...[
         const SizedBox(height: 12),
@@ -3177,9 +3383,17 @@ class _StudyScreenState extends State<StudyScreen>
           'Origem e download',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
-        for (final url in record.downloads) SelectableText(url),
+        for (final url in record.downloads)
+          if (name != bgtEdition ||
+              library.editions.containsKey(lxtEdition) ||
+              !url.contains('crosswire'))
+            SelectableText(url),
         const Divider(height: 24),
-        SelectableText(record.preparation),
+        SelectableText(
+          name == bgtEdition && !library.editions.containsKey(lxtEdition)
+              ? 'Transliteração em alfabeto latino do NTB, com as etiquetas disponíveis na fonte.'
+              : record.preparation,
+        ),
         const SizedBox(height: 6),
         const SelectableText(adaptationCredit),
       ],
@@ -3190,7 +3404,7 @@ class _StudyScreenState extends State<StudyScreen>
     final verse = currentVerse;
     if (verse == null)
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
-    final wildcard = activeWildcard();
+    final highlight = activeHighlight();
     final versions = visibleEditions;
     final greekReadings = {
       for (final entry in library.editions.entries)
@@ -3236,7 +3450,7 @@ class _StudyScreenState extends State<StudyScreen>
           readingEditionTitle(readingEdition),
           for (final line
               in addressesFor(
-                    edition,
+                    readingEdition,
                   )[verse.book]?[int.tryParse(verse.address![2]!)]?.values ??
                   const <Verse>[])
             Container(
@@ -3256,7 +3470,7 @@ class _StudyScreenState extends State<StudyScreen>
                     child: Text(line.address![3]!),
                   ),
                   Expanded(
-                    child: verseText(line, readingEdition, wildcard, size: 20),
+                    child: verseText(line, readingEdition, highlight, size: 20),
                   ),
                 ],
               ),
@@ -3298,7 +3512,7 @@ class _StudyScreenState extends State<StudyScreen>
                     children: [
                       readingEditionTitle(name),
                       const SizedBox(height: 8),
-                      verseText(parallel, name, wildcard),
+                      verseText(parallel, name, highlight),
                       if (parallel.words.isNotEmpty) ...[
                         if (mapAnnotatedWords(parallel).isEmpty)
                           Wrap(
@@ -3780,10 +3994,7 @@ class _StudyScreenState extends State<StudyScreen>
                     )
                   else if (analysisPage == AnalysisPage.interlinear &&
                       showLexicalSource('interlinear'))
-                    InterlinearPanel(
-                      key: ValueKey((edition, reference)),
-                      verse: current,
-                    )
+                    buildInterlinear(current)
                   else if (analysisPage == AnalysisPage.commentary &&
                       showLexicalSource('commentary'))
                     CommentaryPanel(

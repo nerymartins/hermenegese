@@ -111,3 +111,37 @@ String canonicalCitation(String citation) {
 final canonicalBibleBooks = List<String>.unmodifiable(
   _bookNames.split('\n').map((row) => row.split('|').first),
 );
+
+const _osisCodes =
+    'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev Tob Jdt AddEsth Wis Sir Bar AddDan 1Macc 2Macc 3Macc 4Macc 1Esd 2Esd PrMan PsSol EpJer PrAzar Sus Bel 1En Odes AddPs';
+final _osisByBook = Map.fromIterables(
+  _bookNames.split('\n').map((line) => line.split('|').first),
+  _osisCodes.split(' '),
+);
+String? osisBookCode(String book) => _osisByBook[book];
+String? bookFromOsis(String code) =>
+    _osisByBook.entries
+        .where((entry) => entry.value == code)
+        .firstOrNull
+        ?.key ??
+    biblicalBook(code);
+
+const _usfmAlternatives = {
+  'Cântico dos Cânticos': 'SNG',
+  'Joel': 'JOL',
+  'Ezequiel': 'EZK',
+  'Naum': 'NAM',
+  'Marcos': 'MRK',
+  'João': 'JHN',
+  'Filipenses': 'PHP',
+  'Tiago': 'JAS',
+  '1 João': '1JN',
+  '2 João': '2JN',
+  '3 João': '3JN',
+};
+final _bookCodes = {
+  for (final row in _bookNames.split('\n').map((line) => line.split('|')))
+    row.first: row[1],
+};
+String? usfmBookCode(String book) =>
+    _usfmAlternatives[book] ?? _bookCodes[book];

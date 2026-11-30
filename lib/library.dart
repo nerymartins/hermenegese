@@ -53,11 +53,20 @@ class Word {
 
   Word.fromJson(Map<String, dynamic> json)
     : form = requiredText(json['forma'], 'forma'),
-      lemma = requiredText(json['lema'], 'lema'),
-      gloss = requiredText(json['glosa'], 'glosa'),
-      morphology = requiredText(json['morfologia'], 'morfologia'),
+      lemma = (json['lema'] as String?) ?? '',
+      gloss = (json['glosa'] as String?) ?? '',
+      morphology = (json['morfologia'] as String?) ?? '',
       strong = (json['strong'] as String?) ?? '',
       transliteration = (json['transliteracao'] as String?) ?? '';
+
+  Map<String, dynamic> toJson() => {
+    'forma': form,
+    'lema': lemma,
+    'glosa': gloss,
+    'morfologia': morphology,
+    'strong': strong,
+    'transliteracao': transliteration,
+  };
 
   final String form, lemma, gloss, morphology, strong, transliteration;
   late final String lemmaKey = normalize(lemma);
@@ -80,7 +89,7 @@ class Verse {
   ]);
 
   Verse.fromJson(Map<String, dynamic> json)
-    : hasPositionalWords = false,
+    : hasPositionalWords = json['palavrasPosicionais'] == true,
       reference = requiredText(json['referencia'], 'referencia'),
       text = requiredText(json['texto'], 'texto'),
       words = List.unmodifiable(
@@ -88,6 +97,13 @@ class Verse {
           (item) => Word.fromJson(item as Map<String, dynamic>),
         ),
       );
+
+  Map<String, dynamic> toJson() => {
+    'referencia': reference,
+    'texto': text,
+    if (hasPositionalWords) 'palavrasPosicionais': true,
+    if (words.isNotEmpty) 'palavras': [for (final word in words) word.toJson()],
+  };
 
   final String reference, text;
   final List<Word> words;

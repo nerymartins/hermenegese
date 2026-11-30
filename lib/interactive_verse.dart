@@ -4,29 +4,47 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'library.dart';
+import 'search_command.dart';
 import 'word_matching.dart';
 
 const matchStyle = TextStyle(
-  backgroundColor: Color(0xffffe59a),
-  fontWeight: FontWeight.w700,
+  backgroundColor: Color(0xffffeb3b),
+  color: Color(0xff17253a),
 );
 
-InlineSpan verseExcerpt(String text, WordWildcard wildcard) {
-  final hits = wildcard.matchingWords(text).toList();
+InlineSpan verseExcerpt(String text, List<HitRange> hits) {
   if (hits.isEmpty) return TextSpan(text: text);
-  final tokens = surfaceWords.allMatches(text).toList();
-  final first = tokens.indexWhere((token) => token.start == hits.first.start);
-  final start = tokens[(first - 2).clamp(0, first)].start;
-  final spans = <InlineSpan>[if (start > 0) const TextSpan(text: '… ')];
+  final leading = surfaceWords
+      .allMatches(text)
+      .takeWhile((token) => token.start < hits.first.start)
+      .toList();
+  final start = leading.length <= 2 ? 0 : leading[leading.length - 2].start;
+  return TextSpan(
+    children: [
+      if (start > 0) const TextSpan(text: '… '),
+      ...highlightSpans(text, start, text.length, hits),
+    ],
+  );
+}
+
+Iterable<TextSpan> highlightSpans(
+  String text,
+  int start,
+  int end,
+  List<HitRange> hits,
+) sync* {
   var cursor = start;
   for (final hit in hits) {
-    if (hit.start > cursor)
-      spans.add(TextSpan(text: text.substring(cursor, hit.start)));
-    spans.add(TextSpan(text: hit.group(0), style: matchStyle));
-    cursor = hit.end;
+    if (hit.end <= cursor) continue;
+    if (hit.start >= end) break;
+    final hitStart = hit.start.clamp(cursor, end);
+    final hitEnd = hit.end.clamp(hitStart, end);
+    if (hitStart > cursor)
+      yield TextSpan(text: text.substring(cursor, hitStart));
+    yield TextSpan(text: text.substring(hitStart, hitEnd), style: matchStyle);
+    cursor = hitEnd;
   }
-  spans.add(TextSpan(text: text.substring(cursor)));
-  return TextSpan(children: spans);
+  if (cursor < end) yield TextSpan(text: text.substring(cursor, end));
 }
 
 class InteractiveVerse extends StatefulWidget {
@@ -36,7 +54,7 @@ class InteractiveVerse extends StatefulWidget {
     required this.rtl,
     required this.style,
     required this.onWord,
-    this.wildcard,
+    this.hits = const [],
     this.onHebrewSearch,
     this.originalHebrew,
   });
@@ -45,7 +63,7 @@ class InteractiveVerse extends StatefulWidget {
   final bool rtl;
   final TextStyle style;
   final void Function(Word word, {required bool tapped}) onWord;
-  final WordWildcard? wildcard;
+  final List<HitRange> hits;
   final ValueChanged<String>? onHebrewSearch;
   final Verse? originalHebrew;
 
@@ -155,33 +173,32 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
   Widget build(BuildContext context) {
     final text = widget.verse.text;
     final spans = <TextSpan>[];
-    final markers = [
-      ...interactiveWords,
-      if (interactiveWords.isEmpty)
-        if (widget.wildcard case final wildcard?)
-          for (final hit in wildcard.matchingWords(text))
-            (start: hit.start, end: hit.end, word: null),
-    ];
     var cursor = 0;
-    for (final marker in markers) {
+    for (final marker in interactiveWords) {
       if (marker.start > cursor)
-        spans.add(TextSpan(text: text.substring(cursor, marker.start)));
-      final surface = text.substring(marker.start, marker.end);
+        spans.addAll(highlightSpans(text, cursor, marker.start, widget.hits));
       final word = marker.word;
-      spans.add(
-        TextSpan(
-          text: surface,
-          style: widget.wildcard?.matches(surface) == true ? matchStyle : null,
-          recognizer: taps[marker.start],
-          onEnter: word == null ? null : enters[word],
-          mouseCursor: taps.containsKey(marker.start)
-              ? SystemMouseCursors.click
-              : null,
-        ),
-      );
+      for (final part in highlightSpans(
+        text,
+        marker.start,
+        marker.end,
+        widget.hits,
+      )) {
+        spans.add(
+          TextSpan(
+            text: part.text,
+            style: part.style,
+            recognizer: taps[marker.start],
+            onEnter: word == null ? null : enters[word],
+            mouseCursor: taps.containsKey(marker.start)
+                ? SystemMouseCursors.click
+                : null,
+          ),
+        );
+      }
       cursor = marker.end;
     }
-    spans.add(TextSpan(text: text.substring(cursor)));
+    spans.addAll(highlightSpans(text, cursor, text.length, widget.hits));
     return SelectableText.rich(
       TextSpan(children: spans),
       textDirection: widget.rtl ? TextDirection.rtl : TextDirection.ltr,

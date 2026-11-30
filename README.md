@@ -189,12 +189,16 @@ torná-la a edição de pesquisa. Na **BHT**, aponte para uma forma
 transliterada para consultar a anotação da palavra hebraica correspondente
 quando há alinhamento com o WLC.
 
+As ocorrências da pesquisa são marcadas em amarelo na lista de resultados
+e na leitura. BHT e BGT marcam também a forma transliterada quando a
+correspondência com o original está disponível.
+
 ## Ferramentas exegéticas
 
 | Ferramenta | Uso e cobertura |
 | --- | --- |
 | Sinopse | Abra **Sinopse dos Evangelhos** no menu de ferramentas. Selecione um dos 15 paralelos iniciais ou informe até quatro referências separadas por ponto e vírgula. Os intervalos personalizados ficam no mesmo capítulo, como `Marcos 1:9-11`. |
-| Interlinear reverso | Abra a aba **Interlinear reverso** no painel de análise. A ferramenta mostra os pares da Berean Bible, em ordem do inglês, com forma original e transliteração. A numeração segue a Berean Bible. |
+| Interlinear reverso | Abra a aba **Interlinear reverso** no painel de análise. A ferramenta usa a Bíblia Livre e ordena os pares pelo texto em português. Mostra a forma original, o número de Strong e a transliteração quando disponível. O alinhamento é em grande parte estatístico. Consulte os créditos em [Fontes do interlinear](assets/interlinear/pt/SOURCES.md). |
 | Referências cruzadas | O painel de análise mostra vínculos do Treasury of Scripture Knowledge e da World English Bible. Na edição hebraica, o aplicativo aplica equivalências integrais conhecidas do WLC para a KJV. A seleção de um vínculo abre a World English Bible onde a referência estiver disponível. |
 | Aparato crítico | Consulte as notas de variantes por versículo e, em 50 passagens, os testemunhos manuscritos. As notas são as da edição Dodson–Green de 2026 baseada em Robinson–Pierpont 2026. O NTB do leitor usa Robinson–Pierpont 2005. |
 | Catálogo de manuscritos | Consulte 125 testemunhos citados pelo aparato, com siglas, datação e acervo quando disponíveis. |
@@ -216,19 +220,34 @@ quando há alinhamento com o WLC.
 | Área | Cobertura do Scripture Forge |
 | --- | --- |
 | Análise sintática | Consulta de dependências diretas em corpus CoNLL-U importado. Falta um corpus sintático bíblico incluído e consultas estruturais sobre várias dependências. |
-| Estudo textual | Aparato grego, sinopse, variantes entre edições, catálogo de manuscritos e interlinear reverso Berean. Faltam fac-símiles navegáveis por versículo, módulos comerciais, alinhamento palavra a palavra para outras traduções e uma sinopse exaustiva. |
+| Estudo textual | Aparato grego, sinopse, variantes entre edições, catálogo de manuscritos e interlinear reverso da Bíblia Livre. Faltam fac-símiles navegáveis por versículo, módulos comerciais, alinhamento palavra a palavra para outras traduções e uma sinopse exaustiva. |
 | Biblioteca e atlas | Cinco versões principais, dois léxicos de Strong, o comentário JFB, uma gramática grega e atlas de localidades. Faltam gramáticas hebraicas, outros comentários e léxicos, biblioteca fotográfica, camadas históricas e coleções extrabíblicas. |
 | Organização e ensino | Notas por versículo e capítulo, cartões de vocabulário com revisão espaçada, léxico pessoal, listas, concordância, relatórios e exportação TSV. Faltam editor de texto rico, leitura em voz alta e gerenciador de links. |
 | Versificação | Equivalências integrais conhecidas WLC–KJV para referências cruzadas e comentário. A comparação geral de edições usa as referências impressas. |
 
 ## Importar edições e obras locais
 
-Use **Arquivo → Importar arquivo local** para escolher um arquivo. Para usar
-materiais adquiridos separadamente, selecione um arquivo ou uma exportação que
-sua licença permita usar no aplicativo. Os dados são lidos e guardados no
-dispositivo. Use **Importar JSON colado** se tiver o conteúdo no clipboard.
-Módulos compilados ou protegidos do BibleWorks exigem uma exportação autorizada
-para um dos formatos abaixo.
+Em **Arquivo**, abra **Importar** ou **Exportar** e escolha o tipo de texto.
+Importações ficam no dispositivo. **Importar JSON colado** aceita o conteúdo
+copiado para a área de transferência.
+
+| Tipo | Importação | Exportação |
+| --- | --- | --- |
+| Bíblia | JSON, VPL/TXT, OSIS/XML, USFM/SFM, CSV e TSV | JSON, VPL, OSIS, USFM, CSV e TSV |
+| Léxico | JSON, CSV e TSV | JSON, CSV e TSV |
+| Comentário | JSON, CSV e TSV | JSON, CSV e TSV |
+| Obra de referência | JSON, TXT e Markdown | JSON, TXT e Markdown |
+
+Todos os tipos aceitam ZIP com um texto compatível ou GZIP com a extensão
+interna no nome, como arq.json.gz. A importação de Bíblia também aceita ZIP
+com vários livros USFM. A exportação oferece ZIP, GZIP e arquivo simples.
+Em CSV e TSV, use duas colunas, com referência ou identificador na primeira
+e conteúdo na segunda. Separe com vírgula em CSV ou tabulação em TSV.
+
+O JSON da Bíblia preserva as anotações de palavras e a direção de leitura.
+OSIS e USFM são importados e exportados como texto dos versículos. Módulos
+compilados ou protegidos do BibleWorks requerem conversão autorizada para um
+formato compatível. Os importadores LXT e Westminster continuam disponíveis.
 
 ### Edições bíblicas
 
@@ -268,7 +287,9 @@ Também é possível importar uma edição anotada em JSON:
 }
 ```
 
-O campo `palavras` é opcional. Edições JSON em hebraico ou árabe podem
+O campo `palavras` é opcional. Use `"palavrasPosicionais":true` quando as
+anotações estiverem na ordem das palavras do versículo. Edições em hebraico
+ou árabe podem
 incluir `"direcao":"rtl"`. Cada edição precisa de um nome exclusivo e de
 referências sem duplicatas. A edição importada fica disponível no seletor
 de pesquisa e na comparação de edições.

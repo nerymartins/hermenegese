@@ -2,9 +2,6 @@ import 'bundled_library.dart';
 import 'greek_transliteration.dart';
 import 'lxt.dart';
 
-const adaptationCredit =
-    'adaptado por Hugo Martins do site estudosadventistas.com.br com auxílio de inteligência virtual';
-
 typedef EditionProvenance = ({
   String source,
   List<String> downloads,
