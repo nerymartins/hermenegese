@@ -48,7 +48,7 @@ item para ir ao início da seção. Em telas estreitas, toque no item do índice
 
 - Selecione parte do texto de um versículo com o mouse ou os controles de
   toque. Clique com o botão direito na seleção e use **Copiar**, ou pressione
-  **Ctrl+C** ou **⌘C** para copiar o trecho com a referência.
+  **Ctrl+C** ou **⌘C** para copiar o trecho com a referência. O clique\n  direito mantém o trecho selecionado ao abrir o menu no ponto do cursor.
 - No mesmo menu, use **Pesquisar na linha de comando** para consultar a
   edição selecionada. Para mais de uma palavra, escolha sequência exata,
   uma ou mais palavras, ou todas as palavras em qualquer ordem. A sequência
@@ -56,7 +56,7 @@ item para ir ao início da seção. Em telas estreitas, toque no item do índice
 - Use o botão de cópia na versão desejada para copiar o versículo inteiro
   ou abrir uma sequência. Na visão de capítulo, clique no número do
   versículo inicial. Escolha **Último versículo** e depois **Copiar tudo**.
-  Também é possível selecionar um trecho na prévia da sequência e copiar.
+  Na prévia, o mesmo menu permite copiar ou pesquisar um trecho selecionado.
 - A citação inclui aspas curvas, abreviatura do livro, capítulo, versículo
   e sigla da versão. Para uma sequência, a meia-risca indica o intervalo.
 

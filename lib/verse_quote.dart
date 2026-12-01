@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show kSecondaryMouseButton;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -93,6 +94,81 @@ class QuotationSelection extends StatefulWidget {
 class _QuotationSelectionState extends State<QuotationSelection> {
   TextSelection selection = const TextSelection.collapsed(offset: -1);
 
+  ({int pointer, TextSelection selection})? secondarySelection;
+
+  bool validSelection(TextSelection value) =>
+      value.isValid &&
+      !value.isCollapsed &&
+      value.end <= widget.quotation.text.length &&
+      value.textInside(widget.quotation.text).trim().isNotEmpty;
+
+  List<String> selectedWords(String text) =>
+      surfaceWords.allMatches(text).map((match) => match[0]!).toList();
+
+  String wordCommand(String word) =>
+      '${RegExp(r'^\d+$').hasMatch(word) ? '/' : '.'}$word';
+
+  Future<void> showMouseMenu(Offset point, TextSelection selected) async {
+    if (!mounted || !validSelection(selected)) return;
+    ContextMenuController.removeAny();
+    final quotation = widget.quotation;
+    final search = widget.onSearch;
+    final words = selectedWords(selected.textInside(quotation.text));
+    final navigator = Navigator.of(context);
+    final overlay = navigator.overlay!.context.findRenderObject()! as RenderBox;
+    final anchor = RelativeRect.fromSize(
+      Rect.fromPoints(
+        overlay.globalToLocal(point),
+        overlay.globalToLocal(point),
+      ),
+      overlay.size,
+    );
+    final action = await showMenu<bool>(
+      context: context,
+      position: anchor,
+      items: [
+        const PopupMenuItem(value: false, child: Text('Copiar')),
+        if (search != null && words.isNotEmpty)
+          PopupMenuItem(
+            value: true,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('Pesquisar na linha de comando'),
+                if (words.length > 1) const Icon(Icons.chevron_right),
+              ],
+            ),
+          ),
+      ],
+    );
+    if (!mounted || action == null) return;
+    if (!action) {
+      await quotation.copy(selected);
+      return;
+    }
+    if (words.length == 1) {
+      search?.call(wordCommand(words.single));
+      return;
+    }
+    final prefix = await showMenu<String>(
+      context: context,
+      position: anchor,
+      constraints: const BoxConstraints(minWidth: 240, maxWidth: 330),
+      items: const [
+        PopupMenuItem(value: "'", child: Text('Pesquisar sequência exata')),
+        PopupMenuItem(
+          value: '/',
+          child: Text('Pesquisar uma ou ambas as palavras'),
+        ),
+        PopupMenuItem(
+          value: '.',
+          child: Text('Pesquisar ambas as palavras em qualquer ordem'),
+        ),
+      ],
+    );
+    if (mounted && prefix != null) search?.call('$prefix${words.join(' ')}');
+  }
+
   @override
   Widget build(BuildContext context) => Actions(
     actions: {
@@ -103,7 +179,25 @@ class _QuotationSelectionState extends State<QuotationSelection> {
         },
       ),
     },
-    child: widget.builder((value, _) => selection = value, buildMenu),
+    child: Listener(
+      onPointerDown: (event) {
+        if (event.buttons & kSecondaryMouseButton != 0) {
+          secondarySelection = (pointer: event.pointer, selection: selection);
+        }
+      },
+      onPointerCancel: (_) => secondarySelection = null,
+      onPointerUp: (event) {
+        final captured = secondarySelection;
+        if (captured == null || captured.pointer != event.pointer) return;
+        secondarySelection = null;
+        // Let the platform's selection gesture finish before opening our menu.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          showMouseMenu(event.position, captured.selection);
+        });
+        WidgetsBinding.instance.ensureVisualUpdate();
+      },
+      child: widget.builder((value, _) => selection = value, buildMenu),
+    ),
   );
 
   Widget buildMenu(BuildContext context, EditableTextState state) {
@@ -111,10 +205,9 @@ class _QuotationSelectionState extends State<QuotationSelection> {
     if (!selected.isValid || selected.isCollapsed)
       return const SizedBox.shrink();
 
-    final words = surfaceWords
-        .allMatches(selected.textInside(state.textEditingValue.text))
-        .map((match) => match[0]!)
-        .toList();
+    final words = selectedWords(
+      selected.textInside(state.textEditingValue.text),
+    );
     final search = widget.onSearch;
     final query = words.join(' ');
     void copy() {

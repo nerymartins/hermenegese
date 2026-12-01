@@ -3538,6 +3538,10 @@ class _StudyScreenState extends State<StudyScreen>
                       child: QuotationSelection(
                         key: ValueKey(last),
                         quotation: quotation,
+                        onSearch: (query) {
+                          Navigator.pop(dialogContext);
+                          searchReadingText(source, query);
+                        },
                         builder: (onSelectionChanged, contextMenuBuilder) =>
                             SelectableText(
                               quotation.text,
