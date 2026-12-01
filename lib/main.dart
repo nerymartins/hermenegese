@@ -2781,7 +2781,7 @@ class _StudyScreenState extends State<StudyScreen>
     });
   }
 
-  void searchHebrewWord(String source, String letters) {
+  void searchReadingText(String source, String query) {
     setState(() {
       if (edition != source) {
         edition = source;
@@ -2789,7 +2789,7 @@ class _StudyScreenState extends State<StudyScreen>
         limits = null;
       }
     });
-    runCommand(letters);
+    runCommand(query);
     tabs.animateTo(0);
   }
 
@@ -2813,9 +2813,7 @@ class _StudyScreenState extends State<StudyScreen>
       color: ink,
     ),
     hits: readingHits(verse, source, highlight),
-    onHebrewSearch: library.rightToLeft.contains(source)
-        ? (letters) => searchHebrewWord(source, letters)
-        : null,
+    onSearch: (query) => searchReadingText(source, query),
     onWord: (word, {required tapped}) => inspectWord(
       verse,
       source == bhtEdition ? wlcEdition : source,
@@ -3579,7 +3577,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   Widget copyPassageButton(Verse verse, String source) => IconButton(
     tooltip: 'Copiar versículo ou intervalo',
-    icon: const Icon(Icons.format_quote, size: 20),
+    icon: const Icon(Icons.content_copy_outlined, size: 18),
     onPressed: () => showPassageQuotation(verse, source),
   );
 
@@ -4070,7 +4068,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   Widget lexicalSearchText(String value, VoidCallback search) => Tooltip(
     message: 'Clique duas vezes para pesquisar as formas',
-    child: GestureDetector(onDoubleTap: search, child: Text(value)),
+    child: _LexicalSearchLink(value: value, onSearch: search),
   );
 
   void searchLexicalForm(Word word, {String? root}) {
@@ -4523,4 +4521,36 @@ class _StudyScreenState extends State<StudyScreen>
       ),
     );
   }
+}
+
+class _LexicalSearchLink extends StatefulWidget {
+  const _LexicalSearchLink({required this.value, required this.onSearch});
+  final String value;
+  final VoidCallback onSearch;
+
+  @override
+  State<_LexicalSearchLink> createState() => _LexicalSearchLinkState();
+}
+
+class _LexicalSearchLinkState extends State<_LexicalSearchLink> {
+  bool hovered = false;
+
+  @override
+  Widget build(BuildContext context) => MouseRegion(
+    cursor: SystemMouseCursors.click,
+    onEnter: (_) => setState(() => hovered = true),
+    onExit: (_) => setState(() => hovered = false),
+    child: GestureDetector(
+      onDoubleTap: widget.onSearch,
+      child: Text(
+        widget.value,
+        style: hovered
+            ? const TextStyle(
+                color: accent,
+                decoration: TextDecoration.underline,
+              )
+            : null,
+      ),
+    ),
+  );
 }

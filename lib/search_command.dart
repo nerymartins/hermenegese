@@ -71,11 +71,8 @@ class SearchCommand {
       );
     }
     if (const ["'", '’', ';'].contains(prefix)) {
-      return SearchCommand(
-        text,
-        _phrase(text.substring(1), linear: prefix == ';'),
-        SearchHighlight.tokens(_phraseHighlights(text.substring(1)).toList()),
-      );
+      final phrase = _Phrase(text.substring(1), linear: prefix == ';');
+      return SearchCommand(text, phrase.search, phrase.highlight);
     }
     if (!isExplicit(text))
       return SearchCommand(text, null, SearchHighlight.literal(text));
@@ -93,7 +90,7 @@ class SearchCommand {
     return SearchCommand(
       text,
       query,
-      SearchHighlight.tokens(parser.highlights),
+      SearchHighlight.tokens(parser.highlights, phrases: parser.phrases),
     );
   }
 
@@ -187,39 +184,66 @@ class SearchCommand {
   }
 }
 
-_Query _phrase(String input, {bool linear = false}) {
-  final context = RegExp(r';\s*(\d+)\s*$').firstMatch(input);
-  if (context != null && !linear) {
-    throw const FormatException(
-      'Use ; no início para uma frase entre versículos.',
-    );
-  }
-  final span = context == null ? 0 : _distance(context[1]!);
-  final value = context == null ? input : input.substring(0, context.start);
-  final terms = value.trim().split(RegExp(r'\s+'));
-  if (terms.first.isEmpty) {
-    throw const FormatException('Digite uma expressão depois do operador.');
-  }
-  final steps = <({int? gap, _TokenPredicate? match})>[];
-  for (final term in terms) {
-    final gap = RegExp(r'^\*(\d+)$').firstMatch(term);
-    if (gap != null) {
-      steps.add((gap: _distance(gap[1]!), match: null));
-    } else {
-      final negative = term.startsWith('!');
-      final raw = negative ? term.substring(1) : term;
-      final match = _tokenCondition(raw);
-      steps.add((
-        gap: null,
-        match: negative
-            ? (token) =>
-                  (!_isAnnotated(raw) || token.word != null) && !match(token)
-            : match,
-      ));
+class _Phrase {
+  _Phrase(String input, {bool linear = false}) {
+    final context = RegExp(r';\s*(\d+)\s*$').firstMatch(input);
+    if (context != null && !linear) {
+      throw const FormatException(
+        'Use ; no início para uma frase entre versículos.',
+      );
     }
+    span = context == null ? 0 : _distance(context[1]!);
+    final value = context == null ? input : input.substring(0, context.start);
+    terms = value.trim().split(RegExp(r'\s+'));
+    if (terms.first.isEmpty) {
+      throw const FormatException('Digite uma expressão depois do operador.');
+    }
+    for (final term in terms) {
+      final gap = RegExp(r'^\*(\d+)$').firstMatch(term);
+      if (gap != null) {
+        steps.add((gap: _distance(gap[1]!), match: null));
+      } else {
+        final negative = term.startsWith('!');
+        final raw = negative ? term.substring(1) : term;
+        final match = _tokenCondition(raw);
+        steps.add((
+          gap: null,
+          match: negative
+              ? (token) =>
+                    (!_isAnnotated(raw) || token.word != null) && !match(token)
+              : match,
+        ));
+      }
+    }
+    annotated = terms.any(_isAnnotated);
   }
-  final annotated = terms.any(_isAnnotated);
-  return (verses) {
+
+  late final List<String> terms;
+  late final int span;
+  late final bool annotated;
+  final steps = <({int? gap, _TokenPredicate? match})>[];
+
+  SearchHighlight get highlight => span == 0
+      ? SearchHighlight.tokens(const [], phrases: [this])
+      : SearchHighlight.tokens(_phraseHighlights(terms.join(' ')).toList());
+
+  Set<int> endsAt(List<_Token> window, int start) {
+    var candidates = {start};
+    for (final step in steps) {
+      candidates = {
+        for (final position in candidates)
+          if (step.gap case final gap?)
+            for (var j = 0; j <= gap && position + j <= window.length; j++)
+              position + j
+          else if (position < window.length && step.match!(window[position]))
+            position + 1,
+      };
+      if (candidates.isEmpty) break;
+    }
+    return candidates;
+  }
+
+  Set<int> search(List<Verse> verses) {
     final rows = [
       for (final verse in verses)
         if (annotated && verse.hasPositionalWords)
@@ -241,27 +265,14 @@ _Query _phrase(String input, {bool linear = false}) {
         window.addAll(rows[j]);
       }
       for (var start = 0; start < rows[i].length; start++) {
-        var candidates = {start};
-        for (final step in steps) {
-          candidates = {
-            for (final position in candidates)
-              if (step.gap case final gap?)
-                for (var j = 0; j <= gap && position + j <= window.length; j++)
-                  position + j
-              else if (position < window.length &&
-                  step.match!(window[position]))
-                position + 1,
-          };
-          if (candidates.isEmpty) break;
-        }
-        if (candidates.any((end) => end > start)) {
+        if (endsAt(window, start).any((end) => end > start)) {
           hits.add(i);
           break;
         }
       }
     }
     return hits;
-  };
+  }
 }
 
 bool _isAnnotated(String term) =>
@@ -337,6 +348,20 @@ class _CommandParser {
   final List<String> tokens;
   int index = 0;
   final highlights = <_TokenPredicate>[];
+  final phrases = <_Phrase>[];
+
+  _Query readPhrase(String input, {bool linear = false}) {
+    final phrase = _Phrase(input, linear: linear);
+    if (collecting) {
+      if (phrase.span == 0) {
+        phrases.add(phrase);
+      } else {
+        highlights.addAll(phrase.highlight.tokens);
+      }
+    }
+    return phrase.search;
+  }
+
   bool collecting = true;
   void _readWithHighlight(bool enabled, void Function() read) {
     final previous = collecting;
@@ -428,8 +453,7 @@ class _CommandParser {
         }
       }
       final input = phrase.join(' ');
-      group = _phrase(input, linear: mode == ';');
-      if (collecting) highlights.addAll(_phraseHighlights(input));
+      group = readPhrase(input, linear: mode == ';');
     } else {
       group = readGroup(any: mode == '/', depth: depth + 1);
     }
@@ -527,8 +551,7 @@ class _CommandParser {
   _Query _term(String raw) {
     if (raw.startsWith('"')) {
       final phrase = raw.substring(1, raw.length - 1);
-      if (collecting) highlights.addAll(_phraseHighlights(phrase));
-      return _phrase(phrase);
+      return readPhrase(phrase);
     }
     final match = _tokenCondition(raw);
     if (collecting) highlights.add(match);
@@ -562,10 +585,13 @@ Iterable<_TokenPredicate> _phraseHighlights(String phrase) sync* {
 typedef HitRange = ({int start, int end});
 
 class SearchHighlight {
-  const SearchHighlight.tokens(this.tokens) : expression = null, needle = null;
+  const SearchHighlight.tokens(this.tokens, {this.phrases = const []})
+    : expression = null,
+      needle = null;
   const SearchHighlight.regex(this.expression)
     : tokens = const [],
-      needle = null;
+      needle = null,
+      phrases = const [];
   factory SearchHighlight.boolean(String text) => SearchHighlight.tokens([
     for (final term in RegExp(
       r'-?"[^"]+"|[\p{L}\p{N}\p{M}]+|-',
@@ -580,8 +606,10 @@ class SearchHighlight {
   SearchHighlight.literal(String text)
     : needle = normalize(text),
       expression = null,
-      tokens = const [];
+      tokens = const [],
+      phrases = const [];
 
+  final List<_Phrase> phrases;
   final List<_TokenPredicate> tokens;
   final RegExp? expression;
   final String? needle;
@@ -618,10 +646,11 @@ class SearchHighlight {
           (start: offsets[hit.start].start, end: offsets[hit.end - 1].end),
       ];
     }
-    if (tokens.isEmpty) return [];
+    if (tokens.isEmpty && phrases.isEmpty) return [];
     final linked = annotations ?? mapAnnotatedWords(verse);
     var index = 0;
     final hits = <HitRange>[];
+    final positions = <({int start, int end, Word? word, String form})>[];
     for (final surface in surfaceWords.allMatches(text)) {
       while (index < linked.length && linked[index].end <= surface.start) {
         index++;
@@ -629,10 +658,39 @@ class SearchHighlight {
       final word = index < linked.length && linked[index].start <= surface.start
           ? linked[index].word
           : null;
+      positions.add((
+        start: surface.start,
+        end: surface.end,
+        word: word,
+        form: surface[0]!,
+      ));
       if (tokens.any((test) => test((form: surface[0]!, word: word)))) {
         hits.add((start: surface.start, end: surface.end));
       }
     }
+    for (final phrase in phrases) {
+      final row = phrase.annotated && verse.hasPositionalWords
+          ? [
+              for (final item in linked)
+                (
+                  start: item.start,
+                  end: item.end,
+                  word: item.word as Word?,
+                  form: item.word.form,
+                ),
+            ]
+          : positions;
+      final input = [
+        for (final item in row) (form: item.form, word: item.word),
+      ];
+      for (var start = 0; start < input.length; start++) {
+        for (final end in phrase.endsAt(input, start)) {
+          if (end > start)
+            hits.add((start: row[start].start, end: row[end - 1].end));
+        }
+      }
+    }
+    hits.sort((a, b) => a.start.compareTo(b.start));
     return hits;
   }
 }

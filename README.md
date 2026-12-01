@@ -41,12 +41,19 @@ Pressione e segure uma aba e arraste-a sobre outra para mudar sua posição.
 A ordem e a visibilidade são lembradas. A aba **Gramática** abre *Greek in
 a Nutshell*, de James Strong, em inglês, com filtro de parágrafos.
 Abra **Ajuda → Manual de uso** para consultar e pesquisar este guia offline.
+O índice acompanha os capítulos, títulos e subtítulos. Dê dois cliques num
+item para ir ao início da seção. Em telas estreitas, toque no item do índice.
 
 ### Copiar versículos e citações
 
 - Selecione parte do texto de um versículo com o mouse ou os controles de
-  toque. Use **Copiar**, **Ctrl+C** ou **⌘C** para copiar o trecho com a referência.
-- Use o botão de aspas na versão desejada para copiar o versículo inteiro
+  toque. Clique com o botão direito na seleção e use **Copiar**, ou pressione
+  **Ctrl+C** ou **⌘C** para copiar o trecho com a referência.
+- No mesmo menu, use **Pesquisar na linha de comando** para consultar a
+  edição selecionada. Para mais de uma palavra, escolha sequência exata,
+  uma ou mais palavras, ou todas as palavras em qualquer ordem. A sequência
+  exata realça somente as ocorrências completas da frase.
+- Use o botão de cópia na versão desejada para copiar o versículo inteiro
   ou abrir uma sequência. Na visão de capítulo, clique no número do
   versículo inicial. Escolha **Último versículo** e depois **Copiar tudo**.
   Também é possível selecionar um trecho na prévia da sequência e copiar.
@@ -107,6 +114,12 @@ botão para abrir a lista completa. A lista preserva os acentos e informa as
 ocorrências e os versículos de cada forma na edição e no livro selecionados.
 Selecione uma forma para pesquisá-la. Ao executar o curinga, os resultados
 destacam as correspondências no versículo e no trecho de contexto.
+
+Dê dois cliques em uma palavra da leitura para pesquisá-la na sua edição.
+A linha de comando recebe um ponto antes do termo. Na leitura hebraica,
+a consulta usa as letras sem vogais e a exibição preserva a vocalização.
+Na aba Léxico, a raiz e o lema pesquisáveis mudam de cor ao passar o cursor.
+Dê dois cliques neles para iniciar a pesquisa correspondente.
 
 No léxico, aponte para uma palavra no texto hebraico WLC ou grego
 Robinson–Pierpont anotado. O painel acompanha a palavra e mostra o lema,

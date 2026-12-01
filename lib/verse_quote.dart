@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'book_names.dart';
 import 'library.dart';
+import 'word_matching.dart';
 
 class VerseQuotation {
   VerseQuotation(this.verses, this.edition);
@@ -75,8 +76,10 @@ class QuotationSelection extends StatefulWidget {
     super.key,
     required this.quotation,
     required this.builder,
+    this.onSearch,
   });
   final VerseQuotation quotation;
+  final ValueChanged<String>? onSearch;
   final Widget Function(
     SelectionChangedCallback,
     EditableTextContextMenuBuilder,
@@ -100,31 +103,86 @@ class _QuotationSelectionState extends State<QuotationSelection> {
         },
       ),
     },
-    child: widget.builder(
-      (value, _) => selection = value,
-      (context, state) => AdaptiveTextSelectionToolbar.buttonItems(
-        anchors: state.contextMenuAnchors,
-        buttonItems: [
-          for (final item in state.contextMenuButtonItems)
-            if (item.type == ContextMenuButtonType.copy)
-              ContextMenuButtonItem(
-                type: ContextMenuButtonType.copy,
-                onPressed: () {
-                  widget.quotation.copy(state.textEditingValue.selection);
-                  state.hideToolbar();
-                },
-              )
-            else
-              item,
-          ContextMenuButtonItem(
-            label: 'Copiar texto inteiro com referência',
-            onPressed: () {
-              widget.quotation.copy();
-              state.hideToolbar();
-            },
-          ),
-        ],
-      ),
-    ),
+    child: widget.builder((value, _) => selection = value, buildMenu),
   );
+
+  Widget buildMenu(BuildContext context, EditableTextState state) {
+    final selected = state.textEditingValue.selection;
+    if (!selected.isValid || selected.isCollapsed)
+      return const SizedBox.shrink();
+
+    final words = surfaceWords
+        .allMatches(selected.textInside(state.textEditingValue.text))
+        .map((match) => match[0]!)
+        .toList();
+    final search = widget.onSearch;
+    final query = words.join(' ');
+    void copy() {
+      widget.quotation.copy(selected);
+      state.hideToolbar();
+    }
+
+    void submit(String prefix) {
+      state.hideToolbar();
+      search?.call('$prefix$query');
+    }
+
+    final anchors = state.contextMenuAnchors;
+    var showOptions = false;
+    const padding = EdgeInsets.symmetric(horizontal: 12);
+    return TextFieldTapRegion(
+      child: StatefulBuilder(
+        builder: (context, update) => showOptions
+            ? DesktopTextSelectionToolbar(
+                anchor: anchors.primaryAnchor,
+                children: [
+                  ListTile(
+                    dense: true,
+                    onTap: () => submit("'"),
+                    title: const Text('Pesquisar sequência exata'),
+                  ),
+                  ListTile(
+                    dense: true,
+                    onTap: () => submit('/'),
+                    title: const Text('Pesquisar uma ou ambas as palavras'),
+                  ),
+                  ListTile(
+                    dense: true,
+                    onTap: () => submit('.'),
+                    title: const Text(
+                      'Pesquisar ambas as palavras em qualquer ordem',
+                    ),
+                  ),
+                ],
+              )
+            : TextSelectionToolbar(
+                anchorAbove: anchors.primaryAnchor,
+                anchorBelow: anchors.secondaryAnchor ?? anchors.primaryAnchor,
+                children: [
+                  TextSelectionToolbarTextButton(
+                    padding: padding,
+                    onPressed: copy,
+                    child: const Text('Copiar'),
+                  ),
+                  if (search != null && words.isNotEmpty)
+                    TextSelectionToolbarTextButton(
+                      padding: padding,
+                      onPressed: () {
+                        if (words.length > 1) {
+                          update(() => showOptions = true);
+                        } else {
+                          submit(RegExp(r'^\d+$').hasMatch(query) ? '/' : '.');
+                        }
+                      },
+                      child: Text(
+                        words.length > 1
+                            ? 'Pesquisar na linha de comando ›'
+                            : 'Pesquisar na linha de comando',
+                      ),
+                    ),
+                ],
+              ),
+      ),
+    );
+  }
 }

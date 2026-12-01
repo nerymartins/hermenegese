@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart' show RenderEditable;
 import 'package:material_ui/material_ui.dart';
 
 import 'library.dart';
@@ -57,7 +58,7 @@ class InteractiveVerse extends StatefulWidget {
     required this.onWord,
     required this.editionCode,
     this.hits = const [],
-    this.onHebrewSearch,
+    required this.onSearch,
     this.originalHebrew,
   });
 
@@ -67,7 +68,7 @@ class InteractiveVerse extends StatefulWidget {
   final TextStyle style;
   final void Function(Word word, {required bool tapped}) onWord;
   final List<HitRange> hits;
-  final ValueChanged<String>? onHebrewSearch;
+  final ValueChanged<String> onSearch;
   final Verse? originalHebrew;
 
   @override
@@ -101,59 +102,36 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
     words = widget.originalHebrew != null
         ? alignHebrewTransliteration(widget.verse, widget.originalHebrew!)
         : mapAnnotatedWords(widget.verse);
-    interactiveWords = [
-      for (final entry in words)
-        (start: entry.start, end: entry.end, word: entry.word as Word?),
-    ];
-    if (widget.onHebrewSearch != null) {
-      // A maqqef joins adjacent words in the display. Each side remains an
-      // independent written form for search, with its original annotation.
-      var annotation = 0;
-      interactiveWords = [];
-      for (final surface in surfaceWords.allMatches(widget.verse.text)) {
-        while (annotation < words.length &&
-            words[annotation].end <= surface.start) {
-          annotation++;
-        }
-        final word =
-            annotation < words.length &&
-                words[annotation].start <= surface.start
-            ? words[annotation].word
-            : null;
-        interactiveWords.add((
-          start: surface.start,
-          end: surface.end,
-          word: word,
-        ));
+    // A maqqef joins adjacent words in the display. Each side remains an
+    // independent written form for search, with its original annotation.
+    var annotation = 0;
+    interactiveWords = [];
+    for (final surface in surfaceWords.allMatches(widget.verse.text)) {
+      while (annotation < words.length &&
+          words[annotation].end <= surface.start) {
+        annotation++;
       }
+      final word =
+          annotation < words.length && words[annotation].start <= surface.start
+          ? words[annotation].word
+          : null;
+      interactiveWords.add((
+        start: surface.start,
+        end: surface.end,
+        word: word,
+      ));
     }
     for (final entry in interactiveWords) {
       final word = entry.word;
-      final letters = widget.onHebrewSearch == null
-          ? ''
-          : hebrewLetters(widget.verse.text.substring(entry.start, entry.end));
-      if (letters.isNotEmpty) {
-        taps[entry.start] = _HebrewTapRecognizer(
-          onSearch: () {
-            inspectTimer?.cancel();
-            widget.onHebrewSearch?.call(letters);
-          },
-          onInspect: word == null
-              ? null
-              : () {
-                  inspectTimer?.cancel();
-                  inspectTimer = Timer(kDoubleTapTimeout, () {
-                    if (mounted) widget.onWord(word, tapped: true);
-                  });
-                },
-        );
-      } else if (word != null) {
-        taps[entry.start] = TapGestureRecognizer()
-          ..onTap = () => widget.onWord(word, tapped: true);
-      }
-      if (word != null) {
-        enters[word] = (_) => widget.onWord(word, tapped: false);
-      }
+      if (word == null) continue;
+      taps[entry.start] = TapGestureRecognizer()
+        ..onTap = () {
+          inspectTimer?.cancel();
+          inspectTimer = Timer(kDoubleTapTimeout, () {
+            if (mounted) widget.onWord(word, tapped: true);
+          });
+        };
+      enters[word] = (_) => widget.onWord(word, tapped: false);
     }
   }
 
@@ -170,6 +148,53 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
   void dispose() {
     clearGestures();
     super.dispose();
+  }
+
+  PointerDownEvent? previousTap;
+  final tapClock = Stopwatch()..start();
+  Duration? previousTapTime;
+
+  RenderEditable? findEditable(RenderObject? render) {
+    if (render is RenderEditable) return render;
+    RenderEditable? editable;
+    render?.visitChildren((child) => editable ??= findEditable(child));
+    return editable;
+  }
+
+  void trackDoubleTap(BuildContext context, PointerDownEvent event) {
+    if (event.buttons != kPrimaryButton) return;
+    final previous = previousTap;
+    final elapsed = previousTapTime == null
+        ? null
+        : tapClock.elapsed - previousTapTime!;
+    previousTap = event;
+    previousTapTime = tapClock.elapsed;
+    if (previous == null ||
+        elapsed == null ||
+        elapsed > kDoubleTapTimeout ||
+        elapsed < kDoubleTapMinTime ||
+        event.kind != previous.kind ||
+        (previous.position - event.position).distance > kDoubleTapSlop)
+      return;
+    final editable = findEditable(context.findRenderObject());
+    if (editable == null) return;
+    final offset = editable.getPositionForPoint(event.position).offset;
+    final text = widget.verse.text;
+    final marker = interactiveWords
+        .where((marker) => offset >= marker.start && offset < marker.end)
+        .firstOrNull;
+    if (marker == null) return;
+    previousTap = null;
+    previousTapTime = null;
+    inspectTimer?.cancel();
+    final surface = text.substring(marker.start, marker.end);
+    final letters = widget.rtl ? hebrewLetters(surface) : '';
+    final term = letters.isEmpty ? surface : letters;
+    final prefix = RegExp(r'^\d+$').hasMatch(term) ? '/' : '.';
+    scheduleMicrotask(() {
+      inspectTimer?.cancel();
+      if (mounted) widget.onSearch('$prefix$term');
+    });
   }
 
   @override
@@ -204,41 +229,19 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
     spans.addAll(highlightSpans(text, cursor, text.length, widget.hits));
     return QuotationSelection(
       quotation: VerseQuotation([widget.verse], widget.editionCode),
-      builder: (onSelectionChanged, contextMenuBuilder) => SelectableText.rich(
-        TextSpan(children: spans),
-        textDirection: widget.rtl ? TextDirection.rtl : TextDirection.ltr,
-        style: widget.style,
-        onSelectionChanged: onSelectionChanged,
-        contextMenuBuilder: contextMenuBuilder,
+      onSearch: widget.onSearch,
+      builder: (onSelectionChanged, contextMenuBuilder) => Builder(
+        builder: (context) => Listener(
+          onPointerDown: (event) => trackDoubleTap(context, event),
+          child: SelectableText.rich(
+            TextSpan(children: spans),
+            textDirection: widget.rtl ? TextDirection.rtl : TextDirection.ltr,
+            style: widget.style,
+            onSelectionChanged: onSelectionChanged,
+            contextMenuBuilder: contextMenuBuilder,
+          ),
+        ),
       ),
     );
-  }
-}
-
-// SelectableText handles double-tap selection itself. Observe the second
-// pointer down on the same span before the selection recognizer claims it.
-class _HebrewTapRecognizer extends TapGestureRecognizer {
-  _HebrewTapRecognizer({required this.onSearch, VoidCallback? onInspect}) {
-    onTap = () {
-      if (!_searching) onInspect?.call();
-    };
-  }
-
-  final VoidCallback onSearch;
-  PointerDownEvent? _previous;
-  bool _searching = false;
-
-  @override
-  void addAllowedPointer(PointerDownEvent event) {
-    final previous = _previous;
-    _searching =
-        previous != null &&
-        event.kind == previous.kind &&
-        event.timeStamp - previous.timeStamp >= kDoubleTapMinTime &&
-        event.timeStamp - previous.timeStamp <= kDoubleTapTimeout &&
-        (event.position - previous.position).distance <= kDoubleTapSlop;
-    _previous = _searching ? null : event;
-    super.addAllowedPointer(event);
-    if (_searching) onSearch();
   }
 }

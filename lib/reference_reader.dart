@@ -87,36 +87,246 @@ class _CommentaryPanelState extends State<CommentaryPanel> {
   );
 }
 
-void showUserManual(BuildContext context) {
-  final paragraphs = rootBundle.loadString('README.md').then((text) {
-    final body = text
-        .split(RegExp(r'^## Executar e compilar\s*$', multiLine: true))
-        .first;
-    return [
-      for (final block in body.trim().split(RegExp(r'\n\s*\n')))
-        if (block.startsWith('|'))
-          for (final row in block.split('\n').skip(2))
-            if (row.startsWith('|'))
-              _manualPlainText(
+void showUserManual(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (context) => const _ManualReader(),
+);
+
+typedef _ManualSection = ({int level, String title, List<String> paragraphs});
+
+List<_ManualSection> _manualSections(String text) {
+  final body = text
+      .split(RegExp(r'^## Executar e compilar\s*$', multiLine: true))
+      .first;
+  final sections = <_ManualSection>[];
+  var section = (level: 1, title: 'Introdução', paragraphs: <String>[]);
+  sections.add(section);
+  var buffer = <String>[];
+  var code = false;
+  void flush() {
+    if (buffer.isEmpty) return;
+    if (buffer.first.startsWith('|')) {
+      section.paragraphs.addAll(
+        buffer
+            .skip(2)
+            .map(
+              (row) => _manualPlainText(
                 row
-                    .split(RegExp(r'\s+\|\s+|^\|\s+|\s+\|$'))
-                    .where((cell) => cell.trim().isNotEmpty)
-                    .map((cell) => cell.trim())
-                    .join(' · '),
-              )
-            else
-              _manualPlainText(row)
-        else
-          _manualPlainText(block),
-    ];
-  });
-  showDialog<void>(
-    context: context,
-    builder: (context) => ReferenceReader(
-      title: 'Manual de uso',
-      source: 'Scripture Forge · consulta offline',
-      paragraphs: paragraphs,
+                    .trim()
+                    .replaceFirst(RegExp(r'^\|'), '')
+                    .replaceFirst(RegExp(r'\|$'), '')
+                    .replaceFirst(RegExp(r'\s+\|\s+'), ' · ')
+                    .trim(),
+              ),
+            ),
+      );
+    } else {
+      section.paragraphs.add(_manualPlainText(buffer.join('\n')));
+    }
+    buffer = [];
+  }
+
+  for (final line in body.split('\n')) {
+    if (line.startsWith('\x60\x60\x60')) code = !code;
+    final heading = code ? null : RegExp(r'^(#{1,6})\s+(.+)$').firstMatch(line);
+    if (heading != null) {
+      flush();
+      if (heading[1]!.length == 1) continue;
+      section = (
+        level: heading[1]!.length,
+        title: _manualPlainText(heading[2]!),
+        paragraphs: [],
+      );
+      sections.add(section);
+    } else if (line.trim().isEmpty && !code) {
+      flush();
+    } else {
+      buffer.add(line);
+    }
+  }
+  flush();
+  return sections;
+}
+
+class _ManualReader extends StatefulWidget {
+  const _ManualReader();
+
+  @override
+  State<_ManualReader> createState() => _ManualReaderState();
+}
+
+class _ManualReaderState extends State<_ManualReader> {
+  late final loading = rootBundle.loadString('README.md').then(_manualSections);
+  final anchors = <int, GlobalKey>{};
+  final filter = TextEditingController();
+  String query = '';
+  bool showIndex = true;
+
+  @override
+  void dispose() {
+    filter.dispose();
+    super.dispose();
+  }
+
+  void goTo(int section) {
+    filter.clear();
+    setState(() {
+      query = '';
+      showIndex = false;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (anchors[section]?.currentContext case final target?) {
+        Scrollable.ensureVisible(
+          target,
+          duration: const Duration(milliseconds: 230),
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Manual de uso'),
+    content: SizedBox(
+      width: 850,
+      height: 560,
+      child: FutureBuilder<List<_ManualSection>>(
+        future: loading,
+        builder: (context, snapshot) {
+          if (snapshot.hasError)
+            return const Text('Falha ao carregar o manual.');
+          final sections = snapshot.data;
+          if (sections == null)
+            return const Center(child: CircularProgressIndicator());
+          final reader = SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (number, section) in sections.indexed)
+                  if (query.isEmpty ||
+                      normalize(section.title).contains(query) ||
+                      section.paragraphs.any(
+                        (text) => normalize(text).contains(query),
+                      ))
+                    Padding(
+                      key: anchors.putIfAbsent(number, GlobalKey.new),
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SelectableText(
+                            section.title,
+                            style: section.level <= 2
+                                ? Theme.of(context).textTheme.titleLarge
+                                : Theme.of(context).textTheme.titleMedium,
+                          ),
+                          for (final text in section.paragraphs)
+                            if (query.isEmpty ||
+                                normalize(section.title).contains(query) ||
+                                normalize(text).contains(query))
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: SelectableText(
+                                  text,
+                                  style: const TextStyle(height: 1.45),
+                                ),
+                              ),
+                        ],
+                      ),
+                    ),
+              ],
+            ),
+          );
+          return Column(
+            children: [
+              TextField(
+                controller: filter,
+                decoration: const InputDecoration(
+                  labelText: 'Buscar no manual',
+                ),
+                onChanged: (value) => setState(() => query = normalize(value)),
+              ),
+              const SizedBox(height: 10),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final wide = constraints.maxWidth >= 610;
+                    final index = ListView(
+                      children: [
+                        for (final (number, section) in sections.indexed)
+                          Semantics(
+                            button: true,
+                            onTap: () => goTo(number),
+                            child: GestureDetector(
+                              onDoubleTap: () => goTo(number),
+                              child: ListTile(
+                                dense: true,
+                                contentPadding: EdgeInsets.only(
+                                  left: section.level > 2 ? 24 : 8,
+                                  right: 6,
+                                ),
+                                title: Text(
+                                  section.title,
+                                  style: TextStyle(
+                                    fontWeight: section.level <= 2
+                                        ? FontWeight.w600
+                                        : FontWeight.normal,
+                                  ),
+                                ),
+                                onTap: wide ? null : () => goTo(number),
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                    if (wide) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(
+                            width: 235,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text('Índice'),
+                                Expanded(child: index),
+                              ],
+                            ),
+                          ),
+                          const VerticalDivider(width: 20),
+                          Expanded(child: reader),
+                        ],
+                      );
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextButton(
+                          onPressed: () =>
+                              setState(() => showIndex = !showIndex),
+                          child: Text(
+                            showIndex ? 'Ocultar índice' : 'Mostrar índice',
+                          ),
+                        ),
+                        if (showIndex) Expanded(child: index),
+                        Expanded(flex: 2, child: reader),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Fechar'),
+      ),
+    ],
   );
 }
 
