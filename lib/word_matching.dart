@@ -138,3 +138,40 @@ List<AnnotatedWord> alignHebrewTransliteration(Verse latin, Verse hebrew) {
   }
   return aligned;
 }
+
+/// Romanization of an unvocalized label, without supplying vowels.
+String transliterateHebrewConsonants(String text) {
+  const latin = {
+    'א': 'ʾ',
+    'ב': 'b',
+    'ג': 'g',
+    'ד': 'd',
+    'ה': 'h',
+    'ו': 'w',
+    'ז': 'z',
+    'ח': 'ḥ',
+    'ט': 'ṭ',
+    'י': 'y',
+    'כ': 'k',
+    'ך': 'k',
+    'ל': 'l',
+    'מ': 'm',
+    'ם': 'm',
+    'נ': 'n',
+    'ן': 'n',
+    'ס': 's',
+    'ע': 'ʿ',
+    'פ': 'p',
+    'ף': 'p',
+    'צ': 'ṣ',
+    'ץ': 'ṣ',
+    'ק': 'q',
+    'ר': 'r',
+    'ש': 'š',
+    'ת': 't',
+  };
+  return text.replaceAllMapped(
+    RegExp(r'[\u0591-\u05C7\u05D0-\u05EA]'),
+    (match) => latin[match[0]] ?? '',
+  );
+}

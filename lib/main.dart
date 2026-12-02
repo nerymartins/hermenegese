@@ -38,10 +38,12 @@ import 'edition_provenance.dart';
 import 'bdb.dart';
 import 'lxt.dart';
 import 'hebrew_parsing.dart';
+import 'greek_parsing.dart';
 
-const ink = Color(0xff17253a);
-const accent = Color(0xff17675e);
-const paper = Color(0xfff6f4ed);
+const ink = Color(0xff18362b);
+const accent = Color(0xff176046);
+const gold = Color(0xfff2cc55);
+const paper = Color(0xfffaf7e9);
 
 enum StudyTool {
   searchEdition('Escolher edição ativa de pesquisa'),
@@ -63,7 +65,12 @@ enum StudyTool {
   toggleSearchPanel('Painel de pesquisa'),
   toggleAnalysisPanel('Painel de análise'),
   stackedPanels('Painéis em abas'),
-  newWorkspace('Nova aba de estudo'),
+  newWorkspace('Criar novo estudo'),
+  openStudy('Abrir estudo'),
+  closeStudies('Fechar estudos'),
+  savePreferences('Salvar preferências'),
+  typography('Fonte e tamanho'),
+  updates('Atualizações'),
   closeWorkspace('Fechar aba de estudo'),
   sources('Fontes e informações bibliográficas'),
   about('Sobre o Scripture Forge'),
@@ -86,13 +93,12 @@ enum StudyTool {
   exportBook('Obra de referência'),
   pasteEdition('Importar JSON colado'),
   localResources('Biblioteca local'),
-  importWestminster('Importar morfologia Westminster (WTS)'),
   importLxt('Importar Septuaginta Rahlfs (LXT)'),
   report('Distribuição dos resultados'),
   bookmarks('Versículos marcados'),
   commandHelp('Sintaxe dos comandos'),
   manual('Manual de uso'),
-  saveWorkspace('Salvar sessão de estudo');
+  saveWorkspace('Salvar estudo');
 
   const StudyTool(this.label);
   final String label;
@@ -123,7 +129,6 @@ const importMenu = MenuGroup('Importar', [
   StudyTool.importCommentary,
   StudyTool.importBook,
   StudyTool.importLxt,
-  StudyTool.importWestminster,
   StudyTool.pasteEdition,
 ]);
 
@@ -135,8 +140,15 @@ const exportMenu = MenuGroup('Exportar', [
 ]);
 
 const studyMenus = [
-  MenuGroup('Arquivo', [importMenu, exportMenu, StudyTool.saveWorkspace]),
+  MenuGroup('Arquivo', [
+    StudyTool.newWorkspace,
+    StudyTool.openStudy,
+    StudyTool.saveWorkspace,
+    StudyTool.closeStudies,
+    StudyTool.savePreferences,
+  ]),
   MenuGroup('Exibir', [
+    StudyTool.typography,
     StudyTool.readingEditions,
     StudyTool.enabledEditions,
     StudyTool.textSources,
@@ -181,7 +193,6 @@ const studyMenus = [
     StudyTool.references,
     StudyTool.lexicon,
     StudyTool.localResources,
-    StudyTool.importWestminster,
     StudyTool.bookmarks,
   ]),
   MenuGroup('Janela', [
@@ -192,6 +203,7 @@ const studyMenus = [
     StudyTool.closeWorkspace,
   ]),
   MenuGroup('Ajuda', [
+    StudyTool.updates,
     StudyTool.manual,
     StudyTool.commandHelp,
     StudyTool.sources,
@@ -228,7 +240,11 @@ class ScriptureForge extends StatelessWidget {
       supportedLocales: const [Locale('pt', 'BR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: accent),
+        colorScheme: ColorScheme.fromSeed(seedColor: accent).copyWith(
+          tertiary: const Color(0xff785700),
+          tertiaryContainer: gold,
+          onTertiaryContainer: const Color(0xff372800),
+        ),
         scaffoldBackgroundColor: paper,
         inputDecorationTheme: const InputDecorationTheme(
           border: OutlineInputBorder(),
@@ -319,6 +335,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   bool showLexicalSource(String id) => !hiddenLexicalSources.contains(id);
 
+  final savedStudies = <String, Map<String, dynamic>>{};
   late final File stateFile;
   late final File lxtFile;
   late final Map<String, dynamic> greekLexicon;
@@ -328,7 +345,6 @@ class _StudyScreenState extends State<StudyScreen>
   late final BdbLexicon bdb;
   late final Map<String, Map<String, List<String>>> hebrewExamples;
   WestminsterMorphology? westminster;
-  bool importingWestminster = false;
   String edition = '';
   String reference = '';
   String? readingSource;
@@ -343,12 +359,35 @@ class _StudyScreenState extends State<StudyScreen>
   bool reverseResults = false;
   bool highlightResults = true;
   Set<String> resultKeys = {};
+  static const fontFamilies = {
+    'system': 'Do sistema',
+    'serif': 'Com serifa',
+    'sans-serif': 'Sem serifa',
+    'monospace': 'Monoespaçada',
+  };
+  static const fontFallbacks = {
+    'serif': ['Times New Roman', 'Georgia', 'Liberation Serif', 'DejaVu Serif'],
+    'sans-serif': ['Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans'],
+    'monospace': [
+      'Courier New',
+      'Menlo',
+      'Liberation Mono',
+      'DejaVu Sans Mono',
+    ],
+  };
+  List<String> get readingFontFallback =>
+      fontFallbacks[fontFamily == 'system' ? 'serif' : fontFamily]!;
+  String fontFamily = 'system';
+  double fontSize = 14;
   bool showSearchPanel = true;
   bool showAnalysisPanel = true;
   bool stackedPanels = false;
   bool saving = false;
   Word? selectedWord;
   String? selectedWordEdition;
+  String? selectedLatinForm;
+  bool selectedTransliteration = false;
+  final patriarchalAnnotations = <String, Verse>{};
   String? inspectedEdition;
   String? selectedWordReference;
 
@@ -449,6 +488,15 @@ class _StudyScreenState extends State<StudyScreen>
       }
       final session = saved['workspaceSession'];
       if (session is Map<String, dynamic>) loadWorkspaceSession(session);
+      if (saved['savedStudies'] case final Map<String, dynamic> stored) {
+        for (final entry in stored.entries) {
+          if (entry.value case final Map<String, dynamic> data) {
+            savedStudies[entry.key] = data;
+          }
+        }
+      } else if (session is Map<String, dynamic>) {
+        savedStudies['Sessão anterior'] = session;
+      }
     }
     await loadPreferences();
   }
@@ -469,6 +517,21 @@ class _StudyScreenState extends State<StudyScreen>
         final data = jsonDecode(
           await preferencesFile.readAsString(),
         ) as Map<String, dynamic>;
+        final family = data['fontFamily'];
+        if (family is String && fontFamilies.containsKey(family))
+          fontFamily = family;
+        final savedSize = data['fontSize'];
+        if (savedSize is num) fontSize = savedSize.toDouble().clamp(12.0, 24.0);
+        if (data['navigationWidth'] case final num width)
+          navigationWidth = width.toDouble();
+        if (data['analysisWidth'] case final num width)
+          analysisWidth = width.toDouble();
+        if (data['showSearchPanel'] case final bool visible)
+          showSearchPanel = visible;
+        if (data['showAnalysisPanel'] case final bool visible)
+          showAnalysisPanel = visible;
+        if (data['stackedPanels'] case final bool stacked)
+          stackedPanels = stacked;
         final byName = AnalysisPage.values.asNameMap();
         if (data['analysisOrder'] case final List savedOrder) {
           analysisOrder = {
@@ -555,9 +618,16 @@ class _StudyScreenState extends State<StudyScreen>
     }
   }
 
-  void savePreferences() {
+  void savePreferences({bool confirm = false}) {
     final data = jsonEncode({
       'lastSearch': lastSearchSnapshot,
+      'fontFamily': fontFamily,
+      'fontSize': fontSize,
+      'navigationWidth': navigationWidth,
+      'analysisWidth': analysisWidth,
+      'showSearchPanel': showSearchPanel,
+      'showAnalysisPanel': showAnalysisPanel,
+      'stackedPanels': stackedPanels,
       'searchEdition': edition,
       'readingEditions': readingEditions,
       'disabledEditions': disabledEditions.toList(),
@@ -577,6 +647,7 @@ class _StudyScreenState extends State<StudyScreen>
         final temporary = File('${preferencesFile.path}.tmp');
         await temporary.writeAsString(data, flush: true);
         await temporary.rename(preferencesFile.path);
+        if (confirm && mounted) message('Preferências salvas.');
       } on FileSystemException {
         if (mounted) message('Não foi possível salvar as preferências locais.');
       }
@@ -594,6 +665,7 @@ class _StudyScreenState extends State<StudyScreen>
     Map<String, String>? savedChapterNotes,
     Map<String, VocabularyCard>? savedCards,
     Map<String, dynamic>? workspaceSession,
+    Map<String, Map<String, dynamic>>? studySessions,
     List<LocalResource>? savedResources,
   }) async {
     if (saving) return;
@@ -613,6 +685,7 @@ class _StudyScreenState extends State<StudyScreen>
           'verseLists': savedLists ?? verseLists,
           'syntaxSource': savedSyntax ?? syntaxSource,
           'workspaceSession': workspaceSession ?? savedWorkspace,
+          'savedStudies': studySessions ?? savedStudies,
           'localResources': (savedResources ?? localResources)
               .map((resource) => resource.toJson())
               .toList(),
@@ -983,36 +1056,6 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  Future<void> importWestminster() async {
-    setState(() => importingWestminster = true);
-    try {
-      final file = await openFile(
-        acceptedTypeGroups: const [
-          XTypeGroup(label: 'Morfologia Westminster', extensions: ['wts']),
-        ],
-      );
-      if (file == null || !mounted) return;
-      final source = await file.readAsString();
-      final module = await compute(WestminsterMorphology.parse, source);
-      if (!mounted) return;
-      final temporary = File('${westminsterFile.path}.tmp');
-      await temporary.writeAsString(source, encoding: utf8, flush: true);
-      await temporary.rename(westminsterFile.path);
-      if (!mounted) return;
-      setState(() => westminster = module);
-      message(
-        'Morfologia Westminster definida como fonte principal do hebraico.',
-      );
-    } on FormatException catch (error) {
-      if (mounted) message(error.message);
-    } on FileSystemException catch (error) {
-      if (mounted)
-        message('Falha ao abrir ou salvar o arquivo WTS. ${error.message}');
-    } finally {
-      if (mounted) setState(() => importingWestminster = false);
-    }
-  }
-
   void showLocalResources() {
     showDialog<void>(
       context: context,
@@ -1023,7 +1066,7 @@ class _StudyScreenState extends State<StudyScreen>
           height: 400,
           child: localResources.isEmpty
               ? const Center(
-                  child: Text('Importe edições e obras pelo menu Arquivo.'),
+                  child: Text('Importe edições e obras pelo menu Ferramentas.'),
                 )
               : ListView(
                   children: [
@@ -1280,6 +1323,8 @@ class _StudyScreenState extends State<StudyScreen>
         ..addAll(names);
       nextWorkspaceName = names.reduce((a, b) => a > b ? a : b) + 1;
       activeWorkspace = active;
+      commandHistory.clear();
+      commandVersions.clear();
       commandHistory.addAll(
         (synced['history'] as List? ?? []).cast<String>().take(15),
       );
@@ -1304,6 +1349,29 @@ class _StudyScreenState extends State<StudyScreen>
 
   Future<void> saveWorkspaceSession() async {
     if (saving) return;
+    final entered = await editText('Salvar estudo', '', 'Nome do estudo');
+    final title = entered?.trim() ?? '';
+    if (!mounted || saving || title.isEmpty) return;
+    if (savedStudies.containsKey(title)) {
+      final replace = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Substituir estudo salvo?'),
+          content: Text(title),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Substituir'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || replace != true || saving) return;
+    }
     final session = <String, dynamic>{
       'workspaces': [
         for (var i = 0; i < workspaces.length; i++)
@@ -1317,18 +1385,176 @@ class _StudyScreenState extends State<StudyScreen>
       'names': [...workspaceNames],
       'active': activeWorkspace,
       'history': [...commandHistory],
-      'historyVersions': commandVersions,
+      'historyVersions': Map.of(commandVersions),
       'navigationWidth': navigationWidth,
       'analysisWidth': analysisWidth,
     };
     await save(
       imports,
       notes,
-      () => savedWorkspace = session,
+      () {
+        savedWorkspace = session;
+        savedStudies[title] = session;
+      },
       workspaceSession: session,
+      studySessions: {...savedStudies, title: session},
     );
-    if (mounted && identical(savedWorkspace, session))
-      message('Sessão de estudo salva.');
+    if (mounted && identical(savedWorkspace, session)) {
+      saveSearchPreference();
+      message('Estudo salvo.');
+    }
+  }
+
+  Future<void> openSavedStudy() async {
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Abrir estudo'),
+        children: [
+          if (savedStudies.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(20),
+              child: Text('Nenhum estudo salvo. Use Arquivo → Salvar estudo.'),
+            ),
+          for (final title in savedStudies.keys)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, title),
+              child: Text(title),
+            ),
+        ],
+      ),
+    );
+    if (!mounted || name == null) return;
+    final session = savedStudies[name];
+    if (session == null) return;
+    setState(() => loadWorkspaceSession(session));
+    saveSearchPreference();
+  }
+
+  Future<void> chooseStudiesToClose() async {
+    final selected = <int>{activeWorkspace};
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: const Text('Fechar estudos'),
+          scrollable: true,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final (index, name) in workspaceNames.indexed)
+                CheckboxListTile(
+                  title: Text('Estudo $name'),
+                  value: selected.contains(index),
+                  onChanged: (checked) => refresh(() {
+                    if (checked == true) {
+                      selected.add(index);
+                    } else {
+                      selected.remove(index);
+                    }
+                  }),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: selected.isEmpty
+                  ? null
+                  : () => Navigator.pop(context, true),
+              child: const Text('Fechar selecionados'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    if (selected.length == workspaces.length) {
+      setState(() {
+        workspaces
+          ..clear()
+          ..add(null);
+        workspaceNames
+          ..clear()
+          ..add(nextWorkspaceName++);
+        activeWorkspace = 0;
+        restoreWorkspace(null);
+      });
+    } else {
+      for (final index in selected.toList()..sort((a, b) => b.compareTo(a))) {
+        closeWorkspace(index);
+      }
+    }
+    saveSearchPreference();
+  }
+
+  Future<void> configureTypography() async {
+    var family = fontFamily;
+    var size = fontSize;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: const Text('Fonte e tamanho'),
+          content: SizedBox(
+            width: 365,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                DropdownButtonFormField<String>(
+                  initialValue: family,
+                  decoration: const InputDecoration(labelText: 'Tipo de fonte'),
+                  items: [
+                    for (final entry in fontFamilies.entries)
+                      DropdownMenuItem(
+                        value: entry.key,
+                        child: Text(entry.value),
+                      ),
+                  ],
+                  onChanged: (value) => refresh(() => family = value ?? family),
+                ),
+                const SizedBox(height: 14),
+                Text('Tamanho base: ${size.round()}'),
+                Slider(
+                  min: 12,
+                  max: 24,
+                  divisions: 12,
+                  value: size,
+                  onChanged: (value) => refresh(() => size = value),
+                ),
+                Text(
+                  'No princípio · Ἐν ἀρχῇ · בְּרֵאשִׁית',
+                  style: TextStyle(
+                    fontSize: size,
+                    fontFamily: family == 'system' ? null : family,
+                    fontFamilyFallback: fontFallbacks[family],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Aplicar'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    setState(() {
+      fontFamily = family;
+      fontSize = size;
+    });
+    savePreferences();
   }
 
   void restoreWorkspace(Workspace? workspace) {
@@ -2189,8 +2415,6 @@ class _StudyScreenState extends State<StudyScreen>
         exportText(TextKind.book);
       case StudyTool.pasteEdition:
         importPastedJson();
-      case StudyTool.importWestminster:
-        importWestminster();
       case StudyTool.localResources:
         showLocalResources();
       case StudyTool.report:
@@ -2201,6 +2425,33 @@ class _StudyScreenState extends State<StudyScreen>
         showCommandHelp();
       case StudyTool.saveWorkspace:
         saveWorkspaceSession();
+      case StudyTool.openStudy:
+        openSavedStudy();
+      case StudyTool.closeStudies:
+        chooseStudiesToClose();
+      case StudyTool.savePreferences:
+        savePreferences(confirm: true);
+      case StudyTool.typography:
+        configureTypography();
+      case StudyTool.updates:
+        showDialog<void>(
+          context: context,
+          builder: (context) => ReferenceReader(
+            title: 'Atualizações',
+            source: 'Histórico de versões',
+            paragraphs: rootBundle
+                .loadString('CHANGELOG.md')
+                .then(
+                  (text) => text
+                      .split(RegExp(r'(?=^## )', multiLine: true))
+                      .skip(1)
+                      .map(
+                        (block) => block.trim().replaceFirst('## ', 'Versão '),
+                      )
+                      .toList(),
+                ),
+          ),
+        );
     }
   }
 
@@ -2213,7 +2464,6 @@ class _StudyScreenState extends State<StudyScreen>
     StudyTool.saveWorkspace => !saving,
     StudyTool.report || StudyTool.copyResults => results.isNotEmpty,
     StudyTool.resultOrder => results.length > 1,
-    StudyTool.importWestminster => !importingWestminster,
     StudyTool.importLxt => !importingLxt,
     StudyTool.clearHighlight => activeHighlight() != null && results.isNotEmpty,
     StudyTool.chapter => currentVerse?.chapter.isNotEmpty ?? false,
@@ -2259,7 +2509,7 @@ class _StudyScreenState extends State<StudyScreen>
   };
 
   Widget desktopMenus() => ColoredBox(
-    color: const Color(0xffedf1f4),
+    color: const Color(0xffedf2e8),
     child: Align(
       alignment: Alignment.centerLeft,
       child: MenuBar(
@@ -2318,7 +2568,7 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Widget workspaceStrip() => Material(
-    color: const Color(0xffe3e9ee),
+    color: const Color(0xffe3ecdf),
     child: SizedBox(
       height: 43,
       child: Row(
@@ -2353,6 +2603,14 @@ class _StudyScreenState extends State<StudyScreen>
                       ),
                     ),
                   ),
+                Tooltip(
+                  message: 'Dois cliques para criar um estudo',
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onDoubleTap: addWorkspace,
+                    child: const SizedBox(width: 100),
+                  ),
+                ),
               ],
             ),
           ),
@@ -2381,185 +2639,207 @@ class _StudyScreenState extends State<StudyScreen>
   @override
   Widget build(BuildContext context) {
     final wideScreen = MediaQuery.sizeOf(context).width >= 1060;
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: ink,
-        foregroundColor: Colors.white,
-        toolbarHeight: wideScreen ? 42 : 54,
-        title: FutureBuilder<String>(
-          future: versionLabel,
-          builder: (context, snapshot) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Flexible(
-                child: Text(
-                  'Scripture Forge',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontWeight: FontWeight.w700),
+    final theme = Theme.of(context);
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: TextScaler.linear(
+          MediaQuery.textScalerOf(context).scale(fontSize) / 14,
+        ),
+      ),
+      child: Theme(
+        data: fontFamily == 'system'
+            ? theme
+            : theme.copyWith(
+                textTheme: theme.textTheme.apply(
+                  fontFamily: fontFamily,
+                  fontFamilyFallback: fontFallbacks[fontFamily],
                 ),
               ),
-              if (snapshot.data case final version?)
-                Padding(
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Text(
-                    version,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xffd8e4ec),
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: ink,
+            foregroundColor: Colors.white,
+            toolbarHeight: wideScreen ? 42 : 54,
+            title: FutureBuilder<String>(
+              future: versionLabel,
+              builder: (context, snapshot) => Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Flexible(
+                    child: Text(
+                      'Scripture Forge',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  if (snapshot.data case final version?)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Text(
+                        version,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xffffe8a6),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            leading: const Icon(Icons.auto_stories_outlined, color: gold),
+            actions: [
+              if (!wideScreen)
+                FutureBuilder<void>(
+                  future: loading,
+                  builder: (context, snapshot) => IconButton(
+                    tooltip: 'Menu',
+                    icon: const Icon(Icons.menu),
+                    onPressed:
+                        snapshot.connectionState == ConnectionState.done &&
+                            !snapshot.hasError
+                        ? showMobileMenu
+                        : null,
+                  ),
+                ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          body: FutureBuilder<void>(
+            future: loading,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      'Falha ao abrir a biblioteca. ${snapshot.error}',
+                    ),
+                  ),
+                );
+              }
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              return SafeArea(
+                child: CallbackShortcuts(
+                  bindings: {
+                    const SingleActivator(
+                      LogicalKeyboardKey.keyL,
+                      control: true,
+                    ): focusCommand,
+                    const SingleActivator(LogicalKeyboardKey.keyL, meta: true):
+                        focusCommand,
+                    const SingleActivator(LogicalKeyboardKey.f2): focusCommand,
+                  },
+                  child: Focus(
+                    autofocus: true,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final wide = constraints.maxWidth >= 1060;
+                        final leftWidth = wide
+                            ? navigationWidth.clamp(
+                                235.0,
+                                constraints.maxWidth * .36,
+                              )
+                            : navigationWidth;
+                        final rightWidth = wide
+                            ? analysisWidth.clamp(
+                                275.0,
+                                constraints.maxWidth - leftWidth - 345,
+                              )
+                            : analysisWidth;
+                        return Column(
+                          children: [
+                            if (wide) desktopMenus(),
+                            workspaceStrip(),
+                            Expanded(
+                              child: wide && !stackedPanels
+                                  ? Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        if (showSearchPanel) ...[
+                                          SizedBox(
+                                            width: leftWidth,
+                                            child: navigation(),
+                                          ),
+                                          resizeHandle(
+                                            (delta) => setState(() {
+                                              navigationWidth =
+                                                  (leftWidth + delta).clamp(
+                                                    235.0,
+                                                    constraints.maxWidth * .36,
+                                                  );
+                                            }),
+                                          ),
+                                        ],
+                                        Expanded(child: reading()),
+                                        if (showAnalysisPanel) ...[
+                                          resizeHandle(
+                                            (delta) => setState(() {
+                                              analysisWidth =
+                                                  (rightWidth - delta).clamp(
+                                                    275.0,
+                                                    constraints.maxWidth -
+                                                        leftWidth -
+                                                        345,
+                                                  );
+                                            }),
+                                          ),
+                                          SizedBox(
+                                            width: rightWidth,
+                                            child: analysis(),
+                                          ),
+                                        ],
+                                      ],
+                                    )
+                                  : Column(
+                                      children: [
+                                        Material(
+                                          color: Colors.white,
+                                          child: TabBar(
+                                            controller: tabs,
+                                            tabs: const [
+                                              Tab(
+                                                text: 'Pesquisa',
+                                                icon: Icon(Icons.search),
+                                              ),
+                                              Tab(
+                                                text: 'Leitura',
+                                                icon: Icon(
+                                                  Icons.menu_book_outlined,
+                                                ),
+                                              ),
+                                              Tab(
+                                                text: 'Análise',
+                                                icon: Icon(Icons.subject),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: TabBarView(
+                                            controller: tabs,
+                                            children: [
+                                              navigation(),
+                                              reading(),
+                                              analysis(),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                 ),
-            ],
+              );
+            },
           ),
         ),
-        leading: const Icon(Icons.auto_stories_outlined),
-        actions: [
-          if (!wideScreen)
-            FutureBuilder<void>(
-              future: loading,
-              builder: (context, snapshot) => IconButton(
-                tooltip: 'Menu',
-                icon: const Icon(Icons.menu),
-                onPressed:
-                    snapshot.connectionState == ConnectionState.done &&
-                        !snapshot.hasError
-                    ? showMobileMenu
-                    : null,
-              ),
-            ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: FutureBuilder<void>(
-        future: loading,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text('Falha ao abrir a biblioteca. ${snapshot.error}'),
-              ),
-            );
-          }
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          return SafeArea(
-            child: CallbackShortcuts(
-              bindings: {
-                const SingleActivator(LogicalKeyboardKey.keyL, control: true):
-                    focusCommand,
-                const SingleActivator(LogicalKeyboardKey.keyL, meta: true):
-                    focusCommand,
-                const SingleActivator(LogicalKeyboardKey.f2): focusCommand,
-              },
-              child: Focus(
-                autofocus: true,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final wide = constraints.maxWidth >= 1060;
-                    final leftWidth = wide
-                        ? navigationWidth.clamp(
-                            235.0,
-                            constraints.maxWidth * .36,
-                          )
-                        : navigationWidth;
-                    final rightWidth = wide
-                        ? analysisWidth.clamp(
-                            275.0,
-                            constraints.maxWidth - leftWidth - 345,
-                          )
-                        : analysisWidth;
-                    return Column(
-                      children: [
-                        if (wide) desktopMenus(),
-                        workspaceStrip(),
-                        Expanded(
-                          child: wide && !stackedPanels
-                              ? Row(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    if (showSearchPanel) ...[
-                                      SizedBox(
-                                        width: leftWidth,
-                                        child: navigation(),
-                                      ),
-                                      resizeHandle(
-                                        (delta) => setState(() {
-                                          navigationWidth = (leftWidth + delta)
-                                              .clamp(
-                                                235.0,
-                                                constraints.maxWidth * .36,
-                                              );
-                                        }),
-                                      ),
-                                    ],
-                                    Expanded(child: reading()),
-                                    if (showAnalysisPanel) ...[
-                                      resizeHandle(
-                                        (delta) => setState(() {
-                                          analysisWidth = (rightWidth - delta)
-                                              .clamp(
-                                                275.0,
-                                                constraints.maxWidth -
-                                                    leftWidth -
-                                                    345,
-                                              );
-                                        }),
-                                      ),
-                                      SizedBox(
-                                        width: rightWidth,
-                                        child: analysis(),
-                                      ),
-                                    ],
-                                  ],
-                                )
-                              : Column(
-                                  children: [
-                                    Material(
-                                      color: Colors.white,
-                                      child: TabBar(
-                                        controller: tabs,
-                                        tabs: const [
-                                          Tab(
-                                            text: 'Pesquisa',
-                                            icon: Icon(Icons.search),
-                                          ),
-                                          Tab(
-                                            text: 'Leitura',
-                                            icon: Icon(
-                                              Icons.menu_book_outlined,
-                                            ),
-                                          ),
-                                          Tab(
-                                            text: 'Análise',
-                                            icon: Icon(Icons.subject),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: TabBarView(
-                                        controller: tabs,
-                                        children: [
-                                          navigation(),
-                                          reading(),
-                                          analysis(),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ),
-          );
-        },
       ),
     );
   }
@@ -2758,6 +3038,8 @@ class _StudyScreenState extends State<StudyScreen>
     String source,
     Word word, {
     required bool tapped,
+    String? latinForm,
+    bool transliterated = false,
   }) {
     if (hiddenAnalysisPages.contains(AnalysisPage.word) ||
         !tapped && analysisPage != AnalysisPage.word)
@@ -2765,6 +3047,8 @@ class _StudyScreenState extends State<StudyScreen>
     if (inspectedEdition == null &&
         identical(selectedWord, word) &&
         selectedWordEdition == source &&
+        selectedLatinForm == latinForm &&
+        selectedTransliteration == transliterated &&
         selectedWordReference == verse.reference &&
         !tapped)
       return;
@@ -2772,6 +3056,8 @@ class _StudyScreenState extends State<StudyScreen>
       inspectedEdition = null;
       selectedWord = word;
       selectedWordEdition = source;
+      selectedLatinForm = latinForm;
+      selectedTransliteration = transliterated;
       selectedWordReference = verse.reference;
       analysisPage = AnalysisPage.word;
       if (tapped) {
@@ -2793,6 +3079,36 @@ class _StudyScreenState extends State<StudyScreen>
     tabs.animateTo(0);
   }
 
+  Verse annotatedPatriarchal(Verse verse) =>
+      patriarchalAnnotations.putIfAbsent(verse.key, () {
+        final parallel = library.editions[rp2005Edition]?[verse.key];
+        if (parallel == null || parallel.words.isEmpty) return verse;
+        final candidates = <String, List<Word>>{};
+        for (final word in parallel.words) {
+          final key = tokenize(word.form).firstOrNull;
+          if (key != null) (candidates[key] ??= []).add(word);
+        }
+        return Verse(verse.reference, verse.text, [
+          for (final surface in surfaceWords.allMatches(verse.text))
+            if (candidates[normalize(surface[0]!)] case final choices?
+                when choices.every(
+                  (word) =>
+                      word.strong == choices.first.strong &&
+                      word.morphology == choices.first.morphology,
+                ))
+              Word(
+                surface[0]!,
+                choices.first.lemma,
+                choices.first.gloss,
+                choices.first.morphology,
+                strong: choices.first.strong,
+                transliteration: choices.first.transliteration,
+              )
+            else
+              Word(surface[0]!, '', '', ''),
+        ], true);
+      });
+
   Widget verseText(
     Verse verse,
     String source,
@@ -2800,7 +3116,9 @@ class _StudyScreenState extends State<StudyScreen>
     double size = 23,
   }) => InteractiveVerse(
     key: ValueKey((source, verse.key)),
-    verse: verse,
+    verse: source == 'Grego · Patriarcal de 1904'
+        ? annotatedPatriarchal(verse)
+        : verse,
     editionCode: editionCode(source),
     originalHebrew: source == bhtEdition
         ? (library.editions[wlcEdition]?[verse.key])
@@ -2809,17 +3127,39 @@ class _StudyScreenState extends State<StudyScreen>
     style: TextStyle(
       fontSize: size,
       height: 1.55,
-      fontFamily: 'serif',
+      fontFamily: fontFamily == 'system' ? 'serif' : fontFamily,
+      fontFamilyFallback: readingFontFallback,
       color: ink,
     ),
     hits: readingHits(verse, source, highlight),
     onSearch: (query) => searchReadingText(source, query),
-    onWord: (word, {required tapped}) => inspectWord(
-      verse,
-      source == bhtEdition ? wlcEdition : source,
-      word,
-      tapped: tapped,
-    ),
+    onWord: (word, {required tapped}) {
+      if (word.lemma.isEmpty && word.morphology.isEmpty && word.strong.isEmpty)
+        return;
+      final original = source == bhtEdition
+          ? (library.editions[wlcEdition]?[verse.key])
+          : null;
+      final linked = original == null
+          ? null
+          : alignHebrewTransliteration(
+              verse,
+              original,
+            ).where((part) => identical(part.word, word)).firstOrNull;
+      inspectWord(
+        verse,
+        switch (source) {
+          bhtEdition => wlcEdition,
+          'Grego · Patriarcal de 1904' => rp2005Edition,
+          _ => source,
+        },
+        word,
+        tapped: tapped,
+        transliterated: source == bhtEdition || source == bgtEdition,
+        latinForm: linked == null
+            ? null
+            : verse.text.substring(linked.start, linked.end),
+      );
+    },
   );
 
   Widget resultTool(String label, IconData icon, VoidCallback? action) =>
@@ -3325,7 +3665,7 @@ class _StudyScreenState extends State<StudyScreen>
         : verses.keys.where((number) => number > verseNumber).firstOrNull;
     final nextVerse = verses[followingVerse] ?? nextChapter;
     return Material(
-      color: const Color(0xffedf1f4),
+      color: const Color(0xffedf2e8),
       child: SizedBox(
         width: double.infinity,
         child: Padding(
@@ -3405,6 +3745,39 @@ class _StudyScreenState extends State<StudyScreen>
       Expanded(child: readingContent()),
     ],
   );
+
+  void moveReadingEdition(String name, String target) {
+    final order = (readingEditions ?? visibleEditions.toList()).toList();
+    final targetIndex = order.indexOf(target);
+    if (targetIndex < 0 || !order.remove(name)) return;
+    order.insert(targetIndex, name);
+    setState(() => readingEditions = order);
+    savePreferences();
+  }
+
+  Widget draggableEditionTitle(String name) {
+    final title = readingEditionTitle(name);
+    return DragTarget<String>(
+      onWillAcceptWithDetails: (details) => details.data != name,
+      onAcceptWithDetails: (details) => moveReadingEdition(details.data, name),
+      builder: (context, candidates, rejected) => LongPressDraggable<String>(
+        data: name,
+        maxSimultaneousDrags: 1,
+        feedback: Material(
+          borderRadius: BorderRadius.circular(8),
+          color: const Color(0xfff9e7a6),
+          child: Padding(padding: const EdgeInsets.all(10), child: Text(name)),
+        ),
+        childWhenDragging: Opacity(opacity: .35, child: title),
+        child: ColoredBox(
+          color: candidates.isEmpty
+              ? Colors.transparent
+              : const Color(0xfff9e7a6),
+          child: title,
+        ),
+      ),
+    );
+  }
 
   Widget readingEditionTitle(String name) => MouseRegion(
     cursor: SystemMouseCursors.click,
@@ -3603,10 +3976,11 @@ class _StudyScreenState extends State<StudyScreen>
       children: [
         Text(
           verse.reference,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 36,
             color: ink,
-            fontFamily: 'serif',
+            fontFamily: fontFamily == 'system' ? 'serif' : fontFamily,
+            fontFamilyFallback: readingFontFallback,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -3689,7 +4063,7 @@ class _StudyScreenState extends State<StudyScreen>
                     children: [
                       Row(
                         children: [
-                          Expanded(child: readingEditionTitle(name)),
+                          Expanded(child: draggableEditionTitle(name)),
                           if (parallel.key != verse.key)
                             Tooltip(
                               message: 'Referência equivalente nesta edição',
@@ -4145,12 +4519,27 @@ class _StudyScreenState extends State<StudyScreen>
     final ubsCatalog = isHebrew
         ? UbsDomainCatalog.hebrew
         : UbsDomainCatalog.greek;
-    final ubsEntries =
-        word == null || !showLexicalSource(isHebrew ? 'ubsHebrew' : 'ubsGreek')
+    final matches = word == null
         ? const <UbsEntry>[]
         : isHebrew
         ? ubs.hebrew.lookup(word, aramaic: word.morphology.startsWith('A'))
         : ubs.greek.lookup(word);
+    final ubsEntries = showLexicalSource(isHebrew ? 'ubsHebrew' : 'ubsGreek')
+        ? matches
+        : const <UbsEntry>[];
+    final portugueseGloss = {
+      for (final entry in matches)
+        for (final sense in entry.senses)
+          ...sense.glosses.where((gloss) => gloss.trim().isNotEmpty),
+    }.join(', ');
+    String lexicalSpelling(String original, {String? vocalized}) {
+      if (!selectedTransliteration) return original;
+      if (!isHebrew) return transliterateGreek(original);
+      return vocalized != null && vocalized.isNotEmpty
+          ? vocalized
+          : transliterateHebrewConsonants(original);
+    }
+
     final bdbEntries = showLexicalSource('bdb')
         ? bdb.lookup(word?.strong ?? '').toList()
         : const <({String id, List<String> paragraphs})>[];
@@ -4267,12 +4656,18 @@ class _StudyScreenState extends State<StudyScreen>
                         source,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
-                    heading(word.form, size: 32),
+                    heading(
+                      selectedLatinForm ?? lexicalSpelling(word.form),
+                      size: 32,
+                    ),
+                    if (selectedTransliteration && selectedLatinForm != null)
+                      SelectableText(word.form),
                     if (word.lemma.isNotEmpty)
                       lexicalSearchText(
                         [
-                          'Lema · ${word.lemma}',
-                          if (word.transliteration.isNotEmpty)
+                          'Lema · ${lexicalSpelling(word.lemma, vocalized: word.transliteration)}',
+                          if (!selectedTransliteration &&
+                              word.transliteration.isNotEmpty)
                             word.transliteration,
                           if (word.strong.isNotEmpty &&
                               showLexicalSource('strong'))
@@ -4282,13 +4677,13 @@ class _StudyScreenState extends State<StudyScreen>
                       ),
                     if (root != null)
                       lexicalSearchText(
-                        'Raiz (índice BDB do UHAL) · $root',
+                        'Raiz (índice BDB do UHAL) · ${lexicalSpelling(root)}',
                         () => searchLexicalForm(word, root: root),
                       )
                     else if (usage != null &&
                         (verbalLemma.length == 3 || verbalLemma.length == 4))
                       lexicalSearchText(
-                        'Raiz verbal · $verbalLemma',
+                        'Raiz verbal · ${lexicalSpelling(verbalLemma)}',
                         () => searchLexicalForm(word, root: verbalLemma),
                       ),
                     const Divider(height: 24),
@@ -4307,7 +4702,7 @@ class _StudyScreenState extends State<StudyScreen>
                           dense: true,
                           contentPadding: EdgeInsets.zero,
                           title: lexicalSearchText(
-                            reading.lemma,
+                            lexicalSpelling(reading.lemma),
                             () => searchLexicalForm(word),
                           ),
                           subtitle: SelectableText(
@@ -4323,11 +4718,25 @@ class _StudyScreenState extends State<StudyScreen>
                     ] else ...[
                       if (annotationVerse != null)
                         const Text('Morfologia · Open Scriptures Hebrew Bible'),
-                      if (annotationVerse != null || uhalEntry != null)
+                      if (isHebrew)
                         for (final description in describeHebrewParsing(
                           word.morphology,
                         ))
-                          SelectableText(description),
+                          SelectableText(description)
+                      else if (describeGreekParsing(
+                            word.morphology,
+                            septuagint:
+                                selectedWordEdition == lxtEdition ||
+                                (selectedWordEdition == bgtEdition &&
+                                    library.editions[lxtEdition]?.containsKey(
+                                          normalize(
+                                            selectedWordReference ?? '',
+                                          ),
+                                        ) ==
+                                        true),
+                          )
+                          case final description?)
+                        SelectableText(description),
                       if (word.morphology.isNotEmpty) Text(word.morphology),
                     ],
                     if (showLexicalSource('strong') &&
@@ -4339,7 +4748,17 @@ class _StudyScreenState extends State<StudyScreen>
                             : 'Glosa da edição',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
-                      if (word.gloss.isNotEmpty) SelectableText(word.gloss),
+                      if (portugueseGloss.isNotEmpty)
+                        SelectableText(
+                          'Glosas em português (UBS): $portugueseGloss',
+                        )
+                      else if (matches.isEmpty)
+                        const Text('Sem glosa em português no léxico UBS.'),
+                      if (word.gloss.isNotEmpty)
+                        ExpansionTile(
+                          title: const Text('Glosa da fonte'),
+                          children: [SelectableText(word.gloss)],
+                        ),
                     ],
                     if (bdbEntries.isNotEmpty) ...[
                       const Divider(height: 24),
@@ -4357,19 +4776,24 @@ class _StudyScreenState extends State<StudyScreen>
                               ? 'Verbetes associados ao número ${word.strong}'
                               : 'Verbetes associados',
                         ),
-                      for (final article in bdbEntries) ...[
-                        const SizedBox(height: 8),
-                        if (bdbEntries.length > 1)
-                          Text(
-                            'Verbete · ${article.id}',
-                            style: Theme.of(context).textTheme.labelLarge,
-                          ),
-                        for (final paragraph in article.paragraphs)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: SelectableText(paragraph),
-                          ),
-                      ],
+                      ExpansionTile(
+                        title: const Text('Consultar verbetes originais'),
+                        children: [
+                          for (final article in bdbEntries) ...[
+                            const SizedBox(height: 8),
+                            if (bdbEntries.length > 1)
+                              Text(
+                                'Verbete · ${article.id}',
+                                style: Theme.of(context).textTheme.labelLarge,
+                              ),
+                            for (final paragraph in article.paragraphs)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: SelectableText(paragraph),
+                              ),
+                          ],
+                        ],
+                      ),
                     ],
                     if (uhalEntry case final entry?) ...[
                       const Divider(height: 24),
@@ -4377,7 +4801,10 @@ class _StudyScreenState extends State<StudyScreen>
                         uhalName,
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
-                      ...uhalDetails(entry),
+                      ExpansionTile(
+                        title: const Text('Consultar verbete original'),
+                        children: uhalDetails(entry),
+                      ),
                     ],
                     if (ubsEntries.isNotEmpty)
                       ...ubsDetails(ubsEntries, ubsCatalog),

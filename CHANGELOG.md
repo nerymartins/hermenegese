@@ -1,0 +1,46 @@
+# Atualizações do Scripture Forge
+
+## 0.9.21
+
+- Novo menu Arquivo para criar, abrir, fechar e salvar estudos e guardar preferências.
+- Importação e exportação em Ferramentas. Retirada a opção de importar Westminster WTS.
+- Escolha de fonte e tamanho, nova paleta verde e amarela e reordenação das versões por arraste.
+- Glosas em português com os léxicos UBS, morfologia grega descrita em português e formas latinas na análise das versões transliteradas.
+
+## 0.9.20
+
+- O menu de clique direito preserva o trecho selecionado para copiar e pesquisar.
+
+## 0.9.19
+
+- Pesquisa a partir do texto selecionado, destaque de sequências exatas e índice navegável do manual.
+
+## 0.9.18
+
+- Aba Gramática, ordem e visibilidade das abas, cópia de citações e versificação paralela.
+- Manual offline disponível no menu Ajuda.
+
+## 0.9.17
+
+- Importação e exportação por tipo de recurso, com opções de compactação.
+- Interlinear em português e destaque de ocorrências nas versões transliteradas.
+
+## 0.9.16
+
+- Créditos das edições na análise e ligação lexical entre a BHT e o hebraico original.
+
+## 0.9.15
+
+- Restauração da posição de leitura e inclusão da Bíblia Grega Transliterada.
+
+## 0.9.14
+
+- Integração dos léxicos UBS em português e restauração da pesquisa anterior.
+
+## 0.9.13
+
+- Preservação da consulta na linha de comando e inclusão do Novo Testamento Bizantino.
+
+## 0.9.11
+
+- Versão inicial registrada no repositório.

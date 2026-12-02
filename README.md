@@ -23,10 +23,19 @@ números abrem o próximo capítulo ou versículo da edição ativa. As setas
 de resultado ficam no painel de pesquisa, junto do relatório. Ao escolher outra versão, o leitor
 mantém a passagem equivalente quando há mapeamento entre as numerações.
 
-O botão **Nova aba de estudo** abre uma área independente, com edição de
-pesquisa, filtros, consulta, referência, vista de leitura e edições exibidas
-próprias. Use **Arquivo → Salvar sessão de estudo** para restaurar as abas e os
-ajustes de largura na próxima abertura.
+Em **Arquivo → Criar novo estudo**, pelo botão **+** ou com dois cliques ao
+lado da última aba, abra uma área de estudo independente. Cada aba tem versão
+de pesquisa, filtros, consulta, referência e versões exibidas próprias.
+Use **Arquivo → Salvar estudo** e dê um nome ao conjunto de abas. Para
+restaurá-lo, use **Abrir estudo**. Em **Fechar estudos**, marque as abas
+que deseja fechar. Os estudos salvos continuam disponíveis para reabrir.
+
+Em **Exibir → Fonte e tamanho**, escolha a família da fonte e ajuste o
+tamanho base. **Arquivo → Salvar preferências** grava a tipografia, as
+versões, a ordem das abas e a disposição dos painéis.
+Para ordenar as versões da coluna central, pressione e segure o título
+de uma versão e arraste-o para o título da outra.
+Em **Ajuda → Atualizações**, consulte o histórico por versão.
 
 A consulta e seus resultados permanecem ativos ao navegar pela leitura.
 Use **Limpar comando ativo** para apagá-la. Digite **NTB** para selecionar
@@ -126,6 +135,13 @@ Robinson–Pierpont anotado. O painel acompanha a palavra e mostra o lema,
 a morfologia, o número de Strong e os verbetes disponíveis. Em telas de toque,
 toque na palavra.
 
+As glosas e definições em português vêm dos léxicos UBS quando há um verbete
+correspondente. Os textos originais de Strong, BDB e UHAL podem ser abertos
+nos detalhes da fonte. Na BHT e na BGT, a análise também apresenta as formas
+e os lemas em alfabeto latino. Para raízes hebraicas sem vocalização, são
+transliteradas as consoantes. A morfologia grega tem descrições em português
+para os códigos reconhecidos, com o código original junto da análise.
+
 ## Primeiros passos
 
 1. Selecione uma edição e, se desejar, restrinja a pesquisa a um livro.
@@ -173,10 +189,9 @@ Os corpora são incluídos no aplicativo e funcionam offline. Veja as
 
 ## Morfologia hebraica Westminster
 
-Em **Recursos → Importar morfologia Westminster (WTS)**, selecione o arquivo
-`.wts` de uma cópia de uso autorizado. Para o arquivo `morph416.zip`, extraia
-`morph416.wts` antes de importar. O arquivo fica na pasta de dados do
-aplicativo e é carregado automaticamente nas próximas aberturas.
+O aplicativo continua reconhecendo uma base Westminster já instalada
+localmente. A análise usa o Open Scriptures Hebrew Bible quando a base
+Westminster não estiver disponível.
 
 Na aba **Análise**, o Westminster tem prioridade para a morfologia e os lemas
 do texto hebraico WLC quando a sequência de letras do versículo coincide.
@@ -204,7 +219,7 @@ As etiquetas de morfologia Packard e os números de Strong disponíveis
 no módulo alimentam a análise lexical.
 
 Para instalar no Windows ou Linux, obtenha o [módulo CrossWire LXX 3.2](https://crosswire.org/sword/modules/ModInfo.jsp?modName=LXX)
-sob as condições de uso não comercial. Em **Arquivo → Importar Septuaginta
+sob as condições de uso não comercial. Em **Ferramentas → Importação e exportação → Importar Septuaginta
 Rahlfs (LXT)**, escolha diretamente o arquivo `LXX.zip`. O importador também
 aceita o formato `lxt.json.gz` da versão anterior. O texto é armazenado na
 pasta local do aplicativo.
@@ -272,7 +287,7 @@ correspondência com o original está disponível.
 
 ## Importar edições e obras locais
 
-Em **Arquivo**, abra **Importar** ou **Exportar** e escolha o tipo de texto.
+Em **Ferramentas → Importação e exportação**, abra **Importar** ou **Exportar** e escolha o tipo de texto.
 Importações ficam no dispositivo. **Importar JSON colado** aceita o conteúdo
 copiado para a área de transferência.
 
@@ -292,7 +307,7 @@ e conteúdo na segunda. Separe com vírgula em CSV ou tabulação em TSV.
 O JSON da Bíblia preserva as anotações de palavras e a direção de leitura.
 OSIS e USFM são importados e exportados como texto dos versículos. Módulos
 compilados ou protegidos do BibleWorks requerem conversão autorizada para um
-formato compatível. Os importadores LXT e Westminster continuam disponíveis.
+formato compatível. O importador LXT continua disponível.
 
 ### Edições bíblicas
 
@@ -356,7 +371,7 @@ ou Markdown como obra de referência em texto simples.
 {"tipo":"obra","titulo":"Minha obra","texto":"Primeiro parágrafo.\n\nSegundo parágrafo."}
 ```
 
-Abra esses recursos em **Arquivo → Biblioteca local**. Os comentários
+Abra esses recursos em **Recursos → Biblioteca local**. Os comentários
 também aparecem em **Referências** quando há uma entrada para o versículo
 ou capítulo atual. Os léxicos aparecem em **Léxico** ao selecionar uma
 palavra com número de Strong, lema ou forma correspondente.
