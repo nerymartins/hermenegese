@@ -212,6 +212,11 @@ Scriptures e pode ser consultado offline.
 
 ## Septuaginta de Alfred Rahlfs (LXT)
 
+Use **Recursos → Septuaginta grega (LXT)** para abrir a edição instalada.
+O atalho habilita a LXT e a inclui nas versões exibidas. Se o módulo estiver
+ausente, abre o seletor de arquivo para instalação. A LXT cobre o Antigo
+Testamento.
+
 Digite **LXT** na linha de comando ou escolha a Septuaginta na lista de
 versões de pesquisa depois de instalar o módulo. A referência usa a
 numeração do módulo CrossWire, que pode divergir das demais edições.
@@ -219,7 +224,7 @@ As etiquetas de morfologia Packard e os números de Strong disponíveis
 no módulo alimentam a análise lexical.
 
 Para instalar no Windows ou Linux, obtenha o [módulo CrossWire LXX 3.2](https://crosswire.org/sword/modules/ModInfo.jsp?modName=LXX)
-sob as condições de uso não comercial. Em **Ferramentas → Importação e exportação → Importar Septuaginta
+sob as condições de uso não comercial. Em **Ferramentas → Importação e exportação → Importar → Importar Septuaginta
 Rahlfs (LXT)**, escolha diretamente o arquivo `LXX.zip`. O importador também
 aceita o formato `lxt.json.gz` da versão anterior. O texto é armazenado na
 pasta local do aplicativo.

@@ -94,6 +94,7 @@ enum StudyTool {
   pasteEdition('Importar JSON colado'),
   localResources('Biblioteca local'),
   importLxt('Importar Septuaginta Rahlfs (LXT)'),
+  openLxt('Septuaginta grega (LXT)'),
   report('Distribuição dos resultados'),
   bookmarks('Versículos marcados'),
   commandHelp('Sintaxe dos comandos'),
@@ -183,6 +184,7 @@ const studyMenus = [
     ]),
   ]),
   MenuGroup('Recursos', [
+    StudyTool.openLxt,
     MenuGroup('Comentários', [StudyTool.commentary]),
     MenuGroup('Gramáticas gregas', [StudyTool.grammar]),
     MenuGroup('Mapas', [StudyTool.atlas]),
@@ -770,6 +772,27 @@ class _StudyScreenState extends State<StudyScreen>
     readingAddresses.remove(bgtEdition);
   }
 
+  void openLxt() {
+    if (!library.editions.containsKey(lxtEdition)) {
+      importLxt();
+      return;
+    }
+    setState(() {
+      disabledEditions.remove(lxtEdition);
+      readingEditions = {
+        ...(readingEditions ?? defaultEditionOrder),
+        lxtEdition,
+      }.toList();
+    });
+    if (currentVerse == null ||
+        readingEdition != lxtEdition ||
+        edition != lxtEdition) {
+      changeReadingEdition(lxtEdition);
+    }
+    tabs.animateTo(1);
+    savePreferences();
+  }
+
   Future<void> importLxt() async {
     setState(() => importingLxt = true);
     try {
@@ -804,7 +827,7 @@ class _StudyScreenState extends State<StudyScreen>
       final bgt = await buildBgt(module.verses);
       if (!mounted) return;
       setState(() => registerLxt(module.verses, bgt));
-      runCommand('LXT');
+      openLxt();
       message('Septuaginta LXT instalada na biblioteca local.');
     } on FormatException catch (error) {
       if (mounted) message(error.message);
@@ -1256,7 +1279,6 @@ class _StudyScreenState extends State<StudyScreen>
     'chapterView': workspace.chapterView,
     'analysisPage': workspace.analysisPage.name,
     'readingEditions': workspace.readingEditions?.toList(),
-    'lxtParallel': workspace.readingEditions?.contains(lxtEdition) ?? false,
   };
 
   String? currentEditionName(String? name) => switch (name) {
@@ -1293,11 +1315,7 @@ class _StudyScreenState extends State<StudyScreen>
           ?.whereType<String>()
           .map(currentEditionName)
           .whereType<String>()
-          .where(
-            (name) =>
-                library.editions.containsKey(name) &&
-                (name != lxtEdition || data['lxtParallel'] == true),
-          )
+          .where(library.editions.containsKey)
           .toSet()
           .toList(),
     );
@@ -2397,6 +2415,8 @@ class _StudyScreenState extends State<StudyScreen>
         showVocabulary();
       case StudyTool.importLxt:
         importLxt();
+      case StudyTool.openLxt:
+        openLxt();
       case StudyTool.importEdition:
         importLocalFile(TextKind.bible);
       case StudyTool.importLexicon:
@@ -2464,7 +2484,7 @@ class _StudyScreenState extends State<StudyScreen>
     StudyTool.saveWorkspace => !saving,
     StudyTool.report || StudyTool.copyResults => results.isNotEmpty,
     StudyTool.resultOrder => results.length > 1,
-    StudyTool.importLxt => !importingLxt,
+    StudyTool.importLxt || StudyTool.openLxt => !importingLxt,
     StudyTool.clearHighlight => activeHighlight() != null && results.isNotEmpty,
     StudyTool.chapter => currentVerse?.chapter.isNotEmpty ?? false,
     StudyTool.interlinear || StudyTool.commentary => currentVerse != null,
@@ -3374,7 +3394,9 @@ class _StudyScreenState extends State<StudyScreen>
                         : Icons.radio_button_unchecked,
                   ),
                   const SizedBox(width: 12),
-                  Flexible(child: Text(name)),
+                  Flexible(
+                    child: Text(name == lxtEdition ? 'LXT · $name' : name),
+                  ),
                 ],
               ),
             ),
@@ -3564,7 +3586,8 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   void changeReadingEdition(String version) {
-    if (version == edition) return;
+    if (version == edition && version == readingEdition && currentVerse != null)
+      return;
     final current = currentVerse;
     final corpus = library.editions[version]!;
     final sameVerse = current == null

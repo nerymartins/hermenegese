@@ -1,5 +1,9 @@
 # Atualizações do Scripture Forge
 
+## 0.9.22
+
+- Atalho para abrir a Septuaginta grega pelo menu Recursos e recuperação da LXT em estudos salvos.
+
 ## 0.9.21
 
 - Novo menu Arquivo para criar, abrir, fechar e salvar estudos e guardar preferências.
