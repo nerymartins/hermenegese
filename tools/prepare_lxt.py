@@ -1,4 +1,4 @@
-"""Convert an authorized CrossWire LXX SWORD ZIP into a local Scripture Forge module."""
+"""Convert an authorized CrossWire LXX SWORD ZIP into a local hermenegese module."""
 import argparse
 import gzip
 import json

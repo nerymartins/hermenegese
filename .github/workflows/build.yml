@@ -43,23 +43,23 @@ jobs:
       - run: flutter build ${{ matrix.target }} --release ${{ matrix.arguments }}
       - name: Empacotar compilação Linux
         if: matrix.target == 'linux'
-        run: tar -czf build/scripture-forge-linux-x64.tar.gz -C build/linux/x64/release bundle
+        run: tar -czf build/hermenegese-linux-x64.tar.gz -C build/linux/x64/release bundle
       - name: Empacotar compilação Windows
         if: matrix.target == 'windows'
         shell: pwsh
-        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath build/scripture-forge-windows-x64.zip
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath build/hermenegese-windows-x64.zip
       - name: Empacotar compilação macOS
         if: matrix.target == 'macos'
-        run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/scripture_forge.app build/scripture-forge-macos.zip
+        run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/hermenegese.app build/hermenegese-macos.zip
       - name: Empacotar compilação iOS sem assinatura
         if: matrix.target == 'ios'
-        run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/scripture-forge-ios-sem-assinatura.zip
+        run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app build/hermenegese-ios-sem-assinatura.zip
       - name: Disponibilizar a compilação
         uses: actions/upload-artifact@v4
         with:
-          name: scripture-forge-${{ matrix.target }}
+          name: hermenegese-${{ matrix.target }}
           if-no-files-found: error
           path: |
-            build/scripture-forge-*.zip
-            build/scripture-forge-*.tar.gz
+            build/hermenegese-*.zip
+            build/hermenegese-*.tar.gz
             build/app/outputs/flutter-apk/app-release.apk

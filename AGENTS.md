@@ -1,6 +1,6 @@
 # Publicação no GitHub
 
-O usuário autorizou a publicação automática das mudanças do Scripture Forge
+O usuário autorizou a publicação automática das mudanças do hermenegese
 no repositório `origin` (`nerymartins/ScriptureForge`).
 
 Ao concluir uma tarefa que altere o projeto, revise o diff, execute as

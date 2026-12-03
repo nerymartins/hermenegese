@@ -73,7 +73,7 @@ enum StudyTool {
   updates('Atualizações'),
   closeWorkspace('Fechar aba de estudo'),
   sources('Fontes e informações bibliográficas'),
-  about('Sobre o Scripture Forge'),
+  about('Sobre o hermenegese'),
   synopsis('Sinopse dos Evangelhos'),
   manuscripts('Catálogo de manuscritos'),
   verseLists('Listas de versículos'),
@@ -228,15 +228,15 @@ typedef Workspace = ({
   List<String>? readingEditions,
 });
 
-void main() => runApp(const ScriptureForge());
+void main() => runApp(const Hermenegese());
 
-class ScriptureForge extends StatelessWidget {
-  const ScriptureForge({super.key});
+class Hermenegese extends StatelessWidget {
+  const Hermenegese({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Scripture Forge',
+      title: 'hermenegese',
       debugShowCheckedModeBanner: false,
       locale: const Locale('pt', 'BR'),
       supportedLocales: const [Locale('pt', 'BR')],
@@ -414,7 +414,14 @@ class _StudyScreenState extends State<StudyScreen>
     hebrewExamples = bundled.hebrewExamples;
     edition = library.editions.keys.first;
     updateSelection();
-    final directory = await getApplicationSupportDirectory();
+    final support = await getApplicationSupportDirectory();
+    // Windows derives this folder from the product name in the executable.
+    final legacy = Directory(
+      '${support.parent.path}${Platform.pathSeparator}scripture_forge',
+    );
+    final directory = Platform.isWindows && await legacy.exists()
+        ? legacy
+        : support;
     await directory.create(recursive: true);
     stateFile = File('${directory.path}${Platform.pathSeparator}estudo.json');
     preferencesFile = File(
@@ -2434,7 +2441,7 @@ class _StudyScreenState extends State<StudyScreen>
           if (mounted)
             showAboutDialog(
               context: context,
-              applicationName: 'Scripture Forge',
+              applicationName: 'hermenegese',
               applicationVersion: version,
               applicationIcon: const Icon(Icons.auto_stories_outlined),
               children: const [
@@ -2730,7 +2737,7 @@ class _StudyScreenState extends State<StudyScreen>
             children: [
               const Flexible(
                 child: Text(
-                  'Scripture Forge',
+                  'hermenegese',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),

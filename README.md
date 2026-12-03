@@ -1,9 +1,11 @@
-# Scripture Forge · Manual de uso
+# hermenegese · Manual de uso
 
 Auxiliar exegético em português para pesquisar versículos, comparar edições,
 examinar formas do texto original e guardar notas por referência. A interface
 apresenta três painéis no desktop e três abas em telas estreitas. A biblioteca
-e as notas ficam no dispositivo e podem ser usadas offline.
+e as notas ficam no dispositivo e podem ser usadas offline. A partir da
+versão 0.9.24, o aplicativo se chama **hermenegese**. A edição atual
+continua acessando os estudos, as preferências e os módulos já instalados.
 
 ## Área de trabalho
 
@@ -284,7 +286,7 @@ correspondência com o original está disponível.
 
 ### Cobertura em relação ao BibleWorks 10
 
-| Área | Cobertura do Scripture Forge |
+| Área | Cobertura do hermenegese |
 | --- | --- |
 | Análise sintática | Consulta de dependências diretas em corpus CoNLL-U importado. Falta um corpus sintático bíblico incluído e consultas estruturais sobre várias dependências. |
 | Estudo textual | Aparato grego, sinopse, variantes entre edições, catálogo de manuscritos e interlinear reverso da Bíblia Livre. Faltam fac-símiles navegáveis por versículo, módulos comerciais, alinhamento palavra a palavra para outras traduções e uma sinopse exaustiva. |
@@ -319,7 +321,7 @@ formato compatível. O importador LXT continua disponível.
 ### Edições bíblicas
 
 O formato versículo por linha (VPL) usa uma referência seguida do texto,
-como no *Version Database Compiler* do BibleWorks. O Scripture Forge aceita
+como no *Version Database Compiler* do BibleWorks. O hermenegese aceita
 `.txt`, `.vpl` e `.tsv`, finais de linha LF ou CRLF, comentários de linha
 iniciados com `//` e UTF-8 por padrão. UTF-16 com BOM e Windows-1252
 também são aceitos na importação.

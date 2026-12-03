@@ -1,4 +1,8 @@
-# Atualizações do Scripture Forge
+# Atualizações do hermenegese
+
+## 0.9.24
+
+- O projeto e o aplicativo passam a se chamar hermenegese.
 
 ## 0.9.23
 

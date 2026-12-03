@@ -1,7 +1,7 @@
-name: scripture_forge
+name: hermenegese
 description: Auxiliar exegético para leitura, pesquisa e análise bíblica.
 publish_to: none
-version: 0.9.23+32
+version: 0.9.24+33
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"

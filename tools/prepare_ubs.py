@@ -1,4 +1,4 @@
-"""Package Portuguese UBS JSON for offline lookups in Scripture Forge."""
+"""Package Portuguese UBS JSON for offline lookups in hermenegese."""
 import gzip
 import json
 import re
