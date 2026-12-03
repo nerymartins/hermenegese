@@ -31,7 +31,9 @@ restaurá-lo, use **Abrir estudo**. Em **Fechar estudos**, marque as abas
 que deseja fechar. Os estudos salvos continuam disponíveis para reabrir.
 
 Em **Exibir → Fonte e tamanho**, escolha a família da fonte e ajuste o
-tamanho base. **Arquivo → Salvar preferências** grava a tipografia, as
+tamanho base. **Aplicar a** começa em **Texto bíblico**, que inclui os
+versículos na leitura, os trechos da pesquisa e a prévia de cópia. Escolha
+**Coluna direita** para ajustar separadamente o painel de análise e suas abas. **Arquivo → Salvar preferências** grava a tipografia, as
 versões, a ordem das abas e a disposição dos painéis.
 Para ordenar as versões da coluna central, pressione e segure o título
 de uma versão e arraste-o para o título da outra.

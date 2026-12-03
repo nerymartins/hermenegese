@@ -1,5 +1,9 @@
 # Atualizações do Scripture Forge
 
+## 0.9.23
+
+- Fonte e tamanho do texto bíblico separados da tipografia da coluna direita.
+
 ## 0.9.22
 
 - Atalho para abrir a Septuaginta grega pelo menu Recursos e recuperação da LXT em estudos salvos.

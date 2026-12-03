@@ -381,6 +381,8 @@ class _StudyScreenState extends State<StudyScreen>
       fontFallbacks[fontFamily == 'system' ? 'serif' : fontFamily]!;
   String fontFamily = 'system';
   double fontSize = 14;
+  String analysisFontFamily = 'system';
+  double analysisFontSize = 14;
   bool showSearchPanel = true;
   bool showAnalysisPanel = true;
   bool stackedPanels = false;
@@ -522,6 +524,14 @@ class _StudyScreenState extends State<StudyScreen>
         final family = data['fontFamily'];
         if (family is String && fontFamilies.containsKey(family))
           fontFamily = family;
+        final analysisFamily = data['analysisFontFamily'];
+        if (analysisFamily is String &&
+            fontFamilies.containsKey(analysisFamily)) {
+          analysisFontFamily = analysisFamily;
+        }
+        if (data['analysisFontSize'] case final num size) {
+          analysisFontSize = size.toDouble().clamp(12.0, 24.0);
+        }
         final savedSize = data['fontSize'];
         if (savedSize is num) fontSize = savedSize.toDouble().clamp(12.0, 24.0);
         if (data['navigationWidth'] case final num width)
@@ -625,6 +635,8 @@ class _StudyScreenState extends State<StudyScreen>
       'lastSearch': lastSearchSnapshot,
       'fontFamily': fontFamily,
       'fontSize': fontSize,
+      'analysisFontFamily': analysisFontFamily,
+      'analysisFontSize': analysisFontSize,
       'navigationWidth': navigationWidth,
       'analysisWidth': analysisWidth,
       'showSearchPanel': showSearchPanel,
@@ -1510,8 +1522,11 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Future<void> configureTypography() async {
+    var editAnalysis = false;
     var family = fontFamily;
     var size = fontSize;
+    var rightFamily = analysisFontFamily;
+    var rightSize = analysisFontSize;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -1522,8 +1537,26 @@ class _StudyScreenState extends State<StudyScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                DropdownButtonFormField<bool>(
+                  initialValue: editAnalysis,
+                  decoration: const InputDecoration(labelText: 'Aplicar a'),
+                  items: const [
+                    DropdownMenuItem(
+                      value: false,
+                      child: Text('Texto bíblico'),
+                    ),
+                    DropdownMenuItem(
+                      value: true,
+                      child: Text('Coluna direita'),
+                    ),
+                  ],
+                  onChanged: (value) =>
+                      refresh(() => editAnalysis = value ?? false),
+                ),
+                const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  initialValue: family,
+                  key: ValueKey(editAnalysis),
+                  initialValue: editAnalysis ? rightFamily : family,
                   decoration: const InputDecoration(labelText: 'Tipo de fonte'),
                   items: [
                     for (final entry in fontFamilies.entries)
@@ -1532,23 +1565,47 @@ class _StudyScreenState extends State<StudyScreen>
                         child: Text(entry.value),
                       ),
                   ],
-                  onChanged: (value) => refresh(() => family = value ?? family),
+                  onChanged: (value) {
+                    if (value == null) return;
+                    refresh(() {
+                      if (editAnalysis) {
+                        rightFamily = value;
+                      } else {
+                        family = value;
+                      }
+                    });
+                  },
                 ),
                 const SizedBox(height: 14),
-                Text('Tamanho base: ${size.round()}'),
+                Text(
+                  'Tamanho base: ${(editAnalysis ? rightSize : size).round()}',
+                ),
                 Slider(
                   min: 12,
                   max: 24,
                   divisions: 12,
-                  value: size,
-                  onChanged: (value) => refresh(() => size = value),
+                  value: editAnalysis ? rightSize : size,
+                  onChanged: (value) => refresh(() {
+                    if (editAnalysis) {
+                      rightSize = value;
+                    } else {
+                      size = value;
+                    }
+                  }),
                 ),
                 Text(
-                  'No princípio · Ἐν ἀρχῇ · בְּרֵאשִׁית',
+                  editAnalysis
+                      ? 'Léxico · Análise da forma'
+                      : 'No princípio · Ἐν ἀρχῇ · בְּרֵאשִׁית',
                   style: TextStyle(
-                    fontSize: size,
-                    fontFamily: family == 'system' ? null : family,
-                    fontFamilyFallback: fontFallbacks[family],
+                    fontSize: editAnalysis ? rightSize : size * 23 / 14,
+                    fontFamily: editAnalysis
+                        ? (rightFamily == 'system' ? null : rightFamily)
+                        : (family == 'system' ? 'serif' : family),
+                    fontFamilyFallback:
+                        fontFallbacks[editAnalysis
+                            ? rightFamily
+                            : (family == 'system' ? 'serif' : family)],
                   ),
                 ),
               ],
@@ -1571,6 +1628,8 @@ class _StudyScreenState extends State<StudyScreen>
     setState(() {
       fontFamily = family;
       fontSize = size;
+      analysisFontFamily = rightFamily;
+      analysisFontSize = rightSize;
     });
     savePreferences();
   }
@@ -2659,207 +2718,185 @@ class _StudyScreenState extends State<StudyScreen>
   @override
   Widget build(BuildContext context) {
     final wideScreen = MediaQuery.sizeOf(context).width >= 1060;
-    final theme = Theme.of(context);
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        textScaler: TextScaler.linear(
-          MediaQuery.textScalerOf(context).scale(fontSize) / 14,
-        ),
-      ),
-      child: Theme(
-        data: fontFamily == 'system'
-            ? theme
-            : theme.copyWith(
-                textTheme: theme.textTheme.apply(
-                  fontFamily: fontFamily,
-                  fontFamilyFallback: fontFallbacks[fontFamily],
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: ink,
+        foregroundColor: Colors.white,
+        toolbarHeight: wideScreen ? 42 : 54,
+        title: FutureBuilder<String>(
+          future: versionLabel,
+          builder: (context, snapshot) => Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Flexible(
+                child: Text(
+                  'Scripture Forge',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-        child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: ink,
-            foregroundColor: Colors.white,
-            toolbarHeight: wideScreen ? 42 : 54,
-            title: FutureBuilder<String>(
-              future: versionLabel,
-              builder: (context, snapshot) => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Flexible(
-                    child: Text(
-                      'Scripture Forge',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontWeight: FontWeight.w700),
+              if (snapshot.data case final version?)
+                Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Text(
+                    version,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xffffe8a6),
                     ),
-                  ),
-                  if (snapshot.data case final version?)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Text(
-                        version,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Color(0xffffe8a6),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            leading: const Icon(Icons.auto_stories_outlined, color: gold),
-            actions: [
-              if (!wideScreen)
-                FutureBuilder<void>(
-                  future: loading,
-                  builder: (context, snapshot) => IconButton(
-                    tooltip: 'Menu',
-                    icon: const Icon(Icons.menu),
-                    onPressed:
-                        snapshot.connectionState == ConnectionState.done &&
-                            !snapshot.hasError
-                        ? showMobileMenu
-                        : null,
                   ),
                 ),
-              const SizedBox(width: 8),
             ],
           ),
-          body: FutureBuilder<void>(
-            future: loading,
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(
-                      'Falha ao abrir a biblioteca. ${snapshot.error}',
-                    ),
-                  ),
-                );
-              }
-              if (snapshot.connectionState != ConnectionState.done) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              return SafeArea(
-                child: CallbackShortcuts(
-                  bindings: {
-                    const SingleActivator(
-                      LogicalKeyboardKey.keyL,
-                      control: true,
-                    ): focusCommand,
-                    const SingleActivator(LogicalKeyboardKey.keyL, meta: true):
-                        focusCommand,
-                    const SingleActivator(LogicalKeyboardKey.f2): focusCommand,
-                  },
-                  child: Focus(
-                    autofocus: true,
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final wide = constraints.maxWidth >= 1060;
-                        final leftWidth = wide
-                            ? navigationWidth.clamp(
-                                235.0,
-                                constraints.maxWidth * .36,
-                              )
-                            : navigationWidth;
-                        final rightWidth = wide
-                            ? analysisWidth.clamp(
-                                275.0,
-                                constraints.maxWidth - leftWidth - 345,
-                              )
-                            : analysisWidth;
-                        return Column(
-                          children: [
-                            if (wide) desktopMenus(),
-                            workspaceStrip(),
-                            Expanded(
-                              child: wide && !stackedPanels
-                                  ? Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        if (showSearchPanel) ...[
-                                          SizedBox(
-                                            width: leftWidth,
-                                            child: navigation(),
-                                          ),
-                                          resizeHandle(
-                                            (delta) => setState(() {
-                                              navigationWidth =
-                                                  (leftWidth + delta).clamp(
-                                                    235.0,
-                                                    constraints.maxWidth * .36,
-                                                  );
-                                            }),
-                                          ),
-                                        ],
-                                        Expanded(child: reading()),
-                                        if (showAnalysisPanel) ...[
-                                          resizeHandle(
-                                            (delta) => setState(() {
-                                              analysisWidth =
-                                                  (rightWidth - delta).clamp(
-                                                    275.0,
-                                                    constraints.maxWidth -
-                                                        leftWidth -
-                                                        345,
-                                                  );
-                                            }),
-                                          ),
-                                          SizedBox(
-                                            width: rightWidth,
-                                            child: analysis(),
-                                          ),
-                                        ],
-                                      ],
-                                    )
-                                  : Column(
-                                      children: [
-                                        Material(
-                                          color: Colors.white,
-                                          child: TabBar(
-                                            controller: tabs,
-                                            tabs: const [
-                                              Tab(
-                                                text: 'Pesquisa',
-                                                icon: Icon(Icons.search),
-                                              ),
-                                              Tab(
-                                                text: 'Leitura',
-                                                icon: Icon(
-                                                  Icons.menu_book_outlined,
-                                                ),
-                                              ),
-                                              Tab(
-                                                text: 'Análise',
-                                                icon: Icon(Icons.subject),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Expanded(
-                                          child: TabBarView(
-                                            controller: tabs,
-                                            children: [
-                                              navigation(),
-                                              reading(),
-                                              analysis(),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
         ),
+        leading: const Icon(Icons.auto_stories_outlined, color: gold),
+        actions: [
+          if (!wideScreen)
+            FutureBuilder<void>(
+              future: loading,
+              builder: (context, snapshot) => IconButton(
+                tooltip: 'Menu',
+                icon: const Icon(Icons.menu),
+                onPressed:
+                    snapshot.connectionState == ConnectionState.done &&
+                        !snapshot.hasError
+                    ? showMobileMenu
+                    : null,
+              ),
+            ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: FutureBuilder<void>(
+        future: loading,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text('Falha ao abrir a biblioteca. ${snapshot.error}'),
+              ),
+            );
+          }
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return SafeArea(
+            child: CallbackShortcuts(
+              bindings: {
+                const SingleActivator(LogicalKeyboardKey.keyL, control: true):
+                    focusCommand,
+                const SingleActivator(LogicalKeyboardKey.keyL, meta: true):
+                    focusCommand,
+                const SingleActivator(LogicalKeyboardKey.f2): focusCommand,
+              },
+              child: Focus(
+                autofocus: true,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final wide = constraints.maxWidth >= 1060;
+                    final leftWidth = wide
+                        ? navigationWidth.clamp(
+                            235.0,
+                            constraints.maxWidth * .36,
+                          )
+                        : navigationWidth;
+                    final rightWidth = wide
+                        ? analysisWidth.clamp(
+                            275.0,
+                            constraints.maxWidth - leftWidth - 345,
+                          )
+                        : analysisWidth;
+                    return Column(
+                      children: [
+                        if (wide) desktopMenus(),
+                        workspaceStrip(),
+                        Expanded(
+                          child: wide && !stackedPanels
+                              ? Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    if (showSearchPanel) ...[
+                                      SizedBox(
+                                        width: leftWidth,
+                                        child: navigation(),
+                                      ),
+                                      resizeHandle(
+                                        (delta) => setState(() {
+                                          navigationWidth = (leftWidth + delta)
+                                              .clamp(
+                                                235.0,
+                                                constraints.maxWidth * .36,
+                                              );
+                                        }),
+                                      ),
+                                    ],
+                                    Expanded(child: reading()),
+                                    if (showAnalysisPanel) ...[
+                                      resizeHandle(
+                                        (delta) => setState(() {
+                                          analysisWidth = (rightWidth - delta)
+                                              .clamp(
+                                                275.0,
+                                                constraints.maxWidth -
+                                                    leftWidth -
+                                                    345,
+                                              );
+                                        }),
+                                      ),
+                                      SizedBox(
+                                        width: rightWidth,
+                                        child: analysis(),
+                                      ),
+                                    ],
+                                  ],
+                                )
+                              : Column(
+                                  children: [
+                                    Material(
+                                      color: Colors.white,
+                                      child: TabBar(
+                                        controller: tabs,
+                                        tabs: const [
+                                          Tab(
+                                            text: 'Pesquisa',
+                                            icon: Icon(Icons.search),
+                                          ),
+                                          Tab(
+                                            text: 'Leitura',
+                                            icon: Icon(
+                                              Icons.menu_book_outlined,
+                                            ),
+                                          ),
+                                          Tab(
+                                            text: 'Análise',
+                                            icon: Icon(Icons.subject),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: TabBarView(
+                                        controller: tabs,
+                                        children: [
+                                          navigation(),
+                                          reading(),
+                                          analysis(),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -3145,7 +3182,7 @@ class _StudyScreenState extends State<StudyScreen>
         : null,
     rtl: library.rightToLeft.contains(source),
     style: TextStyle(
-      fontSize: size,
+      fontSize: size * fontSize / 14,
       height: 1.55,
       fontFamily: fontFamily == 'system' ? 'serif' : fontFamily,
       fontFamilyFallback: readingFontFallback,
@@ -3333,6 +3370,13 @@ class _StudyScreenState extends State<StudyScreen>
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     subtitle: Text.rich(
+                      style: TextStyle(
+                        fontFamily: fontFamily == 'system' ? null : fontFamily,
+                        fontFamilyFallback: fontFamily == 'system'
+                            ? null
+                            : readingFontFallback,
+                        fontSize: fontSize,
+                      ),
                       verseExcerpt(
                         verse.text,
                         highlight?.ranges(verse) ?? const [],
@@ -3941,6 +3985,13 @@ class _StudyScreenState extends State<StudyScreen>
                         builder: (onSelectionChanged, contextMenuBuilder) =>
                             SelectableText(
                               quotation.text,
+                              style: TextStyle(
+                                fontFamily: fontFamily == 'system'
+                                    ? 'serif'
+                                    : fontFamily,
+                                fontFamilyFallback: readingFontFallback,
+                                fontSize: fontSize,
+                              ),
                               textDirection:
                                   library.rightToLeft.contains(source)
                                   ? TextDirection.rtl
@@ -3999,11 +4050,10 @@ class _StudyScreenState extends State<StudyScreen>
       children: [
         Text(
           verse.reference,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 36,
             color: ink,
-            fontFamily: fontFamily == 'system' ? 'serif' : fontFamily,
-            fontFamilyFallback: readingFontFallback,
+            fontFamily: 'serif',
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -4526,6 +4576,28 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Widget analysis() {
+    final theme = Theme.of(context);
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: TextScaler.linear(
+          MediaQuery.textScalerOf(context).scale(analysisFontSize) / 14,
+        ),
+      ),
+      child: Theme(
+        data: analysisFontFamily == 'system'
+            ? theme
+            : theme.copyWith(
+                textTheme: theme.textTheme.apply(
+                  fontFamily: analysisFontFamily,
+                  fontFamilyFallback: fontFallbacks[analysisFontFamily],
+                ),
+              ),
+        child: Builder(builder: analysisContent),
+      ),
+    );
+  }
+
+  Widget analysisContent(BuildContext context) {
     if (visibleAnalysisPages.isEmpty) {
       return const Center(
         child: Text('Ative uma aba em Exibir → Abas da coluna direita.'),
