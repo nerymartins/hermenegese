@@ -207,16 +207,23 @@ O Open Scriptures Hebrew Bible cobre os demais casos e continua a fornecer
 as etiquetas do índice de busca. A base Westminster é obtida separadamente
 nas condições do [Groves Center](https://grovescenter.org/file-downloads/).
 
-O **UHAL** oferece verbetes em inglês para palavras hebraicas e aramaicas
-identificadas pelo número de Strong. Na aba **Análise**, os sentidos
-do UHAL aparecem no painel, junto de seções separadas para lema, morfologia
-por extenso e glosa de Strong. As referências por tema verbal são exemplos
-clicáveis extraídos da morfologia do corpus hebraico WLC. O recurso está
-disponível offline.
+Na **Análise lexical**, consulte a forma, o lema, a transliteração e a
+morfologia da palavra selecionada. O número de Strong continua disponível
+como índice para **Buscar ocorrências**.
 
-A **Análise lexical** também exibe o **Brown–Driver–Briggs (BDB)** em
-uma seção separada. O BDB usa a transcrição abreviada em inglês do Open
-Scriptures e pode ser consultado offline.
+**Significado** reúne as glosas das fontes habilitadas em uma lista separada
+por vírgulas, sem duplicatas nem artigos iniciais. As glosas do Strong e do
+UHAL incluídas com o aplicativo têm tradução automática para português,
+disponível offline. Se a glosa de uma edição instalada não tiver tradução,
+abra **Glosa original da edição**.
+
+Na mesma seção, abra **Definições e referências · UBS** para ver as
+definições, os domínios habilitados e as referências de cada sentido. Os
+verbetes originais do **Brown–Driver–Briggs (BDB)** e do **UHAL** podem ser
+abertos para consulta offline. Use **Fontes** para escolher o que aparece.
+Passe o mouse sobre **Análise lexical** para consultar os créditos e a
+contribuição das fontes. As referências por tema verbal continuam clicáveis
+e levam a exemplos do corpus hebraico WLC.
 
 ## Septuaginta de Alfred Rahlfs (LXT)
 

@@ -339,6 +339,7 @@ class _StudyScreenState extends State<StudyScreen>
       library.editions.containsKey(name) && !disabledEditions.contains(name);
 
   late final UbsLexicon ubs;
+  late final Map<String, List<String>> portugueseGlosses;
   late final File preferencesFile;
   Map<String, Object?>? lastSearchSnapshot;
   Future<void> preferenceWrites = Future.value();
@@ -417,6 +418,7 @@ class _StudyScreenState extends State<StudyScreen>
     apparatus = bundled.apparatus;
     uhal = bundled.uhal;
     ubs = bundled.ubs;
+    portugueseGlosses = bundled.portugueseGlosses;
     bdb = bundled.bdb;
     greekLexicon = bundled.greekLexicon;
     hebrewExamples = bundled.hebrewExamples;
@@ -4496,45 +4498,63 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  List<Widget> ubsDetails(List<UbsEntry> entries, UbsDomainCatalog catalog) => [
-    const Divider(height: 24),
-    Text(
-      catalog == UbsDomainCatalog.greek
-          ? 'UBS · Grego do Novo Testamento'
-          : 'UBS · Hebraico e aramaico',
-      style: Theme.of(context).textTheme.titleSmall,
-    ),
-    Text(ubsCredit, style: Theme.of(context).textTheme.bodySmall),
-    for (final entry in entries) ...[
-      const SizedBox(height: 6),
-      originalScriptSelectable(
-        entry.lemma,
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
-      for (final sense in entry.senses)
-        ExpansionTile(
-          tilePadding: EdgeInsets.zero,
-          title: Text(
-            sense.glosses.isEmpty ? 'Definição' : sense.glosses.join('; '),
-          ),
-          children: [
-            if (sense.definition.isNotEmpty)
-              ListTile(title: originalScriptSelectable(sense.definition)),
-            if (sense.comment.isNotEmpty)
-              ListTile(title: originalScriptSelectable(sense.comment)),
-            if (showLexicalSource(catalog.key))
-              for (final code in sense.domains)
-                if (ubs.domains[catalog]?[code] case final domain?)
-                  ListTile(title: Text('Domínio $code · ${domain.first}')),
-            if (sense.references.isNotEmpty)
-              ExpansionTile(
-                title: Text('Referências · ${sense.references.length}'),
-                children: [SelectableText(sense.references.join(' · '))],
-              ),
+  static final _glossSeparator = RegExp(r'[,;]');
+  static final _leadingArticle = RegExp(
+    r'^(?:um|uma|uns|umas|o|a|os|as)\s+',
+    caseSensitive: false,
+  );
+  static final _glossEnd = RegExp(r'[.?!:]+$');
+  static final _glossWhitespace = RegExp(r'\s+');
+
+  String lexicalMeaning(Iterable<String> glosses) {
+    final unique = <String, String>{};
+    for (final gloss in glosses) {
+      for (final part in gloss.split(_glossSeparator)) {
+        final text = part
+            .trim()
+            .replaceFirst(_leadingArticle, '')
+            .replaceFirst(_glossEnd, '')
+            .trim()
+            .replaceAll(_glossWhitespace, ' ');
+        if (text.isNotEmpty) unique.putIfAbsent(text.toLowerCase(), () => text);
+      }
+    }
+    return unique.values.join(', ');
+  }
+
+  Widget ubsDetails(List<UbsEntry> entries, UbsDomainCatalog catalog) =>
+      ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: const Text('Definições e referências · UBS'),
+        children: [
+          Text(ubsCredit, style: Theme.of(context).textTheme.bodySmall),
+          for (final entry in entries) ...[
+            if (entries.length > 1) originalScriptSelectable(entry.lemma),
+            for (final sense in entry.senses)
+              if (sense.definition.isNotEmpty ||
+                  sense.comment.isNotEmpty ||
+                  sense.references.isNotEmpty ||
+                  (showLexicalSource(catalog.key) && sense.domains.isNotEmpty))
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: originalScriptSelectable(
+                    [
+                      if (sense.definition.isNotEmpty) sense.definition,
+                      if (sense.comment.isNotEmpty &&
+                          sense.comment != sense.definition)
+                        sense.comment,
+                      if (showLexicalSource(catalog.key))
+                        for (final code in sense.domains.toSet())
+                          if (ubs.domains[catalog]?[code] case final domain?)
+                            'Domínio $code · ${domain.first}',
+                      if (sense.references.isNotEmpty)
+                        sense.references.toSet().join(' · '),
+                    ].join('\n'),
+                  ),
+                ),
           ],
-        ),
-    ],
-  ];
+        ],
+      );
 
   Widget lexicalSearchText(String value, VoidCallback search) => Tooltip(
     message: 'Clique duas vezes para pesquisar as formas',
@@ -4641,11 +4661,16 @@ class _StudyScreenState extends State<StudyScreen>
     final ubsEntries = showLexicalSource(isHebrew ? 'ubsHebrew' : 'ubsGreek')
         ? matches
         : const <UbsEntry>[];
-    final portugueseGloss = {
-      for (final entry in matches)
-        for (final sense in entry.senses)
-          ...sense.glosses.where((gloss) => gloss.trim().isNotEmpty),
-    }.join(', ');
+    final editionGloss = word != null && showLexicalSource('strong')
+        ? word.gloss.trim()
+        : '';
+    final editionTranslation = portugueseGlosses[editionGloss];
+    final meaning = lexicalMeaning([
+      for (final entry in ubsEntries)
+        for (final sense in entry.senses) ...sense.glosses,
+      ...?editionTranslation,
+      if (uhalEntry != null) ...?portugueseGlosses[uhalEntry.gloss.trim()],
+    ]);
     String lexicalSpelling(String original, {String? vocalized}) {
       if (!selectedTransliteration) return original;
       if (!isHebrew) return transliterateGreek(original);
@@ -4735,7 +4760,18 @@ class _StudyScreenState extends State<StudyScreen>
                   else
                     const Text('Esta fonte está desabilitada.'),
                 if (analysisPage == AnalysisPage.word) ...[
-                  heading('Análise lexical'),
+                  Tooltip(
+                    message:
+                        'Fontes da análise lexical\n'
+                        'UBS · glosas, definições e referências em português.\n'
+                        'UHAL (unfoldingWord e Door43) · glosas e índice de raízes.\n'
+                        'Dicionários de James Strong · glosas e transliterações.\n'
+                        'Open Scriptures Hebrew Bible e Westminster (quando instalado) · lemas e morfologia hebraica.\n'
+                        'Brown–Driver–Briggs (BDB) · verbetes hebraicos.\n'
+                        'Westminster Leningrad Codex (WLC) · texto hebraico e exemplos de uso.\n'
+                        'Edição selecionada · texto e anotações disponíveis.',
+                    child: heading('Análise lexical'),
+                  ),
                   Wrap(
                     children: [
                       TextButton.icon(
@@ -4783,9 +4819,6 @@ class _StudyScreenState extends State<StudyScreen>
                           if (!selectedTransliteration &&
                               word.transliteration.isNotEmpty)
                             word.transliteration,
-                          if (word.strong.isNotEmpty &&
-                              showLexicalSource('strong'))
-                            word.strong,
                         ].join(' · '),
                         () => searchLexicalForm(word),
                       ),
@@ -4815,10 +4848,12 @@ class _StudyScreenState extends State<StudyScreen>
                         ListTile(
                           dense: true,
                           contentPadding: EdgeInsets.zero,
-                          title: lexicalSearchText(
-                            lexicalSpelling(reading.lemma),
-                            () => searchLexicalForm(word),
-                          ),
+                          title: normalize(reading.lemma) == word.lemmaKey
+                              ? null
+                              : lexicalSearchText(
+                                  lexicalSpelling(reading.lemma),
+                                  () => searchLexicalForm(word),
+                                ),
                           subtitle: SelectableText(
                             [
                               ...describeHebrewParsing(
@@ -4831,7 +4866,7 @@ class _StudyScreenState extends State<StudyScreen>
                         ),
                     ] else ...[
                       if (annotationVerse != null)
-                        const Text('Morfologia · Open Scriptures Hebrew Bible'),
+                        const Text('Open Scriptures Hebrew Bible'),
                       if (isHebrew)
                         for (final description in describeHebrewParsing(
                           word.morphology,
@@ -4853,75 +4888,56 @@ class _StudyScreenState extends State<StudyScreen>
                         SelectableText(description),
                       if (word.morphology.isNotEmpty) Text(word.morphology),
                     ],
-                    if (showLexicalSource('strong') &&
-                        (word.strong.isNotEmpty || word.gloss.isNotEmpty)) ...[
+                    if (meaning.isNotEmpty ||
+                        editionGloss.isNotEmpty ||
+                        ubsEntries.isNotEmpty ||
+                        bdbEntries.isNotEmpty ||
+                        uhalEntry != null) ...[
                       const Divider(height: 24),
                       Text(
-                        word.strong.isNotEmpty
-                            ? 'Strong · ${word.strong}'
-                            : 'Glosa da edição',
+                        'Significado',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
-                      if (portugueseGloss.isNotEmpty)
-                        originalScriptSelectable(
-                          'Glosas em português (UBS): $portugueseGloss',
-                        )
-                      else if (matches.isEmpty)
-                        const Text('Sem glosa em português no léxico UBS.'),
-                      if (word.gloss.isNotEmpty)
+                      if (meaning.isNotEmpty) originalScriptSelectable(meaning),
+                      if (ubsEntries.isNotEmpty)
+                        ubsDetails(ubsEntries, ubsCatalog),
+                      if (editionGloss.isNotEmpty && editionTranslation == null)
                         ExpansionTile(
-                          title: const Text('Glosa da fonte'),
-                          children: [originalScriptSelectable(word.gloss)],
+                          tilePadding: EdgeInsets.zero,
+                          title: const Text('Glosa original da edição'),
+                          children: [originalScriptSelectable(editionGloss)],
                         ),
-                    ],
-                    if (bdbEntries.isNotEmpty) ...[
-                      const Divider(height: 24),
-                      Text(
-                        bdbName,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      Text(
-                        bdbCredit,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      if (bdbEntries.length > 1)
-                        Text(
-                          showLexicalSource('strong')
-                              ? 'Verbetes associados ao número ${word.strong}'
-                              : 'Verbetes associados',
-                        ),
-                      ExpansionTile(
-                        title: const Text('Consultar verbetes originais'),
-                        children: [
-                          for (final article in bdbEntries) ...[
-                            const SizedBox(height: 8),
-                            if (bdbEntries.length > 1)
-                              Text(
-                                'Verbete · ${article.id}',
-                                style: Theme.of(context).textTheme.labelLarge,
-                              ),
-                            for (final paragraph in article.paragraphs)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 6),
-                                child: originalScriptSelectable(paragraph),
-                              ),
+                      if (bdbEntries.isNotEmpty)
+                        ExpansionTile(
+                          tilePadding: EdgeInsets.zero,
+                          title: Text(bdbName),
+                          children: [
+                            Text(
+                              bdbCredit,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            for (final article in bdbEntries) ...[
+                              const SizedBox(height: 8),
+                              if (bdbEntries.length > 1)
+                                Text(
+                                  'Verbete · ${article.id}',
+                                  style: Theme.of(context).textTheme.labelLarge,
+                                ),
+                              for (final paragraph in article.paragraphs)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 6),
+                                  child: originalScriptSelectable(paragraph),
+                                ),
+                            ],
                           ],
-                        ],
-                      ),
+                        ),
+                      if (uhalEntry case final entry?)
+                        ExpansionTile(
+                          tilePadding: EdgeInsets.zero,
+                          title: const Text(uhalName),
+                          children: uhalDetails(entry),
+                        ),
                     ],
-                    if (uhalEntry case final entry?) ...[
-                      const Divider(height: 24),
-                      Text(
-                        uhalName,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      ExpansionTile(
-                        title: const Text('Consultar verbete original'),
-                        children: uhalDetails(entry),
-                      ),
-                    ],
-                    if (ubsEntries.isNotEmpty)
-                      ...ubsDetails(ubsEntries, ubsCatalog),
                     if (usage != null) ...[
                       const Divider(height: 24),
                       Text(

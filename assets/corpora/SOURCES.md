@@ -184,3 +184,16 @@ SHA-256 de verse_pairs.jsonl:
 3a91c571f1f32545f78397a256fdfa5124bcbcbc42902411a8a93209dcb2e985.
 
     python3 tools/prepare_lxx_versification.py verse_pairs.jsonl assets/corpora/lxx_versification.json.gz
+
+## Glosas em português para a análise lexical
+
+`lexical_glosses_pt.json.gz` contém traduções automáticas das glosas
+empacotadas dos dicionários Strong grego e hebraico e das glosas de resumo
+do UHAL (unfoldingWord e Door43 World Missions Community, CC BY-SA 4.0).
+As traduções são distribuídas sob CC BY-SA 4.0. O aplicativo consulta o
+índice offline, sem enviar as palavras selecionadas a um serviço externo.
+Os verbetes originais continuam disponíveis nas seções expansíveis.
+
+Para regenerar, instale `ctranslate2` e `sentencepiece` e execute
+`python tools/prepare_lexical_glosses.py /pasta/do/modelo-argos-en-pt-1.9`
+com o pacote inglês–português 1.9 do Argos Translate extraído.
