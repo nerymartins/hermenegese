@@ -3,6 +3,7 @@
 ## 0.9.25
 
 - Fonte Tinos para os caracteres em hebraico e grego.
+- Padronização do significado lexical em português com a edição online e indicação das fontes no título da análise.
 
 ## 0.9.24
 

@@ -4738,16 +4738,7 @@ class _StudyScreenState extends State<StudyScreen>
                     const Text('Esta fonte está desabilitada.'),
                 if (analysisPage == AnalysisPage.word) ...[
                   Tooltip(
-                    message:
-                        'Fontes da análise lexical\n'
-                        'UBS · glosas, definições e referências em português.\n'
-                        'Dodson · revisão de glosas gregas selecionadas.\n'
-                        'UHAL (unfoldingWord e Door43) · glosas e índice de raízes.\n'
-                        'Dicionários de James Strong · glosas e transliterações.\n'
-                        'Open Scriptures Hebrew Bible e Westminster (quando instalado) · lemas e morfologia hebraica.\n'
-                        'Brown–Driver–Briggs (BDB) · verbetes hebraicos.\n'
-                        'Westminster Leningrad Codex (WLC) · texto hebraico e exemplos de uso.\n'
-                        'Edição selecionada · texto e anotações disponíveis.',
+                    message: lexicalSourcesDescription,
                     child: heading('Análise lexical'),
                   ),
                   Wrap(

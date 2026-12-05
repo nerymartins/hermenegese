@@ -2,6 +2,17 @@ import 'library.dart';
 
 part 'lexical_vocabulary.dart';
 
+const lexicalSourcesDescription =
+    'Fontes da análise lexical\n'
+    'UBS · glosas, definições e referências em português.\n'
+    'Dodson · revisão de glosas gregas selecionadas.\n'
+    'UHAL (unfoldingWord e Door43) · glosas e índice de raízes.\n'
+    'Dicionários de James Strong · glosas e transliterações.\n'
+    'Open Scriptures Hebrew Bible e Westminster (quando instalado) · lemas e morfologia hebraica.\n'
+    'Brown–Driver–Briggs (BDB) · verbetes hebraicos.\n'
+    'Westminster Leningrad Codex (WLC) · texto hebraico e exemplos de uso.\n'
+    'Edição selecionada · texto e anotações disponíveis.';
+
 final _glossSeparator = RegExp(r'[,;]');
 final _leadingArticle = RegExp(
   r'^(?:um|uma|uns|umas|o|a|os|as)\s+',
@@ -167,12 +178,7 @@ String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
   for (final gloss in glosses) {
     final phrase = _reviewedCompoundGlosses[code]?[gloss.trim()] ?? gloss;
     for (final part in phrase.split(_glossSeparator)) {
-      final text = part
-          .trim()
-          .replaceFirst(_leadingArticle, '')
-          .replaceFirst(_glossEnd, '')
-          .trim()
-          .replaceAll(_glossWhitespace, ' ');
+      final text = _normalizeGloss(part);
       final key = text.toLowerCase();
       if (key.isNotEmpty && !_excludedSummaryGlosses.contains(key)) {
         final reviewedText = reviewed?[key] ?? _modernGlossVocabulary[key];
@@ -182,13 +188,24 @@ String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
               _englishGlossPattern,
               (match) => _englishGlossVocabulary[match[0]!.toLowerCase()]!,
             );
-        final plainKey = plain.toLowerCase();
+        final normalized = _normalizeGloss(plain);
+        final plainKey = normalized.toLowerCase();
+        if (plainKey.isEmpty || _excludedSummaryGlosses.contains(plainKey)) {
+          continue;
+        }
         unique.putIfAbsent(
           plainKey,
-          () => _historicalGlosses[plainKey] ?? plain,
+          () => _historicalGlosses[plainKey] ?? normalized,
         );
       }
     }
   }
   return unique.values.join(', ');
 }
+
+String _normalizeGloss(String gloss) => gloss
+    .trim()
+    .replaceFirst(_leadingArticle, '')
+    .replaceFirst(_glossEnd, '')
+    .trim()
+    .replaceAll(_glossWhitespace, ' ');
