@@ -597,6 +597,7 @@ const _englishGlossVocabulary = {
   'gentile': 'gentio',
   'will': 'vontade',
   'over': 'sobre',
+  'rock': 'rocha',
   'inn': 'estalagem',
   'flash': 'relâmpago',
   'pit': 'cova',

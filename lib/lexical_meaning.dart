@@ -302,6 +302,55 @@ const _reviewedGlosses = {
   'H780': {'ararateworld. kgm': 'Ararate'},
   'H4296': {'ninhada ou bier': 'ninhada'},
   'H35': {'baga de alcaparra': 'alcaparra'},
+  'H3709': {
+    'pôr vida na mão': '',
+    'recipiente para incenso': '',
+    'bater palmas por raiva': '',
+    'ficar por fiador': '',
+    'bater mãos em penhor': '',
+    'ter as mãos limpas de pecado': '',
+    'lavar as mãos em inocência': '',
+    'fazer sinal de recusa': '',
+    'articulação': '',
+    'cavidade': '',
+    'estender suas mãos': '',
+    'por as mãos': '',
+    'da sola': '',
+    'plano da mão': '',
+    'mão oca ou palma da pata de um animal': '',
+    'cabo de um parafuso': '',
+  },
+  'H3027': {
+    'de braços caídos': '',
+    'dar as mãos a zombadores': '',
+    'dar as mãos': '',
+    'bater mãos': '',
+    'por as mãos': '',
+    'erguer a mão': '',
+    'retirar a mão': '',
+    'desviar sua mão': '',
+    'reter a mão de': '',
+    'ter à mão': '',
+    'pegar para si': 'apropriar-se',
+    'suas forças decaírem': '',
+    'não poder se sustentar': '',
+    'fechar as mãos': '',
+    'abrir a mão': '',
+    'tapar a boca com a mão': '',
+    'estender a mão': '',
+    'levantar a mão': '',
+    'estender mão': '',
+    'com mão forte': '',
+    'agitar a mão': '',
+    'voltar a mão contra': '',
+    'colocar as mãos': '',
+    'estender a mão contra': '',
+    'pôr as mãos': '',
+    'meter a mão em': '',
+    'dar a mão': '',
+    'mão a aberta indicando poder': '',
+    'à mão': '',
+  },
   'G1909': {
     'ao grau que': '',
     'com base em': '',
@@ -487,7 +536,12 @@ List<String> _cleanedParts(
           (match) => _properNameGlossVocabulary[match[0]!.toLowerCase()]!,
         );
         final normalized = _normalizeGloss(named);
-        final cleaned = _withoutExplanations(normalized);
+        var cleaned = _withoutExplanations(normalized);
+        final reviewedCleaned = reviewed?[cleaned.toLowerCase()];
+        if (reviewedCleaned == '') continue;
+        if (reviewedCleaned != null && reviewedCleaned.isNotEmpty) {
+          cleaned = reviewedCleaned;
+        }
         final plainKey = cleaned.toLowerCase();
         if (plainKey.isEmpty || _excludedSummaryGlosses.contains(plainKey)) {
           continue;
