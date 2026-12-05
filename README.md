@@ -138,8 +138,9 @@ a consulta usa as letras sem vogais e a exibição preserva a vocalização.
 Na aba Léxico, a raiz e o lema pesquisáveis mudam de cor ao passar o cursor.
 Dê dois cliques neles para iniciar a pesquisa correspondente. No hebraico e
 no aramaico, o clique no lema ou na raiz coloca na linha de comando o ponto
-seguido das consoantes, sem sinais massoréticos (por exemplo, `.רגל`), como
-no duplo clique da leitura.
+seguido das consoantes, sem sinais massoréticos (por exemplo, `.רגל`); no
+grego, o ponto seguido da palavra sem sinais diacríticos (por exemplo,
+`.αυτοσ`), como no duplo clique da leitura.
 
 No léxico, aponte para uma palavra no texto hebraico WLC ou grego
 Robinson–Pierpont anotado. O painel acompanha a palavra e mostra o lema,

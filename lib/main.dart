@@ -4468,6 +4468,13 @@ class _StudyScreenState extends State<StudyScreen>
         return;
       }
     }
+    if (word.strong.startsWith('G')) {
+      final term = normalize(root ?? word.lemma);
+      if (term.isNotEmpty) {
+        searchReadingText(source, '.$term');
+        return;
+      }
+    }
     if (root == null) {
       findWord(word.lemma, SearchMode.lemma, source);
       return;
