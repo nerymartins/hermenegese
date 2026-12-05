@@ -37,9 +37,33 @@ final _repeatedTerm = RegExp(
 // Explanatory or periphrastic expressions (relative clauses, euphemism
 // paraphrases, journey idioms) are not meanings of the word itself.
 final _expressionGloss = RegExp(
-  r'^(?:-self\b|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
+  r'^(?:-self\b|por\s+hebraismo\b|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
   caseSensitive: false,
 );
+
+// Meta-adverbs from Strong glosses ("reflexivamente para mutilar",
+// "permanecer figuramente"): explanatory, not meanings.
+const _metaGlossWords = {
+  'abstratamente',
+  'adverbialmente',
+  'alegoricamente',
+  'ativamente',
+  'causativamente',
+  'eufemisticamente',
+  'figuradamente',
+  'figuramente',
+  'figurativamente',
+  'hebraismo',
+  'impessoalmente',
+  'intransitivamente',
+  'literalmente',
+  'objetivamente',
+  'passivamente',
+  'propriamente',
+  'reflexivamente',
+  'subjetivamente',
+  'transitivamente',
+};
 
 const _excludedSummaryGlosses = {
   'planta em flor',
@@ -197,6 +221,32 @@ const _reviewedCompoundGlosses = {
             'ou seja (por analogia) uma planta espinhosa (caltrop)':
         'cardo',
   },
+
+  // Corrupted EU-regulation text repeated in six Greek entries.
+  'G2192': {
+    'a) A Comissão pode decidir, em conformidade com o artigo 4.o, n.o 1, do Regulamento (CE) n.o 1807/2006, se as medidas de auxílio previstas no presente regulamento são conformes com o disposto no artigo 1.o, n.o 1, do Regulamento (CE) n.o 659/1999.':
+        '',
+  },
+  'G2233': {
+    'a) A Comissão pode decidir, em conformidade com o artigo 4.o, n.o 1, do Regulamento (CE) n.o 1807/2006, se as medidas de auxílio previstas no presente regulamento são conformes com o disposto no artigo 1.o, n.o 1, do Regulamento (CE) n.o 659/1999.':
+        '',
+  },
+  'G2919': {
+    'a) A Comissão pode decidir, em conformidade com o artigo 4.o, n.o 1, do Regulamento (CE) n.o 1807/2006, se as medidas de auxílio previstas no presente regulamento são conformes com o disposto no artigo 1.o, n.o 1, do Regulamento (CE) n.o 659/1999.':
+        '',
+  },
+  'G3049': {
+    'a) A Comissão pode decidir, em conformidade com o artigo 4.o, n.o 1, do Regulamento (CE) n.o 1807/2006, se as medidas de auxílio previstas no presente regulamento são conformes com o disposto no artigo 1.o, n.o 1, do Regulamento (CE) n.o 659/1999.':
+        '',
+  },
+  'G3056': {
+    'a) A Comissão pode decidir, em conformidade com o artigo 4.o, n.o 1, do Regulamento (CE) n.o 1807/2006, se as medidas de auxílio previstas no presente regulamento são conformes com o disposto no artigo 1.o, n.o 1, do Regulamento (CE) n.o 659/1999.':
+        '',
+  },
+  'G5426': {
+    'a) A Comissão pode decidir, em conformidade com o artigo 4.o, n.o 1, do Regulamento (CE) n.o 1807/2006, se as medidas de auxílio previstas no presente regulamento são conformes com o disposto no artigo 1.o, n.o 1, do Regulamento (CE) n.o 659/1999.':
+        '',
+  },
 };
 
 final _englishGlossPattern = RegExp(
@@ -330,6 +380,7 @@ String _withoutExplanations(String gloss) {
   while (parentheses.hasMatch(text)) {
     text = text.replaceAll(parentheses, ' ');
   }
+  text = text.replaceAll(RegExp(r'\[[^\]]*\]'), ' ');
   text = text.replaceAll('(', ' ').replaceAll(')', ' ');
   text = text.replaceAll(_glossWhitespace, ' ').trim();
   if (text.contains('>')) text = text.split('>').first.trim();
@@ -343,6 +394,33 @@ String _withoutExplanations(String gloss) {
     RegExp(r'^(?:ou seja|isto é)\s+', caseSensitive: false),
     '',
   );
-  if (text.isEmpty || _expressionGloss.hasMatch(text)) return '';
+  final tokens = text.toLowerCase().split(' ');
+  if (tokens.isNotEmpty &&
+      _metaGlossWords.contains(tokens.last) &&
+      tokens.any(
+        (t) =>
+            t.startsWith('usad') ||
+            t.startsWith('utilizad') ||
+            t.startsWith('empregad'),
+      )) {
+    return '';
+  }
+  var words = text.split(' ');
+  while (words.length > 1 &&
+      _metaGlossWords.contains(words.first.toLowerCase())) {
+    words = words.sublist(1);
+  }
+  while (words.length > 1 &&
+      _metaGlossWords.contains(words.last.toLowerCase())) {
+    words = words.sublist(0, words.length - 1);
+  }
+  text = words.join(' ');
+  final rest = text.toLowerCase().split(' ');
+  if (rest.every((t) => _metaGlossWords.contains(t) || t == 'ou' || t == 'e')) {
+    return '';
+  }
+  if (text.split(' ').length > 14 || _expressionGloss.hasMatch(text)) {
+    return '';
+  }
   return _normalizeGloss(text);
 }
