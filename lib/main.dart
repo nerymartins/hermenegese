@@ -4462,14 +4462,14 @@ class _StudyScreenState extends State<StudyScreen>
         word.morphology.startsWith('A') ||
         library.rightToLeft.contains(source);
     if (hebrewAramaicWord) {
-      final term = hebrewLetters(root ?? word.lemma);
+      final term = hebrewWithFinalForms(hebrewLetters(root ?? word.lemma));
       if (term.isNotEmpty) {
         searchReadingText(source, '.$term');
         return;
       }
     }
     if (word.strong.startsWith('G')) {
-      final term = normalize(root ?? word.lemma);
+      final term = greekWithFinalSigma(normalize(root ?? word.lemma));
       if (term.isNotEmpty) {
         searchReadingText(source, '.$term');
         return;

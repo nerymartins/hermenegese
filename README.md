@@ -140,7 +140,9 @@ Dê dois cliques neles para iniciar a pesquisa correspondente. No hebraico e
 no aramaico, o clique no lema ou na raiz coloca na linha de comando o ponto
 seguido das consoantes, sem sinais massoréticos (por exemplo, `.רגל`); no
 grego, o ponto seguido da palavra sem sinais diacríticos (por exemplo,
-`.αυτοσ`), como no duplo clique da leitura.
+`.αυτος`), como no duplo clique da leitura. A última letra usa sua forma
+final quando a escrita a tem (sigma final no grego; formas finais no
+hebraico e no aramaico).
 
 No léxico, aponte para uma palavra no texto hebraico WLC ou grego
 Robinson–Pierpont anotado. O painel acompanha a palavra e mostra o lema,

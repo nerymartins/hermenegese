@@ -15,6 +15,26 @@ final _hebrewLetter = RegExp(r'[\u05d0-\u05ea\u05ef-\u05f2]');
 String hebrewLetters(String surface) =>
     _hebrewLetter.allMatches(surface).map((match) => match.group(0)!).join();
 
+/// Hebrew/Aramaic letters spelled with five, with final forms at the end.
+String hebrewWithFinalForms(String letters) {
+  if (letters.isEmpty) return letters;
+  const medialToFinal = {'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ'};
+  const finalToMedial = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
+  final runes = letters.runes.toList();
+  for (var i = 0; i < runes.length; i++) {
+    var letter = String.fromCharCode(runes[i]);
+    letter =
+        (i == runes.length - 1 ? medialToFinal : finalToMedial)[letter] ??
+        letter;
+    runes[i] = letter.runes.first;
+  }
+  return String.fromCharCodes(runes);
+}
+
+/// Greek words end in final sigma (ς), never medial sigma (σ).
+String greekWithFinalSigma(String term) =>
+    term.endsWith('σ') ? '${term.substring(0, term.length - 1)}ς' : term;
+
 class WordWildcard {
   WordWildcard(this.pattern) : _matcher = wordPattern(pattern);
 
