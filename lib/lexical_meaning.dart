@@ -37,7 +37,7 @@ final _repeatedTerm = RegExp(
 // Explanatory or periphrastic expressions (relative clauses, euphemism
 // paraphrases, journey idioms) are not meanings of the word itself.
 final _expressionGloss = RegExp(
-  r'^(?:-self\b|por\s+hebraismo\b|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
+  r'^(?:-self\b|por\s+hebraismo\b|(?:usad|utilizad|empregad)\w*\b|e\s+(?!se\b)|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
   caseSensitive: false,
 );
 
@@ -67,6 +67,46 @@ const _metaGlossWords = {
   'reflexivamente',
   'subjetivamente',
   'transitivamente',
+};
+
+// Pure grammatical labels ("advérbio", "pronome demonstrativo masculino").
+const _grammaticalGlossWords = {
+  'adjetivo',
+  'advérbio',
+  'artigo',
+  'conjunção',
+  'definido',
+  'demonstrativo',
+  'feminino',
+  'futuro',
+  'gramatical',
+  'imperativo',
+  'indefinido',
+  'indicativo',
+  'infinitivo',
+  'interrogativo',
+  'masculino',
+  'neutro',
+  'passado',
+  'pessoal',
+  'pessoa',
+  'plural',
+  'possessivo',
+  'preposição',
+  'presente',
+  'primeira',
+  'pronome',
+  'pronoun',
+  'próprio',
+  'reflexive',
+  'reflexivo',
+  'segunda',
+  'self',
+  'singular',
+  'subjuntivo',
+  'substantivo',
+  'terceira',
+  'verbo',
 };
 
 // Gloss fragments that are only a leftover preposition.
@@ -190,6 +230,7 @@ const _reviewedGlosses = {
   'G861': {'existência genitiva': ''},
   'G4729': {'para bainhar de perto': ''},
   'G2511': {'para curar e tornar ritualmente aceitável': ''},
+  'G846': {'eu': '', 'você': '', 'nós mesmos': ''},
   'G720': {'ser falso para si mesmo': ''},
   'G5286': {'escabelo de pé': 'apoio para os pés'},
   'H3596': {'knave': 'avaro'},
@@ -540,6 +581,21 @@ String _withoutExplanations(String gloss) {
     '',
   );
   if (text.toLowerCase().startsWith('por implicação')) return '';
+  final ouTokens = text.split(' ');
+  if (ouTokens.first.toLowerCase() == 'ou') {
+    if (ouTokens.length <= 2) return '';
+    text = ouTokens.sublist(1).join(' ');
+  }
+  if (RegExp(
+        r'\bcaso\s+(?:genitivo|dativo|acusativo|nominativo|vocativo)\b',
+        caseSensitive: false,
+      ).hasMatch(text) ||
+      RegExp(
+        r'\b(?:primeira|segunda|terceira)\s+pessoa\b',
+        caseSensitive: false,
+      ).hasMatch(text)) {
+    return '';
+  }
   final tokens = text.toLowerCase().split(' ');
   if (tokens.any((t) => _metaGlossWords.contains(t)) &&
       tokens.any(
@@ -562,7 +618,13 @@ String _withoutExplanations(String gloss) {
   }
   text = words.join(' ');
   final rest = text.toLowerCase().split(' ');
-  if (rest.every((t) => _metaGlossWords.contains(t) || t == 'ou' || t == 'e')) {
+  if (rest.every(
+    (t) =>
+        _metaGlossWords.contains(t) ||
+        _grammaticalGlossWords.contains(t) ||
+        t == 'ou' ||
+        t == 'e',
+  )) {
     return '';
   }
   if (text.split(' ').length > 14 || _expressionGloss.hasMatch(text)) {
