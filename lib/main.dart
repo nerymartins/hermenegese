@@ -35,6 +35,7 @@ import 'word_matching.dart';
 import 'westminster_morphology.dart';
 import 'uhal.dart';
 import 'ubs_lexicon.dart';
+import 'lexical_meaning.dart';
 import 'greek_transliteration.dart';
 import 'edition_provenance.dart';
 import 'bdb.dart';
@@ -4498,41 +4499,6 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  static final _glossSeparator = RegExp(r'[,;]');
-  static final _leadingArticle = RegExp(
-    r'^(?:um|uma|uns|umas|o|a|os|as)\s+',
-    caseSensitive: false,
-  );
-  static final _glossEnd = RegExp(r'[.?!:]+$');
-  static final _glossWhitespace = RegExp(r'\s+');
-
-  static const _excludedSummaryGlosses = {
-    'planta em flor',
-    'planta verde',
-    'ainda verde',
-    'brotos verdes',
-    'verdor',
-  };
-
-  String lexicalMeaning(Iterable<String> glosses) {
-    final unique = <String, String>{};
-    for (final gloss in glosses) {
-      for (final part in gloss.split(_glossSeparator)) {
-        final text = part
-            .trim()
-            .replaceFirst(_leadingArticle, '')
-            .replaceFirst(_glossEnd, '')
-            .trim()
-            .replaceAll(_glossWhitespace, ' ');
-        final key = text.toLowerCase();
-        if (key.isNotEmpty && !_excludedSummaryGlosses.contains(key)) {
-          unique.putIfAbsent(key, () => text);
-        }
-      }
-    }
-    return unique.values.join(', ');
-  }
-
   Widget ubsDetails(List<UbsEntry> entries, UbsDomainCatalog catalog) =>
       ExpansionTile(
         tilePadding: EdgeInsets.zero,
@@ -4681,7 +4647,7 @@ class _StudyScreenState extends State<StudyScreen>
         for (final sense in entry.senses) ...sense.glosses,
       ...?editionTranslation,
       if (uhalEntry != null) ...?portugueseGlosses[uhalEntry.gloss.trim()],
-    ]);
+    ], strong: word?.strong ?? '');
     String lexicalSpelling(String original, {String? vocalized}) {
       if (!selectedTransliteration) return original;
       if (!isHebrew) return transliterateGreek(original);
