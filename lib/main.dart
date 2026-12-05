@@ -4456,9 +4456,12 @@ class _StudyScreenState extends State<StudyScreen>
   void searchLexicalForm(Word word, {String? root}) {
     final source = selectedWordEdition;
     if (source == null || !editionEnabled(source)) return;
-    final hebrewWord =
-        word.strong.startsWith('H') || library.rightToLeft.contains(source);
-    if (hebrewWord) {
+    final hebrewAramaicWord =
+        word.strong.startsWith('H') ||
+        word.strong.startsWith('A') ||
+        word.morphology.startsWith('A') ||
+        library.rightToLeft.contains(source);
+    if (hebrewAramaicWord) {
       final term = hebrewLetters(root ?? word.lemma);
       if (term.isNotEmpty) {
         searchReadingText(source, '.$term');
