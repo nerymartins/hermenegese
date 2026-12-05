@@ -216,7 +216,11 @@ por vírgulas, sem duplicatas, sem artigos iniciais, sem explicações entre
 parênteses e sem redundâncias literais do inglês, como “voltar para trás”, sem
 fragmentos explicativos repetidos (“por implicação”, “figurativamente”) e com
 termos arcaicos ou pouco usuais substituídos por formas correntes, inclusive
-depois da tradução.
+depois da tradução. Quando há mais de um sentido, eles aparecem numerados
+(`1) …; 2) …`), na ordem dos sentidos do dicionário, com as palavras mais
+usuais primeiro dentro de cada sentido; marcações como “[não traduzido]” e
+expressões explicativas (“quem passa”, “que segue”, “pôr-se a caminho”) são
+omitidas.
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas

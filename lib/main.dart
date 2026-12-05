@@ -4554,12 +4554,17 @@ class _StudyScreenState extends State<StudyScreen>
         ? word.gloss.trim()
         : '';
     final editionTranslation = portugueseGlosses[editionGloss];
-    final meaning = lexicalMeaning([
-      for (final entry in ubsEntries)
-        for (final sense in entry.senses) ...sense.glosses,
-      ...?editionTranslation,
-      if (uhalEntry != null) ...?portugueseGlosses[uhalEntry.gloss.trim()],
-    ], strong: word?.strong ?? '');
+    final meaning = lexicalMeaningGrouped(
+      [
+        for (final entry in ubsEntries)
+          for (final sense in entry.senses) sense.glosses,
+      ],
+      [
+        ...?editionTranslation,
+        if (uhalEntry != null) ...?portugueseGlosses[uhalEntry.gloss.trim()],
+      ],
+      strong: word?.strong ?? '',
+    );
     String lexicalSpelling(String original, {String? vocalized}) {
       if (!selectedTransliteration) return original;
       if (!isHebrew) return transliterateGreek(original);

@@ -34,6 +34,13 @@ final _repeatedTerm = RegExp(
   unicode: true,
 );
 
+// Explanatory or periphrastic expressions (relative clauses, euphemism
+// paraphrases, journey idioms) are not meanings of the word itself.
+final _expressionGloss = RegExp(
+  r'^(?:(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
+  caseSensitive: false,
+);
+
 const _excludedSummaryGlosses = {
   'planta em flor',
   'planta verde',
@@ -127,6 +134,7 @@ const _reviewedGlosses = {
   'G0735': {'prompt': 'pronto'},
   'H3839': {'choplar': 'estoraque'},
   'H6155': {'choplar': 'salgueiro'},
+  'H7272': {'seguir': ''},
 };
 
 const _reviewedCompoundGlosses = {
@@ -213,10 +221,13 @@ final _currentGlossPattern = RegExp(
   unicode: true,
 );
 
-String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
-  final code = strongKey(strong);
+List<String> _cleanedParts(
+  Iterable<String> glosses,
+  String code,
+  Set<String> seen,
+) {
   final reviewed = _reviewedGlosses[code];
-  final unique = <String, String>{};
+  final parts = <String>[];
   for (final gloss in glosses) {
     final phrase = _reviewedCompoundGlosses[code]?[gloss.trim()] ?? gloss;
     for (final part in phrase.split(_glossSeparator)) {
@@ -240,22 +251,81 @@ String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
         if (plainKey.isEmpty || _excludedSummaryGlosses.contains(plainKey)) {
           continue;
         }
-        unique.putIfAbsent(plainKey, () => cleaned);
+        if (seen.add(plainKey)) parts.add(cleaned);
       }
     }
   }
-  return unique.values.join(', ');
+  return parts;
+}
+
+String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) =>
+    _cleanedParts(glosses, strongKey(strong), <String>{}).join(', ');
+
+/// Groups cleaned glosses by sense: dictionary senses first, in order,
+/// then any remaining glosses as a final group. Words already shown in
+/// an earlier sense are not repeated.
+List<List<String>> lexicalSenseGroups(
+  List<Iterable<String>> senseGlosses,
+  Iterable<String> extraGlosses, {
+  String strong = '',
+}) {
+  final code = strongKey(strong);
+  final seen = <String>{};
+  final groups = <List<String>>[];
+  for (final senses in senseGlosses) {
+    final parts = _cleanedParts(senses, code, seen);
+    if (parts.isNotEmpty) groups.add(_byUsability(parts));
+  }
+  final extra = _cleanedParts(extraGlosses, code, seen);
+  if (extra.isNotEmpty) groups.add(_byUsability(extra));
+  return groups;
+}
+
+/// [lexicalSenseGroups] rendered as text: numbered senses separated by
+/// semicolons when there is more than one meaning.
+String lexicalMeaningGrouped(
+  List<Iterable<String>> senseGlosses,
+  Iterable<String> extraGlosses, {
+  String strong = '',
+}) {
+  final groups = lexicalSenseGroups(senseGlosses, extraGlosses, strong: strong);
+  if (groups.length <= 1) {
+    return groups.isEmpty ? '' : groups.first.join(', ');
+  }
+  return [
+    for (var i = 0; i < groups.length; i++) '${i + 1}) ${groups[i].join(', ')}',
+  ].join('; ');
+}
+
+List<String> _byUsability(List<String> parts) {
+  final indexed = [for (var i = 0; i < parts.length; i++) (i, parts[i])];
+  indexed.sort((a, b) {
+    final byRank = _glossRank(a.$2).compareTo(_glossRank(b.$2));
+    return byRank != 0 ? byRank : a.$1.compareTo(b.$1);
+  });
+  return [for (final entry in indexed) entry.$2];
+}
+
+int _glossRank(String gloss) {
+  final match = RegExp(r'[^\W\d_]+', unicode: true).firstMatch(gloss);
+  return match == null
+      ? 1 << 30
+      : (_glossTokenRank[match[0]!.toLowerCase()] ?? 1 << 30);
 }
 
 String _normalizeGloss(String gloss) => gloss
     .trim()
+    .replaceFirst(RegExp(r'^[-–—•]\s+'), '')
     .replaceFirst(_leadingArticle, '')
     .replaceFirst(_glossEnd, '')
     .trim()
     .replaceAll(_glossWhitespace, ' ');
 
 String _withoutExplanations(String gloss) {
-  var text = gloss;
+  var text = gloss.replaceAll(
+    RegExp(r'\[não traduzido\]', caseSensitive: false),
+    ' ',
+  );
   final parentheses = RegExp(r'\([^)]*\)');
   while (parentheses.hasMatch(text)) {
     text = text.replaceAll(parentheses, ' ');
@@ -272,5 +342,6 @@ String _withoutExplanations(String gloss) {
     RegExp(r'^(?:ou seja|isto é)\s+', caseSensitive: false),
     '',
   );
+  if (text.isEmpty || _expressionGloss.hasMatch(text)) return '';
   return _normalizeGloss(text);
 }
