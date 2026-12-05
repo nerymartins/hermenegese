@@ -4502,6 +4502,7 @@ class _StudyScreenState extends State<StudyScreen>
   Widget ubsDetails(List<UbsEntry> entries, UbsDomainCatalog catalog) =>
       ExpansionTile(
         tilePadding: EdgeInsets.zero,
+        controlAffinity: ListTileControlAffinity.leading,
         title: const Text('Definições e referências · UBS'),
         children: [
           Text(ubsCredit, style: Theme.of(context).textTheme.bodySmall),
@@ -4765,26 +4766,32 @@ class _StudyScreenState extends State<StudyScreen>
                       'Aponte ou toque em uma palavra anotada no painel de leitura.',
                     )
                   else ...[
-                    if (selectedWordReference case final citation?)
-                      Text(
-                        citation,
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                    if (selectedWordEdition case final source?)
-                      Text(
-                        source,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    heading(
-                      selectedLatinForm ?? lexicalSpelling(word.form),
-                      size: 32,
+                    Text(
+                      [
+                        if (selectedWordReference case final citation?)
+                          citation,
+                        if (selectedWordEdition case final source?)
+                          editionCode(source),
+                      ].join(' · '),
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: isHebrew && !selectedTransliteration
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: heading(
+                        selectedLatinForm ?? lexicalSpelling(word.form),
+                        size: 28,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     if (selectedTransliteration && selectedLatinForm != null)
                       originalScriptSelectable(word.form),
                     if (word.lemma.isNotEmpty)
                       lexicalSearchText(
                         [
-                          'Lema · ${lexicalSpelling(word.lemma, vocalized: word.transliteration)}',
+                          'Lema ${lexicalSpelling(word.lemma, vocalized: word.transliteration)}',
                           if (!selectedTransliteration &&
                               word.transliteration.isNotEmpty)
                             word.transliteration,
@@ -4793,13 +4800,13 @@ class _StudyScreenState extends State<StudyScreen>
                       ),
                     if (root != null)
                       lexicalSearchText(
-                        'Raiz (índice BDB do UHAL) · ${lexicalSpelling(root)}',
+                        'Raiz ${lexicalSpelling(root)}',
                         () => searchLexicalForm(word, root: root),
                       )
                     else if (usage != null &&
                         (verbalLemma.length == 3 || verbalLemma.length == 4))
                       lexicalSearchText(
-                        'Raiz verbal · ${lexicalSpelling(verbalLemma)}',
+                        'Raiz ${lexicalSpelling(verbalLemma)}',
                         () => searchLexicalForm(word, root: verbalLemma),
                       ),
                     const Divider(height: 24),
@@ -4807,56 +4814,42 @@ class _StudyScreenState extends State<StudyScreen>
                       'Morfologia da forma',
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
+                    const SizedBox(height: 6),
                     if (readings.isNotEmpty) ...[
-                      Text(
-                        '$westminsterMorphologyName'
-                        '${westminster?.version == null ? '' : ' · ${westminster!.version}'}',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
                       for (final reading in readings)
-                        ListTile(
-                          dense: true,
-                          contentPadding: EdgeInsets.zero,
-                          title: normalize(reading.lemma) == word.lemmaKey
-                              ? null
-                              : lexicalSearchText(
-                                  lexicalSpelling(reading.lemma),
-                                  () => searchLexicalForm(word),
-                                ),
-                          subtitle: SelectableText(
-                            [
-                              ...describeHebrewParsing(
-                                reading.code,
-                                westminster: true,
-                              ),
+                        SelectableText(
+                          [
+                            if (normalize(reading.lemma) != word.lemmaKey)
+                              lexicalSpelling(reading.lemma),
+                            ...describeHebrewParsing(
                               reading.code,
-                            ].join('\n'),
-                          ),
+                              westminster: true,
+                            ),
+                          ].join(' · '),
                         ),
-                    ] else ...[
-                      if (annotationVerse != null)
-                        const Text('Open Scriptures Hebrew Bible'),
-                      if (isHebrew)
-                        for (final description in describeHebrewParsing(
-                          word.morphology,
-                        ))
-                          SelectableText(description)
-                      else if (describeGreekParsing(
+                    ] else if (isHebrew)
+                      SelectableText(
+                        describeHebrewParsing(word.morphology).isEmpty
+                            ? word.morphology
+                            : describeHebrewParsing(word.morphology)
+                                  .join(' + '),
+                      )
+                    else
+                      SelectableText(
+                        describeGreekParsing(
+                              word.morphology,
+                              septuagint:
+                                  selectedWordEdition == lxtEdition ||
+                                  (selectedWordEdition == bgtEdition &&
+                                      library.editions[lxtEdition]?.containsKey(
+                                            normalize(
+                                              selectedWordReference ?? '',
+                                            ),
+                                          ) ==
+                                          true),
+                            ) ??
                             word.morphology,
-                            septuagint:
-                                selectedWordEdition == lxtEdition ||
-                                (selectedWordEdition == bgtEdition &&
-                                    library.editions[lxtEdition]?.containsKey(
-                                          normalize(
-                                            selectedWordReference ?? '',
-                                          ),
-                                        ) ==
-                                        true),
-                          )
-                          case final description?)
-                        SelectableText(description),
-                      if (word.morphology.isNotEmpty) Text(word.morphology),
-                    ],
+                      ),
                     if (meaning.isNotEmpty ||
                         editionGloss.isNotEmpty ||
                         ubsEntries.isNotEmpty ||
@@ -4867,7 +4860,10 @@ class _StudyScreenState extends State<StudyScreen>
                         'Significado',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
-                      if (meaning.isNotEmpty) originalScriptSelectable(meaning),
+                      if (meaning.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        originalScriptSelectable(meaning),
+                      ],
                       if (ubsEntries.isNotEmpty)
                         ubsDetails(ubsEntries, ubsCatalog),
                       if (editionGloss.isNotEmpty && editionTranslation == null)

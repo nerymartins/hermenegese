@@ -207,7 +207,8 @@ O Open Scriptures Hebrew Bible cobre os demais casos e continua a fornecer
 as etiquetas do índice de busca. A base Westminster é obtida separadamente
 nas condições do [Groves Center](https://grovescenter.org/file-downloads/).
 
-Na **Análise lexical**, consulte a forma, o lema, a transliteração e a
+Na **Análise lexical**, a referência e a sigla da edição aparecem na mesma
+linha. A forma hebraica fica alinhada à direita. Consulte a forma, o lema, a transliteração e a
 morfologia da palavra selecionada. O número de Strong continua disponível
 como índice para **Buscar ocorrências**.
 
