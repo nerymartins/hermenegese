@@ -212,10 +212,11 @@ morfologia da palavra selecionada. O número de Strong continua disponível
 como índice para **Buscar ocorrências**.
 
 **Significado** reúne as glosas das fontes habilitadas em uma lista separada
-por vírgulas, sem duplicatas nem artigos iniciais. As glosas do Strong e do
-UHAL incluídas com o aplicativo têm tradução automática para português,
-disponível offline. Se a glosa de uma edição instalada não tiver tradução,
-abra **Glosa original da edição**.
+por vírgulas, sem duplicatas nem artigos iniciais. A lista omite glosas
+selecionadas por serem pouco usuais em português, como “verdor” e “planta
+em flor”. As glosas do Strong e do UHAL incluídas com o aplicativo têm
+tradução automática para português, disponível offline. Se a glosa de uma
+edição instalada não tiver tradução, abra **Glosa original da edição**.
 
 Na mesma seção, abra **Definições e referências · UBS** para ver as
 definições, os domínios habilitados e as referências de cada sentido. Os

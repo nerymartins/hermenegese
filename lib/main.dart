@@ -4506,6 +4506,14 @@ class _StudyScreenState extends State<StudyScreen>
   static final _glossEnd = RegExp(r'[.?!:]+$');
   static final _glossWhitespace = RegExp(r'\s+');
 
+  static const _excludedSummaryGlosses = {
+    'planta em flor',
+    'planta verde',
+    'ainda verde',
+    'brotos verdes',
+    'verdor',
+  };
+
   String lexicalMeaning(Iterable<String> glosses) {
     final unique = <String, String>{};
     for (final gloss in glosses) {
@@ -4516,7 +4524,10 @@ class _StudyScreenState extends State<StudyScreen>
             .replaceFirst(_glossEnd, '')
             .trim()
             .replaceAll(_glossWhitespace, ' ');
-        if (text.isNotEmpty) unique.putIfAbsent(text.toLowerCase(), () => text);
+        final key = text.toLowerCase();
+        if (key.isNotEmpty && !_excludedSummaryGlosses.contains(key)) {
+          unique.putIfAbsent(key, () => text);
+        }
       }
     }
     return unique.values.join(', ');
