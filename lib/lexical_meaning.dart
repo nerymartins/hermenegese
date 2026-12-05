@@ -75,7 +75,6 @@ const _metaGlossWords = {
 const _grammaticalGlossWords = {
   'adjetivo',
   'advérbio',
-  'artigo',
   'conjunção',
   'definido',
   'demonstrativo',
@@ -92,7 +91,6 @@ const _grammaticalGlossWords = {
   'neutro',
   'passado',
   'pessoal',
-  'pessoa',
   'plural',
   'possessivo',
   'preposição',
@@ -294,6 +292,15 @@ const _reviewedGlosses = {
   'H5285': {'espinho-brush': 'arbusto espinhoso'},
   'G3835': {'all-working': 'trabalha em tudo'},
   'G3841': {'all-ruling': 'governa tudo'},
+  'H3721': {'curvar': '', 'minha alma está inclinada': ''},
+  'H5315': {
+    'ganância': '',
+    'animal de vitalidade': '',
+    'criatura respirando': '',
+    'acomodado ou': '',
+    'substância respiratória ou o ser': '',
+  },
+  'H3284': {'ganância': ''},
   'G4255': {
     'para determinar com antecedência': 'determinar antes',
     'para decidir com antecedência': 'decidir antes',
@@ -774,6 +781,7 @@ String _withoutExplanations(String gloss) {
     return '';
   }
   if (tokens.contains('etc')) return '';
+  if (tokens.last == 'ou' || tokens.last == 'e') return '';
   if (_singlePrepositionGlosses.contains(text.toLowerCase())) return '';
   final firstToken = tokens.first;
   if (_bareEndingPrepositions.contains(tokens.last) &&
