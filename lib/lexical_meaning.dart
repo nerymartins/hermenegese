@@ -37,7 +37,7 @@ final _repeatedTerm = RegExp(
 // Explanatory or periphrastic expressions (relative clauses, euphemism
 // paraphrases, journey idioms) are not meanings of the word itself.
 final _expressionGloss = RegExp(
-  r'^(?:-self\b|por\s+hebraismo\b|significando\b|particípio\b|tendo\s|como\s+(?:uma|um)\b|(?:usad|utilizad|empregad)\w*\b|e\s+(?!se\b)|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
+  r'^(?:-self\b|epíteto\s+de\b|por\s+hebraismo\b|significando\b|particípio\b|tendo\s|como\s+(?:uma|um)\b|(?:usad|utilizad|empregad)\w*\b|e\s+(?!se\b)|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
   caseSensitive: false,
 );
 
@@ -79,6 +79,7 @@ const _grammaticalGlossWords = {
   'conjunção',
   'definido',
   'demonstrativo',
+  'epíteto',
   'feminino',
   'futuro',
   'gramatical',
@@ -184,6 +185,7 @@ const _excludedSummaryGlosses = {
   'ainda verde',
   'brotos verdes',
   'verdor',
+  'concreto',
   // Explanatory fragments from Strong glosses, with no meaning of their own.
   'abstratamente',
   'adversativamente',
@@ -288,6 +290,18 @@ const _reviewedGlosses = {
   'G3938': {'by-road': 'caminho secundário'},
   'H3954': {'after-math': 'segunda colheita'},
   'G34': {'drive': 'manada'},
+  'H619': {'espinho-brush': 'arbusto espinhoso'},
+  'H5285': {'espinho-brush': 'arbusto espinhoso'},
+  'G3835': {'all-working': 'trabalha em tudo'},
+  'G3841': {'all-ruling': 'governa tudo'},
+  'G4255': {
+    'para determinar com antecedência': 'determinar antes',
+    'para decidir com antecedência': 'decidir antes',
+  },
+  'H254': {'fire-pot': 'braseiro'},
+  'H780': {'ararateworld. kgm': 'Ararate'},
+  'H4296': {'ninhada ou bier': 'ninhada'},
+  'H35': {'baga de alcaparra': 'alcaparra'},
   'G1909': {
     'ao grau que': '',
     'com base em': '',
@@ -691,7 +705,8 @@ String _withoutExplanations(String gloss) {
       RegExp(
         r'\b(?:primeira|segunda|terceira)\s+pessoa\b',
         caseSensitive: false,
-      ).hasMatch(text)) {
+      ).hasMatch(text) ||
+      text.toLowerCase().contains('particípio')) {
     return '';
   }
   final tokens = text.toLowerCase().split(' ');
