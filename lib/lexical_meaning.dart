@@ -20,6 +20,13 @@ final _leadingArticle = RegExp(
 final _glossEnd = RegExp(r'[.?!:]+$');
 final _glossWhitespace = RegExp(r'\s+');
 
+// Redundancies from literal English renderings: verbs that already mean
+// "go back" followed by "para trás"/"de volta" (e.g. "voltar para trás").
+final _backRedundancy = RegExp(
+  r'\b(voltar|retornar|regressar|recuar|retroceder)(?:-se)?\s+(?:para trás|de volta)\b',
+  caseSensitive: false,
+);
+
 const _excludedSummaryGlosses = {
   'planta em flor',
   'planta verde',
@@ -201,6 +208,7 @@ String _withoutExplanations(String gloss) {
     text = text.replaceAll(parentheses, ' ');
   }
   text = text.replaceAll(_glossWhitespace, ' ').trim();
+  text = text.replaceAllMapped(_backRedundancy, (match) => match[1]!);
   text = text.replaceFirst(
     RegExp(r'^(?:ou seja|isto é)\s+', caseSensitive: false),
     '',

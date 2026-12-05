@@ -212,8 +212,9 @@ morfologia da palavra selecionada. O número de Strong continua disponível
 como índice para **Buscar ocorrências**.
 
 **Significado** reúne as glosas das fontes habilitadas em uma lista separada
-por vírgulas, sem duplicatas, sem artigos iniciais e sem explicações entre
-parênteses, inclusive depois da tradução.
+por vírgulas, sem duplicatas, sem artigos iniciais, sem explicações entre
+parênteses e sem redundâncias literais do inglês, como “voltar para trás”,
+inclusive depois da tradução.
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas
