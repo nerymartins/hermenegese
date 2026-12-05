@@ -204,3 +204,13 @@ O [Dodson Greek Lexicon](https://github.com/biblicalhumanities/Dodson-Greek-Lexi
 (domínio público) foi consultado para revisar glosas gregas selecionadas.
 A revisão distingue os dois sentidos de βάτος (G0942 e G0943) e
 substitui glosas inglesas nas entradas de plantas G0173 e G5146.
+
+## Revisão editorial das glosas em português
+
+O resumo **Significado** usa equivalentes editoriais para anglicismos que
+restaram nas glosas e para formas pouco usuais. A revisão é aplicada ao
+resumo da UBS, do Strong e do UHAL. Quando um sentido depende do verbete,
+o equivalente é vinculado ao seu código. Dicionários consultados para
+equivalentes incluem [Cambridge inglês–português](https://dictionary.cambridge.org/dictionary/english-portuguese/),
+[Michaelis](https://michaelis.uol.com.br/moderno-portugues/) e
+[Priberam](https://dicionario.priberam.org/).

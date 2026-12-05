@@ -1,5 +1,7 @@
 import 'library.dart';
 
+part 'lexical_vocabulary.dart';
+
 final _glossSeparator = RegExp(r'[,;]');
 final _leadingArticle = RegExp(
   r'^(?:um|uma|uns|umas|o|a|os|as)\s+',
@@ -18,7 +20,24 @@ const _excludedSummaryGlosses = {
 
 // Review complete glosses by lemma so other senses keep their wording.
 const _reviewedGlosses = {
+  'H329': {'espinho-árvore (especialmente o buckthorn)': 'árvore espinhosa'},
   'H781': {'desposar': 'prometer em casamento'},
+  'H1223': {'fold': 'curral de ovelhas', 'sheep-': 'ovelhas'},
+  'H1563': {'fold': 'dobrar', 'fold together': 'dobrar junto'},
+  'H3925': {'para goad': 'estimular'},
+  'H4356': {'fold': 'curral'},
+  'H4451': {'ox-goad': 'aguilhão'},
+  'H4586': {
+    'meunite': 'meunita',
+    "me'unim": 'meunitas',
+    "me'unites": 'meunitas',
+  },
+  'H7021': {'frasco-gourde': 'cabaça', 'ricinus': 'mamona'},
+  'H7292': {'sobrepujar': 'impressionar profundamente'},
+  'H8320': {'sorrel': 'castanho-avermelhado'},
+  'G967': {'fig-house': 'casa de figos', 'beth-phage': 'Betfagé'},
+  'G4519': {'sabaoth (ou seja tsebaoth)': 'dos Exércitos'},
+
   'H1794': {'quebrantar': 'esmagar'},
   'H1947': {'estultícia': 'tolice'},
   'H1948': {'estultícia': 'tolice'},
@@ -26,6 +45,14 @@ const _reviewedGlosses = {
   'H2296': {'cingir os lombos': 'prender a roupa com um cinto'},
   'H2534': {'peçonha': 'veneno'},
   'H2836': {'ligar com um varão': 'unir com uma barra'},
+  'H4484': {
+    'maneh': 'mina (unidade de peso e valor)',
+    'mina': 'mina (unidade de peso e valor)',
+  },
+  'H4488': {
+    'maneh': 'mina (unidade de peso e valor)',
+    'mina': 'mina (unidade de peso e valor)',
+  },
   'H3639': {'opróbrio': 'humilhação'},
   'H5098': {'bramir': 'rugir'},
   'H5265': {'desarraigar': 'arrancar'},
@@ -48,19 +75,90 @@ const _reviewedGlosses = {
 };
 
 const _historicalGlosses = {
+  'aguilhão': 'aguilhão (ponta usada para guiar animais)',
   'bato': 'bato (medida para líquidos)',
+  'bisso': 'bisso (tecido fino)',
   'côvado': 'côvado (medida de comprimento)',
+  'denário': 'denário (moeda romana)',
+  'seá': 'seá (medida para grãos)',
+  'estáter': 'estáter (moeda antiga)',
+  'lépton': 'lépton (moeda de pequeno valor)',
   'siclo': 'siclo (unidade de peso e valor)',
   'éfode': 'éfode (veste ritual)',
 };
 
 const _reviewedCompoundGlosses = {
+  'G128': {'um Æthiopian (como um blackamoor)': 'etíope'},
+  'G736': {
+    'algo pendurado), ou seja, (especialmente) a vela superior (ou foresail ou jib) de um navio':
+        'vela de proa',
+  },
+  'G1096': {
+    'fazer ser ("gen"-erate), ou seja (reflexivamente) tornar-se (vir a ser), usado com grande latitude (literal, figurativa, intensiva, etc.)':
+        'tornar-se ou vir a existir',
+  },
+  'G2431': {
+    'propícia ou alegre ("hilarious"), ou seja, pronta ou disposta':
+        'alegre ou disposto',
+  },
+  'G2897': {
+    'corretamente, uma dor de cabeça (como uma convulsão de dor) da embriaguez, isto é (por implicação) um debauch (por analogia, um glut)':
+        'embriaguez ou excesso na bebida',
+  },
+  'G3180': {'viajando, ou seja, travesty (trackery)': 'artimanha ou engano'},
+  'G3464': {
+    '"mirro", ou seja, (por implicação) óleo perfumado':
+        'mirra ou óleo perfumado',
+  },
+  'G4543': {
+    'Samo-thrace (Samos da Trácia), uma ilha no Mediterrâneo':
+        'Samotrácia (ilha no mar Egeu)',
+  },
+  'G5157': {
+    'uma volta ("trope"), ou seja, a revolução (figurativamente, variação)':
+        'volta ou mudança',
+  },
+  'H3925': {
+    'corretamente, para goad, ou seja (por implicação) para ensinar '
+            '(a vara sendo um incentivo oriental)':
+        'estimular ou ensinar',
+  },
+  'H8159': {
+    'por implicação, para inspecionar, considerar, compassivo, ser '
+            'não-plussed (como olhando ao redor em espanto) ou desnorteado':
+        'examinar, considerar, compadecer-se ou ficar perplexo',
+  },
+  'H254': {'uma placa de incandescência ou chafing': 'recipiente para brasas'},
+  'H3886': {
+    'a gulp': 'engolir de uma vez',
+    'figurativamente, para ser erupção cutânea': 'agir de forma precipitada',
+  },
+  'H5062': {
+    'para empurrar, gore, derrota, stub (o dedo do pé), infligir (uma doença)':
+        'empurrar ou golpear',
+  },
+  'H7087': {
+    'encolher, ou seja, engrossar (como vinho não racked, leite coalhado, céu nublado, água congelada)':
+        'encolher ou engrossar conforme o contexto',
+  },
+
   'G5146': {
     'corretamente, um pé-de-cabra (obstrução de três pontas na guerra), '
             'ou seja (por analogia) uma planta espinhosa (caltrop)':
         'cardo',
   },
 };
+
+final _englishGlossPattern = RegExp(
+  r'(?<![\p{L}\p{N}_])(?:' +
+      (_englishGlossVocabulary.keys.toList()
+            ..sort((a, b) => b.length.compareTo(a.length)))
+          .map(RegExp.escape)
+          .join('|') +
+      r')(?![\p{L}\p{N}_])',
+  caseSensitive: false,
+  unicode: true,
+);
 
 String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
   final code = strongKey(strong);
@@ -77,7 +175,13 @@ String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
           .replaceAll(_glossWhitespace, ' ');
       final key = text.toLowerCase();
       if (key.isNotEmpty && !_excludedSummaryGlosses.contains(key)) {
-        final plain = reviewed?[key] ?? text;
+        final reviewedText = reviewed?[key] ?? _modernGlossVocabulary[key];
+        final plain =
+            reviewedText ??
+            text.replaceAllMapped(
+              _englishGlossPattern,
+              (match) => _englishGlossVocabulary[match[0]!.toLowerCase()]!,
+            );
         final plainKey = plain.toLowerCase();
         unique.putIfAbsent(
           plainKey,

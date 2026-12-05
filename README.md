@@ -212,11 +212,11 @@ morfologia da palavra selecionada. O número de Strong continua disponível
 como índice para **Buscar ocorrências**.
 
 **Significado** reúne as glosas das fontes habilitadas em uma lista separada
-por vírgulas, sem duplicatas nem artigos iniciais. A lista omite glosas
-selecionadas por serem pouco usuais em português, como “verdor” e “planta
-em flor”. Glosas revisadas aparecem em português mais usual, como
-“recompensa” para “galardão” no verbete H6118. Termos históricos como
-“côvado” trazem uma explicação breve. Nos verbetes gregos revisados
+por vírgulas, sem duplicatas nem artigos iniciais. A revisão em português
+traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
+e prefere formas correntes, como “recompensa” para “galardão”. Glosas
+redundantes podem ser omitidas. Termos históricos como “côvado” trazem
+uma explicação breve. Nos verbetes gregos revisados
 com Dodson, a análise distingue **espinheiro** de **bato** (medida para
 líquidos) conforme o código da palavra selecionada. As glosas do Strong e
 do UHAL incluídas com o aplicativo têm tradução automática para português,
