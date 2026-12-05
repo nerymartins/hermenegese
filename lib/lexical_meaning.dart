@@ -152,6 +152,13 @@ const _reviewedGlosses = {
   'G3031': {'censer': 'incensário'},
   'G4083': {'cubit': 'côvado'},
   'G5146': {'brier': 'cardo'},
+  'G4228': {
+    'ser muito hospitaleiro com': 'receber com hospitalidade',
+    'agir humildemente': '',
+    'para se comportar de forma humilde': 'comportar-se humildemente',
+    'para virar para': '',
+    'sob o controlo total de': 'estar sob o domínio de alguém',
+  },
   'G5286': {'escabelo de pé': 'apoio para os pés'},
   'H3596': {'knave': 'avaro'},
   'H4106': {'prompt': 'hábil'},
@@ -323,10 +330,14 @@ List<List<String>> lexicalSenseGroups(
   final seen = <String>{};
   final groups = <List<String>>[];
   for (final senses in senseGlosses) {
-    final parts = _cleanedParts(senses, code, seen);
+    final parts = _withoutContainedParaphrases(
+      _cleanedParts(senses, code, seen),
+    );
     if (parts.isNotEmpty) groups.add(_byUsability(parts));
   }
-  final extra = _cleanedParts(extraGlosses, code, seen);
+  final extra = _withoutContainedParaphrases(
+    _cleanedParts(extraGlosses, code, seen),
+  );
   if (extra.isNotEmpty) groups.add(_byUsability(extra));
   return groups;
 }
@@ -363,11 +374,32 @@ int _glossRank(String gloss) {
       : (_glossTokenRank[match[0]!.toLowerCase()] ?? 1 << 30);
 }
 
+/// Within one sense, a gloss that merely extends another gloss with extra
+/// words is a repeated paraphrase of it (e.g. "para se comportar
+/// corretamente" next to "para se comportar").
+List<String> _withoutContainedParaphrases(List<String> parts) {
+  final lowered = [for (final part in parts) part.toLowerCase()];
+  return [
+    for (var i = 0; i < parts.length; i++)
+      if (!lowered.asMap().entries.any(
+        (e) =>
+            e.key != i &&
+            lowered[e.key].length < lowered[i].length &&
+            (lowered[i].startsWith('${lowered[e.key]} ') ||
+                lowered[i].endsWith(' ${lowered[e.key]}') ||
+                lowered[i].contains(' ${lowered[e.key]} ')),
+      ))
+        parts[i],
+  ];
+}
+
 String _normalizeGloss(String gloss) => gloss
     .trim()
     .replaceFirst(RegExp(r'^[-–—•]\s+'), '')
     .replaceFirst(_leadingArticle, '')
     .replaceFirst(_glossEnd, '')
+    .replaceFirst(RegExp(r'^[\u0022\u0027\u201C\u201D\u2018\u2019]+'), '')
+    .replaceFirst(RegExp(r'[\u0022\u0027\u201C\u201D\u2018\u2019]+$'), '')
     .trim()
     .replaceAll(_glossWhitespace, ' ');
 
