@@ -584,6 +584,19 @@ const _englishGlossVocabulary = {
   'dæmon': 'demônio',
   'exscind': 'cortar fora',
   'i.e.': 'ou seja',
+  'thread': 'linha',
+  'stylus': 'estilete',
+  'cot': 'cama',
+  'cheer': 'alegria',
+  'wafer': 'hóstia',
+  'yea': 'sim',
+  'ire': 'ira',
+  'flagstaff': 'mastro',
+  'tawny': 'fulvo',
+  'sling': 'estilingue',
+  'gentile': 'gentio',
+  'will': 'vontade',
+  'over': 'sobre',
 };
 
 // Apply these substitutions to whole glosses. Historical or theological
