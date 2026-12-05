@@ -27,12 +27,45 @@ final _backRedundancy = RegExp(
   caseSensitive: false,
 );
 
+// Repeated terms from literal renderings, e.g. "virar ou virar".
+final _repeatedTerm = RegExp(
+  r'\b([\p{L}]+)\s+(?:(?:e|ou)\s+)?\1\b',
+  caseSensitive: false,
+  unicode: true,
+);
+
 const _excludedSummaryGlosses = {
   'planta em flor',
   'planta verde',
   'ainda verde',
   'brotos verdes',
   'verdor',
+  // Explanatory fragments from Strong glosses, with no meaning of their own.
+  'abstratamente',
+  'adversativamente',
+  'adverbialmente',
+  'adverbialmente após',
+  'alegoricamente',
+  'ativamente',
+  'causativamente',
+  'esvanecer-se',
+  'eufemisticamente',
+  'figurativamente',
+  'impessoalmente',
+  'intransitivo',
+  'intransitivo ou transitivo)',
+  'intransitivamente',
+  'literalmente',
+  'objetivamente',
+  'passivamente',
+  'por extensão',
+  'por implicação',
+  'propriamente',
+  'que é que',
+  'reflexivamente',
+  'subjetivamente',
+  'transitivo',
+  'transitivamente',
 };
 
 // Review complete glosses by lemma so other senses keep their wording.
@@ -89,6 +122,11 @@ const _reviewedGlosses = {
   'G4083': {'cubit': 'côvado'},
   'G5146': {'brier': 'cardo'},
   'G5286': {'escabelo de pé': 'apoio para os pés'},
+  'H3596': {'knave': 'avaro'},
+  'H4106': {'prompt': 'hábil'},
+  'G0735': {'prompt': 'pronto'},
+  'H3839': {'choplar': 'estoraque'},
+  'H6155': {'choplar': 'salgueiro'},
 };
 
 const _reviewedCompoundGlosses = {
@@ -164,6 +202,17 @@ final _englishGlossPattern = RegExp(
   unicode: true,
 );
 
+final _currentGlossPattern = RegExp(
+  r'(?<![\p{L}\p{N}_])(?:' +
+      (_currentGlossVocabulary.keys.toList()
+            ..sort((a, b) => b.length.compareTo(a.length)))
+          .map(RegExp.escape)
+          .join('|') +
+      r')(?![\p{L}\p{N}_])',
+  caseSensitive: false,
+  unicode: true,
+);
+
 String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
   final code = strongKey(strong);
   final reviewed = _reviewedGlosses[code];
@@ -181,7 +230,11 @@ String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
               _englishGlossPattern,
               (match) => _englishGlossVocabulary[match[0]!.toLowerCase()]!,
             );
-        final normalized = _normalizeGloss(plain);
+        final current = plain.replaceAllMapped(
+          _currentGlossPattern,
+          (match) => _currentGlossVocabulary[match[0]!.toLowerCase()]!,
+        );
+        final normalized = _normalizeGloss(current);
         final cleaned = _withoutExplanations(normalized);
         final plainKey = cleaned.toLowerCase();
         if (plainKey.isEmpty || _excludedSummaryGlosses.contains(plainKey)) {
@@ -208,6 +261,12 @@ String _withoutExplanations(String gloss) {
     text = text.replaceAll(parentheses, ' ');
   }
   text = text.replaceAll(_glossWhitespace, ' ').trim();
+  if (text.contains('>')) text = text.split('>').first.trim();
+  var previous = '';
+  while (text != previous) {
+    previous = text;
+    text = text.replaceAllMapped(_repeatedTerm, (match) => match[1]!);
+  }
   text = text.replaceAllMapped(_backRedundancy, (match) => match[1]!);
   text = text.replaceFirst(
     RegExp(r'^(?:ou seja|isto é)\s+', caseSensitive: false),
