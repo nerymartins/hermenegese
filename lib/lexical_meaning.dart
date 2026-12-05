@@ -240,6 +240,8 @@ const _reviewedGlosses = {
   'G3938': {'by-road': 'caminho secundário'},
   'H3954': {'after-math': 'segunda colheita'},
   'G34': {'drive': 'manada'},
+  'H884': {'cerveja-sheba': 'Berseba'},
+  'H1339': {'bath-sheba': 'Bate-Seba'},
   'G720': {'ser falso para si mesmo': ''},
   'G5286': {'escabelo de pé': 'apoio para os pés'},
   'H3596': {'knave': 'avaro'},
@@ -360,6 +362,17 @@ final _currentGlossPattern = RegExp(
   unicode: true,
 );
 
+final _properNamePattern = RegExp(
+  r'(?<![\p{L}\p{N}_])(?:' +
+      (_properNameGlossVocabulary.keys.toList()
+            ..sort((a, b) => b.length.compareTo(a.length)))
+          .map(RegExp.escape)
+          .join('|') +
+      r')(?![\p{L}\p{N}_])',
+  caseSensitive: false,
+  unicode: true,
+);
+
 List<String> _cleanedParts(
   Iterable<String> glosses,
   String code,
@@ -384,7 +397,11 @@ List<String> _cleanedParts(
           _currentGlossPattern,
           (match) => _currentGlossVocabulary[match[0]!.toLowerCase()]!,
         );
-        final normalized = _normalizeGloss(current);
+        final named = current.replaceAllMapped(
+          _properNamePattern,
+          (match) => _properNameGlossVocabulary[match[0]!.toLowerCase()]!,
+        );
+        final normalized = _normalizeGloss(named);
         final cleaned = _withoutExplanations(normalized);
         final plainKey = cleaned.toLowerCase();
         if (plainKey.isEmpty || _excludedSummaryGlosses.contains(plainKey)) {
