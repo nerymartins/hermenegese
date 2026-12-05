@@ -47,3 +47,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Estado local dos agentes (Codex/OpenCode) — não versionar; as
+# instruções compartilhadas ficam em AGENTS.md
+.codex/
+.agents/
+
+# Módulos bíblicos licenciados, instalados localmente pelo usuário
+/Textos Bíblicos/
