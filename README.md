@@ -207,29 +207,23 @@ O Open Scriptures Hebrew Bible cobre os demais casos e continua a fornecer
 as etiquetas do índice de busca. A base Westminster é obtida separadamente
 nas condições do [Groves Center](https://grovescenter.org/file-downloads/).
 
-Na **Análise lexical**, a referência e a identificação da edição aparecem
-na mesma linha — no WLC, o nome traduzido, Códice de Leningrado de
-Westminster (WLC). A forma hebraica fica alinhada à direita. Consulte a forma, o lema, a transliteração e a
+Na **Análise lexical**, a forma hebraica fica alinhada à direita. Consulte a forma, o lema, a transliteração e a
 morfologia da palavra selecionada. O número de Strong continua disponível
 como índice para **Buscar ocorrências**.
 
 **Significado** reúne as glosas das fontes habilitadas em uma lista separada
-por vírgulas, sem duplicatas nem artigos iniciais, inclusive depois da tradução.
+por vírgulas, sem duplicatas, sem artigos iniciais e sem explicações entre
+parênteses, inclusive depois da tradução.
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas
-redundantes podem ser omitidas. Termos históricos como “côvado” trazem
-uma explicação breve. Nos verbetes gregos revisados
-com Dodson, a análise distingue **espinheiro** de **bato** (medida para
-líquidos) conforme o código da palavra selecionada. As glosas do Strong e
+redundantes podem ser omitidas. Nos verbetes gregos revisados
+com Dodson, a análise distingue **espinheiro** de **bato**
+conforme o código da palavra selecionada. As glosas do Strong e
 do UHAL incluídas com o aplicativo têm tradução automática para português,
-disponível offline. Se a glosa de uma edição instalada não tiver tradução,
-abra **Glosa original da edição**.
+disponível offline.
 
-Na mesma seção, abra **Definições e referências · UBS** para ver as
-definições, os domínios habilitados e as referências de cada sentido. Os
-verbetes originais do **Brown–Driver–Briggs (BDB)** e do **UHAL** podem ser
-abertos para consulta offline. Use **Fontes** para escolher o que aparece.
+Use **Fontes** para escolher o que aparece.
 Passe o mouse sobre **Análise lexical** para consultar os créditos e a
 contribuição das fontes. As referências por tema verbal continuam clicáveis
 e levam a exemplos do corpus hebraico WLC.

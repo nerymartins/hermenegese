@@ -317,7 +317,6 @@ class _StudyScreenState extends State<StudyScreen>
   late final Future<void> loading;
   static const lexicalSources = {
     'strong': 'Strong',
-    'bdb': 'Brown–Driver–Briggs (BDB)',
     'uhal': 'Unlocked Hebrew & Aramaic Lexicon (UHAL)',
     'ubsHebrew': 'UBS · Hebraico e aramaico',
     'ubsGreek': 'UBS · Grego do Novo Testamento',
@@ -3623,10 +3622,6 @@ class _StudyScreenState extends State<StudyScreen>
     return initials.isEmpty ? name : initials;
   }
 
-  String editionLabel(String name) => name == wlcEdition
-      ? 'Códice de Leningrado de Westminster (WLC)'
-      : editionCode(name);
-
   Map<String, Map<int, Map<int, Verse>>> addressesFor(String name) =>
       readingAddresses.putIfAbsent(name, () {
         final index = <String, Map<int, Map<int, Verse>>>{};
@@ -4312,56 +4307,6 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  List<Widget> uhalDetails(UhalEntry entry) {
-    final sections = entry.text.split('\n\nSenses\n\n');
-    final senseHeader = RegExp(r'^Sense ([^:]+):$', multiLine: true);
-    final details = sections.length == 1 ? '' : sections.skip(1).join('\n\n');
-    final headers = senseHeader.allMatches(details).toList();
-    return [
-      for (var i = 0; i < headers.length; i++) ...[
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Text(
-            'Sentido ${headers[i][1]}',
-            style: Theme.of(context).textTheme.labelLarge,
-          ),
-        ),
-        originalScriptSelectable(
-          details
-              .substring(
-                headers[i].end,
-                i + 1 == headers.length ? details.length : headers[i + 1].start,
-              )
-              .trim()
-              .replaceAllMapped(
-                RegExp(r'(^|\n)(Definition|Glosses|Explanation|Citations):\s*'),
-                (match) =>
-                    '${match[1]}${const {'Definition': 'Definição', 'Glosses': 'Glosas', 'Explanation': 'Explicação', 'Citations': 'Citações'}[match[2]]}: ',
-              )
-              .replaceAll('\n\n', '\n'),
-        ),
-      ],
-      ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        title: Text(
-          headers.isEmpty ? 'Dados do verbete' : 'Dados e fonte do verbete',
-        ),
-        children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: originalScriptSelectable(
-              headers.isEmpty ? entry.text : sections.first,
-            ),
-          ),
-          const Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(uhalCredit),
-          ),
-        ],
-      ),
-    ];
-  }
-
   Future<Set<String>?> showHiddenItems(
     String title,
     Map<String, String> sources,
@@ -4503,41 +4448,6 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  Widget ubsDetails(List<UbsEntry> entries, UbsDomainCatalog catalog) =>
-      ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        controlAffinity: ListTileControlAffinity.leading,
-        title: const Text('Definições e referências · UBS'),
-        children: [
-          Text(ubsCredit, style: Theme.of(context).textTheme.bodySmall),
-          for (final entry in entries) ...[
-            if (entries.length > 1) originalScriptSelectable(entry.lemma),
-            for (final sense in entry.senses)
-              if (sense.definition.isNotEmpty ||
-                  sense.comment.isNotEmpty ||
-                  sense.references.isNotEmpty ||
-                  (showLexicalSource(catalog.key) && sense.domains.isNotEmpty))
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: originalScriptSelectable(
-                    [
-                      if (sense.definition.isNotEmpty) sense.definition,
-                      if (sense.comment.isNotEmpty &&
-                          sense.comment != sense.definition)
-                        sense.comment,
-                      if (showLexicalSource(catalog.key))
-                        for (final code in sense.domains.toSet())
-                          if (ubs.domains[catalog]?[code] case final domain?)
-                            'Domínio $code · ${domain.first}',
-                      if (sense.references.isNotEmpty)
-                        sense.references.toSet().join(' · '),
-                    ].join('\n'),
-                  ),
-                ),
-          ],
-        ],
-      );
-
   Widget lexicalSearchText(String value, VoidCallback search) => Tooltip(
     message: 'Clique duas vezes para pesquisar as formas',
     child: _LexicalSearchLink(value: value, onSearch: search),
@@ -4632,9 +4542,6 @@ class _StudyScreenState extends State<StudyScreen>
         word != null &&
         (word.strong.startsWith('H') ||
             library.rightToLeft.contains(selectedWordEdition));
-    final ubsCatalog = isHebrew
-        ? UbsDomainCatalog.hebrew
-        : UbsDomainCatalog.greek;
     final matches = word == null
         ? const <UbsEntry>[]
         : isHebrew
@@ -4661,9 +4568,6 @@ class _StudyScreenState extends State<StudyScreen>
           : transliterateHebrewConsonants(original);
     }
 
-    final bdbEntries = showLexicalSource('bdb')
-        ? bdb.lookup(word?.strong ?? '').toList()
-        : const <({String id, List<String> paragraphs})>[];
     final usage = word == null ? null : hebrewExamples[word.strong];
     final verbalLemma = word == null ? '' : hebrewLetters(word.lemma);
     final root = word == null ? null : uhal.rootFor(word.strong);
@@ -4770,16 +4674,6 @@ class _StudyScreenState extends State<StudyScreen>
                       'Aponte ou toque em uma palavra anotada no painel de leitura.',
                     )
                   else ...[
-                    Text(
-                      [
-                        if (selectedWordReference case final citation?)
-                          citation,
-                        if (selectedWordEdition case final source?)
-                          editionLabel(source),
-                      ].join(' · '),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 8),
                     Align(
                       alignment: isHebrew && !selectedTransliteration
                           ? Alignment.centerRight
@@ -4854,58 +4748,14 @@ class _StudyScreenState extends State<StudyScreen>
                             ) ??
                             word.morphology,
                       ),
-                    if (meaning.isNotEmpty ||
-                        editionGloss.isNotEmpty ||
-                        ubsEntries.isNotEmpty ||
-                        bdbEntries.isNotEmpty ||
-                        uhalEntry != null) ...[
+                    if (meaning.isNotEmpty) ...[
                       const Divider(height: 24),
                       Text(
                         'Significado',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
-                      if (meaning.isNotEmpty) ...[
-                        const SizedBox(height: 6),
-                        originalScriptSelectable(meaning),
-                      ],
-                      if (ubsEntries.isNotEmpty)
-                        ubsDetails(ubsEntries, ubsCatalog),
-                      if (editionGloss.isNotEmpty && editionTranslation == null)
-                        ExpansionTile(
-                          tilePadding: EdgeInsets.zero,
-                          title: const Text('Glosa original da edição'),
-                          children: [originalScriptSelectable(editionGloss)],
-                        ),
-                      if (bdbEntries.isNotEmpty)
-                        ExpansionTile(
-                          tilePadding: EdgeInsets.zero,
-                          title: Text(bdbName),
-                          children: [
-                            Text(
-                              bdbCredit,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                            for (final article in bdbEntries) ...[
-                              const SizedBox(height: 8),
-                              if (bdbEntries.length > 1)
-                                Text(
-                                  'Verbete · ${article.id}',
-                                  style: Theme.of(context).textTheme.labelLarge,
-                                ),
-                              for (final paragraph in article.paragraphs)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 6),
-                                  child: originalScriptSelectable(paragraph),
-                                ),
-                            ],
-                          ],
-                        ),
-                      if (uhalEntry case final entry?)
-                        ExpansionTile(
-                          tilePadding: EdgeInsets.zero,
-                          title: const Text(uhalName),
-                          children: uhalDetails(entry),
-                        ),
+                      const SizedBox(height: 6),
+                      originalScriptSelectable(meaning),
                     ],
                     if (usage != null) ...[
                       const Divider(height: 24),

@@ -4,12 +4,11 @@ part 'lexical_vocabulary.dart';
 
 const lexicalSourcesDescription =
     'Fontes da análise lexical\n'
-    'Dicionário de Hebraico Bíblico das Sociedades Bíblicas Unidas (UBS) · glosas, definições e referências em português.\n'
+    'Dicionário de Hebraico Bíblico das Sociedades Bíblicas Unidas (UBS) · glosas em português.\n'
     'Dodson · revisão de glosas gregas selecionadas.\n'
     'Léxico Aberto de Hebraico e Aramaico (UHAL, unfoldingWord e Door43) · glosas e índice de raízes.\n'
     'Dicionários de James Strong · glosas e transliterações.\n'
     'Open Scriptures Hebrew Bible e Westminster (quando instalado) · lemas e morfologia hebraica.\n'
-    'Léxico hebraico e aramaico de Brown, Driver e Briggs (BDB) · verbetes hebraicos.\n'
     'Códice de Leningrado de Westminster (WLC) · texto hebraico e exemplos de uso.\n'
     'Edição selecionada · texto e anotações disponíveis.';
 
@@ -83,19 +82,6 @@ const _reviewedGlosses = {
   'G4083': {'cubit': 'côvado'},
   'G5146': {'brier': 'cardo'},
   'G5286': {'escabelo de pé': 'apoio para os pés'},
-};
-
-const _historicalGlosses = {
-  'aguilhão': 'aguilhão (ponta usada para guiar animais)',
-  'bato': 'bato (medida para líquidos)',
-  'bisso': 'bisso (tecido fino)',
-  'côvado': 'côvado (medida de comprimento)',
-  'denário': 'denário (moeda romana)',
-  'seá': 'seá (medida para grãos)',
-  'estáter': 'estáter (moeda antiga)',
-  'lépton': 'lépton (moeda de pequeno valor)',
-  'siclo': 'siclo (unidade de peso e valor)',
-  'éfode': 'éfode (veste ritual)',
 };
 
 const _reviewedCompoundGlosses = {
@@ -189,14 +175,12 @@ String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
               (match) => _englishGlossVocabulary[match[0]!.toLowerCase()]!,
             );
         final normalized = _normalizeGloss(plain);
-        final plainKey = normalized.toLowerCase();
+        final cleaned = _withoutExplanations(normalized);
+        final plainKey = cleaned.toLowerCase();
         if (plainKey.isEmpty || _excludedSummaryGlosses.contains(plainKey)) {
           continue;
         }
-        unique.putIfAbsent(
-          plainKey,
-          () => _historicalGlosses[plainKey] ?? normalized,
-        );
+        unique.putIfAbsent(plainKey, () => cleaned);
       }
     }
   }
@@ -209,3 +193,17 @@ String _normalizeGloss(String gloss) => gloss
     .replaceFirst(_glossEnd, '')
     .trim()
     .replaceAll(_glossWhitespace, ' ');
+
+String _withoutExplanations(String gloss) {
+  var text = gloss;
+  final parentheses = RegExp(r'\([^)]*\)');
+  while (parentheses.hasMatch(text)) {
+    text = text.replaceAll(parentheses, ' ');
+  }
+  text = text.replaceAll(_glossWhitespace, ' ').trim();
+  text = text.replaceFirst(
+    RegExp(r'^(?:ou seja|isto é)\s+', caseSensitive: false),
+    '',
+  );
+  return _normalizeGloss(text);
+}
