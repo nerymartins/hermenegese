@@ -41,7 +41,7 @@ class UbsDictionary {
       );
       _lemmas.putIfAbsent(normalize(lemma), () => []).add(entry);
       for (final code in (row[1] as List).cast<String>()) {
-        _strong.putIfAbsent(_strongKey(code), () => []).add(entry);
+        _strong.putIfAbsent(strongKey(code), () => []).add(entry);
       }
     }
   }
@@ -49,14 +49,10 @@ class UbsDictionary {
   final _lemmas = <String, List<UbsEntry>>{};
   final _strong = <String, List<UbsEntry>>{};
 
-  static String _strongKey(String code) => code
-      .trim()
-      .toUpperCase()
-      .replaceFirstMapped(RegExp(r'^([HGA])0+(?=\d)'), (match) => match[1]!);
-
   List<UbsEntry> lookup(Word word, {bool aramaic = false}) {
     final lemma = _lemmas[word.lemmaKey];
-    final strong = _strong[_strongKey(word.strong)];
+    final code = strongKey(word.strong);
+    final strong = _strong[code];
     // Greek shares Strong numbers between homographs. A matching lemma
     // narrows those results. Aramaic A codes are distinct from Hebrew H codes.
     if (aramaic) return lemma ?? const [];
@@ -64,7 +60,35 @@ class UbsDictionary {
     final precise = strong
         .where((entry) => normalize(entry.lemma) == word.lemmaKey)
         .toList();
-    return precise.isEmpty ? strong : precise;
+    final entries = precise.isEmpty ? strong : precise;
+    if (code != 'G942' && code != 'G943') return entries;
+
+    // UBS groups both senses of βάτος. The annotated Strong code
+    // distinguishes the liquid measure from the plant (Dodson).
+    return [
+      for (final entry in entries)
+        if (normalize(entry.lemma) == normalize('βάτος'))
+          (
+            lemma: entry.lemma,
+            senses: [
+              for (final sense in entry.senses)
+                if (sense.glosses.contains('banho') == (code == 'G943'))
+                  if (code == 'G943')
+                    (
+                      glosses: const ['bato'],
+                      definition:
+                          'Unidade hebraica de capacidade para líquidos.',
+                      comment: sense.comment,
+                      domains: sense.domains,
+                      references: sense.references,
+                    )
+                  else
+                    sense,
+            ],
+          )
+        else
+          entry,
+    ];
   }
 }
 

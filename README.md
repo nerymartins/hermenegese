@@ -216,8 +216,10 @@ por vírgulas, sem duplicatas nem artigos iniciais. A lista omite glosas
 selecionadas por serem pouco usuais em português, como “verdor” e “planta
 em flor”. Glosas revisadas aparecem em português mais usual, como
 “recompensa” para “galardão” no verbete H6118. Termos históricos como
-“côvado” trazem uma explicação breve. As glosas do Strong e do UHAL
-incluídas com o aplicativo têm tradução automática para português,
+“côvado” trazem uma explicação breve. Nos verbetes gregos revisados
+com Dodson, a análise distingue **espinheiro** de **bato** (medida para
+líquidos) conforme o código da palavra selecionada. As glosas do Strong e
+do UHAL incluídas com o aplicativo têm tradução automática para português,
 disponível offline. Se a glosa de uma edição instalada não tiver tradução,
 abra **Glosa original da edição**.
 

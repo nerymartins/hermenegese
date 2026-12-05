@@ -4741,6 +4741,7 @@ class _StudyScreenState extends State<StudyScreen>
                     message:
                         'Fontes da análise lexical\n'
                         'UBS · glosas, definições e referências em português.\n'
+                        'Dodson · revisão de glosas gregas selecionadas.\n'
                         'UHAL (unfoldingWord e Door43) · glosas e índice de raízes.\n'
                         'Dicionários de James Strong · glosas e transliterações.\n'
                         'Open Scriptures Hebrew Bible e Westminster (quando instalado) · lemas e morfologia hebraica.\n'

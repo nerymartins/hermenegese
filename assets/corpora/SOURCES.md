@@ -197,3 +197,10 @@ Os verbetes originais continuam disponíveis nas seções expansíveis.
 Para regenerar, instale `ctranslate2` e `sentencepiece` e execute
 `python tools/prepare_lexical_glosses.py /pasta/do/modelo-argos-en-pt-1.9`
 com o pacote inglês–português 1.9 do Argos Translate extraído.
+
+## Revisão de glosas gregas com Dodson
+
+O [Dodson Greek Lexicon](https://github.com/biblicalhumanities/Dodson-Greek-Lexicon)
+(domínio público) foi consultado para revisar glosas gregas selecionadas.
+A revisão distingue os dois sentidos de βάτος (G0942 e G0943) e
+substitui glosas inglesas nas entradas de plantas G0173 e G5146.

@@ -29,6 +29,13 @@ String normalize(String value) => String.fromCharCodes(
       .map((unit) => _folding[unit] ?? unit),
 ).trim().replaceAll(_whitespace, ' ');
 
+final _strongPadding = RegExp(r'^([HGA])0+(?=\d)');
+
+String strongKey(String code) => code.trim().toUpperCase().replaceFirstMapped(
+  _strongPadding,
+  (match) => match[1]!,
+);
+
 Iterable<String> tokenize(String value) =>
     _tokens.allMatches(normalize(value)).map((match) => match.group(0)!);
 
