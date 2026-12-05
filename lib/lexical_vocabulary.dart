@@ -579,6 +579,11 @@ const _englishGlossVocabulary = {
   'erision': 'zombaria',
   'carrouse': 'banquetear',
   'cram': 'comprimir',
+  'superabound': 'superabundar',
+  'unblamable': 'irrepreensível',
+  'dæmon': 'demônio',
+  'exscind': 'cortar fora',
+  'i.e.': 'ou seja',
 };
 
 // Apply these substitutions to whole glosses. Historical or theological
@@ -636,6 +641,7 @@ const _modernGlossVocabulary = {
   'desvelar': 'revelar',
   'gramínea': 'erva',
   'esvair-se': 'desaparecer',
+  'para indurá-lo': 'para endurecê-lo',
   'incircunciso': 'incircuncidado',
   'manar': 'fluir',
   'modo de armadilhagem': 'armadilha',
@@ -690,6 +696,25 @@ const _currentGlossVocabulary = {
   'concrente': 'irmão',
   'ofendir': 'ofender',
   'plotar': 'conspirar',
+  'clivar': 'rachar',
+  'acclividade': 'inclinação',
+  'erisão': 'zombaria',
+  'chapelet': 'grinalda',
+  'circult': 'circuito',
+  'condut': 'canal',
+  'temporã': 'precoce',
+  'alacridade': 'alegria',
+  'pedrar': 'apedrejar',
+  'asseveração': 'afirmação',
+  'genuinalidade': 'autenticidade',
+  'genuinidade': 'autenticidade',
+  'piousmente': 'piedosamente',
+  'estupefacção': 'estupefação',
+  'brilhosidade': 'brilho',
+  'compunção': 'contrição',
+  'hortação': 'exortação',
+  'incircunciso': 'incircuncidado',
+  'agradabilidade': 'vantagem',
 };
 
 // Frequency of tokens in the bundled gloss corpus, most frequent

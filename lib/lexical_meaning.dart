@@ -57,12 +57,37 @@ const _metaGlossWords = {
   'impessoalmente',
   'intransitivamente',
   'literalmente',
+  'elipticamente',
+  'inferencialmente',
+  'tecnicamente',
+  'provavelmente',
   'objetivamente',
   'passivamente',
   'propriamente',
   'reflexivamente',
   'subjetivamente',
   'transitivamente',
+};
+
+// Gloss fragments that are only a leftover preposition.
+const _singlePrepositionGlosses = {
+  'a',
+  'ao',
+  'à',
+  'aos',
+  'às',
+  'com',
+  'da',
+  'das',
+  'de',
+  'do',
+  'em',
+  'na',
+  'no',
+  'para',
+  'pela',
+  'pelo',
+  'por',
 };
 
 const _excludedSummaryGlosses = {
@@ -159,10 +184,17 @@ const _reviewedGlosses = {
     'para virar para': '',
     'sob o controlo total de': 'estar sob o domínio de alguém',
   },
+  'G2830': {'loow': ''},
+  'G1247': {'esperar menialmente ou como anfitrião': ''},
+  'G1350': {'rede de cerco com retenida': 'rede de cerco'},
+  'G861': {'existência genitiva': ''},
+  'G4729': {'para bainhar de perto': ''},
+  'G2511': {'para curar e tornar ritualmente aceitável': ''},
+  'G720': {'ser falso para si mesmo': ''},
   'G5286': {'escabelo de pé': 'apoio para os pés'},
   'H3596': {'knave': 'avaro'},
   'H4106': {'prompt': 'hábil'},
-  'G0735': {'prompt': 'pronto'},
+  'G735': {'prompt': 'pronto'},
   'H3839': {'choplar': 'estoraque'},
   'H6155': {'choplar': 'salgueiro'},
   'H7272': {'seguir': ''},
@@ -374,21 +406,97 @@ int _glossRank(String gloss) {
       : (_glossTokenRank[match[0]!.toLowerCase()] ?? 1 << 30);
 }
 
-/// Within one sense, a gloss that merely extends another gloss with extra
-/// words is a repeated paraphrase of it (e.g. "para se comportar
-/// corretamente" next to "para se comportar").
+/// Within one sense, repeated paraphrases of the same gloss are dropped:
+/// a gloss that merely extends another ("para se comportar corretamente"
+/// next to "para se comportar"), or one with the same content words in
+/// another arrangement (reflexive, leading "para", word order).
 List<String> _withoutContainedParaphrases(List<String> parts) {
+  const stopwords = {
+    'a',
+    'ao',
+    'à',
+    'aos',
+    'às',
+    'as',
+    'com',
+    'da',
+    'das',
+    'de',
+    'do',
+    'dos',
+    'e',
+    'em',
+    'na',
+    'no',
+    'o',
+    'os',
+    'ou',
+    'para',
+    'pela',
+    'pelo',
+    'por',
+    'que',
+    'se',
+    'seu',
+    'sua',
+    'seus',
+    'suas',
+    'um',
+    'uma',
+    'uns',
+    'umas',
+  };
+  String paraphraseKey(String part) {
+    final tokens =
+        part
+            .toLowerCase()
+            .split(RegExp(r'[^\p{L}]+', unicode: true))
+            .where((t) => t.isNotEmpty && !stopwords.contains(t))
+            .toSet()
+            .toList()
+          ..sort();
+    return tokens.join(' ');
+  }
+
   final lowered = [for (final part in parts) part.toLowerCase()];
-  return [
+  final tokenSets = [
+    for (final part in parts)
+      part
+          .toLowerCase()
+          .split(RegExp(r'[^\p{L}]+', unicode: true))
+          .where((t) => t.isNotEmpty && !stopwords.contains(t))
+          .toSet(),
+  ];
+  final survivors = [
     for (var i = 0; i < parts.length; i++)
       if (!lowered.asMap().entries.any(
         (e) =>
             e.key != i &&
-            lowered[e.key].length < lowered[i].length &&
-            (lowered[i].startsWith('${lowered[e.key]} ') ||
-                lowered[i].endsWith(' ${lowered[e.key]}') ||
-                lowered[i].contains(' ${lowered[e.key]} ')),
+            ((lowered[e.key].length < lowered[i].length &&
+                    (lowered[i].startsWith('${lowered[e.key]} ') ||
+                        lowered[i].endsWith(' ${lowered[e.key]}') ||
+                        lowered[i].contains(' ${lowered[e.key]} '))) ||
+                (tokenSets[e.key].isNotEmpty &&
+                    tokenSets[e.key].length < tokenSets[i].length &&
+                    tokenSets[i].length - tokenSets[e.key].length <= 2 &&
+                    tokenSets[i].containsAll(tokenSets[e.key]))),
       ))
+        i,
+  ];
+  final byKey = <String, int>{};
+  for (final i in survivors) {
+    final key = paraphraseKey(parts[i]);
+    if (key.isEmpty) continue;
+    final previous = byKey[key];
+    if (previous == null || parts[i].length < parts[previous].length) {
+      byKey[key] = i;
+    }
+  }
+  final keep = byKey.values.toSet();
+  return [
+    for (var i = 0; i < parts.length; i++)
+      if (survivors.contains(i) &&
+          (paraphraseKey(parts[i]).isEmpty || keep.contains(i)))
         parts[i],
   ];
 }
@@ -396,6 +504,7 @@ List<String> _withoutContainedParaphrases(List<String> parts) {
 String _normalizeGloss(String gloss) => gloss
     .trim()
     .replaceFirst(RegExp(r'^[-–—•]\s+'), '')
+    .replaceAll(RegExp(r'/[ao]\b'), '')
     .replaceFirst(_leadingArticle, '')
     .replaceFirst(_glossEnd, '')
     .replaceFirst(RegExp(r'^[\u0022\u0027\u201C\u201D\u2018\u2019]+'), '')
@@ -423,12 +532,16 @@ String _withoutExplanations(String gloss) {
   }
   text = text.replaceAllMapped(_backRedundancy, (match) => match[1]!);
   text = text.replaceFirst(
-    RegExp(r'^(?:ou seja|isto é)\s+', caseSensitive: false),
+    RegExp(r'^(?:ou seja|isto é)(?:\s+|$)', caseSensitive: false),
     '',
   );
+  text = text.replaceFirst(
+    RegExp(r'\s+(?:ou seja|isto é)$', caseSensitive: false),
+    '',
+  );
+  if (text.toLowerCase().startsWith('por implicação')) return '';
   final tokens = text.toLowerCase().split(' ');
-  if (tokens.isNotEmpty &&
-      _metaGlossWords.contains(tokens.last) &&
+  if (tokens.any((t) => _metaGlossWords.contains(t)) &&
       tokens.any(
         (t) =>
             t.startsWith('usad') ||
@@ -437,6 +550,7 @@ String _withoutExplanations(String gloss) {
       )) {
     return '';
   }
+  if (_singlePrepositionGlosses.contains(text.toLowerCase())) return '';
   var words = text.split(' ');
   while (words.length > 1 &&
       _metaGlossWords.contains(words.first.toLowerCase())) {
