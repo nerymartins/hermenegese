@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'library.dart';
+import 'script_typography.dart';
 
 class GreekApparatus {
   GreekApparatus(Map<String, dynamic> data)
@@ -162,7 +163,7 @@ class GreekApparatus {
                           in (variant['readings'] as List)
                               .cast<Map<String, dynamic>>())
                         ListTile(
-                          title: SelectableText(
+                          title: originalScriptSelectable(
                             (item['text'] as String).isEmpty
                                 ? item['label'] as String
                                 : item['text'] as String,
@@ -209,7 +210,7 @@ class GreekApparatus {
                 ),
                 for (final note in notes)
                   ExpansionTile(
-                    title: Text(note[3] as String),
+                    title: originalScriptText(note[3] as String),
                     subtitle: Text(
                       '${note[0]} · p. ${note[1]}, nota ${note[2]}',
                     ),
@@ -217,7 +218,7 @@ class GreekApparatus {
                       for (final reading in (note[4] as List).cast<List>())
                         ListTile(
                           dense: true,
-                          title: SelectableText(
+                          title: originalScriptSelectable(
                             (reading[2] as String).isNotEmpty
                                 ? reading[2] as String
                                 : switch (reading[1]) {

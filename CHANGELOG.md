@@ -1,5 +1,9 @@
 # Atualizações do hermenegese
 
+## 0.9.25
+
+- Fonte Tinos para os caracteres em hebraico e grego.
+
 ## 0.9.24
 
 - O projeto e o aplicativo passam a se chamar hermenegese.

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'library.dart';
+import 'script_typography.dart';
 
 Future<List<String>> loadCommentary(Verse verse, {String? citation}) async {
   final path = 'assets/reference/${verse.book}.json.gz';
@@ -381,7 +382,7 @@ class _GrammarPanelState extends State<GrammarPanel> {
               .toList();
           if (entries.isEmpty)
             return const Text('Nenhum parágrafo encontrado.');
-          return SelectableText(
+          return originalScriptSelectable(
             entries.join('\n\n'),
             style: const TextStyle(height: 1.5),
           );
@@ -447,7 +448,7 @@ class _ReferenceReaderState extends State<ReferenceReader> {
                   itemCount: shown.length,
                   itemBuilder: (context, index) => Padding(
                     padding: const EdgeInsets.only(bottom: 14),
-                    child: SelectableText(
+                    child: originalScriptSelectable(
                       shown[index],
                       style: const TextStyle(height: 1.5),
                     ),

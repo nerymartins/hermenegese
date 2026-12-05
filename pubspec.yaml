@@ -1,7 +1,7 @@
 name: hermenegese
 description: Auxiliar exegético para leitura, pesquisa e análise bíblica.
 publish_to: none
-version: 0.9.24+33
+version: 0.9.25+34
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"
@@ -22,3 +22,10 @@ flutter:
     - assets/corpora/
     - assets/interlinear/pt/
     - assets/reference/
+    - assets/fonts/tinos/OFL.txt
+  fonts:
+    - family: Tinos
+      fonts:
+        - asset: assets/fonts/tinos/Tinos-Regular.ttf
+        - asset: assets/fonts/tinos/Tinos-Bold.ttf
+          weight: 700

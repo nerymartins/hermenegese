@@ -37,6 +37,10 @@ tamanho base. **Aplicar a** começa em **Texto bíblico**, que inclui os
 versículos na leitura, os trechos da pesquisa e a prévia de cópia. Escolha
 **Coluna direita** para ajustar separadamente o painel de análise e suas abas. **Arquivo → Salvar preferências** grava a tipografia, as
 versões, a ordem das abas e a disposição dos painéis.
+Os caracteres em hebraico e grego, incluindo sinais vocálicos e acentos,
+são exibidos em Tinos, uma fonte livre com métricas compatíveis com as
+da Times New Roman. A família selecionada em **Fonte e tamanho** é
+aplicada aos demais caracteres, inclusive às transliterações.
 Para ordenar as versões da coluna central, pressione e segure o título
 de uma versão e arraste-o para o título da outra.
 Em **Ajuda → Atualizações**, consulte o histórico por versão.

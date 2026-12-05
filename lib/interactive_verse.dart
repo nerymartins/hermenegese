@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart' show RenderEditable;
 import 'package:material_ui/material_ui.dart';
 
 import 'library.dart';
+import 'script_typography.dart';
 import 'search_command.dart';
 import 'word_matching.dart';
 import 'verse_quote.dart';
@@ -14,7 +15,10 @@ const matchStyle = TextStyle(
   color: Color(0xff17253a),
 );
 
-InlineSpan verseExcerpt(String text, List<HitRange> hits) {
+InlineSpan verseExcerpt(String text, List<HitRange> hits) =>
+    originalScriptTypography(_verseExcerpt(text, hits));
+
+TextSpan _verseExcerpt(String text, List<HitRange> hits) {
   if (hits.isEmpty) return TextSpan(text: text);
   final leading = surfaceWords
       .allMatches(text)
@@ -234,7 +238,7 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
         builder: (context) => Listener(
           onPointerDown: (event) => trackDoubleTap(context, event),
           child: SelectableText.rich(
-            TextSpan(children: spans),
+            originalScriptTypography(TextSpan(children: spans)),
             textDirection: widget.rtl ? TextDirection.rtl : TextDirection.ltr,
             style: widget.style,
             onSelectionChanged: onSelectionChanged,

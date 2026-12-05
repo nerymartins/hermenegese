@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'book_names.dart';
 import 'greek_transliteration.dart';
 import 'library.dart';
+import 'script_typography.dart';
 import 'word_matching.dart';
 
 const gospelParallels = {
@@ -193,7 +194,7 @@ class _SynopsisDialogState extends State<SynopsisDialog> {
                                               padding: const EdgeInsets.only(
                                                 bottom: 8,
                                               ),
-                                              child: SelectableText(
+                                              child: originalScriptSelectable(
                                                 '${verse.address?.group(3)}  ${verse.text}',
                                                 textDirection:
                                                     library.rightToLeft
@@ -310,7 +311,7 @@ class _InterlinearPanelState extends State<InterlinearPanel> {
                           row[0],
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        SelectableText(
+                        originalScriptSelectable(
                           row[1],
                           style: const TextStyle(fontSize: 18),
                         ),
@@ -389,17 +390,21 @@ void showGreekVariants(
             Text(edition, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             SelectableText.rich(
-              TextSpan(
-                style: style,
-                children: [
-                  for (var i = 0; i < parts.length; i++)
-                    TextSpan(
-                      text: '${parts[i]} ',
-                      style: changed.contains(i)
-                          ? const TextStyle(backgroundColor: Color(0xffffe1a3))
-                          : null,
-                    ),
-                ],
+              originalScriptTypography(
+                TextSpan(
+                  style: style,
+                  children: [
+                    for (var i = 0; i < parts.length; i++)
+                      TextSpan(
+                        text: '${parts[i]} ',
+                        style: changed.contains(i)
+                            ? const TextStyle(
+                                backgroundColor: Color(0xffffe1a3),
+                              )
+                            : null,
+                      ),
+                  ],
+                ),
               ),
             ),
           ],

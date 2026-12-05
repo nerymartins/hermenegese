@@ -6,7 +6,8 @@ import 'dart:isolate';
 import 'package:material_ui/material_ui.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry, compute;
 import 'package:path_provider/path_provider.dart';
 
 import 'apparatus.dart';
@@ -17,6 +18,7 @@ import 'bundled_library.dart';
 import 'context_search.dart';
 import 'flashcards.dart';
 import 'library.dart';
+import 'script_typography.dart';
 import 'interactive_verse.dart';
 import 'local_resource.dart';
 import 'passage_tools.dart';
@@ -228,7 +230,13 @@ typedef Workspace = ({
   List<String>? readingEditions,
 });
 
-void main() => runApp(const Hermenegese());
+void main() {
+  LicenseRegistry.addLicense(() async* {
+    final license = await rootBundle.loadString('assets/fonts/tinos/OFL.txt');
+    yield LicenseEntryWithLineBreaks(['Tinos'], license);
+  });
+  runApp(const Hermenegese());
+}
 
 class Hermenegese extends StatelessWidget {
   const Hermenegese({super.key});
@@ -2908,7 +2916,7 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  Widget heading(String title, {double size = 24}) => Text(
+  Widget heading(String title, {double size = 24}) => originalScriptText(
     title,
     style: TextStyle(color: ink, fontSize: size, fontWeight: FontWeight.w700),
   );
@@ -3990,8 +3998,10 @@ class _StudyScreenState extends State<StudyScreen>
                           searchReadingText(source, query);
                         },
                         builder: (onSelectionChanged, contextMenuBuilder) =>
-                            SelectableText(
-                              quotation.text,
+                            SelectableText.rich(
+                              originalScriptTypography(
+                                TextSpan(text: quotation.text),
+                              ),
                               style: TextStyle(
                                 fontFamily: fontFamily == 'system'
                                     ? 'serif'
@@ -4168,7 +4178,7 @@ class _StudyScreenState extends State<StudyScreen>
                             children: [
                               for (final word in parallel.words)
                                 ChoiceChip(
-                                  label: Text(word.form),
+                                  label: originalScriptText(word.form),
                                   selected: identical(selectedWord, word),
                                   onSelected: (_) => inspectWord(
                                     parallel,
@@ -4309,7 +4319,7 @@ class _StudyScreenState extends State<StudyScreen>
             style: Theme.of(context).textTheme.labelLarge,
           ),
         ),
-        SelectableText(
+        originalScriptSelectable(
           details
               .substring(
                 headers[i].end,
@@ -4332,7 +4342,7 @@ class _StudyScreenState extends State<StudyScreen>
         children: [
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: SelectableText(
+            child: originalScriptSelectable(
               headers.isEmpty ? entry.text : sections.first,
             ),
           ),
@@ -4463,7 +4473,9 @@ class _StudyScreenState extends State<StudyScreen>
                           title: Text('${entry.key} · ${entry.value.first}'),
                           children: [
                             for (final paragraph in entry.value.skip(1))
-                              ListTile(title: SelectableText(paragraph)),
+                              ListTile(
+                                title: originalScriptSelectable(paragraph),
+                              ),
                           ],
                         );
                       },
@@ -4495,7 +4507,7 @@ class _StudyScreenState extends State<StudyScreen>
     Text(ubsCredit, style: Theme.of(context).textTheme.bodySmall),
     for (final entry in entries) ...[
       const SizedBox(height: 6),
-      SelectableText(
+      originalScriptSelectable(
         entry.lemma,
         style: Theme.of(context).textTheme.titleMedium,
       ),
@@ -4507,9 +4519,9 @@ class _StudyScreenState extends State<StudyScreen>
           ),
           children: [
             if (sense.definition.isNotEmpty)
-              ListTile(title: SelectableText(sense.definition)),
+              ListTile(title: originalScriptSelectable(sense.definition)),
             if (sense.comment.isNotEmpty)
-              ListTile(title: SelectableText(sense.comment)),
+              ListTile(title: originalScriptSelectable(sense.comment)),
             if (showLexicalSource(catalog.key))
               for (final code in sense.domains)
                 if (ubs.domains[catalog]?[code] case final domain?)
@@ -4763,7 +4775,7 @@ class _StudyScreenState extends State<StudyScreen>
                       size: 32,
                     ),
                     if (selectedTransliteration && selectedLatinForm != null)
-                      SelectableText(word.form),
+                      originalScriptSelectable(word.form),
                     if (word.lemma.isNotEmpty)
                       lexicalSearchText(
                         [
@@ -4851,7 +4863,7 @@ class _StudyScreenState extends State<StudyScreen>
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       if (portugueseGloss.isNotEmpty)
-                        SelectableText(
+                        originalScriptSelectable(
                           'Glosas em português (UBS): $portugueseGloss',
                         )
                       else if (matches.isEmpty)
@@ -4859,7 +4871,7 @@ class _StudyScreenState extends State<StudyScreen>
                       if (word.gloss.isNotEmpty)
                         ExpansionTile(
                           title: const Text('Glosa da fonte'),
-                          children: [SelectableText(word.gloss)],
+                          children: [originalScriptSelectable(word.gloss)],
                         ),
                     ],
                     if (bdbEntries.isNotEmpty) ...[
@@ -4891,7 +4903,7 @@ class _StudyScreenState extends State<StudyScreen>
                             for (final paragraph in article.paragraphs)
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 6),
-                                child: SelectableText(paragraph),
+                                child: originalScriptSelectable(paragraph),
                               ),
                           ],
                         ],
@@ -5075,7 +5087,7 @@ class _LexicalSearchLinkState extends State<_LexicalSearchLink> {
     onExit: (_) => setState(() => hovered = false),
     child: GestureDetector(
       onDoubleTap: widget.onSearch,
-      child: Text(
+      child: originalScriptText(
         widget.value,
         style: hovered
             ? const TextStyle(
