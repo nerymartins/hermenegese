@@ -4,13 +4,13 @@ part 'lexical_vocabulary.dart';
 
 const lexicalSourcesDescription =
     'Fontes da análise lexical\n'
-    'UBS · glosas, definições e referências em português.\n'
+    'Dicionário de Hebraico Bíblico das Sociedades Bíblicas Unidas (UBS) · glosas, definições e referências em português.\n'
     'Dodson · revisão de glosas gregas selecionadas.\n'
-    'UHAL (unfoldingWord e Door43) · glosas e índice de raízes.\n'
+    'Léxico Aberto de Hebraico e Aramaico (UHAL, unfoldingWord e Door43) · glosas e índice de raízes.\n'
     'Dicionários de James Strong · glosas e transliterações.\n'
     'Open Scriptures Hebrew Bible e Westminster (quando instalado) · lemas e morfologia hebraica.\n'
-    'Brown–Driver–Briggs (BDB) · verbetes hebraicos.\n'
-    'Westminster Leningrad Codex (WLC) · texto hebraico e exemplos de uso.\n'
+    'Léxico hebraico e aramaico de Brown, Driver e Briggs (BDB) · verbetes hebraicos.\n'
+    'Códice de Leningrado de Westminster (WLC) · texto hebraico e exemplos de uso.\n'
     'Edição selecionada · texto e anotações disponíveis.';
 
 final _glossSeparator = RegExp(r'[,;]');

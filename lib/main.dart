@@ -3623,6 +3623,10 @@ class _StudyScreenState extends State<StudyScreen>
     return initials.isEmpty ? name : initials;
   }
 
+  String editionLabel(String name) => name == wlcEdition
+      ? 'Códice de Leningrado de Westminster (WLC)'
+      : editionCode(name);
+
   Map<String, Map<int, Map<int, Verse>>> addressesFor(String name) =>
       readingAddresses.putIfAbsent(name, () {
         final index = <String, Map<int, Map<int, Verse>>>{};
@@ -4771,7 +4775,7 @@ class _StudyScreenState extends State<StudyScreen>
                         if (selectedWordReference case final citation?)
                           citation,
                         if (selectedWordEdition case final source?)
-                          editionCode(source),
+                          editionLabel(source),
                       ].join(' · '),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
