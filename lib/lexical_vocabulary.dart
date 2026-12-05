@@ -597,6 +597,7 @@ const _englishGlossVocabulary = {
   'gentile': 'gentio',
   'will': 'vontade',
   'over': 'sobre',
+  'inn': 'estalagem',
 };
 
 // Apply these substitutions to whole glosses. Historical or theological
@@ -728,6 +729,28 @@ const _currentGlossVocabulary = {
   'hortação': 'exortação',
   'incircunciso': 'incircuncidado',
   'agradabilidade': 'vantagem',
+  'controlo': 'controle',
+  'acção': 'ação',
+  'acto': 'ato',
+  'actos': 'atos',
+  'óptimo': 'ótimo',
+  'direcção': 'direção',
+  'directo': 'direto',
+  'directamente': 'diretamente',
+  'correcto': 'correto',
+  'correctamente': 'corretamente',
+  'correcção': 'correção',
+  'facto': 'fato',
+  'secção': 'seção',
+  'projecto': 'projeto',
+  'actividade': 'atividade',
+  'activo': 'ativo',
+  'exactamente': 'exatamente',
+  'baptizados': 'batizados',
+  'baptizar': 'batizar',
+  'baptista': 'batista',
+  'comboio': 'cauda',
+  'fixe': 'fixo',
 };
 
 // Frequency of tokens in the bundled gloss corpus, most frequent

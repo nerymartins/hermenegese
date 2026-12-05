@@ -37,7 +37,7 @@ final _repeatedTerm = RegExp(
 // Explanatory or periphrastic expressions (relative clauses, euphemism
 // paraphrases, journey idioms) are not meanings of the word itself.
 final _expressionGloss = RegExp(
-  r'^(?:-self\b|por\s+hebraismo\b|(?:usad|utilizad|empregad)\w*\b|e\s+(?!se\b)|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
+  r'^(?:-self\b|por\s+hebraismo\b|significando\b|particípio\b|tendo\s|como\s+(?:uma|um)\b|(?:usad|utilizad|empregad)\w*\b|e\s+(?!se\b)|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
   caseSensitive: false,
 );
 
@@ -57,6 +57,8 @@ const _metaGlossWords = {
   'impessoalmente',
   'intransitivamente',
   'literalmente',
+  'corretamente',
+  'exatamente',
   'elipticamente',
   'inferencialmente',
   'tecnicamente',
@@ -128,6 +130,52 @@ const _singlePrepositionGlosses = {
   'pela',
   'pelo',
   'por',
+};
+
+// Incomplete locutions ending in a bare preposition/article that still
+// expects a complement ("com responsabilidade pela", "no momento da").
+const _bareEndingPrepositions = {
+  'a',
+  'à',
+  'ao',
+  'aos',
+  'às',
+  'da',
+  'das',
+  'do',
+  'dos',
+  'na',
+  'no',
+  'pela',
+  'pelo',
+};
+
+// Locutions start with a preposition (or gerund "tendo"): combined with a
+// bare-ending preposition above they are incomplete fragments.
+const _locutionStartWords = {
+  'a',
+  'ao',
+  'à',
+  'aos',
+  'às',
+  'com',
+  'da',
+  'das',
+  'de',
+  'do',
+  'dos',
+  'em',
+  'na',
+  'no',
+  'para',
+  'pela',
+  'pelo',
+  'por',
+  'relativa',
+  'relativo',
+  'sobre',
+  'sob',
+  'tendo',
 };
 
 const _excludedSummaryGlosses = {
@@ -240,6 +288,29 @@ const _reviewedGlosses = {
   'G3938': {'by-road': 'caminho secundário'},
   'H3954': {'after-math': 'segunda colheita'},
   'G34': {'drive': 'manada'},
+  'G1909': {
+    'ao grau que': '',
+    'com base em': '',
+    'para efeitos de': '',
+    'por razões de': '',
+    'muito em breve': '',
+    'por algum tempo': '',
+    'muito tempo': '',
+    'sobre a cabeça de alguém': '',
+    'para ser autoridade a respeito da lei de moisés': '',
+    'por um longo tempo': '',
+    'durante um período de tempo considerável': '',
+    'de repouso em': '',
+    'de repouso (com o caso dativo) em': '',
+    'de direção para': '',
+    'de direção (com o caso acusativo) para': '',
+  },
+  'G1519': {
+    'ao grau que': '',
+    'de local': '',
+    'também em frases adverbiais': '',
+    'finalidade resultado': '',
+  },
   'H884': {'cerveja-sheba': 'Berseba'},
   'H1339': {'bath-sheba': 'Bate-Seba'},
   'G720': {'ser falso para si mesmo': ''},
@@ -591,6 +662,7 @@ String _withoutExplanations(String gloss) {
   text = text.replaceAll(RegExp(r'\[[^\]]*\]'), ' ');
   text = text.replaceAll('(', ' ').replaceAll(')', ' ');
   text = text.replaceAll(_glossWhitespace, ' ').trim();
+  text = text.replaceFirst(RegExp(r'[.,;:]+$'), '');
   if (text.contains('>')) text = text.split('>').first.trim();
   var previous = '';
   while (text != previous) {
@@ -632,7 +704,13 @@ String _withoutExplanations(String gloss) {
       )) {
     return '';
   }
+  if (tokens.contains('etc')) return '';
   if (_singlePrepositionGlosses.contains(text.toLowerCase())) return '';
+  final firstToken = tokens.first;
+  if (_bareEndingPrepositions.contains(tokens.last) &&
+      _locutionStartWords.contains(firstToken)) {
+    return '';
+  }
   var words = text.split(' ');
   while (words.length > 1 &&
       _metaGlossWords.contains(words.first.toLowerCase())) {
