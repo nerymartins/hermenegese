@@ -4561,12 +4561,16 @@ class _StudyScreenState extends State<StudyScreen>
         word != null &&
         (word.strong.startsWith('H') ||
             library.rightToLeft.contains(selectedWordEdition));
+    final isAramaic =
+        word != null &&
+        (word.strong.startsWith('A') || word.morphology.startsWith('A'));
     final matches = word == null
         ? const <UbsEntry>[]
-        : isHebrew
-        ? ubs.hebrew.lookup(word, aramaic: word.morphology.startsWith('A'))
+        : (isHebrew || isAramaic)
+        ? ubs.hebrew.lookup(word, aramaic: isAramaic)
         : ubs.greek.lookup(word);
-    final ubsEntries = showLexicalSource(isHebrew ? 'ubsHebrew' : 'ubsGreek')
+    final ubsEntries =
+        showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
         ? matches
         : const <UbsEntry>[];
     final editionGloss = word != null && showLexicalSource('strong')

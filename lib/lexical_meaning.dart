@@ -37,7 +37,7 @@ final _repeatedTerm = RegExp(
 // Explanatory or periphrastic expressions (relative clauses, euphemism
 // paraphrases, journey idioms) are not meanings of the word itself.
 final _expressionGloss = RegExp(
-  r'^(?:(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
+  r'^(?:-self\b|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
   caseSensitive: false,
 );
 
@@ -330,6 +330,7 @@ String _withoutExplanations(String gloss) {
   while (parentheses.hasMatch(text)) {
     text = text.replaceAll(parentheses, ' ');
   }
+  text = text.replaceAll('(', ' ').replaceAll(')', ' ');
   text = text.replaceAll(_glossWhitespace, ' ').trim();
   if (text.contains('>')) text = text.split('>').first.trim();
   var previous = '';
