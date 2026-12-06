@@ -5313,6 +5313,33 @@ const _reviewedGlosses = {
     'split': '',
     'despeje-se': '',
   },
+  'H5144': {
+    'ficar distante de': 'manter distância de',
+    'manter separados de': 'manter separado de',
+    'da impureza': '',
+    'manter afastado': '',
+    'viver como um nazireu': '',
+    'separar': '',
+  },
+  'H5145': {
+    'por isso fechaduras descalças': '',
+    'separar': '',
+    'dedicação': '',
+    'também um grinalda': '',
+  },
+  'H5157': {
+    'ter': '',
+    'obter como uma possessão': '',
+    'dividir a terra por uma possessão': 'dividir a terra',
+    'herdar de descida': '',
+  },
+  'H5159': {
+    'herdado': '',
+    'ocupação ou uma herança': '',
+    'patrimônio ou porção': 'patrimônio',
+  },
+  'H5227': {'em frente': '', 'oposta a': ''},
+  'H5254': {'prova': 'provar'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
@@ -5444,7 +5471,7 @@ const _reviewedGlosses = {
   'G2511': {'para curar e tornar ritualmente aceitável': ''},
   'G846': {'eu': '', 'você': '', 'nós mesmos': ''},
   'H1384': {'corcunda-backed': 'de costas curvadas'},
-  'H5074': {'acenar para e fro': 'ir e vir'},
+  'H5074': {'acenar para e fro': 'ir e vir', 'recuar': 'recuar'},
   'G4315': {'sabbath-eve': 'véspera do sábado'},
   'H8337': {'como ord. sexta': ''},
   'H786': {'are': ''},
