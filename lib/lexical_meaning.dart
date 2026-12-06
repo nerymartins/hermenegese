@@ -6518,6 +6518,41 @@ const _reviewedGlosses = {
   'H6536': {'quebrar em pedaços': '', 'dividir': '', 'distribuir': ''},
   'A6537A': {'quebrar em pedaços': '', 'dividir': '', 'distribuir': ''},
   'H6557': {'perets': ''},
+  'H6561': {'quebrar ou esmagar': '', 'entregar': '', 'rasgar': ''},
+  'A6562': {'interromper': ''},
+  'H6566': {'separar': ''},
+  'H6576': {'espalhar a sua nuvem sobre ela': '', 'expandir': ''},
+  'H6617': {
+    'eu lutei': '',
+    'plano da tortuosa': '',
+    'lutar ou ser tortuosa': '',
+    'cordéis': '',
+    'tortuosas e torcidas': '',
+  },
+  'H6654': {'respeito de': 'a respeito de'},
+  'A6655': {'respeito de': 'a respeito de'},
+  'H6693': {
+    'trazer para os estreitos': '',
+    'pressionar sobre': '',
+    'comprimir': '',
+    'opressão': '',
+    'angústia': '',
+    'restrição': '',
+  },
+  'H6694': {
+    'derramar': '',
+    'derramar para fora': '',
+    'cheiro': '',
+    'absoluto': '',
+    'derreter': '',
+  },
+  'H6731': {
+    'resplandecer': '',
+    'prato polido': '',
+    'também uma flor': '',
+    'asa': '',
+  },
+  'H6732': {'lugar na palestina': '', 'tsits': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
