@@ -8965,6 +8965,51 @@ const _reviewedGlosses = {
     'colocar os cuidados da pessoa': '',
     'lançar sobre': '',
   },
+  'G1983': {
+    'para ver se': '',
+    'dar atenção cuidadosa a': '',
+    'considerar cuidadosamente': 'considerar',
+    'proteger contra': '',
+    'cuidar-se': '',
+    'supervisionar': 'supervisionar',
+  },
+  'G1984': {
+    'vir': '',
+    'escritório': 'cargo de bispo',
+    'posição': '',
+    'posição de supervisão': '',
+    'inspecção': 'inspeção',
+  },
+  'G2005': {
+    'até o fim': '',
+    'trazer': '',
+    'ereta': '',
+    'cumprir mais': '',
+    'executar': '',
+    'submeter-se': '',
+  },
+  'G2039': {'negócios': '', 'ganhar dinheiro': '', 'dores': ''},
+  'G2081': {
+    'dentro de si mesmo': '',
+    'eu interior de uma pessoa': '',
+    'partir de dentro': '',
+    'também utilizado como equivalente ao g2080': '',
+  },
+  'G2087': {'um-': '', 'outro ou diferente': ''},
+  'G2106': {
+    'estar satisfeito com': 'agradar-se',
+    'deleitar-se em': '',
+    'parecer bom para': '',
+    'escolher como melhor': '',
+    'pensar bem': '',
+  },
+  'G2117A': {
+    'reta': 'reto',
+    'apenas': '',
+    'direita': '',
+    'apenas o modo de vida': '',
+    'modo de vida correto': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
