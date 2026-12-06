@@ -255,9 +255,9 @@ omitidas e idiomatismos com cara, rosto e face seguem a mesma redução dos
 demais (“levantar o rosto” → “levantar”). Verbos muito longos e
 frequentes (נתן, שוב, נשׂא, בוא, יצא, קום, עלה, שׂים, רום, עבר, עמד, נטה,
 מלא, ἐν, שער, חזק, פנה, פתח, שלח, יום, כבד, לקח, κατά, עשׂה, ἔχω, נוח,
-שׁית) passaram por revisão editorial individual dos sentidos, com as
-locuções substituídas pelo núcleo usual (“dar honra” → “honrar”, “trazer
-de volta à vida” → “reviver”).
+שׁית, קרא, הלך, ירד, מצא, ראש, ἐκ) passaram por revisão editorial
+individual dos sentidos, com as locuções substituídas pelo núcleo usual
+(“dar honra” → “honrar”, “trazer de volta à vida” → “reviver”).
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas
