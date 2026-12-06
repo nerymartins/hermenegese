@@ -49,6 +49,16 @@ const _metaGlossWords = {
   'alegoricamente',
   'ativamente',
   'causativamente',
+  'claramente',
+  'definitivamente',
+  'especialmente',
+  'frequentemente',
+  'geralmente',
+  'normalmente',
+  'precisamente',
+  'principalmente',
+  'tipicamente',
+  'usualmente',
   'eufemisticamente',
   'figuradamente',
   'figuramente',
@@ -752,6 +762,11 @@ List<String> _cleanedParts(
         if (reviewedCleaned != null && reviewedCleaned.isNotEmpty) {
           cleaned = reviewedCleaned;
         }
+        final modernCleaned = _modernGlossVocabulary[cleaned.toLowerCase()];
+        if (modernCleaned == '') continue;
+        if (modernCleaned != null && modernCleaned.isNotEmpty) {
+          cleaned = modernCleaned;
+        }
         final plainKey = cleaned.toLowerCase();
         if (plainKey.isEmpty || _excludedSummaryGlosses.contains(plainKey)) {
           continue;
@@ -1017,8 +1032,10 @@ String _withoutExplanations(String gloss) {
     return '';
   }
   if (text.contains('"') || text.contains('“')) return '';
-  final participle = RegExp(r'^(?:estar|ser)\s+(\w+)ado$')
-      .firstMatch(text.toLowerCase());
+  final participle = RegExp(
+    r'^(?:estar|ser)\s+([\p{L}]+)ado$',
+    unicode: true,
+  ).firstMatch(text.toLowerCase());
   if (participle != null) {
     return _normalizeGloss('${participle.group(1)}ar-se');
   }
