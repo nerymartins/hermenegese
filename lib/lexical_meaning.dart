@@ -5738,6 +5738,25 @@ const _reviewedGlosses = {
     'natural ou artificial': '',
     'abstracta ou concreta': '',
   },
+  'H92': {'pacote': '', 'nó ou arco': 'nó', 'bandas': '', 'tangas': ''},
+  'H202': {'vigor másculo': ''},
+  'H203': {'vigor másculo': ''},
+  'H204': {'vigor másculo': ''},
+  'H206': {
+    'em coele-síria': '',
+    'no egito': '',
+    'sinônimo desprezoso de três lugares': '',
+  },
+  'H205A': {
+    'em coele-síria': '',
+    'no egito': '',
+    'sinônimo desprezoso de três lugares': '',
+  },
+  'H213': {'fazer pressa': '', 'estar perto': '', 'retirar': ''},
+  'H217': {'leste': '', 'região de luz': ''},
+  'H224': {'leste': '', 'região de luz': ''},
+  'H218A': {'leste': '', 'região de luz': ''},
+  'H218B': {'leste': '', 'região de luz': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
