@@ -4143,6 +4143,48 @@ const _reviewedGlosses = {
     'também para enumerar ou se inscrever': 'enumerar',
     'contagem': '',
   },
+  'H4591': {'tornar-se poucos': '', 'ineficaz': ''},
+  'H4604': {
+    'elevada': 'idade avançada',
+    'partir de': 'a partir de',
+    'ato traiçoeiro': '',
+    'infiel': '',
+  },
+  'H4605': {
+    'elevada': 'idade avançada',
+    'partir de': 'a partir de',
+    'do topo': 'topo',
+    'parte superior': '',
+  },
+  'H4609': {
+    'ir para cima': '',
+    'vir': 'ocorrer',
+    'ato': '',
+    'viagem para um lugar superior': 'subida',
+    'pensamento que surge': '',
+    'passo ou nota': 'passo',
+    'condição': '',
+    'superioridade da estação': '',
+    'progressão climática': '',
+  },
+  'H4726': {
+    'de felicidade': '',
+    'da genitais feminina': '',
+    'mesmo quando fluindo naturalmente': '',
+    'fonte de água': '',
+    'sangue pelo': '',
+    'escavado': '',
+    'também de lágrimas': 'lágrimas',
+    'sabedoria': '',
+  },
+  'H4751': {'em amargura': '', 'também amargura': ''},
+  'H4752': {'em amargura': '', 'soltar': ''},
+  'H4975': {
+    'prender a capa com cinto': 'cingir os lombos',
+    'prender a capa no cinto': 'cingir os lombos',
+    'apenas no os lombos': '',
+    'cintura ou pequena da parte de trás': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
