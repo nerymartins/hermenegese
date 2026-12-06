@@ -3832,6 +3832,42 @@ const _reviewedGlosses = {
     'palavras sedutoras': '',
     'também um loteamento': '',
   },
+  'H2552': {
+    'está quente': 'estar quente',
+    'queimar de raiva': 'irritar-se',
+    'ser': '',
+    'crescer quente': 'aquecer-se',
+  },
+  'H2820': {
+    'livrar de': 'livrar',
+    'poupar de': 'poupar',
+    'fazer um gesto de desprezo': 'desprezar',
+    'conter ou absterr': 'conter',
+    'recuar': 'recuar',
+  },
+  'H2865': {
+    'quebrar em torrões': 'quebrar',
+    'perder a coragem': 'amedrontar-se',
+    'causar medo': 'amedrontar',
+    'por confusão e medo': '',
+    'portanto': '',
+    'quer por violência': '',
+  },
+  'H2891': {
+    'tornar ritualmente puro': 'purificar',
+    'declarar ritualmente puro': 'declarar puro',
+    'ser puro som físico': '',
+    'inocente ou santo': 'inocente',
+    'leviticamente': 'leviticamente',
+    'não contaminados': 'não contaminado',
+  },
+  'A2941': {'fazer caso': '', 'dar conta': 'prestar contas'},
+  'A2942': {'fazer caso': '', 'dar conta': 'prestar contas'},
+  'A3028': {
+    'ter excelância em': 'excelente',
+    'mão a aberta indicando poder': '',
+  },
+  'H5134': {'em aleitamento': 'aleitamento'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
