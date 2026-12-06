@@ -256,9 +256,9 @@ demais (“levantar o rosto” → “levantar”). Verbos muito longos e
 frequentes (נתן, שוב, נשׂא, בוא, יצא, קום, עלה, שׂים, רום, עבר, עמד, נטה,
 מלא, ἐν, שער, חזק, פנה, פתח, שלח, יום, כבד, לקח, κατά, עשׂה, ἔχω, נוח,
 שׁית, קרא, הלך, ירד, מצא, ראש, ἐκ, שלם, λαμβάνω, υἱός, אף, רבה, שפך,
-δίδωμι) passaram por revisão editorial individual dos sentidos, com as
-locuções substituídas pelo núcleo usual (“dar honra” → “honrar”, “trazer
-de volta à vida” → “reviver”).
+δίδωμι, πρός, τίθημι, φέρω, גלה, הפך, ידע) passaram por revisão editorial
+individual dos sentidos, com as locuções substituídas pelo núcleo usual
+(“dar honra” → “honrar”, “trazer de volta à vida” → “reviver”).
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas
