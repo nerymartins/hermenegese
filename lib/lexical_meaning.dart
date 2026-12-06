@@ -3008,6 +3008,44 @@ const _reviewedGlosses = {
     'expandir para dispersar': 'expandir',
     'licença': '',
   },
+  'H5336': {
+    'continuar com': 'continuar',
+    'cuidar de': 'cuidar',
+    'encarregar-se de': 'encarregar-se',
+    'vigiar a porta dos lábios': 'calar-se',
+  },
+  'H5341': {
+    'continuar com': 'continuar',
+    'cuidar de': 'cuidar',
+    'encarregar-se de': 'encarregar-se',
+    'vigiar a porta dos lábios': 'calar-se',
+  },
+  'H5612A': {
+    'livro da história dos reis da média e da pérsia':
+        'Livro da História dos Reis da Média e da Pérsia',
+  },
+  'H6168': {
+    'dar a sua vida': 'dar a vida',
+    'derramar sua alma até a morte': '',
+    'expor-se à morte': 'expor-se',
+    'ser': '',
+    'fazer desnuda': 'desnudar',
+  },
+  'H6845': {
+    'ficar de tocaia': '',
+    'acumular ou reservar': 'acumular',
+    'mentira escondida': 'mentira',
+  },
+  'H6840': {
+    'ficar de tocaia': '',
+    'acumular ou reservar': 'acumular',
+    'mentira escondida': 'mentira',
+  },
+  'H6963A': {
+    'fazer em voz alta': 'falar alto',
+    'falar graciosamente': '',
+    'levar a voz': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
