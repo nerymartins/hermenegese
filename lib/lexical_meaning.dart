@@ -12362,6 +12362,20 @@ const _reviewedGlosses = {
   'H7002': {'incenso': '', 'perfume': ''},
   'H7004': {'fumigação': '', 'fumo': '', 'odor de': '', 'sacrifício': ''},
   'H7015': {'canto fúnebre': '', 'elegia': ''},
+  'H7031': {'luz': '', 'frota': ''},
+  'H7045': {'vilificação': ''},
+  'H7046': {'zombar na contratação': '', 'depreciar': ''},
+  'H7049': {
+    'em formas de luz': '',
+    'pedra em': '',
+    'esticar': '',
+    'também para esculpir como se um movimento circular': '',
+    'estilingue': '',
+  },
+  'H7050': {'estilingue': '', 'também uma tela': '', 'própria válvula': ''},
+  'H7059': {'destruir': '', 'arrancar': ''},
+  'H7062': {'aperto': '', 'mão fechada': '', 'punho': ''},
+  'H7068': {'ardor': '', 'ciúme': '', 'ciúme ou inveja': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
