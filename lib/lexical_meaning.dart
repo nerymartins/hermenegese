@@ -3208,6 +3208,64 @@ const _reviewedGlosses = {
     'de prender': 'prender',
     'mas ter segundas ideias sobre continuar': '',
   },
+  'H6': {
+    'vagar sem rumo': 'vagar',
+    'dar por perdido': 'desistir',
+    'ter um fim': 'findar',
+    'destruir uma vida': 'matar',
+    'por em perecer': '',
+  },
+  'A7': {
+    'vagar sem rumo': 'vagar',
+    'dar por perdido': 'desistir',
+    'ter um fim': 'findar',
+    'destruir uma vida': 'matar',
+    'por em perecer': '',
+  },
+  'H68': {
+    'pedra na qual se tropeça': 'pedra de tropeço',
+    'estender o prumo do caos sobre': '',
+    'não-disposição': '',
+  },
+  'A69': {
+    'pedra na qual se tropeça': 'pedra de tropeço',
+    'estender o prumo do caos sobre': '',
+    'não-disposição': '',
+  },
+  'H748': {
+    'tornar mais longo': 'alongar',
+    'abrir longos sulcos': 'sulcar',
+    'ficar bastante tempo': 'ficar muito tempo',
+    'sobreviver por bastante tempo': 'sobreviver muito tempo',
+    'ser': '',
+    'fazer longo': 'alongar',
+  },
+  'H1234': {
+    'cair aos pedaços': 'cair em pedaços',
+    'abrir-se ao meio': 'abrir-se',
+    'abrir fissura': 'fender-se',
+    'partir em pedaços': 'partir',
+    'partir com machado': '',
+    'quebrar através': 'quebrar',
+    'pegar uma parte para si': 'apropriar-se',
+    'sair da casca': 'eclodir',
+    'abrir o ovo': 'chocar',
+  },
+  'H1350A': {
+    'comprar sua liberdade': 'comprar a liberdade',
+    'ao solo ou profanar': 'profanar',
+  },
+  'H1351': {
+    'comprar sua liberdade': 'comprar a liberdade',
+    'ao solo ou profanar': 'profanar',
+  },
+  'H1361': {
+    'fazer estar nas alturas': '',
+    'elevar seu coração': 'orgulhar-se',
+    'ter coração ousado': '',
+    'ter ar de superioridade': '',
+    'sede exaltados': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
