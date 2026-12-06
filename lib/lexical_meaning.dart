@@ -10759,6 +10759,26 @@ const _reviewedGlosses = {
     'abundante': '',
   },
   'H2282': {'vítima por ela': ''},
+  'H2284': {'hagabe': '', 'gafanhotos': ''},
+  'H2285': {'gafanhoto': '', 'chagab': ''},
+  'H2291': {
+    'da família de hagi': '',
+    'israelita': '',
+    'descendente do mesmo': '',
+    'chaggi': '',
+    'também um chaggite': '',
+  },
+  'H2300': {'ser': '', 'fazer afiado ou grave': '', 'crescer afiado': ''},
+  'H2325': {
+    'ser responsável por': 'ser responsável',
+    'bem': '',
+    'perder': '',
+    'talvez para amarrar': '',
+    'inculpato': '',
+  },
+  'H2346': {'parede': '', 'parede de protecção': ''},
+  'H2348': {'cercar': '', 'costa': '', 'circundante': ''},
+  'H2361': {'churão': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
