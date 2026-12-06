@@ -6441,6 +6441,31 @@ const _reviewedGlosses = {
   'H5844': {'para invólucro': '', 'cobertura': '', 'envolver': '', 'wrap': ''},
   'H5999': {'do corpo ou da mente': '', 'portanto': '', 'preocupai-vos': ''},
   'H6000': {'israelita': ''},
+  'H6001': {'triste': '', 'labutação': ''},
+  'H6086': {'árvores': ''},
+  'H6160': {
+    'vale estéril do jordão e sua continuação para o mar vermelho': '',
+    'planície do deserto': '',
+  },
+  'H6172': {'ou figurativamente desgraça': ''},
+  'H6203': {'parte de trás em geral': '', 'portanto': '', 'nuca ou a nuca': ''},
+  'H6231': {
+    'pressionar': '',
+    'transbordar': '',
+    'errar': '',
+    'errar-se': '',
+    'erra': '',
+    'errado': '',
+    'extortar': '',
+  },
+  'H6238': {'fazer ricos': '', 'crescer': '', 'eu fiquei rico': ''},
+  'H6279': {
+    'ouvir a oração': '',
+    'queimar incenso na adoração': '',
+    'interceder reciprocamente': '',
+    'rezar': '',
+  },
+  'H6280': {'ser': '', 'fazer abundante': '', 'torto': '', 'hipocrítico': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
@@ -7235,7 +7260,11 @@ const _reviewedGlosses = {
   'H4106': {'prompt': 'hábil'},
   'G735': {'prompt': 'pronto'},
   'H3839': {'choplar': 'estoraque'},
-  'H6155': {'choplar': 'salgueiro'},
+  'H6155': {
+    'choplar': 'salgueiro',
+    'vale estéril do jordão e sua continuação para o mar vermelho': '',
+    'planície do deserto': '',
+  },
   'H7272': {'seguir': ''},
 };
 
