@@ -6357,6 +6357,40 @@ const _reviewedGlosses = {
     'ir embora': '',
     'parte': '',
   },
+  'H5331': {
+    'portanto': '',
+    'mas': '',
+    'objeto brilhante a uma distância percorrida em direção': '',
+    'continuamente': '',
+    'eminência': '',
+    'eterno': '',
+  },
+  'H5332': {'sumo': 'sumo', 'gore': ''},
+  'H5333': {
+    'posto militar': '',
+    'estacionário': '',
+    'estátua': '',
+    'postar': '',
+  },
+  'H5334': {'lugar na palestina': '', 'netsib': ''},
+  'H5352': {
+    'ser limpo': '',
+    'por a despir': '',
+    'estar limpo': '',
+    'livre': '',
+    'inocente': '',
+    'isentas de punição': 'isento de punição',
+    'isentas de obrigação': 'isento de obrigação',
+  },
+  'H5377': {'desviar': '', 'iludir': '', 'foram iludidos': ''},
+  'H5378': {'para dun fordebt': '', 'emprestar a juros': ''},
+  'H5383': {'emprestar ou contrair empréstimos sobre títulos ou juros': ''},
+  'H5391': {
+    'dar juros': '',
+    'oprimir com juros sobre um empréstimo': 'oprimir com juros',
+    'golpear com uma picada': '',
+  },
+  'H5401': {'também': '', 'equipar com armas': '', 'beijo': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
