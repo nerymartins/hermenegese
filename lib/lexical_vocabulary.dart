@@ -598,6 +598,11 @@ const _englishGlossVocabulary = {
   'will': 'vontade',
   'over': 'sobre',
   'pipe': 'tubo',
+  'make': 'fazer',
+  'status': 'condição',
+  'stand': 'estar de pé',
+  'nimbus': 'nuvem',
+  'comingle': 'misturar-se',
   'rock': 'rocha',
   'inn': 'estalagem',
   'flash': 'relâmpago',
@@ -918,6 +923,15 @@ const _currentGlossVocabulary = {
   'coto': 'toco',
   'conjectura': 'suposição',
   'clivagem': 'fenda',
+  'moabitish': 'moabita',
+  'timæus': 'Timeu',
+  'gema': 'pedra',
+  'lavatório': 'bacia',
+  'fusão': 'fundição',
+  'untar': 'ungir',
+  'desolar': 'devastar',
+  'extricar': 'desembaraçar',
+  'ususalmente': 'usualmente',
 };
 
 // Frequency of tokens in the bundled gloss corpus, most frequent
