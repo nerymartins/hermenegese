@@ -12604,6 +12604,19 @@ const _reviewedGlosses = {
     'vaga de vinhas de escolha': '',
   },
   'H7811': {'eu faço': ''},
+  'H7814': {'risos': '', 'zombaria': '', 'esporte': ''},
+  'H7825': {'cova-fall': ''},
+  'H7847': {'desvio do dever': '', 'vire-se para o lado': ''},
+  'H7852': {
+    'contra': '',
+    'espreitar': '',
+    'perseguir': '',
+    'prezar animosidade': '',
+  },
+  'H7854': {'oponente': '', 'arqui-inimigo do bem': ''},
+  'H7855': {'oposição': ''},
+  'H7856': {'sitnah': '', 'hostilidade': ''},
+  'H7858': {'dilúvio': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
