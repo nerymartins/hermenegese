@@ -10521,6 +10521,31 @@ const _reviewedGlosses = {
   'H1602': {'falhar em fecundar': '', 'detestar': '', 'abominar': ''},
   'H1607': {'agitar-se': '', 'sacudir-se': '', 'agitar violentamente': ''},
   'H1612': {'vinha silvestre': ''},
+  'H1624': {
+    'à raiva': '',
+    'agitar': '',
+    'raspar': '',
+    'engajar-se em contendas': '',
+  },
+  'H1625': {'gera': '', 'alimento ruminado': ''},
+  'H1626': {
+    'bolo alimentar ruminado': '',
+    'peso': '',
+    'gerah': '',
+    'gara ou um pequeno peso': '',
+  },
+  'H1633': {
+    'ao osso': '',
+    'deixar de lado': '',
+    'sair': '',
+    'salvar': '',
+    'despir por extenso': '',
+    'craunch os ossos': '',
+  },
+  'H1634': {'muito': '', 'portanto': '', 'eu': '', 'dosagem': ''},
+  'H1638': {'em vez de': '', 'esmagar': '', 'também para dissolver': ''},
+  'H1647': {'geressom': ''},
+  'H1651': {'gesurite': '', 'gesurita ou habitantes de gesur': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
