@@ -9962,6 +9962,63 @@ const _reviewedGlosses = {
     'prémio': '',
     'reverenciar': '',
   },
+  'G5118': {
+    'este muitos': '',
+    'ao grau que': '',
+    'no mesmo grau': '',
+    'quantidade': '',
+    'tal em quantidade': '',
+    'aparentemente de g3588 e g3739 e g3778': '',
+    'tão vasto como este': '',
+    'número de espaço': '',
+  },
+  'G5142': {
+    'dar comida a alguém para comer': '',
+    'fornecer alimentos para': 'alimentar',
+    'cuidar de': 'cuidar',
+    'para trás': '',
+    'trazer acima': '',
+    'mas talvez fortalecido a partir da base de g5157 através da ideia de convolução':
+        '',
+    'endurecer': '',
+    'engordar por': '',
+    'prezar com comida': '',
+    'traseiro': '',
+  },
+  'G5143': {
+    'executar': '',
+    'para se comportar': '',
+    'correr ou andar apressadamente': 'correr',
+  },
+  'G5196': {'danos': '', 'lesão': ''},
+  'G5290': {
+    'devolver': '',
+    'voltar de': '',
+    'voltar para trás para': '',
+    'voltar para': '',
+    'mudar para uma crença anterior': 'voltar à crença anterior',
+    'estar novamente em': '',
+    'voltar a voltar': '',
+    'virar para baixo': '',
+  },
+  'G5313': {
+    'mundo acima': '',
+    'conceito': '',
+    'lugar ou coisa elevado': '',
+    'altitude ou uma barreira': '',
+  },
+  'G5343': {
+    'voo': '',
+    'parar rapidamente': '',
+    'desaparecer rapidamente': '',
+    'ficar invisível': '',
+  },
+  'G5351': {
+    'causar danos': '',
+    'causar a ruína moral de': '',
+    'por influências morais': '',
+    'estragar ou para arruinar': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
