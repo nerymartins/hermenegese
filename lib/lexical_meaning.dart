@@ -8310,6 +8310,46 @@ const _reviewedGlosses = {
     'kajin': '',
     'também de um lugar na palestina': '',
   },
+  'H6973': {
+    'ser': '',
+    'fazer enojado ou ansioso': '',
+    'sentir um aversão': '',
+    'sentir um pavor doentio': '',
+    'abominar': '',
+  },
+  'H7064': {'por vezes incluindo os ninhos': '', 'câmara ou habitação': ''},
+  'H7065': {
+    'ser': '',
+    'ter inveja de': '',
+    'ciumento ou invejoso': '',
+    'zeloso': '',
+    'excitar a raiva ciumenta': '',
+    'ser ciumento': '',
+    'fazer zeloso': '',
+  },
+  'H7069': {
+    'para ereto': '',
+    'por compra': '',
+    'por para o próprio': '',
+    'venda': '',
+  },
+  'H7112': {'cortar para fora': ''},
+  'H7139': {'depilar': ''},
+  'H7140': {
+    'por isso': '',
+    'por semelhança': '',
+    'gelo como se careca': '',
+    'liso': '',
+    'cristal de rocha': '',
+  },
+  'H7169': {
+    'fim de moldar um recipiente dele': '',
+    'beliscar': '',
+    'beliscar o olho': '',
+    'morder os lábios': '',
+    'espremer um pedaço de argila': '',
+    'deixe-os': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
