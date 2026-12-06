@@ -6858,6 +6858,22 @@ const _reviewedGlosses = {
     'resíduos geralmente como': '',
     'resíduos': '',
   },
+  'G2064': {'vir em pele de ovelha': '', 'agir de forma hipócrita': ''},
+  'G2135': {
+    'por extensão um homem impotente ou solteiro': '',
+    'pessoa castrado': '',
+    'camareiro': '',
+  },
+  'G2206': {'ter calor de sentir a favor ou contra': ''},
+  'G2507': {'diminuir demolir': ''},
+  'G2556': {
+    'considerar que o g4190 se refere adequadamente aos efeitos': '',
+    'tal': '',
+    'inútil intrinsecamente': '',
+    'depravados': '',
+  },
+  'G2564': {'em voz alta': '', 'direta ou de outra forma': ''},
+  'G2657': {'observar plenamente': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
