@@ -6636,6 +6636,37 @@ const _reviewedGlosses = {
     'calúnia': '',
   },
   'H8637': {'como caluniador': '', 'andar': '', 'vá em frente': ''},
+  'H7304': {
+    'ter amplo espaço': '',
+    'foi o alargamento': '',
+    'reviver': '',
+    'alívio': '',
+  },
+  'H7306': {
+    'apenas para cheirar ou por': '',
+    'perceber': '',
+    'perceber odor': '',
+    'cheiro': '',
+    'desfrutar': '',
+    'antecipar': '',
+  },
+  'H7312': {'elevação ou exaltação': '', 'soberba': ''},
+  'A7314': {'altitude': ''},
+  'H7378': {
+    'contendente': '',
+    'na maioria': '',
+    'manter uma controvérsia': '',
+    'lutar': '',
+    'agarrar': '',
+    'defender': '',
+    'lançar': '',
+    'esforçar-se': '',
+  },
+  'H7401': {'ser concurso': '', 'ser suave': '', 'fraco': '', 'suavizar': ''},
+  'H7411': {'atirar': '', 'vomitar': '', 'iludir ou trair': '', 'elenco': ''},
+  'H7426': {'subir': ''},
+  'H7440': {'tocar o grito': '', 'ranger': ''},
+  'H7441': {'israelita': '', 'rinna': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
