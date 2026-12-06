@@ -6755,6 +6755,19 @@ const _reviewedGlosses = {
     'líquida como da azeitona': '',
   },
   'H8106': {'shemer': ''},
+  'H8156': {'dividir ou rasgar': '', 'clivar a fenda do casco': ''},
+  'H8163': {'como': '', 'faun': '', 'peludas': ''},
+  'H8164': {'chuveiro': ''},
+  'H8257': {
+    'cessar': '',
+    'descer': '',
+    'deve afundar-se': '',
+    'subjugar': '',
+    'transbordar-se': '',
+    'afundou-se': '',
+  },
+  'H8267': {'sham': '', 'decepção': ''},
+  'H8313': {'ser': '', 'pôr em chamas': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
