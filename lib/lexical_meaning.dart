@@ -11653,6 +11653,18 @@ const _reviewedGlosses = {
     'zombaria-poem': '',
   },
   'A4437': {'domínio': ''},
+  'H4438': {'poder real': '', 'regra': '', 'domínio': ''},
+  'H4465': {'venda': '', 'ware': ''},
+  'H4467': {'propriedade ou o país': '', 'domínio': ''},
+  'H4474': {'régua': '', 'régua ou regra': ''},
+  'H4478': {'whatness': ''},
+  'H4482': {'acorde musical': '', 'string': ''},
+  'H4497': {'contínuo': '', 'ingrato': ''},
+  'H4519': {
+    'menasseque': '',
+    'neto de jacó': '',
+    'também a tribo desceu dele': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
