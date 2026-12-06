@@ -5225,6 +5225,54 @@ const _reviewedGlosses = {
     'ser': '',
     'mas apenas figurativamente em um bom sentido': '',
   },
+  'H3543': {
+    'de luz': '',
+    'ser fraco': '',
+    'olho para crescer cansativo': '',
+    'repreensão': '',
+  },
+  'H3584': {
+    'ser falso': '',
+    'em palavra mentir': '',
+    'minha carne tornou-se magra': '',
+    'fingir': '',
+    'repudiar ou ação desapontar': '',
+    'fr. gordura': '',
+  },
+  'H3766': {
+    'arco': '',
+    'dobrar o joelho': 'dobrar os joelhos',
+    'curvem-se': '',
+  },
+  'H3847': {
+    'vestir-se ou vestir-se': '',
+    'vestido com': 'vestido com',
+    'enrole-se': 'enrolar-se',
+    'desgaste': '',
+    'veste-te com': '',
+  },
+  'A3848': {'vestir-se ou vestir-se': '', 'enrole-se': 'enrolar-se'},
+  'H3887': {'fazer bocas em': '', 'daí para interpretar': ''},
+  'H3898': {
+    'para a batalha': '',
+    'consumir': '',
+    'luta': '',
+  },
+  'H3920': {
+    'ao tomar': '',
+    'manter-se unido': '',
+    'armadilha ou poço': 'armadilha',
+    'capturar na rede': '',
+    'capturar ou ocupar': '',
+    'também para escolher': '',
+    'captura': '',
+  },
+  'H4135': {
+    'destruir': '',
+    'reduzir especificamente o prepúcio': 'reduzir o prepúcio',
+    'encurtar': '',
+    'embotar': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
