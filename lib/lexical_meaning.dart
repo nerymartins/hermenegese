@@ -5783,6 +5783,33 @@ const _reviewedGlosses = {
     'permanência': '',
   },
   'H389': {'de afirmação': ''},
+  'H422': {
+    'colocar sob uma maldição': '',
+    'lamentar': '',
+    'fazer o juramento': '',
+    'intimar sob juramento': '',
+    'maldição': '',
+  },
+  'H421': {
+    'colocar sob uma maldição': '',
+    'lamentar': '',
+    'fazer o juramento': '',
+    'intimar sob juramento': '',
+    'maldição': '',
+  },
+  'H504': {'família': '', 'também um boi ou vaca': ''},
+  'H507': {'lugar na palestina': '', 'eleph': ''},
+  'H530': {'título': '', 'fidelidade moral': ''},
+  'H571': {'fiabilidade': 'confiabilidade'},
+  'H579': {
+    'para o encontro': '',
+    'de volta': '',
+    'portanto': '',
+    'encontrar-se em vários sentidos': '',
+    'permitir': '',
+  },
+  'H734': {'estrada bem percorrida': '', 'também uma caravana': ''},
+  'H914': {'set apart': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
