@@ -11015,6 +11015,35 @@ const _reviewedGlosses = {
     'perseguição': '',
   },
   'A2957': {'expelir': ''},
+  'H2963': {
+    'para o fornecimento de alimentos': '',
+    'arrancar ou puxar em pedaços': '',
+    'rasgar': '',
+    'rasgo': '',
+  },
+  'H2964': {
+    'por exemplo': '',
+    'alimentos': '',
+    'rasgar': '',
+    'folha': '',
+    'folha fresca': '',
+    'rasgado': '',
+    'algo rasgado': '',
+    'fragmento': '',
+  },
+  'H2970': {'jaazanjah': ''},
+  'H2976': {'desanimar': '', 'desespero': ''},
+  'H2980': {'chorar estridente': '', 'berrar': ''},
+  'H2988': {'fluxo': '', 'curso de água': '', 'canal': ''},
+  'H2989': {'anterior ao dilúvio': ''},
+  'H3018': {
+    'portanto': '',
+    'propriedade': '',
+    'labuta': '',
+    'obra': '',
+    'produção': '',
+    'produto': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
