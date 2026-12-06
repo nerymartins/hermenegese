@@ -6426,6 +6426,21 @@ const _reviewedGlosses = {
     'vomitar': '',
     'basta': '',
   },
+  'H5670': {'tomar posse de uma coisa prometida': '', 'emaranhar': ''},
+  'H5676': {'região em toda a': '', 'região transversal': ''},
+  'H5677': {'eber': ''},
+  'H5737': {
+    'ser capinada': 'ser capinado',
+    'por isso': '',
+    'reunir e assim perder': '',
+    'ajuda': '',
+    'organizar uma batalha': '',
+    'vinha': '',
+  },
+  'H5774': {'também para desmaiar': ''},
+  'H5844': {'para invólucro': '', 'cobertura': '', 'envolver': '', 'wrap': ''},
+  'H5999': {'do corpo ou da mente': '', 'portanto': '', 'preocupai-vos': ''},
+  'H6000': {'israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
