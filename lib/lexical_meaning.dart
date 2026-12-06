@@ -7545,6 +7545,43 @@ const _reviewedGlosses = {
     'algo chacinado': '',
   },
   'H2875': {'tebach': ''},
+  'H2905': {'portanto': '', 'linha': '', 'curso': ''},
+  'A2906': {'rocha ou colina': ''},
+  'H2918': {
+    'por isso': '',
+    'fortaleza ou uma aldeia': '',
+    'parede': '',
+    'encurvamento': '',
+  },
+  'H2973': {
+    'ser frouxo': '',
+    'ser tolo': '',
+    'fazer': '',
+    'tornar-se tolos': '',
+    'mostrar loucura perversa': '',
+    'aja tolamente': '',
+  },
+  'H2974': {
+    'de modo adequado': '',
+    'mostrar vontade': '',
+    'determinar': '',
+    'ceder': '',
+    'assentimento': '',
+    'fique satisfeito': '',
+    'compromisso': '',
+  },
+  'H3001': {
+    'ser seco': '',
+    'seca sem humidade': '',
+    'confuso ou desapontado': '',
+    'também para secar ou murchar': '',
+  },
+  'H3013': {'para o luto': '', 'entristecer': '', 'entristecido': ''},
+  'H3014': {'empurrar para longe': '', 'empurrado para longe': ''},
+  'H3057': {'jeudijah': '', 'judia': ''},
+  'H3064': {'descendente de jeudá': '', 'jeudita': ''},
+  'H3065': {'israelita': '', 'jeúdi': ''},
+  'H3066': {'em judeu': '', 'língua judaica': '', 'na língua judaica': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
