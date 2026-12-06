@@ -11215,6 +11215,35 @@ const _reviewedGlosses = {
     'também um grande lagarto': '',
     'potência': '',
   },
+  'H3611': {'por isso um prostituto': '', 'meus cães-ovelha': ''},
+  'H3619': {'portanto': '', 'armadilha de aves': '', 'cesto': ''},
+  'H3620': {'kelub': ''},
+  'H3624': {'firme': '', 'prazo de vencimento': '', 'resistência áspera': ''},
+  'H3625': {'lugar na assíria': '', 'kelach': ''},
+  'H3627': {
+    'qualquer aparelho como instrumento': '',
+    'preparar': '',
+    'preparado': '',
+    'algo preparado': '',
+    'navio': '',
+    'vestido': '',
+    'recipiente ou arma': '',
+    'utentilo': '',
+  },
+  'H3631': {
+    'falhar': '',
+    'aflito': '',
+    'destruição': '',
+    'angustiante': '',
+    'aniquilação': '',
+  },
+  'H3632': {
+    'como': '',
+    'todo': '',
+    'completo': '',
+    'sacrifício inteiramente consumido': '',
+    'inteiro': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
