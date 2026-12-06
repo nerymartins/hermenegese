@@ -5051,6 +5051,57 @@ const _reviewedGlosses = {
     'utilizar força': 'usar força',
     'apreender ou reter': 'reter',
   },
+  'H1792': {
+    'fazer contrito': '',
+    'lançar por terra a vida': '',
+    'contusões': '',
+    'triturados': '',
+    'contritos': '',
+  },
+  'H1809': {
+    'ficar sem condições de reagir': '',
+    'oprimir-se': '',
+    'afrouxar ou ser fraco': 'enfraquecer',
+    'pendurar': '',
+    '«dependência»': '',
+  },
+  'H1826': {
+    'parar-se': '',
+    'ser burro': '',
+    'ser golpeado mudo': '',
+    'também para perecer': '',
+  },
+  'H1921': {
+    'ser parcial em favor de alguém': '',
+    'ser alto ou orgulhoso': 'ser orgulhoso',
+    'ativo ou passivo': '',
+    'favorecer ou honrar': '',
+    'inchar': '',
+  },
+  'A1922': {
+    'ser parcial em favor de alguém': '',
+    'ser alto ou orgulhoso': 'ser orgulhoso',
+    'ativo ou passivo': '',
+    'favorecer ou honrar': '',
+    'inchar': '',
+  },
+  'H2114A': {
+    'pressionar para baixo e para fora': 'pressionar',
+    'pisado em': '',
+  },
+  'H2114B': {
+    'pressionar para baixo e para fora': 'pressionar',
+    'pisado em': '',
+  },
+  'H2116': {'pressionar para baixo e para fora': 'pressionar', 'pisado em': ''},
+  'H2142A': {'levar em conta': '', 'trazer à memória': ''},
+  'H2151': {
+    'ser generoso com': '',
+    'fazer luz de': '',
+    'estar solto': '',
+    'sem valor ou pródigo': 'pródigo',
+    'agitar': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
