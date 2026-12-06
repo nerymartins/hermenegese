@@ -11447,6 +11447,19 @@ const _reviewedGlosses = {
     'pasto': '',
     'também fala': '',
   },
+  'H4074': {'país da ásia central': '', 'mídia': ''},
+  'H4076': {'país da ásia central': '', 'mídia': ''},
+  'A4077': {'madiano ou nativo de madai': ''},
+  'H4079': {'concurso ou disputa': ''},
+  'H4080': {
+    'filho de abraão': '',
+    'terra de midiã': '',
+    'midjan': '',
+    'também seu país e seus descendentes': '',
+  },
+  'H4087': {'esterco': '', 'esterco-lugar': '', 'esterco-pito': ''},
+  'H4088': {'lugar na palestina': '', 'madmenah': ''},
+  'H4093': {'inteligência ou consciência': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
