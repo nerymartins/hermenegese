@@ -10521,6 +10521,28 @@ const _reviewedGlosses = {
   'H1602': {'falhar em fecundar': '', 'detestar': '', 'abominar': ''},
   'H1607': {'agitar-se': '', 'sacudir-se': '', 'agitar violentamente': ''},
   'H1612': {'vinha silvestre': ''},
+  'H1653': {'gesém': '', 'chuveiro': ''},
+  'H1657': {
+    'terra de gósen': '',
+    'residência dos israelitas no egito': '',
+    'também um lugar na palestina': '',
+  },
+  'H1681': {'sussurrar': '', 'difamação': '', 'relatório do mal': ''},
+  'H1682': {'débora': '', 'abelhas': ''},
+  'H1683': {'abelha': '', 'deborah': ''},
+  'H1687': {
+    'debir': '',
+    'quarto mais interno do templo de salomão': '',
+    'santuário ou parte mais interna do santuário': '',
+    'câmara mais traseira': '',
+  },
+  'H1707': {
+    'dabesete': '',
+    'massa pegajosa': '',
+    'corcunda': '',
+    'corcunda de acamela': '',
+  },
+  'H1708': {'corcova': '', 'lugar na palestina': '', 'dabbesheth': ''},
   'H1624': {
     'à raiva': '',
     'agitar': '',
