@@ -6094,6 +6094,50 @@ const _reviewedGlosses = {
   'H3302': {'seja bonita': 'ser bonita', 'belo': ''},
   'H3322': {'colocar permanentemente': '', 'local': ''},
   'H3365': {'tornar raro': '', 'aparentemente': '', 'pesar-se': ''},
+  'H3462': {
+    'ser frouxo ou lânguido': '',
+    'ser dormir': '',
+    'também para envelhecer': 'envelhecer',
+    'envelhecer ou inveterar': '',
+    'vai dormir': '',
+  },
+  'H3524': {
+    'de poder': '',
+    'se em extensão': '',
+    'em número': '',
+    'tempo': '',
+    'idade': '',
+  },
+  'H3595': {
+    'para brasas recipiente para brasas ou um caldeirão para cozinhar': '',
+    'por isso um bowl': '',
+    'também um púlpito ou plataforma': 'púlpito',
+  },
+  'H3603': {
+    'peso redondo': '',
+    'distrito redondo': '',
+    'círculo': '',
+    'área ou região circunjacente': '',
+    'ghor ou vale do jordão': 'vale do Jordão',
+    'também um pão': '',
+    'também um talento': '',
+    'rodada': '',
+    'pão redondo': '',
+  },
+  'H3607': {
+    'por ato ou palavra': '',
+    'restringir': '',
+    'cala-te': '',
+    'reprimir': '',
+  },
+  'H3684': {
+    'gordo': '',
+    'estúpido ou bobo': '',
+    'estúpido companheiro': '',
+    'bortard': '',
+  },
+  'H3685': {'qualquer constelação notável': '', 'orion': ''},
+  'H3686': {'lugar na palestina': '', 'kesil': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
