@@ -8582,6 +8582,20 @@ const _reviewedGlosses = {
   'G190': {'ser da mesma maneira com': '', 'acompanhar': ''},
   'G227': {'é verdade': ''},
   'G235': {'ao contrário': '', 'outras coisas': ''},
+  'G245': {
+    'por extensão estrangeira': '',
+    'outro': '',
+    'hostil': '',
+    'não um próprio': '',
+    'não semelhante': '',
+  },
+  'G318': {'restrição': '', 'angústia': ''},
+  'G321': {'por extensão para trazer para fora': '', 'navegar para longe': ''},
+  'G337': {'tirar': '', 'retomar': '', 'assassinar': ''},
+  'G347': {'inclinar-se para trás': ''},
+  'G353': {'retomar': ''},
+  'G393': {'surgir': ''},
+  'G395': {'nascer de luz': '', 'amanhecer': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
