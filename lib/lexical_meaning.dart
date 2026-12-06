@@ -4748,6 +4748,22 @@ const _reviewedGlosses = {
     'definitivo ou profético': '',
     'imposição ou imposto': '',
   },
+  'H310': {'parte posterior': ''},
+  'A311': {'parte posterior': ''},
+  'H398': {'comer palavras': 'ouvir atentamente'},
+  'A399': {'comer palavras': 'ouvir atentamente'},
+  'H441': {
+    'por isso': '',
+    'como gado puro': '',
+    'embora masculino': '',
+    'chefe como notável': '',
+    'também gentil': 'gentil',
+    'aplicar': '',
+    'aplicado': '',
+    'chiliarch': 'comandante',
+  },
+  'H559': {'comando': 'comando', 'diz no coração': '', 'promete': 'prometer'},
+  'H560': {'comando': 'comando', 'diz no coração': '', 'promete': 'prometer'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
