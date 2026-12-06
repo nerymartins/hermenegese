@@ -12486,6 +12486,26 @@ const _reviewedGlosses = {
     'associada feminina': '',
     'adicional': '',
   },
+  'H7475': {'desejo': ''},
+  'A7476': {'compreensão. ou seja concepção mental': ''},
+  'H7477': {
+    'agitar': '',
+    'bobinar': '',
+    'brandir': '',
+    'tremedeira': '',
+    'carretel': '',
+  },
+  'H7483': {'crina de um cavalo': '', 'vibração': '', 'tremores': ''},
+  'H7484': {'ramá': ''},
+  'H7492': {'partir em pedaços': '', 'quebrar': '', 'assediar': ''},
+  'H7496': {
+    'apenas no': '',
+    'frouxo': '',
+    'fantasma como morto': '',
+    'tons': '',
+    'fantasmas': '',
+  },
+  'H7497': {'gigante': '', 'hā-rāphā': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
