@@ -348,6 +348,7 @@ const _reviewedGlosses = {
   'H780': {'ararateworld. kgm': 'Ararate'},
   'H4296': {'ninhada ou bier': 'ninhada'},
   'H35': {'baga de alcaparra': 'alcaparra'},
+  'H1121': {'no sentido mais amplo de relação literal e figurativa': ''},
   'H6440': {
     'ficar de cara amarrada': '',
     'fechar a cara': '',
@@ -1001,7 +1002,9 @@ String _withoutExplanations(String gloss) {
     return '';
   }
   if (tokens.contains('etc')) return '';
-  if (tokens.last == 'ou' || tokens.last == 'e') return '';
+  if (tokens.any((t) => t == 'i.e' || t == 'i.e.')) return '';
+  final lastToken = tokens.last.split('.').last;
+  if (lastToken == 'ou' || lastToken == 'e') return '';
   if (_singlePrepositionGlosses.contains(text.toLowerCase())) return '';
   final firstToken = tokens.first;
   if (_bareEndingPrepositions.contains(tokens.last) &&
@@ -1019,6 +1022,7 @@ String _withoutExplanations(String gloss) {
   }
   text = words.join(' ');
   final rest = text.toLowerCase().split(' ');
+  if (rest.last.split('.').last == 'ou' || rest.last == 'e') return '';
   if (rest.every(
     (t) =>
         _metaGlossWords.contains(t) ||
