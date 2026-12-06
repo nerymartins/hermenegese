@@ -8604,6 +8604,18 @@ const _reviewedGlosses = {
   'G515': {'considerar o direito ou o ajuste': ''},
   'G525': {'remover': '', 'mudar': '', 'libertação': ''},
   'G530': {'hora': ''},
+  'G533': {'negar totalmente': '', 'renegar': '', 'abster-se': ''},
+  'G536': {'começo de sacrifício': '', 'primícias': '', 'stetasto': ''},
+  'G569': {'ser incrédulo': ''},
+  'G570': {'descrença': ''},
+  'G584': {'exposição': '', 'crédito': ''},
+  'G588': {'bem-vindos': '', 'tomar plenamente': '', 'aprovar': ''},
+  'G606': {'reservar-se': ''},
+  'G645': {
+    'arrastar adiante': '',
+    'unshethe': '',
+    'relativamente retirar-se': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
