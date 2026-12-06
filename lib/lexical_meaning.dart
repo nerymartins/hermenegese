@@ -9446,6 +9446,39 @@ const _reviewedGlosses = {
   },
   'G3783': {'montante devido': '', 'devido': ''},
   'G3796': {'tarde do dia': '', 'após o fim do dia': ''},
+  'G3800': {'pagar': '', 'dinheiro para apoio': '', 'seu salário': ''},
+  'G3803': {'truque ou estatagem': 'estratagema'},
+  'G3809': {
+    'ensino': '',
+    'instruções': '',
+    'disciplinar': '',
+    'punir': '',
+    'educação ou formação': '',
+    'correção disciplinar': '',
+  },
+  'G3811': {
+    'ensino': '',
+    'instruções': '',
+    'formação': '',
+    'disciplina': '',
+    'punição': '',
+    'formar uma criança': '',
+  },
+  'G3813': {
+    'meu querido amigo': '',
+    'meu querido homem': '',
+    'meu caro rapaz': '',
+    'minha querida': '',
+    'criancinha': '',
+    'rapaz ou uma rapariga mestiços': '',
+  },
+  'G3816': {'escravo ou servo especialmente um ministro a um rei': ''},
+  'G3819': {
+    'todo este tempo': '',
+    'algum tempo desde': '',
+    'anteriormente': '',
+  },
+  'G3820': {'velho eu': '', 'não recente': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
