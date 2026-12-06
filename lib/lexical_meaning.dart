@@ -399,6 +399,7 @@ const _reviewedGlosses = {
     'expulsar da presença': '',
     'ver': '',
     'faces': '',
+    'face': '',
     'ficar de cara amarrada': '',
     'fechar a cara': '',
     'transtornar o rosto': '',
