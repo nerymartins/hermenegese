@@ -9748,6 +9748,48 @@ const _reviewedGlosses = {
     'vacilar': '',
     'perturbar': '',
   },
+  'G4559': {'relativo à carne': '', 'corporal': '', 'temporal': ''},
+  'G4560': {'de pessoas': '', 'semelhante à carne': ''},
+  'G4570': {'apagar um incêndio': 'extinguir'},
+  'G4579': {
+    'causar um tumulto': '',
+    'tremores': '',
+    'para a rocha vibrar': '',
+    'causar o tremor': '',
+    'agitar em qualquer direção': '',
+    'jogar em um tremor': '',
+    'lateral ou para e fro': '',
+  },
+  'G4623': {
+    'parar-se': '',
+    'ser mudo mas não surdo também': '',
+    'ser calmo': '',
+    'como 2974': '',
+  },
+  'G4653': {
+    'mundo do mal': '',
+    'privado': '',
+    'em privado': '',
+    'secretamente': '',
+    'obscuridade': '',
+  },
+  'G4678': {
+    'ser prudente': '',
+    'insight': '',
+    'conhecimento especializado': '',
+    'sabedoria maior ou inferior': '',
+    'mundana ou espiritual': '',
+  },
+  'G4692': {
+    'fazer rapidamente': '',
+    'apressar a': 'apressar-se',
+    'para se apressar': '',
+    'causar a acontecer em breve': '',
+    'ânsia': '',
+    'devoção': '',
+    'esperar ansiosamente': '',
+    'impulso em': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
