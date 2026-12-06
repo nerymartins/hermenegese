@@ -7145,6 +7145,34 @@ const _reviewedGlosses = {
     'urso cedo': '',
     'constituir-se como primogênito': '',
   },
+  'A1080': {'afligir': '', 'fora': ''},
+  'H1086': {
+    'por ao desgaste': '',
+    'falhar': '',
+    'consumir': '',
+    'queda': '',
+    'gastar': '',
+  },
+  'H1097': {
+    'ainda não': '',
+    'nada ou destruição': '',
+    'porque não': '',
+    'enquanto': '',
+    'fracasso': '',
+  },
+  'H1099': {'seja o que for': ''},
+  'H1115': {
+    'com um prefixo preposicional não': '',
+    'menos': '',
+    'porque não': '',
+    'falha de': '',
+    'além': '',
+    'até': '',
+  },
+  'H1116': {'lugar alto': '', 'montanha': '', 'elevação': ''},
+  'H1117': {'lugar na palestina': '', 'bamah': 'Bamá'},
+  'H1129': {'compilação': ''},
+  'H1204': {'temer': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
