@@ -11119,6 +11119,22 @@ const _reviewedGlosses = {
   'H3323': {'óleo': '', 'óleo fresco': '', 'unção': '', 'apareceu': ''},
   'H3324': {'israelita': '', 'jitshar': ''},
   'H3328': {'israelita': '', 'jitscar': ''},
+  'H3331': {'espalhar': '', 'esticar como uma superfície': '', 'lay': ''},
+  'H3339': {'israelita': '', 'jitsri': ''},
+  'H3340': {'jitsrita ou descendentes de jetser': ''},
+  'H3341': {'queimar ou incendiar': '', 'à desolação': ''},
+  'H3342': {
+    'em que o sumo drena': '',
+    'em que as uvas são trituradas': '',
+    'parte superior': '',
+    'vinho-vat': '',
+    'vinho-vat se o inferior': '',
+    'vinho-prensa': '',
+    'cocho': '',
+  },
+  'H3357': {'muito precioso': '', 'querida': ''},
+  'H3364': {'acordado': ''},
+  'H3391': {'luação': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
