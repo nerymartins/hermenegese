@@ -9562,6 +9562,45 @@ const _reviewedGlosses = {
     'gozo': '',
   },
   'G4095': {'passar por uma experiência difícil': '', 'embeber': ''},
+  'G4105': {
+    'engano': '',
+    'causar o engano': '',
+    'desviar-se de': 'desviar-se',
+    'vaguear da verdade': '',
+    'da verdade ou da virtude': '',
+    'vaguear da segurança': '',
+  },
+  'G4106': {'visão equivocada': '', 'desvio da ortodoxia ou piedade': 'desvio'},
+  'G4130A': {
+    'preencher completamente': '',
+    'causar o que acontece': '',
+    'ser completamente': '',
+    'ser inteiramente': '',
+    'ser totalmente': '',
+  },
+  'G4134': {'muitos': '', 'completa': ''},
+  'G4138': {
+    'medida total': '',
+    'número completo': '',
+    'completude': '',
+    'totalidade': '',
+    'repleção ou conclusão': '',
+    'suplemento': '',
+    'abundância': '',
+    'multidão': '',
+    'desempenho': '',
+  },
+  'G4147': {'bem- tado': '', 'dar de sua riqueza': '', 'ser rico em': ''},
+  'G4153': {
+    'em base espiritual': '',
+    'por assim dizer': 'de modo alegórico',
+    'não-fisicamente': '',
+  },
+  'G4155': {
+    'causar a morte das plantas': 'sufocar plantas',
+    'por para estrangular': '',
+    'chiar': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
