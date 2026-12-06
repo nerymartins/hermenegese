@@ -5927,6 +5927,44 @@ const _reviewedGlosses = {
     'para expor ou divulgar': 'expor',
   },
   'G1831': {'emitir': ''},
+  'H1310': {
+    'ser feito na cozinha': '',
+    'por isso': '',
+    'crescer maduro': '',
+    'cozinhe': '',
+  },
+  'H1379': {'ligar': '', 'ligado': '', 'torcer como corda': ''},
+  'H1419A': {'por isso': '', 'também insolente': 'insolente'},
+  'H1397': {
+    'pessoa simplesmente': '',
+    'homem valente ou guerreiro': 'guerreiro',
+  },
+  'H1398': {
+    'pessoa simplesmente': '',
+    'homem valente ou guerreiro': 'guerreiro',
+  },
+  'H1399': {
+    'pessoa simplesmente': '',
+    'homem valente ou guerreiro': 'guerreiro',
+  },
+  'H1534': {'também pó': 'pó'},
+  'A1535': {'também pó': 'pó'},
+  'H1550': {
+    'válvula de uma porta dobrável': '',
+    'também um anel': 'anel',
+    'riz': '',
+  },
+  'H1551': {'galil no norte da palestina': ''},
+  'H1571': {'reunião': ''},
+  'H1580': {
+    'fazer ao': '',
+    'recompensa': '',
+    'tratar uma pessoa': '',
+    'beneficiar ou retribuir': 'beneficiar',
+    'reembolsar': 'reembolsar',
+    'desmamar uma criança': '',
+    'urso maduro': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
