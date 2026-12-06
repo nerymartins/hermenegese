@@ -11532,6 +11532,41 @@ const _reviewedGlosses = {
   },
   'H4234': {'dança': ''},
   'H4235': {'israelita': '', 'machol': ''},
+  'H4242': {
+    'salários': '',
+    'apresentar': '',
+    'apresentado': '',
+    'oferecer': '',
+    'oferecido': '',
+    'contratar': '',
+    'colocado na frente': '',
+  },
+  'H4243': {'israelita': '', 'mechir': ''},
+  'H4249': {'machli': ''},
+  'H4250': {'machlite ou descendentes de machli': ''},
+  'H4256': {
+    'seção dos levitas': '',
+    'do povo ou dos soldados': '',
+    'curso': '',
+  },
+  'H4261': {
+    'coisa desejável': '',
+    'objeto de afeto ou desejo': '',
+    'portanto': '',
+    'desejo': '',
+    'deleite': '',
+    'delicioso': '',
+  },
+  'H4264': {
+    'seja literal ou figurativo de dançarinos': '',
+    'mesmo os tribunais sagrados': '',
+    'local de acampamento': '',
+    'portanto': '',
+    'gado': '',
+    'anjos': '',
+    'gafanhotos': '',
+    'estrelas': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
