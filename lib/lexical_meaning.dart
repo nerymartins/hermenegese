@@ -11591,6 +11591,33 @@ const _reviewedGlosses = {
   'H4317': {'mikael': '', 'michael': ''},
   'H4318': {'miquéias': ''},
   'H4321': {'mikajah': ''},
+  'H4341': {'angústia ou aflição': ''},
+  'H4349': {
+    'local estabelecido': '',
+    'dispositivo': '',
+    'fixado': '',
+    'fundação': '',
+  },
+  'H4350': {'pedestal': '', 'também um ponto': ''},
+  'H4355': {'cair': '', 'perecer': '', 'bacia': ''},
+  'H4369': {'local de repouso fixo': '', 'ponto': ''},
+  'H4384': {
+    'mas apenas figurativamente queda': '',
+    'massa derrubada': '',
+    'sedução': '',
+    'tropeço-bloco': '',
+    'bloco de tropeço': '',
+  },
+  'H4385': {
+    'coisa escrita': '',
+    'escrita à mão': '',
+    'édito': '',
+    'personagens': '',
+    'documento carta': '',
+    'cópia': '',
+    'poema': '',
+  },
+  'H4388': {'argamassa': '', 'soquete': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
