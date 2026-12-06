@@ -257,7 +257,7 @@ frequentes (נתן, שוב, נשׂא, בוא, יצא, קום, עלה, שׂים, 
 מלא, ἐν, שער, חזק, פנה, פתח, שלח, יום, כבד, לקח, κατά, עשׂה, ἔχω, נוח,
 שׁית, קרא, הלך, ירד, מצא, ראש, ἐκ, שלם, λαμβάνω, υἱός, אף, רבה, שפך,
 δίδωμι, πρός, τίθημι, φέρω, גלה, הפך, ידע, כלה, כסה, נגע, נכה, פה, פקד, רשע, שלך, שנה, ἀφίημι,
-בן, יתר, עד, ראה) passaram por revisão editorial
+בן, יתר, עד, ראה, רחק, רפה, διά, πίπτω, πνεῦμα, πρόσωπον) passaram por revisão editorial
 individual dos sentidos, com as locuções substituídas pelo núcleo usual
 (“dar honra” → “honrar”, “trazer de volta à vida” → “reviver”).
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
