@@ -11419,6 +11419,34 @@ const _reviewedGlosses = {
     'luminário': '',
     'corpo luminoso ou luminário': '',
   },
+  'H3992': {
+    'ser amargo ou para amargurar': '',
+    'ser doloroso': '',
+    'dor': '',
+    'picada': '',
+  },
+  'H4005': {'melhor': '', 'selecionar': '', 'seleccionant': ''},
+  'H4006': {'israelita': '', 'mibcar': ''},
+  'H4029': {'lugar na palestina': '', 'torre de rebanhos': ''},
+  'H4032': {'susto': ''},
+  'H4033': {
+    'local de habitação': '',
+    'local de permanência': '',
+    'morada temporária': '',
+    'residência permanente': '',
+    'permanência': '',
+  },
+  'H4036': {
+    'nome simbólico de pashur': '',
+    'magor-mis-sabib': 'Magor-Missabibe',
+  },
+  'H4057': {
+    'para onde são conduzidos os gado': '',
+    'terra desabitada': '',
+    'campo aberto': '',
+    'pasto': '',
+    'também fala': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
