@@ -8867,6 +8867,48 @@ const _reviewedGlosses = {
     'preencher': '',
     'satisfazer': '',
   },
+  'G1715': {
+    'no parecer de': '',
+    'no sentença de': '',
+    'em frente ou tempo': '',
+  },
+  'G1726': {'no parecer de': '', 'no sentença de': ''},
+  'G1727': {'na presença de': '', 'antes': '', 'antagónico': 'antagonístico'},
+  'G1754': {
+    'estar no trabalho': '',
+    'prática': '',
+    'causar a função': 'fazer funcionar',
+    'conceder a capacidade de fazer': '',
+    'ser': '',
+    'trazer': '',
+    'causar a ser': '',
+    'trazer sobre': '',
+    'ser ativo': '',
+    'eficiente': '',
+  },
+  'G1758': {
+    'ser ressentido contra': 'ressentir-se',
+    'ser hostil para com': '',
+    'ser sujeito a': '',
+    'para se manter dentro ou sobre': '',
+    'guardar rancor': '',
+    'apanhar numa armadilha': 'prender',
+  },
+  'G1764': {'ser instantâneo': '', 'colocar à mão': '', 'impend': ''},
+  'G1777': {
+    'culpados e puníveis por': '',
+    'sob o controle de': '',
+    'controlado por': '',
+    'passível de uma condição': '',
+    'penalização ou imputação': '',
+  },
+  'G1805': {
+    'fazer bom uso de cada oportunidade': '',
+    'aproveitar todas as oportunidades': 'aproveitar a oportunidade',
+    'trabalhar com urgência': '',
+    'salvar da perda': '',
+    'resgate': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
