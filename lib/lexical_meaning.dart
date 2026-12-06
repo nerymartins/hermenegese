@@ -6214,6 +6214,32 @@ const _reviewedGlosses = {
     'subjugar ou destruir': 'subjugar',
   },
   'H4325': {'águas': ''},
+  'H4417': {'de forma adequada': ''},
+  'H4418': {'trapo': '', 'trapo ou uma roupa velha': ''},
+  'H4427': {
+    'subir ao trono': '',
+    'conselho': '',
+    'inceptivamente': '',
+    'induzir na realeza': '',
+  },
+  'H4429': {'melek': ''},
+  'H4428': {'melek': ''},
+  'A4430': {'melek': ''},
+  'H4529': {'ser liquefeito': ''},
+  'H4570': {'via': '', 'também uma muralha': ''},
+  'H4578': {
+    'por extensão estômago': '',
+    'sede da geração': '',
+    'partes interiores': '',
+    'simpatia': '',
+    'colete': '',
+    'útero ou dos homens': '',
+    'órgãos internos': '',
+    'intestinos': '',
+    'barriga': '',
+  },
+  'H4583': {'de deus': '', 'por isso': '', 'homens ou animais': ''},
+  'H4584': {'de deus': '', 'por isso': '', 'homens ou animais': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
