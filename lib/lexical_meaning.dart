@@ -3955,6 +3955,54 @@ const _reviewedGlosses = {
     'invasão': '',
     'lesão': '',
   },
+  'H887': {
+    'fazer com que cheire mal': '',
+    'estragar o cheiro': 'tornar odioso',
+    'ser ofensivo': 'ofender',
+  },
+  'A888': {
+    'fazer com que cheire mal': '',
+    'estragar o cheiro': 'tornar odioso',
+    'ser ofensivo': 'ofender',
+  },
+  'H926': {
+    'ser rápido': 'apressar-se',
+    'fazer depressa': 'acelerar',
+    'apressar para fora': '',
+    'deixar alarmado': 'alarmar',
+    'ser': '',
+    'por para apressar ansiosamente': '',
+    'fazer alarmado ou agitado': 'alarmar',
+    'estar à pressa': 'apressar-se',
+    'precipitar': 'precipitar-se',
+  },
+  'H1004': {
+    'habitar em casas de barro': 'ser mortal',
+    'casa na maior variação de aplicações': '',
+  },
+  'A1005': {
+    'habitar em casas de barro': 'ser mortal',
+    'casa na maior variação de aplicações': '',
+  },
+  'H1006': {
+    'habitar em casas de barro': 'ser mortal',
+    'lugar na palestina': '',
+    'bajith': 'Bajite',
+  },
+  'H1023': {
+    'habitar em casas de barro': 'ser mortal',
+    'lugar na palestina': '',
+    'bete-ham-merchak': 'Bete-Hamerchaque',
+  },
+  'H1214': {
+    'cortar fora': 'cortar',
+    'quebrar fora': 'quebrar',
+    'ser cortado fora': 'morrer',
+    'cortado': 'cortar',
+    'acabar com': '',
+    'parar-se': 'parar',
+  },
+  'H1305': {'prova': 'provar'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
