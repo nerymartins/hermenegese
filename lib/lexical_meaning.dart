@@ -9113,6 +9113,55 @@ const _reviewedGlosses = {
   'G2374': {'portal ou entrada a abertura ou o fechamento': ''},
   'G2443': {'para efeitos de': '', 'para que isso': 'para que', 'saber': ''},
   'G2453': {'judéia': '', 'pertencente a jehudah': '', 'judæan': ''},
+  'G2480': {
+    'ser capaz de': 'poder',
+    'ser muito capaz de': '',
+    'ter a força para': '',
+    'ser forte o suficiente para': 'ser forte',
+    'ter força': '',
+  },
+  'G2525': {
+    'colocar no comando de': '',
+    'ser': '',
+    'trazer': '',
+    'causar a ser': '',
+    'trazer sobre': '',
+    'levar para baixo': '',
+    'colocar para baixo': '',
+    'cauda': '',
+  },
+  'G2537': {
+    'anteriormente inédito de': '',
+    'última': '',
+    'novo especialmente na frescura': '',
+    'enquanto g3501 é assim em relação à idade': '',
+  },
+  'G2549': {'mal': ''},
+  'G2563': {
+    'medição da haste': 'vara de medir',
+    'de uma planta semelhante': '',
+    'cana a planta ou o seu talo': '',
+  },
+  'G2598': {
+    'causar um sofrimento considerável': 'causar sofrimento',
+    'doer muito': '',
+    'colocar no chão': '',
+    'atirar para baixo': '',
+  },
+  'G2609': {
+    'levar para baixo': '',
+    'para a terra': '',
+    'colocar em': '',
+    'atracar um navio': 'atracar',
+  },
+  'G2620': {
+    'para se vangloriar contra': 'vangloriar-se',
+    'degradar': '',
+    'olhar para baixo': '',
+    'ser mais poderoso do que': '',
+    'terminar': '',
+    'exultar contra': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
