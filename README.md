@@ -241,7 +241,13 @@ pensando sobre” → “pensar sobre”), advérbios meta isolados
 olhos”, “guardar no coração”) são reduzidos ao verbo ou omitidos quando o
 núcleo já consta do sentido; compostos nominais (“coração de pedra”),
 frases verbais completas com “alguém” e verbetes adverbiais (“eternamente”)
-permanecem.
+permanecem. Fragmentos sobre o uso da palavra (“literal ou figurativo”,
+“sentido figurado”) são omitidos; “ser/estar” + particípio aparece como
+infinitivo (“ser destruído” → “destruir-se”, “ser conhecido” → “conhecer”);
+“fazer” + infinitivo aparece sem o causativo (“fazer cair” → “cair”) e
+locuções como “ter medo” aparecem como verbo simples (“temer”, “ter
+paciência” → “ser paciente”). “Ser/estar” + adjetivo (“ser forte”, “estar
+cheio”) e colocações lexicalizadas (“fazer justiça”) permanecem.
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas

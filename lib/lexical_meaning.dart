@@ -90,6 +90,14 @@ const _metaGlossWords = {
   'simbolicamente',
   'interiormente',
   'transitoriamente',
+  'literal',
+  'literais',
+  'figurativo',
+  'figurativa',
+  'figurativos',
+  'figurativas',
+  'figurado',
+  'figurada',
 };
 
 // Pure grammatical labels ("advérbio", "pronome demonstrativo masculino").
@@ -405,6 +413,7 @@ const _reviewedGlosses = {
     'ter sucesso': '',
     'para ser ereto': 'estar ereto',
     'ser ereto': 'estar ereto',
+    'nomear': '',
     'se estabelecer': '',
     'em uma grande variedade de': '',
     'ficar perpendicular': '',
@@ -1289,56 +1298,16 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
     'advogado',
     'convidado',
     'cruzado',
-  };
-  const irregularParticiples = {
-    'perdido': 'perder-se',
-    'escondido': 'esconder-se',
-    'escolhido': 'escolher',
-    'conhecido': 'conhecer',
-    'desconhecido': 'desconhecer',
-    'aprendido': 'aprender',
-    'defendido': 'defender',
-    'vendido': 'vender',
-    'respondido': 'responder',
-    'pretendido': 'pretender',
-    'compreendido': 'compreender',
-    'entendido': 'entender',
-    'ofendido': 'ofender',
-    'protegido': 'proteger',
-    'convencido': 'convencer',
-    'submetido': 'submeter',
-    'contido': 'conter',
-    'sucedido': 'suceder',
-    'arruinado': 'arruinar-se',
-    'deslocado': 'deslocar-se',
-    'estabelecido': 'estabelecer',
-    'irado': 'irar-se',
-    'entristecido': 'entristecer',
-    'empobrecido': 'empobrecer',
-    'oferecido': 'oferecer',
-    'estendido': 'estender',
-    'enfraquecido': 'enfraquecer',
-    'atrevido': 'atrever-se',
-    'obedecido': 'obedecer',
-    'rompido': 'romper',
-    'recolhido': 'recolher',
-    'controvertido': 'controverter',
-    'encolhido': 'encolher',
-    'entretecido': 'entretecer',
-    'abatido': 'abater',
-    'pervertido': 'perverter',
-    'obstinado': 'obstinar-se',
-    'endurecido': 'endurecer',
-    'fortalecido': 'fortalecer',
-    'envelhecido': 'envelhecer',
-    'enriquecido': 'enriquecer',
-    'esclarecido': 'esclarecer',
-    'aquecido': 'aquecer',
-    'aparecido': 'aparecer',
-    'desaparecido': 'desaparecer',
-    'agradecido': 'agradecer',
-    'adormecido': 'adormecer',
-    'desfalecido': 'desfalecer',
+    'gravido',
+    'gravida',
+    'timido',
+    'timida',
+    'translucido',
+    'translucida',
+    'flacido',
+    'flacida',
+    'dolorido',
+    'dolorida',
   };
   final participle = RegExp(r'^(.+?)(ado|ada|ido|ida)$');
   final existing = {for (final p in parts) p.toLowerCase()};
@@ -1402,7 +1371,7 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
     const auxFirst = {'ter', 'ser', 'estar', 'fazer'};
     if (auxFirst.contains(foldedWords.first)) {
       for (final fw in foldedWords.sublist(bodyIdx + 1)) {
-        final conv = irregularParticiples[fw];
+        final conv = _irregularParticiples[fw];
         if (conv != null) return conv;
         final m = RegExp(r'^(.+?)(ado|ada|ido|ida)$').firstMatch(fw);
         if (m != null && m.group(1)!.length >= 3) {
@@ -1519,7 +1488,7 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
     }
     final stem = match.group(1)!;
     final suffix = match.group(2)!;
-    if (stem.length < 3 && !irregularParticiples.containsKey(folded)) {
+    if (stem.length < 3 && !_irregularParticiples.containsKey(folded)) {
       result.add(part);
       continue;
     }
@@ -1535,7 +1504,7 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
     }
     if (duplicate) continue;
     final converted =
-        irregularParticiples[folded] ??
+        _irregularParticiples[folded] ??
         (suffix == 'ado' || suffix == 'ada' ? '${stem}ar' : '${stem}ir');
     if (existing.contains(converted)) continue;
     existing.add(converted);
@@ -1554,6 +1523,82 @@ String _normalizeGloss(String gloss) => gloss
     .replaceFirst(RegExp(r'[\u0022\u0027\u201C\u201D\u2018\u2019]+$'), '')
     .trim()
     .replaceAll(_glossWhitespace, ' ');
+
+String _foldAccents(String s) => s
+    .toLowerCase()
+    .replaceAll('á', 'a')
+    .replaceAll('à', 'a')
+    .replaceAll('â', 'a')
+    .replaceAll('ã', 'a')
+    .replaceAll('é', 'e')
+    .replaceAll('ê', 'e')
+    .replaceAll('í', 'i')
+    .replaceAll('ó', 'o')
+    .replaceAll('ô', 'o')
+    .replaceAll('õ', 'o')
+    .replaceAll('ú', 'u')
+    .replaceAll('ç', 'c');
+
+const _irregularParticiples = {
+  'perdido': 'perder-se',
+  'escondido': 'esconder-se',
+  'escolhido': 'escolher',
+  'conhecido': 'conhecer',
+  'desconhecido': 'desconhecer',
+  'aprendido': 'aprender',
+  'defendido': 'defender',
+  'vendido': 'vender',
+  'respondido': 'responder',
+  'pretendido': 'pretender',
+  'compreendido': 'compreender',
+  'entendido': 'entender',
+  'ofendido': 'ofender',
+  'protegido': 'proteger',
+  'convencido': 'convencer',
+  'submetido': 'submeter',
+  'contido': 'conter',
+  'sucedido': 'suceder',
+  'arruinado': 'arruinar-se',
+  'deslocado': 'deslocar-se',
+  'estabelecido': 'estabelecer',
+  'irado': 'irar-se',
+  'entristecido': 'entristecer',
+  'empobrecido': 'empobrecer',
+  'oferecido': 'oferecer',
+  'estendido': 'estender',
+  'enfraquecido': 'enfraquecer',
+  'atrevido': 'atrever-se',
+  'obedecido': 'obedecer',
+  'rompido': 'romper',
+  'recolhido': 'recolher',
+  'controvertido': 'controverter',
+  'encolhido': 'encolher',
+  'entretecido': 'entretecer',
+  'abatido': 'abater',
+  'pervertido': 'perverter',
+  'obstinado': 'obstinar-se',
+  'endurecido': 'endurecer',
+  'fortalecido': 'fortalecer',
+  'envelhecido': 'envelhecer',
+  'enriquecido': 'enriquecer',
+  'esclarecido': 'esclarecer',
+  'aquecido': 'aquecer',
+  'aparecido': 'aparecer',
+  'desaparecido': 'desaparecer',
+  'agradecido': 'agradecer',
+  'adormecido': 'adormecer',
+  'desfalecido': 'desfalecer',
+  'enfurecido': 'enfurecer',
+  'envolvido': 'envolver',
+  'detido': 'deter',
+  'escurecido': 'escurecer',
+  'enraivecido': 'enraivecer',
+  'aborrecido': 'aborrecer',
+  'colhido': 'colher',
+  'acolhido': 'acolher',
+  'absolvido': 'absolver',
+  'obscurecido': 'obscurecer',
+};
 
 /// Infinitivo correspondente a um gerúndio solto ("brilhando" ->
 /// "brilhar", "vendo" -> "ver"), ou null se o token não for gerúndio
@@ -1647,6 +1692,67 @@ String _withoutExplanations(String gloss) {
   // restante sem o pronome indefinido.
   if (lowerText.startsWith('algo ')) {
     text = text.substring(5).trim();
+  }
+  // Fragmentos meta sobre o uso ("literal ou figurativo", "seja literal
+  // ou figurativo", "em vários sentidos literais ou figurativos"): não
+  // dizem o significado do verbete.
+  final literalTokens = text
+      .toLowerCase()
+      .split(' ')
+      .map(
+        (t) =>
+            t.replaceAll(RegExp(r'^[^\p{L}]+|[^\p{L}]+$', unicode: true), ''),
+      )
+      .where((t) => t.isNotEmpty)
+      .toList();
+  const literalAllowed = {
+    'literal',
+    'literais',
+    'literalmente',
+    'figurativo',
+    'figurativa',
+    'figurativos',
+    'figurativas',
+    'figuradamente',
+    'figurado',
+    'figurada',
+    'seja',
+    'é',
+    'em',
+    'no',
+    'sentido',
+    'sentidos',
+    'forma',
+    'de',
+    'uso',
+    'ou',
+    'e',
+    'como',
+    'também',
+    'mas',
+    'apenas',
+    'quer',
+    'tanto',
+    'um',
+    'uma',
+    'o',
+    'a',
+    'os',
+    'as',
+    'vários',
+    'várias',
+    'dar',
+    'usado',
+    'usada',
+    'utilizado',
+    'utilizada',
+  };
+  if (literalTokens.isNotEmpty &&
+      literalTokens.every(literalAllowed.contains) &&
+      literalTokens.any(
+        (t) => t.startsWith('literal') || t.startsWith('figur'),
+      )) {
+    return '';
   }
   // Cláusulas explicativas com sujeito ("espírito está agitado", "sol
   // está quente", "algo que não está certo") não são glosas do termo.
@@ -1745,6 +1851,54 @@ String _withoutExplanations(String gloss) {
             !{'altar', 'lugar', 'pomar'}.contains(second));
     if (isInfinitive) text = restText.trim();
   }
+  // Locuções lexicalizadas com ter/fazer equivalem a um verbo simples
+  // ("ter medo" -> "temer", "fazer grande" -> "engrandecer").
+  const compoundVerbMap = {
+    'ter medo': 'temer',
+    'ter vergonha': 'envergonhar-se',
+    'ter paciência': 'ser paciente',
+    'ter sucesso': 'prosperar',
+    'ter domínio': 'dominar',
+    'ter domínio sobre': 'dominar sobre',
+    'ter poder sobre': 'prevalecer sobre',
+    'ter auto-controle': 'dominar-se',
+    'ter autocontrole': 'dominar-se',
+    'ter compaixão': 'compadecer-se',
+    'ter prazer': 'deleitar-se',
+    'ter prazer em': 'deleitar-se em',
+    'ter afeição por': 'gostar de',
+    'ter intenção de': 'pretender',
+    'ter lugar': 'acontecer',
+    'ter em mente': 'lembrar',
+    'fazer grande': 'engrandecer',
+    'fazer forte': 'fortalecer',
+    'fazer novo': 'renovar',
+    'fazer um censo': 'recensear',
+    'fazer contagem': 'contar',
+    'fazer um recenseamento': 'recensear',
+  };
+  final compoundValue = compoundVerbMap[text.toLowerCase()];
+  if (compoundValue != null) text = compoundValue;
+  // "fazer + infinitivo" é causativo perifrástico: a forma simples é o
+  // infinitivo ("fazer cair" -> "cair").
+  final fazerMatch = RegExp(
+    r'^fazer(?:-se)?\s+(.+)$',
+    caseSensitive: false,
+  ).firstMatch(text);
+  if (fazerMatch != null) {
+    final restText = fazerMatch.group(1)!;
+    final second = restText.toLowerCase().split(' ').first;
+    const auxVerbs = {'ir', 'vir', 'ser', 'estar', 'ter', 'dar', 'pôr', 'por'};
+    final isInfinitive =
+        auxVerbs.contains(second) ||
+        (second.length >= 4 &&
+            RegExp(
+              r'^[\p{L}]+(ar|er|ir)(-se)?$',
+              unicode: true,
+            ).hasMatch(second) &&
+            !{'altar', 'lugar', 'pomar'}.contains(second));
+    if (isInfinitive) text = restText.trim();
+  }
   // Gerúndios viram infinitivo ("brilhando" -> "brilhar"); perífrases
   // com continuar/ir/estar/ser/ficar + gerúndio idem ("continuar
   // pensando sobre" -> "pensar sobre", "ir desaparecendo" ->
@@ -1781,6 +1935,59 @@ String _withoutExplanations(String gloss) {
   ).firstMatch(text.toLowerCase());
   if (participle != null) {
     return _normalizeGloss('${participle.group(1)}ar-se');
+  }
+  // "ser/estar + particípio em -ido" idem ("ser destruído" ->
+  // "destruir-se", "ser conhecido" -> "conhecer"); adjetivos que só
+  // parecem particípios ("ser estúpido", "ser rápido") ficam intactos.
+  final idoParticiple = RegExp(
+    r'^(?:estar|ser|ficar|ter)\s+([\p{L}]+)$',
+    unicode: true,
+  ).firstMatch(text.toLowerCase());
+  if (idoParticiple != null) {
+    final token = idoParticiple.group(1)!;
+    final folded = _foldAccents(token);
+    const idoExceptions = {
+      'estupido',
+      'estupida',
+      'rapido',
+      'rapida',
+      'palido',
+      'palida',
+      'liquido',
+      'liquida',
+      'querido',
+      'querida',
+      'sentido',
+      'sentida',
+      'vestido',
+      'vestida',
+      'comprido',
+      'comprida',
+      'bebido',
+      'bebida',
+      'devido',
+      'devida',
+      'sabido',
+      'sabida',
+      'gravido',
+      'gravida',
+      'timido',
+      'timida',
+      'translucido',
+      'translucida',
+      'flacido',
+      'flacida',
+      'dolorido',
+      'dolorida',
+    };
+    if (!idoExceptions.contains(folded)) {
+      final conv = _irregularParticiples[folded];
+      if (conv != null) return _normalizeGloss(conv);
+      final m = RegExp(r'^(.+?)(ido|ida)$').firstMatch(folded);
+      if (m != null && m.group(1)!.length >= 2) {
+        return _normalizeGloss('${m.group(1)}ir-se');
+      }
+    }
   }
   return _normalizeGloss(text);
 }
