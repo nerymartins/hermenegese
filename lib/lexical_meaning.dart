@@ -8252,6 +8252,14 @@ const _reviewedGlosses = {
     'canal estreito de água': '',
   },
   'H6389': {'filho de sem': '', 'peleg': ''},
+  'H6419': {'juiz': '', 'rezar': '', 'mediar': ''},
+  'H6468': {'trabalho': ''},
+  'H6475': {'abrir': '', 'aberto': ''},
+  'H6484': {'oprimir': '', 'picar': '', 'atordoar ou maçar': ''},
+  'H6524': {'espalhar': '', 'irromper como um broto': '', 'voar': ''},
+  'H6525': {'broto': '', 'cálice': '', 'florescer': '', 'bud': ''},
+  'H6633': {'guerra salarial': '', 'à massa': '', 'luta': ''},
+  'A6634': {'desejo': '', 'inclinar-se': '', 'fique satisfeito': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
