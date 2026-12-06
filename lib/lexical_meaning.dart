@@ -5253,11 +5253,7 @@ const _reviewedGlosses = {
   },
   'A3848': {'vestir-se ou vestir-se': '', 'enrole-se': 'enrolar-se'},
   'H3887': {'fazer bocas em': '', 'daí para interpretar': ''},
-  'H3898': {
-    'para a batalha': '',
-    'consumir': '',
-    'luta': '',
-  },
+  'H3898': {'para a batalha': '', 'consumir': '', 'luta': ''},
   'H3920': {
     'ao tomar': '',
     'manter-se unido': '',
@@ -5272,6 +5268,27 @@ const _reviewedGlosses = {
     'reduzir especificamente o prepúcio': 'reduzir o prepúcio',
     'encurtar': '',
     'embotar': '',
+  },
+  'H4178': {'retirar': '', 'sair a pele': ''},
+  'H4803': {'retirar': '', 'sair a pele': ''},
+  'A4804': {'retirar': '', 'sair a pele': ''},
+  'H4347': {'soprar': '', 'ferida': '', 'também pestilência': ''},
+  'H4376': {
+    'em escravidão': '',
+    'como mercadoria': '',
+    'filha em casamento': '',
+  },
+  'H4448': {'dizer': '', 'falar ou dizer': '', 'absoluto': ''},
+  'H4449': {'dizer': ''},
+  'H4494': {'local de repouso': '', 'casa': '', 'condição de repouso': ''},
+  'H4495': {'israelita': ''},
+  'H4546': {'rua': '', 'escada': ''},
+  'H4549': {
+    'como a fundição': '',
+    'ao desperdício': '',
+    'ao desmaio com fadiga': '',
+    'medo ou tristeza': 'medo',
+    'liqfação': 'liquefação',
   },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
