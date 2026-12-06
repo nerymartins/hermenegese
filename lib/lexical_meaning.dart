@@ -4802,6 +4802,42 @@ const _reviewedGlosses = {
     'também para levar de lado': '',
   },
   'G692': {'não-para-nada': '', 'inactivo': 'inativo'},
+  'G740': {'pão de pão': 'pão', 'pão': 'pão'},
+  'G1035': {'carne': 'carne', 'por extensão dos alimentos': ''},
+  'G1080': {
+    'suportar': 'dar à luz',
+    'causar o nascimento': 'fazer nascer',
+    'do pai': '',
+    'mas por extensão da mãe': '',
+  },
+  'G1248': {
+    'prestação de cuidados de saúde': 'assistência',
+    'disposição para apoio': '',
+    'esperar': 'servir à mesa',
+    'contribuição': 'contribuição',
+    'do diaconato': 'diaconato',
+    'presença como servo': '',
+    'serviço especialmente do mestre cristão': '',
+  },
+  'G1377': {
+    'correr depois': 'correr atrás de',
+    'perseguir depois': '',
+    'executar': '',
+    'fazer com o esforço': 'esforçar-se',
+    'comparar a base de g1169 e g1249': '',
+  },
+  'G1380': {
+    'supor': 'supor',
+    'ser disposto a': 'estar disposto a',
+    'decidir preferir': '',
+    'comparar a base de g1166 do mesmo significado': '',
+  },
+  'G1415': {'particularmente capaz': '', 'poderoso ou capaz': ''},
+  'G1487': {
+    'excepto isso': 'exceto isso',
+    'certamente': 'certamente',
+    'isso': 'provavelmente',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
