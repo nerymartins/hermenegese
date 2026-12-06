@@ -4951,6 +4951,63 @@ const _reviewedGlosses = {
     'baluartes': 'baluarte',
   },
   'H1697': {'assunto ou coisa': ''},
+  'G1492': {
+    'para ver': 'ver',
+    'ser os outros emprestados do equivalente g3700 e g3708': '',
+  },
+  'G1843': {
+    'de concordar com': 'concordar',
+    'confissão': '',
+    'de parecer favorável concordar plenamente': '',
+    'reconhecer ou por': 'reconhecer',
+  },
+  'G1945': {
+    'mentir': 'estar deitado sobre',
+    'prevalecer sobre': '',
+    'persistir em': 'persistir',
+    'definir-se': '',
+  },
+  'G2309': {
+    'para o efeito': '',
+    'ser de parecer': '',
+    'isto deve ser entendido como': '',
+    'para o futuro': '',
+    'para se deleitar em': 'deleitar-se em',
+    'por': '',
+    'estar inclinado a às vezes': '',
+    'considerar que o g1014 adequadamente uma aquiescência passiva em considerações objetivas':
+        '',
+    'escolher ou preferir': 'escolher',
+    'determinar como uma opção ativa de impulso subjetivo': '',
+  },
+  'G2362': {
+    'régua': '',
+    'senhorio': 'senhorio',
+    'local de administração': '',
+    'local de decisão': 'local de decisão',
+    'poder ou um potentado': '',
+    'assento imponente': '',
+  },
+  'G2364': {
+    'senhora': 'senhora',
+    'mulher de': '',
+    'criança do sexo feminino': '',
+  },
+  'G2398': {
+    'propriedade de um': 'próprio',
+    'seu próprio': '',
+    'pertencer a si mesmo': '',
+    'privada ou separada': '',
+  },
+  'G2523': {
+    'sessão': '',
+    'para o lugar': '',
+    'fazer com que se sente': 'fazer sentar',
+    'ser': '',
+    'para o banco à direita': '',
+    'definir': '',
+    'assentar hover': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
