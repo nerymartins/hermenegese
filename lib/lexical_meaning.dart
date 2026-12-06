@@ -9698,6 +9698,56 @@ const _reviewedGlosses = {
     'acima de tudo': '',
     'primogénito normalmente como': '',
   },
+  'G4434': {
+    'de pouco ou nenhum valor': '',
+    'considerar que o g3993 significa apenas circunstâncias restritas em privado':
+        '',
+    'embora também utilizado em um sentido qualificado ou relativo': '',
+    'pobre restritamente absoluta ou pública mendicância': '',
+    'à semelhança do g4422 e do suplente do g4098': '',
+  },
+  'G4442': {'causar divisão': ''},
+  'G4451': {
+    'gravação': '',
+    'estar em chamas': '',
+    'sofrimento doloroso': '',
+    'experimentar sofrimento grave': '',
+    'grau de': '',
+    'conflagração': '',
+  },
+  'G4472': {'aspersão': '', 'tornar aspergido': '', 'aspersor': ''},
+  'G4487': {
+    'dizer': '',
+    'questão': '',
+    'com um nada negativo o que quer que seja': '',
+    'comando ou disputa': '',
+    'expressão individual': '',
+    'assunto ou tópico especialmente de narração': '',
+  },
+  'G4501': {
+    'ser triste e angustiado': '',
+    'cutlass longo e largo qualquer arma do tipo': '',
+  },
+  'G4521': {
+    'sabbath': '',
+    '800 metros': '',
+    'quilómetro': '',
+    "se'night": '',
+    'dia de repouso semanal de invocações seculares': '',
+    'shabbath': '',
+    'intervalo entre dois sábados': '',
+    'igualmente o em todas as aplicações acima': '',
+  },
+  'G4531': {
+    'causar um tumulto': '',
+    'agitar contra': '',
+    'estar profundamente angustiado': '',
+    'ficar inquietante': '',
+    'derrubar ou destruir': '',
+    'rocha': '',
+    'vacilar': '',
+    'perturbar': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
