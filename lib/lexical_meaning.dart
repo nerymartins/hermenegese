@@ -11319,6 +11319,20 @@ const _reviewedGlosses = {
     'geada rouca': '',
   },
   'H3717': {'dobrar juntos': '', 'repetir': '', 'dobrado duplo': ''},
+  'H3742': {'querubim ou figura imaginária': ''},
+  'H3743': {'lugar na babilônia': '', 'kerub': ''},
+  'H3756': {'karmi': ''},
+  'H3757': {'karmita ou descendente de karmi': ''},
+  'H3774': {'kerethite ou salva-vidas': '', 'cretenses': ''},
+  'H3778': {
+    'descendente de kesed': '',
+    'kasdita': '',
+    'caldeu': '',
+    'também um astrólogo como se proverbial desse povo': '',
+    'kasdim': '',
+  },
+  'H3784': {'sussurrar um feitiço': '', 'encantar ou praticar magia': ''},
+  'H3788': {'vantagem': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
