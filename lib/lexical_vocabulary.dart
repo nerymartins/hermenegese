@@ -672,6 +672,7 @@ const _modernGlossVocabulary = {
   'gramínea': 'erva',
   'esvair-se': 'desaparecer',
   'para indurá-lo': 'para endurecê-lo',
+  'para continuar a fazer uma coisa': 'continuar',
   'incircunciso': 'incircuncidado',
   'manar': 'fluir',
   'modo de armadilhagem': 'armadilha',

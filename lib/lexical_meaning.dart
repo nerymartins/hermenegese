@@ -349,6 +349,8 @@ const _reviewedGlosses = {
   'H780': {'ararateworld. kgm': 'Ararate'},
   'H4296': {'ninhada ou bier': 'ninhada'},
   'H35': {'baga de alcaparra': 'alcaparra'},
+  'H1848': {'contra o filho de tua mãe tu alegas uma falta': ''},
+  'H1984': {'para ser claro orig. de som': ''},
   'H370': {'onde? apenas em conexão com prefixo preposicional': ''},
   'H100': {'bumbush': ''},
   'H1035': {'bete-lechem': 'Belém'},
@@ -530,6 +532,7 @@ const _reviewedGlosses = {
     'estar na boca de alguém': '',
     'algo está sobre o coração de alguém': '',
     'coração de alguém está inclinado': '',
+    'literalmente: a espada de alguém está sobre seu próximo': '',
   },
   'H5437': {
     'desviar o rosto': '',
@@ -997,6 +1000,12 @@ String _withoutExplanations(String gloss) {
     '',
   );
   if (text.toLowerCase().startsWith('por implicação')) return '';
+  final lowerText = text.toLowerCase();
+  if (lowerText.startsWith('nome de ') ||
+      lowerText.contains('no sentido mais amplo') ||
+      lowerText.contains('no mesmo sentido')) {
+    return '';
+  }
   final ouTokens = text.split(' ');
   if (ouTokens.first.toLowerCase() == 'ou') {
     if (ouTokens.length <= 2) return '';
@@ -1035,11 +1044,15 @@ String _withoutExplanations(String gloss) {
   }
   var words = text.split(' ');
   while (words.length > 1 &&
-      _metaGlossWords.contains(words.first.toLowerCase())) {
+      _metaGlossWords.contains(
+        words.first.toLowerCase().replaceAll(RegExp(r'[:;,]+$'), ''),
+      )) {
     words = words.sublist(1);
   }
   while (words.length > 1 &&
-      _metaGlossWords.contains(words.last.toLowerCase())) {
+      _metaGlossWords.contains(
+        words.last.toLowerCase().replaceAll(RegExp(r'[:;,]+$'), ''),
+      )) {
     words = words.sublist(0, words.length - 1);
   }
   text = words.join(' ');
