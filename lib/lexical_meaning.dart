@@ -11770,6 +11770,36 @@ const _reviewedGlosses = {
     'palácio': '',
     'santuário ou asilo': '',
   },
+  'H4745': {'encontrado com': '', 'acidente ou fortuna': '', 'chance': ''},
+  'H4749': {
+    'trabalho martelado': '',
+    'trabalho de turner': '',
+    'trabalhos arredondados': '',
+    'moldados por martelagem': '',
+  },
+  'H4750': {
+    'de pepinos': '',
+    'local': '',
+    'campo': '',
+    'campo pepino': '',
+    'patch de pepino': '',
+  },
+  'H4754': {
+    'como o avestruz na corrida': '',
+    'rebelar-se': '',
+    'chicotear self com asas': '',
+    'flap': '',
+  },
+  'H4759': {'também um espelho': ''},
+  'H4766': {'como': '', 'aumentar': '', 'grandeza': '', 'abundância': ''},
+  'H4778': {'israelita': '', 'mered': ''},
+  'H4784': {
+    'ser': '',
+    'fazer amargo': '',
+    'provocar': '',
+    'rebelde': '',
+    'ser desobediente': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
