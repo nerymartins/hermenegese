@@ -11836,6 +11836,20 @@ const _reviewedGlosses = {
     'veneno': '',
     'também veneno': '',
   },
+  'H4847': {'israelita': ''},
+  'H4848': {'descendentes de merari': ''},
+  'H4878': {'voltar para trás': '', 'voltando para trás': ''},
+  'H4917': {
+    'enviar': '',
+    'enviando': '',
+    'missão': '',
+    'libertação': '',
+    'exército': '',
+    'descarga': '',
+    'deputação': '',
+  },
+  'H4923': {'resíduos': '', 'resíduos ou espantos': ''},
+  'H4926': {'coisa ouvida': '', 'relatório': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
