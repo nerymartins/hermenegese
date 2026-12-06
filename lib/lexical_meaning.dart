@@ -5632,6 +5632,29 @@ const _reviewedGlosses = {
     'moção ordenada envolvida': '',
     'também para transmitir': 'transmitir',
   },
+  'G4012': {
+    'de local': '',
+    'ao redor': '',
+    'bem': '',
+    'circuito': '',
+    'matéria': '',
+    'circunstância ou período geral': '',
+  },
+  'G4103': {'claro': 'claro', 'christian': 'cristão'},
+  'G4198': {'de sair': '', 'ao vivo': '', 'remover': ''},
+  'G4253': {'na frente de': '', 'superior para': 'superior a', 'fore': ''},
+  'G4254': {
+    'trazer adiante para conduzir adiante': 'conduzir adiante',
+    'levar para a frente': '',
+  },
+  'G4355': {
+    'de boas-vindas': 'boas-vindas',
+    'levar a si mesmo': '',
+    'uso': '',
+    'chumbo': '',
+  },
+  'G4412': {'ótimo': 'ótimo', 'lugar': '', 'ordem ou importância': 'ordem'},
+  'G4698': {'intestino': '', 'piedade ou simpatia': 'piedade'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
