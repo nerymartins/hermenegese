@@ -4003,6 +4003,41 @@ const _reviewedGlosses = {
     'parar-se': 'parar',
   },
   'H1305': {'prova': 'provar'},
+  'H1739': {
+    'no ciclo menstrual': 'menstruada',
+    'objetos que tiveram contato com fluxo menstrual': 'impuro',
+    'veste ou pano que teve contato com fluxo menstrual': 'pano impuro',
+    'mal- estar': 'mal-estar',
+    'doentes': 'doente',
+  },
+  'H2219A': {'estar consciente de': 'perceber'},
+  'H2244': {'voz se esconde': 'calar-se'},
+  'H2436': {'dar a paga': 'pagar', 'carregar no peito': ''},
+  'H2441': {
+    'no palato ou no interior da boca': '',
+    'portanto': '',
+    'própria boca como órgão de fala': '',
+    'gosto e beijo': '',
+    'céu de boca': '',
+  },
+  'H2658': {
+    'procurar por': 'procurar',
+    'ansiar por': 'ansiar',
+    'investigar em': 'investigar',
+  },
+  'H2659': {
+    'procurar por': 'procurar',
+    'ansiar por': 'ansiar',
+    'para vergonha': '',
+    'reprovação': 'reprovar',
+  },
+  'H2664': {
+    'pensar para fora': '',
+    'procurar-se': 'procurar',
+    'procurar por': 'procurar',
+    'procurar para fora': 'procurar',
+    'prova': 'provar',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
@@ -4074,7 +4109,18 @@ const _reviewedGlosses = {
   'H1947': {'estultícia': 'tolice'},
   'H1948': {'estultícia': 'tolice'},
   'H2100': {'manar': 'fluir'},
-  'H2296': {'cingir os lombos': 'prender a roupa com um cinto'},
+  'H2296': {
+    'cingir os lombos': 'prender a roupa com um cinto',
+    'estar cingido de': 'vestido',
+    'armadura': '',
+    'colocar roupas': '',
+    'prender um cinto à cintura': '',
+    'colocar um cinto': '',
+    'prender a capa com cinto': '',
+    'amarrar os mantos longos': '',
+    'juntar suas forças': '',
+    'cingir como um cinto': 'cingir',
+  },
   'H2534': {'peçonha': 'veneno'},
   'H2836': {'ligar com um varão': 'unir com uma barra'},
   'H4484': {
