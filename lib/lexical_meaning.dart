@@ -12014,6 +12014,15 @@ const _reviewedGlosses = {
     'trabalhou arduamente': '',
   },
   'H5230': {'agir traiçoeiramente': '', 'defraudar': '', 'embusteiro': ''},
+  'H5262': {'oferta de bebidas': '', 'também um ídolo de elenco': ''},
+  'H5273': {'deleitoso objetivo ou subjetivo': '', 'delicioso': ''},
+  'H5274': {
+    'para sandália': '',
+    'com a barra ou cabo': '',
+    'portanto': '',
+    'fixar': '',
+    'fornecer com chinelos': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
