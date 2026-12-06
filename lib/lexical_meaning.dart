@@ -257,6 +257,78 @@ const _reviewedGlosses = {
   },
   'H7021': {'frasco-gourde': 'cabaça', 'ricinus': 'mamona'},
   'H7292': {'sobrepujar': 'impressionar profundamente'},
+  // נפל: expressões incomuns e compostos desnecessários fora; ficam os
+  // núcleos usuais ("mostrar desagrado" para a face, "capturar" para cair
+  // nas mãos, "afetar" para levar a, "esterilizar-se/definhar" para os
+  // sentidos sexuais; "sortear" já vem do mapa geral).
+  'H5307': {
+    'deixar cair': '',
+    'fazer cair': '',
+    'fechar a cara': 'mostrar desagrado',
+    'ficar de cara amarrada': '',
+    'transtornar o rosto': '',
+    'olhar enfurecido': '',
+    'cair nas mãos': 'capturar',
+    'cair em mal': 'cair em desgraça',
+    'desgraça': '',
+    'não haver mais': '',
+    'deixar fora': '',
+    'não contar': '',
+    'não se cumprir': '',
+    'levar a': 'afetar',
+    'cair em': '',
+    'lançar-se sobre o rosto': '',
+    'não poder ter filhos': 'esterilizar-se',
+    'órgãos sexuais definharem': 'definhar',
+    'definhar a genitália': 'definhar',
+    'atendir-se': '',
+    'dar-se': '',
+    'caber para': 'caber',
+    'sortear-se': 'sortear',
+    'caído': '',
+    'ficar bamba': '',
+    'desviar o olhar': '',
+    'passar para': '',
+    'cair para': '',
+    'deserto': '',
+    'prostrar-se antes': '',
+    'queda': '',
+    'mentira': '',
+  },
+  'A5308': {
+    'deixar cair': '',
+    'fazer cair': '',
+    'fechar a cara': 'mostrar desagrado',
+    'ficar de cara amarrada': '',
+    'transtornar o rosto': '',
+    'olhar enfurecido': '',
+    'cair nas mãos': 'capturar',
+    'cair em mal': 'cair em desgraça',
+    'desgraça': '',
+    'não haver mais': '',
+    'deixar fora': '',
+    'não contar': '',
+    'não se cumprir': '',
+    'levar a': 'afetar',
+    'cair em': '',
+    'lançar-se sobre o rosto': '',
+    'não poder ter filhos': 'esterilizar-se',
+    'órgãos sexuais definharem': 'definhar',
+    'definhar a genitália': 'definhar',
+    'atendir-se': '',
+    'dar-se': '',
+    'caber para': 'caber',
+    'sortear-se': 'sortear',
+    'caído': '',
+    'ficar bamba': '',
+    'desviar o olhar': '',
+    'passar para': '',
+    'cair para': '',
+    'deserto': '',
+    'prostrar-se antes': '',
+    'queda': '',
+    'mentira': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
@@ -1341,7 +1413,17 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
   // pelo particípio quando o início é auxiliar: ter/endurecido ->
   // endurecer). Substantivos e compostos ("coração de pedra",
   // "pingente de orelha") não são frases verbais e ficam intactos.
-  const bodyTokens = {'olho', 'olhos', 'boca', 'coracao', 'coracoes'};
+  const bodyTokens = {
+    'olho',
+    'olhos',
+    'boca',
+    'coracao',
+    'coracoes',
+    'cara',
+    'rosto',
+    'face',
+    'faces',
+  };
   bool isBodyIdiom(String p) {
     final toks = fold(p)
         .split(RegExp(r'[^\p{L}]+', unicode: true))
@@ -1368,6 +1450,7 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
     ];
     final bodyIdx = foldedWords.indexWhere(bodyTokens.contains);
     if (bodyIdx < 0) return p;
+    if (foldedWords.first == 'ficar') return p;
     const auxFirst = {'ter', 'ser', 'estar', 'fazer'};
     if (auxFirst.contains(foldedWords.first)) {
       for (final fw in foldedWords.sublist(bodyIdx + 1)) {
@@ -1598,6 +1681,7 @@ const _irregularParticiples = {
   'acolhido': 'acolher',
   'absolvido': 'absolver',
   'obscurecido': 'obscurecer',
+  'capturado': 'capturar',
 };
 
 /// Infinitivo correspondente a um gerúndio solto ("brilhando" ->
@@ -1765,6 +1849,13 @@ String _withoutExplanations(String gloss) {
       firstWord != 'estão') {
     return '';
   }
+  // Forma verbal conjugada no fim ("sorte caiu", "deus julgou", "eles se
+  // despiram"): cláusula/exemplo, não glosa no infinitivo.
+  final lastWord = lowerText.split(' ').last;
+  if (lastWord.length >= 4 &&
+      RegExp(r'(ou|iu|aram|eram|iram)$').hasMatch(lastWord)) {
+    return '';
+  }
   final ouTokens = text.split(' ');
   if (ouTokens.first.toLowerCase() == 'ou') {
     if (ouTokens.length <= 2) return '';
@@ -1876,6 +1967,24 @@ String _withoutExplanations(String gloss) {
     'fazer um censo': 'recensear',
     'fazer contagem': 'contar',
     'fazer um recenseamento': 'recensear',
+    'ficar com medo': 'amedrontar-se',
+    'perder coragem': 'amedrontar-se',
+    'ficar com raiva': 'irar-se',
+    'ficar furioso': 'enfurecer-se',
+    'ficar fraco': 'enfraquecer',
+    'ficar triste': 'entristecer-se',
+    'ficar bêbado': 'embriagar-se',
+    'ficar de cama': 'adoecer',
+    'cair de cama': 'adoecer',
+    'dar à luz': 'parir',
+    'ser dado à luz': 'nascer',
+    'vir sobre': 'sobrevir',
+    'cair sobre': 'sobrevir',
+    'fazer sorteio': 'sortear',
+    'fazer uma aposta': 'apostar',
+    'fazer uma distinção': 'distinguir',
+    'fazer confissão': 'confessar',
+    'deixar para trás': 'abandonar',
   };
   final compoundValue = compoundVerbMap[text.toLowerCase()];
   if (compoundValue != null) text = compoundValue;
@@ -1887,6 +1996,26 @@ String _withoutExplanations(String gloss) {
   ).firstMatch(text);
   if (fazerMatch != null) {
     final restText = fazerMatch.group(1)!;
+    final second = restText.toLowerCase().split(' ').first;
+    const auxVerbs = {'ir', 'vir', 'ser', 'estar', 'ter', 'dar', 'pôr', 'por'};
+    final isInfinitive =
+        auxVerbs.contains(second) ||
+        (second.length >= 4 &&
+            RegExp(
+              r'^[\p{L}]+(ar|er|ir)(-se)?$',
+              unicode: true,
+            ).hasMatch(second) &&
+            !{'altar', 'lugar', 'pomar'}.contains(second));
+    if (isInfinitive) text = restText.trim();
+  }
+  // "deixar + infinitivo" idem ("deixar cair" -> "cair"); "deixar de..."
+  // (parar de) e "deixar + adjetivo" ("deixar claro") ficam intactos.
+  final deixarMatch = RegExp(
+    r'^deixar(?:-se)?\s+(.+)$',
+    caseSensitive: false,
+  ).firstMatch(text);
+  if (deixarMatch != null) {
+    final restText = deixarMatch.group(1)!;
     final second = restText.toLowerCase().split(' ').first;
     const auxVerbs = {'ir', 'vir', 'ser', 'estar', 'ter', 'dar', 'pôr', 'por'};
     final isInfinitive =
@@ -1930,7 +2059,7 @@ String _withoutExplanations(String gloss) {
     ].join(' ');
   }
   final participle = RegExp(
-    r'^(?:estar|ser)\s+([\p{L}]+)ado$',
+    r'^(?:estar|ser|ficar|ter)\s+([\p{L}]+)ado$',
     unicode: true,
   ).firstMatch(text.toLowerCase());
   if (participle != null) {

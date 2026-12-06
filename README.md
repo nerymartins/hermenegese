@@ -247,7 +247,12 @@ infinitivo (“ser destruído” → “destruir-se”, “ser conhecido” → 
 “fazer” + infinitivo aparece sem o causativo (“fazer cair” → “cair”) e
 locuções como “ter medo” aparecem como verbo simples (“temer”, “ter
 paciência” → “ser paciente”). “Ser/estar” + adjetivo (“ser forte”, “estar
-cheio”) e colocações lexicalizadas (“fazer justiça”) permanecem.
+cheio”) e colocações lexicalizadas (“fazer justiça”) permanecem. Locuções
+com ficar/deixar/dar aparecem como verbo simples (“ficar com medo” →
+“amedrontar-se”, “deixar cair” → “cair”, “dar à luz” → “parir”, “fazer
+sorteio” → “sortear”), formas conjugadas (“sorte caiu”, “deus julgou”) são
+omitidas e idiomatismos com cara, rosto e face seguem a mesma redução dos
+demais (“levantar o rosto” → “levantar”).
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas
