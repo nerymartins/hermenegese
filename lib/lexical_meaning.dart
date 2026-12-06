@@ -7028,6 +7028,35 @@ const _reviewedGlosses = {
     'selo impressionou como uma marca de privacidade': '',
   },
   'G5092': {'dinheiro pago': '', 'estima': '', 'própria dignidade': ''},
+  'H19': {'brandir de uma espada': ''},
+  'H24': {
+    'nome do mês abibe ou nisã': '',
+    'assim': '',
+    'fresco': '',
+    'verde': '',
+    'espiga de grão jovem': '',
+    'orelhas jovens': '',
+  },
+  'H56': {'choro': '', 'lamento': ''},
+  'H80': {'partículas leves': ''},
+  'H119': {'rubor ou tornar rosado': '', 'avermelhar': '', 'avermelhado': ''},
+  'H120': {
+    'ser humano um indivíduo ou a espécie': '',
+    'homem': '',
+    'avermelhar': '',
+    'avermelhado': '',
+  },
+  'H121': {
+    'adão nome do primeiro homem': '',
+    'também de um lugar na palestina': '',
+  },
+  'H178': {
+    'por isso um necromante ventríloquo': '',
+    'partir de um jarro': '',
+    'pele de água': '',
+    'murmúrio': '',
+    'garrafa de pele': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
