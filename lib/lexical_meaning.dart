@@ -7387,6 +7387,25 @@ const _reviewedGlosses = {
     'ser pievish ou irritado': '',
     'enraivecer': '',
   },
+  'H2225': {'brilhar': '', 'surgimento de luz': '', 'amanhecimento': ''},
+  'H2226': {'zeraque': '', 'também de um príncipe idumeu e etíope': ''},
+  'H2263': {'fecho': ''},
+  'H2287': {
+    'ser tonto': '',
+    'fazer uma peregrinação': '',
+    'manter um peregrino-festa': '',
+    'observar afestival': '',
+    'mover-se em um círculo': '',
+    'marchar em procissão asacre': '',
+  },
+  'H2302': {'alegrar': '', 'alegre-se': ''},
+  'H2315': {'apartamento': ''},
+  'H2318': {
+    'ser novo': '',
+    'fazer de novo': '',
+    'reconstruir': '',
+    'reparação': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
