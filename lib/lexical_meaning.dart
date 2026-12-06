@@ -5596,6 +5596,42 @@ const _reviewedGlosses = {
     'através da ideia de nivelamento ment. estimativa': '',
   },
   'H8549': {'também integridade': 'integridade'},
+  'G2937': {
+    'criação no nt': 'criação',
+    'formação original': '',
+    'coisa': '',
+    'ato': '',
+  },
+  'G3004': {
+    'nome': 'nome',
+    'em média': 'significar',
+    'considerar que g2036 e g5346 geralmente se referem a uma expressão individual ou fala':
+        '',
+    'quer dizer': '',
+    'enquanto g4483 é para quebrar o silêncio meramente': '',
+  },
+  'G3062': {'descanso': 'resto', 'finalmente': 'finalmente', 'restantes': ''},
+  'G3162': {'faca': '', 'dirk': '', 'punição': ''},
+  'G3687': {
+    'dizer que alguém pertence ao senhor ou declarar que é um adorador do senhor':
+        'invocar o nome do Senhor',
+    'para o nome': '',
+    'dizer': '',
+    'atribuir uma denominação': 'denominar',
+  },
+  'G3868': {'em defesa de': '', 'de recusar-se a prestar atenção': ''},
+  'G3928': {
+    'desobedecer': 'desobedecer',
+    'aproximar-se': '',
+    'perecer ou negligenciar': 'perecer',
+  },
+  'G3992': {
+    'para despacho do ponto de vista subjetivo ou ponto de partida': '',
+    'em uma missão temporária': '',
+    'enquanto refere-se ao ponto objetivo ou limite ad quem': '',
+    'moção ordenada envolvida': '',
+    'também para transmitir': 'transmitir',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
