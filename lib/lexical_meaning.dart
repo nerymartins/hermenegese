@@ -5182,6 +5182,49 @@ const _reviewedGlosses = {
     'tu és realmente melhor do que balak': '',
     'fica contente': 'ficar contente',
   },
+  'H2898': {
+    'bem superlativo': '',
+    'deus': '',
+    'melhor': '',
+    'coisas boas': '',
+    'mercadorias': '',
+  },
+  'H2904': {'lançar sobre ou movimento cambaleante': '', 'lança-te': ''},
+  'H2975': {
+    'por exemplo': '',
+    'como o único rio do egito': '',
+    'como o principal rio da assíria': '',
+    'fluxo': '',
+    'fosse': '',
+    'eixo': '',
+    'nilo': '',
+    'incluir suas trincheiras colaterais': '',
+    'também o tigre': 'Tigre',
+  },
+  'H3034': {
+    'atirar uma pedra': 'atirar pedras',
+    'seta em ou fora': 'atirar flechas',
+    'reverenciar ou adorar': 'adorar',
+  },
+  'A3029': {
+    'atirar uma pedra': 'atirar pedras',
+    'seta em ou fora': 'atirar flechas',
+    'reverenciar ou adorar': 'adorar',
+  },
+  'H3293': {
+    'por isso': '',
+    'assim': '',
+    'pipse de arbustos': '',
+    'mel no pente': '',
+  },
+  'H3297': {'lugar na palestina': ''},
+  'H3477': {'correta': '', 'reta': '', 'retas': ''},
+  'H3510': {'estar com dor': ''},
+  'H3519': {
+    'presença': 'presença de Deus',
+    'ser': '',
+    'mas apenas figurativamente em um bom sentido': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
