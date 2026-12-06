@@ -10446,6 +10446,25 @@ const _reviewedGlosses = {
   'H1407': {'boa fortuna': '', 'sorte': '', 'sementes de coentros': ''},
   'H1408': {'coentro': '', 'divindade babilônica': '', 'fortuna': ''},
   'H1409': {'coentro': '', 'boa sorte': '', 'fortuna': ''},
+  'H1416': {
+    'elevação': '',
+    'barreira': '',
+    'muralha': '',
+    'multidão': '',
+    'banda de saqueamento': '',
+  },
+  'H1417': {'bando de saqueadores': '', 'tropa': ''},
+  'H1420': {'grande coisa': '', 'atos poderosos': ''},
+  'H1424': {'gadi': '', 'israelita': ''},
+  'H1425': {'gadita': '', 'gadita ou descendentes de gade': '', 'gadite': ''},
+  'H1430': {'molhos': '', 'pilha': '', 'pilha de feixes': ''},
+  'H1434': {
+    'corrente de enfeite': '',
+    'fio': '',
+    'bordão ou festão': '',
+    'borlas': '',
+  },
+  'H1454': {'agora mesmo': '', 'isto': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
