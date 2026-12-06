@@ -9648,6 +9648,56 @@ const _reviewedGlosses = {
     'para chumbo': '',
     'mostrar o caminho para': '',
   },
+  'G4291': {
+    'para chumbo': '',
+    'ser ativo na ajuda': 'ajudar',
+    'participar na concessão de ajuda': '',
+    'lutar por': 'dedicar-se',
+    'estar diante': '',
+  },
+  'G4302': {
+    'dizer já': 'dizer antes',
+    'dizer com antecedência': '',
+    'dizer de antemão': '',
+    'prevenir': '',
+  },
+  'G4327': {
+    'manter': '',
+    'ter como convidado': '',
+    'admitir a relação sexual': '',
+    'credibilidade': '',
+  },
+  'G4334': {
+    'de volta': '',
+    'chegar perto de': '',
+    'procurar companhia com': 'associar-se',
+    'comprometer-se a juntar-se a': '',
+    'chegar a uma opinião com': '',
+    'chegar perto': '',
+    'aproximar-se': '',
+    'assentimento a': '',
+  },
+  'G4342': {
+    'persistir em': '',
+    'ficar perto de': '',
+    'ser constantemente diligente': '',
+    'atender assíduomente todos os exercícios': '',
+    'aderir de perto': '',
+    'perseverar': '',
+  },
+  'G4350': {'atacar contra': 'atacar', 'onda contra': '', 'esboçar': ''},
+  'G4396': {
+    'pregador inspirado': '',
+    'escritos sagrados': '',
+    'antepassador': '',
+    'orador inspirado': '',
+    'poeta': '',
+  },
+  'G4416': {
+    'existente primeiro': '',
+    'acima de tudo': '',
+    'primogénito normalmente como': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
