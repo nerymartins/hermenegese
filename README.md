@@ -226,7 +226,10 @@ depois da tradução. Quando há mais de um sentido, eles aparecem numerados
 (`1) …; 2) …`), na ordem dos sentidos do dicionário, com as palavras mais
 usuais primeiro dentro de cada sentido; marcações como “[não traduzido]” e
 expressões explicativas (“quem passa”, “que segue”, “pôr-se a caminho”) são
-omitidas.
+omitidas. Particípios adjetivos isolados em sentidos predominantemente
+verbais aparecem na forma verbal correspondente — ou são omitidos quando
+o verbo já consta do mesmo sentido — para não misturar adjetivos e verbos
+no mesmo termo.
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas

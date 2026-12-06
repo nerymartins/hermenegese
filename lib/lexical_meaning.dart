@@ -913,13 +913,13 @@ List<List<String>> lexicalSenseGroups(
   final seen = <String>{};
   final groups = <List<String>>[];
   for (final senses in senseGlosses) {
-    final parts = _withoutContainedParaphrases(
-      _cleanedParts(senses, code, seen),
+    final parts = _homogenizeVerbGlosses(
+      _withoutContainedParaphrases(_cleanedParts(senses, code, seen)),
     );
     if (parts.isNotEmpty) groups.add(_byUsability(parts));
   }
-  final extra = _withoutContainedParaphrases(
-    _cleanedParts(extraGlosses, code, seen),
+  final extra = _homogenizeVerbGlosses(
+    _withoutContainedParaphrases(_cleanedParts(extraGlosses, code, seen)),
   );
   if (extra.isNotEmpty) groups.add(_byUsability(extra));
   return groups;
@@ -1050,6 +1050,282 @@ List<String> _withoutContainedParaphrases(List<String> parts) {
           (paraphraseKey(parts[i]).isEmpty || keep.contains(i)))
         parts[i],
   ];
+}
+
+/// Uniformiza grupos com verbos: um particípio solto ("cortado" ao lado
+/// de "cortar", "destruído" ao lado de "morrer") é adjetivo deslocado no
+/// meio de verbos. Quando a raiz do particípio já aparece como verbo no
+/// grupo, ele é duplicata e sai; senão, vira o infinitivo correspondente
+/// ("destruído" -> "destruir"). Grupos sem verbo ficam intactos, assim
+/// como substantivos derivados em -ado/-ida ("vida", "entrada").
+List<String> _homogenizeVerbGlosses(List<String> parts) {
+  if (parts.length < 2) return parts;
+  String fold(String s) => s
+      .toLowerCase()
+      .replaceAll('á', 'a')
+      .replaceAll('à', 'a')
+      .replaceAll('â', 'a')
+      .replaceAll('ã', 'a')
+      .replaceAll('é', 'e')
+      .replaceAll('ê', 'e')
+      .replaceAll('í', 'i')
+      .replaceAll('ó', 'o')
+      .replaceAll('ô', 'o')
+      .replaceAll('õ', 'o')
+      .replaceAll('ú', 'u')
+      .replaceAll('ç', 'c');
+
+  const verbStarts = {
+    'estar',
+    'ser',
+    'ficar',
+    'tornar',
+    'fazer',
+    'para',
+    'ir',
+    'vir',
+    'ter',
+    'dar',
+    'por',
+    'pôr',
+    'haver',
+    'deixar',
+    'mostrar',
+    'colocar',
+    'voltar',
+    'chegar',
+    'passar',
+    'entrar',
+    'sair',
+    'levantar',
+    'erguer',
+    'tomar',
+    'pegar',
+    'levar',
+    'trazer',
+    'enviar',
+    'mandar',
+    'conceder',
+    'permitir',
+    'impedir',
+    'procurar',
+    'buscar',
+    'receber',
+    'conhecer',
+    'saber',
+    'querer',
+    'poder',
+    'dever',
+    'começar',
+    'continuar',
+    'terminar',
+    'acabar',
+    'permanecer',
+  };
+  const infinitiveNouns = {'lugar', 'altar', 'mar', 'lar', 'par'};
+  final verbStems = <String>{};
+  var hasVerb = false;
+  for (final part in parts) {
+    final tokens = fold(part).split(RegExp(r'[^\p{L}]+', unicode: true));
+    if (tokens.isNotEmpty && verbStarts.contains(tokens.first)) {
+      hasVerb = true;
+    }
+    for (final token in tokens) {
+      var t = token;
+      if (t.endsWith('se') && t.length > 4) t = t.substring(0, t.length - 2);
+      if (t.length >= 5 &&
+          (t.endsWith('ar') || t.endsWith('er') || t.endsWith('ir')) &&
+          !infinitiveNouns.contains(t)) {
+        hasVerb = true;
+        verbStems.add(t.substring(0, t.length - 2));
+      }
+    }
+  }
+  if (!hasVerb) return parts;
+
+  const participleNouns = {
+    'vida',
+    'partida',
+    'entrada',
+    'chamada',
+    'medida',
+    'duvida',
+    'significado',
+    'pedido',
+    'ferida',
+    'pegada',
+    'picada',
+    'ninhada',
+    'telhado',
+    'marido',
+    'vinda',
+    'descida',
+    'subida',
+    'saida',
+    'cuidado',
+    'estado',
+    'mercado',
+    'legado',
+    'pecado',
+    'cercado',
+    'soldado',
+    'noivado',
+    'sentido',
+    'partido',
+    'ouvido',
+    'vestido',
+    'comprido',
+    'ida',
+    'rapido',
+    'palido',
+    'palida',
+    'liquido',
+    'liquida',
+    'agrado',
+    'estupido',
+    'estupida',
+    'enseada',
+    'decada',
+    'fetido',
+    'fetida',
+    'sortido',
+    'camada',
+    'bebado',
+    'apostolado',
+    'consumado',
+    'descuido',
+    'magistrado',
+    'deputado',
+    'palicada',
+    'querido',
+    'bebida',
+    'tecido',
+    'quadrado',
+    'quadrada',
+    'variegado',
+    'plotado',
+    'alvorada',
+    'caminhada',
+    'morada',
+    'chegada',
+    'emboscada',
+    'tomada',
+    'retirada',
+    'balaustrada',
+    'advogado',
+    'convidado',
+    'cruzado',
+  };
+  const irregularParticiples = {
+    'perdido': 'perder-se',
+    'escondido': 'esconder-se',
+    'escolhido': 'escolher',
+    'conhecido': 'conhecer',
+    'desconhecido': 'desconhecer',
+    'aprendido': 'aprender',
+    'defendido': 'defender',
+    'vendido': 'vender',
+    'respondido': 'responder',
+    'pretendido': 'pretender',
+    'compreendido': 'compreender',
+    'entendido': 'entender',
+    'ofendido': 'ofender',
+    'protegido': 'proteger',
+    'convencido': 'convencer',
+    'submetido': 'submeter',
+    'contido': 'conter',
+    'sucedido': 'suceder',
+    'arruinado': 'arruinar-se',
+    'deslocado': 'deslocar-se',
+    'estabelecido': 'estabelecer',
+    'irado': 'irar-se',
+    'entristecido': 'entristecer',
+    'empobrecido': 'empobrecer',
+    'oferecido': 'oferecer',
+    'estendido': 'estender',
+    'enfraquecido': 'enfraquecer',
+    'atrevido': 'atrever-se',
+    'obedecido': 'obedecer',
+    'rompido': 'romper',
+    'recolhido': 'recolher',
+    'controvertido': 'controverter',
+    'encolhido': 'encolher',
+    'entretecido': 'entretecer',
+    'abatido': 'abater',
+    'pervertido': 'perverter',
+    'obstinado': 'obstinar-se',
+  };
+  final participle = RegExp(r'^(.+?)(ado|ada|ido|ida)$');
+  final existing = {for (final p in parts) p.toLowerCase()};
+  final result = <String>[];
+  for (final part in parts) {
+    final trimmed = part.trim();
+    if (trimmed.contains(' ') || trimmed.contains('-')) {
+      result.add(part);
+      continue;
+    }
+    final folded = fold(trimmed);
+    final match = participle.firstMatch(folded);
+    if (match == null) {
+      // Adjetivo derivado da raiz de um verbo do grupo ("duradouro" ao
+      // lado de "durar") ou advérbio meta ("especificamente") em grupo
+      // verbal: duplicata/ruído, sai. Sem verbo no grupo, ficam intactos.
+      const metaAdverbs = {
+        'especificamente',
+        'consequentemente',
+        'causalmente',
+        'intensamente',
+        'intensivamente',
+        'fisicamente',
+        'respectivamente',
+        'simbolicamente',
+        'interiormente',
+        'transitoriamente',
+      };
+      final derivedAdjective = RegExp(
+        r'(oso|osa|ouro|oura|avel|ivel|ente|ante|iva|ivo)$',
+      ).hasMatch(folded);
+      final sharesVerbRoot =
+          derivedAdjective &&
+          verbStems.any(
+            (verbStem) => verbStem.length >= 3 && folded.startsWith(verbStem),
+          );
+      if (sharesVerbRoot ||
+          (verbStems.isNotEmpty && metaAdverbs.contains(folded))) {
+        continue;
+      }
+      result.add(part);
+      continue;
+    }
+    if (participleNouns.contains(folded)) {
+      result.add(part);
+      continue;
+    }
+    final stem = match.group(1)!;
+    final suffix = match.group(2)!;
+    if (stem.length < 3 && !irregularParticiples.containsKey(folded)) {
+      result.add(part);
+      continue;
+    }
+    var duplicate = false;
+    for (final verbStem in verbStems) {
+      if (verbStem.length < 3 || stem.length < 3) continue;
+      if (stem == verbStem ||
+          stem.startsWith(verbStem) ||
+          verbStem.startsWith(stem)) {
+        duplicate = true;
+        break;
+      }
+    }
+    if (duplicate) continue;
+    final converted =
+        irregularParticiples[folded] ??
+        (suffix == 'ado' || suffix == 'ada' ? '${stem}ar' : '${stem}ir');
+    if (existing.contains(converted)) continue;
+    existing.add(converted);
+    result.add(converted);
+  }
+  return result;
 }
 
 String _normalizeGloss(String gloss) => gloss
