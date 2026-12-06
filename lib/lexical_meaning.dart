@@ -7845,6 +7845,52 @@ const _reviewedGlosses = {
     'mÃ£obā': '',
     'mã£obā': '',
   },
+  'H4707': {
+    'para fins militares': '',
+    'torre de vigia': '',
+    'observatório': '',
+  },
+  'H4708': {'mitspeh': ''},
+  'H4731': {
+    'andar': '',
+    'vara com folhas sobre': '',
+    'tiro': '',
+    'golpear': '',
+    'guiar': '',
+    'adivinhar': '',
+    'riz': '',
+    'stick': '',
+  },
+  'H4736': {
+    'compra adequada': '',
+    'aquisição': '',
+    'pedaço de propriedade': '',
+    'além disso': '',
+    'montante pago': '',
+  },
+  'H4742': {
+    'local de estrutura de canto': '',
+    'cortar': '',
+    'bumbum de canto': '',
+  },
+  'H4744': {
+    'lugar': '',
+    'pessoas': '',
+    'chamado': '',
+    'reunião pública o ato': '',
+    'também um prova': '',
+    'leitura': '',
+  },
+  'H4794': {
+    'em execução': '',
+    'quer a maneira ou o progresso': '',
+    'curso': '',
+    'corrida': '',
+  },
+  'H4835': {'esmagamento': ''},
+  'H4820': {'fraude': ''},
+  'H4821': {'israelita': ''},
+  'H4830': {'pastoso': '', 'pastejamento': '', 'pastoreio': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
