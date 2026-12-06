@@ -4838,6 +4838,60 @@ const _reviewedGlosses = {
     'certamente': 'certamente',
     'isso': 'provavelmente',
   },
+  'H650': {
+    'bem': '',
+    'conter': '',
+    'também uma cama ou vale de astream': '',
+    'também uma coisa forte ou um herói': '',
+  },
+  'H657A': {'nada senão': 'somente'},
+  'H833': {
+    'agir com': '',
+    'guiar pelo caminho': '',
+    'seguir em frente no caminho da compreensão': '',
+  },
+  'H875': {
+    'lugar no deserto': '',
+    'bebida forte': '',
+    'também um na palestina': '',
+  },
+  'H876': {
+    'lugar no deserto': '',
+    'bebida forte': '',
+    'também um na palestina': '',
+  },
+  'H883': {
+    'lugar no deserto': '',
+    'bem': 'Beer-Laai-Roi',
+    'vivo que me vê': '',
+    'bebida forte-lachai-roi': '',
+  },
+  'H954': {
+    'envergonhar': '',
+    'para pálido': '',
+    'por de se envergonhar': '',
+    'ter vergonha de': 'ter vergonha',
+    'sentir vergonha': '',
+    'também para ser decepcionado ou atrasado': '',
+    'desapontada por motivo de': 'desapontado',
+    'tenho vergonha de perguntar': '',
+  },
+  'H977': {
+    'preferir-se': 'escolhido',
+    'para isso escolheste antes do que a aflição': '',
+    'escolher algum ou algo para': '',
+    'selecionar': '',
+    'selecionar de': '',
+    'prova': 'provar',
+    'escolha do homem': '',
+  },
+  'H995': {
+    'ter a percepção': '',
+    'conseguir compreender': 'compreender',
+    'tomar conta de': '',
+    'separar': '',
+    'compreender': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
@@ -5620,7 +5674,11 @@ const _reviewedGlosses = {
     'também em frases adverbiais': '',
     'finalidade resultado': '',
   },
-  'H884': {'cerveja-sheba': 'Berseba'},
+  'H884': {
+    'cerveja-sheba': 'Berseba',
+    'lugar na palestina': '',
+    'beershebabra. kgm': '',
+  },
   'H1339': {'bath-sheba': 'Bate-Seba'},
   'G720': {'ser falso para si mesmo': ''},
   'G5286': {'escabelo de pé': 'apoio para os pés'},
