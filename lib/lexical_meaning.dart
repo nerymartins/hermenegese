@@ -6569,6 +6569,17 @@ const _reviewedGlosses = {
   'H6862D': {'duro como pedra': ''},
   'H6864B': {'duro como pedra': ''},
   'H6908': {'recolher': '', 'agarrar': ''},
+  'H6927': {'prioridade': '', 'antiguidade': '', 'início': ''},
+  'A6928': {'tempo anterior': ''},
+  'H6931': {'anterior ou oriental': ''},
+  'H6935': {'kadmonite': '', 'lesteres': ''},
+  'H6937': {'de cor escura': '', 'ser cinza': '', 'ser escuro': ''},
+  'H6944': {
+    'lugar sagrado ou coisa': '',
+    'raramente abstrato': '',
+    'apartamento': '',
+  },
+  'H6996A': {'hacatã': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
