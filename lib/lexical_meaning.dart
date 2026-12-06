@@ -3868,6 +3868,40 @@ const _reviewedGlosses = {
     'mão a aberta indicando poder': '',
   },
   'H5134': {'em aleitamento': 'aleitamento'},
+  'H3423': {
+    'deixar como herança': 'legar',
+    'ser herdeiro de alguém': 'ser herdeiro',
+    'em substituição de': '',
+    'ter como possessão': 'possuir',
+    'tomar posse de': 'tomar posse',
+    'sucesso em': 'sucesso',
+    'ocupar ao expulsar inquilinos anteriores': '',
+    'também expulsar': 'expulsar',
+  },
+  'H3802': {
+    'voltar as costas': 'afastar-se',
+    'como sendo o local onde as roupas penduram': '',
+    'ombro adequado': '',
+    'peça lateral ou projeção lateral de qualquer coisa': '',
+  },
+  'H4026': {'cama de flores': ''},
+  'H4060A': {'homem de grande estatura': '', 'casa grande': ''},
+  'H4060B': {'homem de grande estatura': '', 'casa grande': ''},
+  'H4061': {'homem de grande estatura': '', 'casa grande': ''},
+  'H4161': {'ato de sair': 'saída', 'fonte ou produto': 'fonte'},
+  'H4162': {'ato de sair': 'saída', 'fonte ou produto': 'fonte'},
+  'H4184': {
+    'afastar-se de': 'afastar-se',
+    'apartar-se de': 'apartar-se',
+    'sair de': 'sair',
+    'para que eu possa sentir-te': '',
+  },
+  'H4185': {
+    'afastar-se de': 'afastar-se',
+    'apartar-se de': 'apartar-se',
+    'sair de': 'sair',
+    'para que eu possa sentir-te': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
