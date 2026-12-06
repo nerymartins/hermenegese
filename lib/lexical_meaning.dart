@@ -5810,6 +5810,32 @@ const _reviewedGlosses = {
   },
   'H734': {'estrada bem percorrida': '', 'também uma caravana': ''},
   'H914': {'set apart': ''},
+  'H990': {'também o seio ou corpo de qualquer coisa': ''},
+  'H991': {'beten. um lugar na palestina': ''},
+  'H1101': {'misturar com': '', 'às forragens': ''},
+  'H1157': {
+    'favor de': '',
+    'pelo bem de': '',
+    'em': '',
+    'ao lado': '',
+    'longe de': '',
+    'entre': '',
+    'até ou contra': '',
+    'separação': '',
+    'em separação de': '',
+  },
+  'H1172': {'mulher que invoca espíritos': ''},
+  'H1173': {'mulher que invoca espíritos': ''},
+  'H1272': {
+    'para parafuso': '',
+    'passar por': '',
+    'apressar': '',
+    'fugir de repente': '',
+    'vai': '',
+    'venham depressa': '',
+  },
+  'H1293': {'por prosperidade': '', 'benção': '', 'benedicção': ''},
+  'H1294': {'por prosperidade': '', 'benção': '', 'benedicção': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
