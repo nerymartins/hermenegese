@@ -10019,6 +10019,42 @@ const _reviewedGlosses = {
     'por influências morais': '',
     'estragar ou para arruinar': '',
   },
+  'G5356': {'queda': '', 'ruína espontânea ou infligida': ''},
+  'G5392': {
+    'para não comer': '',
+    'para o silêncio': 'calar',
+    'parar de fazer um som': '',
+    'para não dizer nada': '',
+  },
+  'G5399': {
+    'mostrar grande reverência para': 'reverenciar',
+    'mostrar grande respeito por': '',
+    'estar em temor': '',
+    'alarmar-se': '',
+  },
+  'G5401': {
+    'temido': 'ameaça',
+    'algo a ser temido': 'ameaça',
+    'a ser temido': 'ameaça',
+    'alarme ou medo': '',
+  },
+  'G5409': {
+    'ser': '',
+    'ter um fardo': '',
+    'usar como roupa ou um acompanhamento constante': '',
+  },
+  'G5420': {
+    'causar o fim': '',
+    'para o silêncio': 'calar',
+    'remover qualquer razão para falar': '',
+    'cercar ou fechar': '',
+  },
+  'G5443': {'ramificação': '', 'raça ou clã': ''},
+  'G5475': {
+    'dinheiro de bronze': '',
+    'algum implemento ou moeda feita dela': '',
+    'cobre a substância': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
