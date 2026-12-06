@@ -5418,6 +5418,47 @@ const _reviewedGlosses = {
   },
   'H6398': {'abrir ou furar': ''},
   'A6399': {'abrir ou furar': ''},
+  'H6467': {'coisa feita': '', 'ato ou uma obra': ''},
+  'H6491': {
+    'ser observador': 'observar',
+    'abrir os sentidos': '',
+    'olhos': '',
+    'aberto': '',
+  },
+  'H6544': {
+    'soltar': '',
+    'quanto mais': '',
+    'afrouxar': '',
+    'demitir': '',
+    'larga-me': '',
+  },
+  'H6680': {
+    'pôr a casa': 'pôr a casa em ordem',
+    'assuntos em ordem': '',
+    'carga': '',
+    'dar a carga': '',
+    'carga de postura': '',
+  },
+  'H6735': {
+    'também uma torção': 'torção',
+    'também um arauto ou mensageiro': '',
+    'pivot': 'eixo',
+  },
+  'H6736': {
+    'como se tivesse sido prensado para fora': '',
+    'forma de beleza': '',
+    'portanto': '',
+    'esculpido': '',
+  },
+  'H6749': {
+    'ser submersos': 'submergir',
+    'cair para baixo': '',
+    'estabelecer por movimento de awaving': '',
+    'bacia': '',
+  },
+  'H6750': {'dentes em tagarelar com medo': 'bater os dentes'},
+  'H6751': {'como crepúsculo ou um objeto': '', 'sombra': ''},
+  'H6829': {'lugar na palestina': '', 'tsaphon': 'Zafom'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
