@@ -10055,6 +10055,29 @@ const _reviewedGlosses = {
     'algum implemento ou moeda feita dela': '',
     'cobre a substância': '',
   },
+  'G5515': {'ashen': '', 'planta': '', 'cor de dun': '', 'esverdeado': ''},
+  'G5543': {'tipo': ''},
+  'G5550': {
+    'de todas as idades passadas': '',
+    'desde o início dos tempos': '',
+    'espaço de tempo em geral': '',
+    'oportunidade individual': '',
+  },
+  'G5553': {
+    'jóias de ouro': '',
+    'artigo de ouro': '',
+    'chapeamento': '',
+    'ornamento ou moeda de ouro': '',
+  },
+  'G5591': {
+    'não- espiritual': 'não espiritual',
+    'por um lado': '',
+    'por outro': '',
+    'do g4152': '',
+    'do g5446': '',
+    'animado em distinção': '',
+  },
+  'G5610': {'neste momento': 'agora', 'neste exato momento': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
