@@ -11618,6 +11618,41 @@ const _reviewedGlosses = {
     'poema': '',
   },
   'H4388': {'argamassa': '', 'soquete': ''},
+  'H4394': {
+    'cumprimento': '',
+    'cenário': '',
+    'consagração também': '',
+    'sacrifício dedicatório': '',
+    'configuração': '',
+    'instalação': '',
+  },
+  'H4399': {
+    'em geral': '',
+    'ademais': '',
+    'vice-presidência': '',
+    'ministério': '',
+    'emprego ou trabalho': '',
+    'também propriedade': '',
+    'ocupação': '',
+    'negócios': '',
+  },
+  'H4402': {
+    'borda': '',
+    'plenitude': '',
+    'soquete gordo': '',
+    'configuração': '',
+    'aro': '',
+  },
+  'H4404': {'tijolokiln': '', 'molde de tijolos': '', 'quadriângulo': ''},
+  'H4407': {'muralha': '', 'cidadela': ''},
+  'H4410': {'governado': '', 'reinação': '', 'royalty': ''},
+  'H4426': {
+    'aforismo': '',
+    'sátira': '',
+    'também uma sátira': '',
+    'zombaria-poem': '',
+  },
+  'A4437': {'domínio': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
