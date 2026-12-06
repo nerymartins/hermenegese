@@ -6466,6 +6466,46 @@ const _reviewedGlosses = {
     'rezar': '',
   },
   'H6280': {'ser': '', 'fazer abundante': '', 'torto': '', 'hipocrítico': ''},
+  'H6285': {
+    'parte cortada': '',
+    'boca em sentido': '',
+    'extremidade': '',
+    'direção': '',
+    'região': '',
+  },
+  'H6286': {
+    'para se vangloriar': '',
+    'por meio de': '',
+    'deixar claro a si mesmo': '',
+    'agitar uma árvore': '',
+    'obter glória para si mesmo': '',
+    'também para explicar': '',
+    'glorificar-se': '',
+  },
+  'H6298': {
+    'por acidente ou violência': '',
+    'entrar em contacto com': '',
+    'concordar': '',
+  },
+  'H6313': {'ser lento': '', 'estou enfeitiçado e esmagado': ''},
+  'H6340': {'quer em inimizade': '', 'quer em recompensa': ''},
+  'H6342': {
+    'por isso': '',
+    'estar com medo': '',
+    'estar em temor': '',
+    'temer em geral': '',
+    'assustar-se': '',
+  },
+  'H6381': {
+    'ser': '',
+    'estar além do poder de alguém': '',
+    'talvez para separar': '',
+    'coisas maravilhosas': '',
+    'difícil': '',
+    'maravilhoso': '',
+    'atos maravilhosos': '',
+  },
+  'H6424': {'fazer o nível': '', 'rolar plano': '', 'também para girar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
