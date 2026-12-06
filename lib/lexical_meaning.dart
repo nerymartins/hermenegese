@@ -9321,6 +9321,61 @@ const _reviewedGlosses = {
     'insipir-se': '',
   },
   'G3498': {'sem vida': '', 'mortos': '', 'também como': ''},
+  'G3521': {
+    'para rápido': '',
+    'estar com muita fome': '',
+    'fome considerável': '',
+    'dia para comemorar a expiação do pecado': '',
+    'em especial': '',
+    'abstinência por falta de comida': '',
+    'voluntária e religiosa': '',
+    'jejum do dia da expiação': '',
+  },
+  'G3538': {
+    'ser muito hospitaleiro com': 'ser hospitaleiro',
+    'para se comportar de forma humilde': '',
+    'realizar a abluição': '',
+    'limpar': '',
+    'cerimonialmente': '',
+  },
+  'G3539': {
+    'obter insight sobre': '',
+    'pensar cuidadosamente': '',
+    'ser capaz de formar uma ideia': '',
+    'exercitar a mente': '',
+  },
+  'G3544': {
+    'sobre as leis': '',
+    'peritos em direito': '',
+    'de acordo com à lei': '',
+    'como': '',
+    'especialista na lei': '',
+  },
+  'G3560': {
+    'instruções': '',
+    'ensino': '',
+    'aviso': '',
+    'para precaução ou reprová-lo suavemente': '',
+  },
+  'G3581': {
+    'não ouvido de': '',
+    'máquina': 'anfitrião',
+    'romance': '',
+    'convidado ou artista': '',
+  },
+  'G3583': {
+    'estar maduro': '',
+    'ser duro': '',
+    'dessecar': '',
+    'amadurecer': '',
+  },
+  'G3584': {
+    'seca': '',
+    'terras': 'terra seca',
+    'terra': '',
+    'árido': '',
+    'encolhido': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
