@@ -6887,6 +6887,18 @@ const _reviewedGlosses = {
   'G2759': {'ponto': '', 'veneno ou goada': '', 'impulso divino': ''},
   'G2795': {'causar': ''},
   'G2839': {'compartilhado por todos ou vários': ''},
+  'G2845': {'sofá': '', 'coabitação': '', 'esperma masculino': ''},
+  'G2859': {'baía': ''},
+  'G2865': {'levar fora': ''},
+  'G2910': {
+    'fazer para pendurar': '',
+    'ser enforcado de': 'pendurar',
+    'enforcar': '',
+  },
+  'G2928': {'por cobertura': '', 'ocultar': ''},
+  'G2962': {'supremo em autoridade': '', 'controlador': ''},
+  'G2992': {'assim diferindo de g1218': '', 'povo em geral': ''},
+  'G3049': {'fazer um inventário': '', 'estimar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
