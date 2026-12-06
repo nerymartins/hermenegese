@@ -4764,6 +4764,44 @@ const _reviewedGlosses = {
   },
   'H559': {'comando': 'comando', 'diz no coração': '', 'promete': 'prometer'},
   'H560': {'comando': 'comando', 'diz no coração': '', 'promete': 'prometer'},
+  'G40': {
+    'sagrado': '',
+    'irrepreensível ou religioso': 'irrepreensível',
+    'consagrado': '',
+  },
+  'G156': {'razão motivo': ''},
+  'G473': {
+    'para efeitos de': '',
+    'então': 'então',
+    'em vez ou por causa de': '',
+  },
+  'G520': {
+    'levar de lado': '',
+    'enganar': 'enganar',
+    'alargar a': '',
+    'levar de': '',
+  },
+  'G565': {
+    'de sair': '',
+    'para não mais ser um discípulo': 'deixar de seguir',
+    'para não mais seguir': '',
+    'à parte': '',
+    'sair': '',
+    'separar ou atrás': '',
+  },
+  'G568': {
+    'experimentar tudo o que merece': 'experimentar tudo',
+    'conter de': '',
+    'estar distante': '',
+    'ter para fora': '',
+  },
+  'G618': {
+    'de boas-vindas': 'boas-vindas',
+    'na íntegra': '',
+    'como hospedeiro': '',
+    'também para levar de lado': '',
+  },
+  'G692': {'não-para-nada': '', 'inactivo': 'inativo'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
