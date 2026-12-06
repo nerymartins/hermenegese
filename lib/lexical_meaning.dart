@@ -239,6 +239,69 @@ const _reviewedGlosses = {
   },
   'H7021': {'frasco-gourde': 'cabaça', 'ricinus': 'mamona'},
   'H7292': {'sobrepujar': 'impressionar profundamente'},
+  // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
+  // sentido "dar uma festa" (os substantivos festa/banquete dos extras
+  // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
+  'A3735': {
+    'dar ouvidos abertos': 'ouvir',
+    'abrir ouvidos': '',
+    'oferecer um banquete': '',
+    'festa': '',
+    'banquete': '',
+    'furar ou abrir': '',
+    'para furar ou abrir': '',
+    'conspirar': '',
+  },
+  'H3738': {
+    'dar ouvidos abertos': 'ouvir',
+    'abrir ouvidos': '',
+    'oferecer um banquete': '',
+    'festa': '',
+    'banquete': '',
+    'furar ou abrir': '',
+    'para furar ou abrir': '',
+    'conspirar': '',
+  },
+  'H3738A': {
+    'dar ouvidos abertos': 'ouvir',
+    'abrir ouvidos': '',
+    'oferecer um banquete': '',
+    'festa': '',
+    'banquete': '',
+    'furar ou abrir': '',
+    'para furar ou abrir': '',
+    'conspirar': '',
+  },
+  'H3738B': {
+    'dar ouvidos abertos': 'ouvir',
+    'abrir ouvidos': '',
+    'oferecer um banquete': '',
+    'festa': '',
+    'banquete': '',
+    'furar ou abrir': '',
+    'para furar ou abrir': '',
+    'conspirar': '',
+  },
+  'H3739A': {
+    'dar ouvidos abertos': 'ouvir',
+    'abrir ouvidos': '',
+    'oferecer um banquete': '',
+    'festa': '',
+    'banquete': '',
+    'furar ou abrir': '',
+    'para furar ou abrir': '',
+    'conspirar': '',
+  },
+  'H3739B': {
+    'dar ouvidos abertos': 'ouvir',
+    'abrir ouvidos': '',
+    'oferecer um banquete': '',
+    'festa': '',
+    'banquete': '',
+    'furar ou abrir': '',
+    'para furar ou abrir': '',
+    'conspirar': '',
+  },
   'H8320': {'sorrel': 'castanho-avermelhado'},
   'G967': {'fig-house': 'casa de figos', 'beth-phage': 'Betfagé'},
   'G4519': {'sabaoth (ou seja tsebaoth)': 'dos Exércitos'},
@@ -331,6 +394,7 @@ const _reviewedGlosses = {
     'olhar firmemente': '',
     'ter sucesso': '',
     'para ser ereto': 'estar ereto',
+    'ser ereto': 'estar ereto',
     'se estabelecer': '',
     'em uma grande variedade de': '',
     'ficar perpendicular': '',
@@ -1059,7 +1123,7 @@ List<String> _withoutContainedParaphrases(List<String> parts) {
 /// ("destruído" -> "destruir"). Grupos sem verbo ficam intactos, assim
 /// como substantivos derivados em -ado/-ida ("vida", "entrada").
 List<String> _homogenizeVerbGlosses(List<String> parts) {
-  if (parts.length < 2) return parts;
+  if (parts.isEmpty) return parts;
   String fold(String s) => s
       .toLowerCase()
       .replaceAll('á', 'a')
@@ -1257,9 +1321,41 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
   };
   final participle = RegExp(r'^(.+?)(ado|ada|ido|ida)$');
   final existing = {for (final p in parts) p.toLowerCase()};
+  // Idiomatismos literais com ouvidos/orelhas ("dar ouvidos abertos",
+  // "abrir ouvidos", "ter comichão nas orelhas"): a frase literal não é
+  // o significado; o núcleo é o ato de ouvir. Com outros termos no grupo
+  // a frase sai; sozinha no grupo, vira "ouvir".
+  bool isEarIdiom(String p) {
+    final f = fold(p);
+    if (!f.contains('ouvido') && !f.contains('orelha')) return false;
+    final toks = f
+        .split(RegExp(r'[^\p{L}]+', unicode: true))
+        .where((t) => t.isNotEmpty)
+        .toList();
+    if (toks.isEmpty) return false;
+    bool infinitiveToken(String t) =>
+        t.length >= 4 &&
+        (t.endsWith('ar') || t.endsWith('er') || t.endsWith('ir')) &&
+        !infinitiveNouns.contains(t);
+    if (verbStarts.contains(toks.first)) return true;
+    if (toks.first == 'para' && toks.length > 1 && infinitiveToken(toks[1])) {
+      return true;
+    }
+    return toks.length > 1 && infinitiveToken(toks.first);
+  }
+
+  final hasNonEar = parts.any((p) => !isEarIdiom(p));
+  var earConverted = false;
   final result = <String>[];
   for (final part in parts) {
     final trimmed = part.trim();
+    if (isEarIdiom(part)) {
+      if (!hasNonEar && !earConverted && !existing.contains('ouvir')) {
+        result.add('ouvir');
+      }
+      earConverted = true;
+      continue;
+    }
     if (trimmed.contains(' ') || trimmed.contains('-')) {
       result.add(part);
       continue;
@@ -1377,6 +1473,17 @@ String _withoutExplanations(String gloss) {
       lowerText.contains('no mesmo sentido')) {
     return '';
   }
+  // Cláusulas explicativas com sujeito ("espírito está agitado", "sol
+  // está quente", "algo que não está certo") não são glosas do termo.
+  final firstWord = lowerText.split(' ').first;
+  if (RegExp(
+        r'(?<![\p{L}])(?:está|estão)(?![\p{L}])',
+        unicode: true,
+      ).hasMatch(lowerText) &&
+      firstWord != 'está' &&
+      firstWord != 'estão') {
+    return '';
+  }
   final ouTokens = text.split(' ');
   if (ouTokens.first.toLowerCase() == 'ou') {
     if (ouTokens.length <= 2) return '';
@@ -1442,6 +1549,27 @@ String _withoutExplanations(String gloss) {
     return '';
   }
   if (text.contains('"') || text.contains('“')) return '';
+  // "para + infinitivo" é artefato da tradução ("to dig" -> "para
+  // cavar"); a glosa é o infinitivo. Locuções com substantivo ("para
+  // sempre", "para o luto") ficam intactas.
+  final paraMatch = RegExp(
+    r'^para\s+(.+)$',
+    caseSensitive: false,
+  ).firstMatch(text);
+  if (paraMatch != null) {
+    final restText = paraMatch.group(1)!;
+    final second = restText.toLowerCase().split(' ').first;
+    const auxVerbs = {'ir', 'vir', 'ser', 'estar', 'ter', 'dar', 'pôr', 'por'};
+    final isInfinitive =
+        auxVerbs.contains(second) ||
+        (second.length >= 4 &&
+            RegExp(
+              r'^[\p{L}]+(ar|er|ir)(-se)?$',
+              unicode: true,
+            ).hasMatch(second) &&
+            !{'altar', 'lugar', 'pomar'}.contains(second));
+    if (isInfinitive) text = restText.trim();
+  }
   final participle = RegExp(
     r'^(?:estar|ser)\s+([\p{L}]+)ado$',
     unicode: true,

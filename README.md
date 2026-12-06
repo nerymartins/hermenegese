@@ -229,7 +229,11 @@ expressões explicativas (“quem passa”, “que segue”, “pôr-se a caminh
 omitidas. Particípios adjetivos isolados em sentidos predominantemente
 verbais aparecem na forma verbal correspondente — ou são omitidos quando
 o verbo já consta do mesmo sentido — para não misturar adjetivos e verbos
-no mesmo termo.
+no mesmo termo. Infinitivos precedidos de “para” aparecem sem a preposição
+(“para cavar” → “cavar”, sem repetir o verbo já listado), cláusulas
+explicativas (“espírito está agitado”) são omitidas e idiomatismos
+literais com partes do corpo (“abrir ouvidos”) são reduzidos ao núcleo
+(“ouvir”) ou omitidos quando o sentido já consta de outra forma.
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas
