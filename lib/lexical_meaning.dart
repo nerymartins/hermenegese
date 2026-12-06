@@ -5550,8 +5550,8 @@ const _reviewedGlosses = {
     'riz': '',
     'clube': 'clava',
   },
-  'H7651': {'também sete vezes': '', 'número indefinido': ''},
-  'H7656': {'shebah': '', 'poço na palestina': ''},
+  'H7651': {'também sete vezes': '', 'número indefinido': '', 'seba': 'Sebá'},
+  'H7656': {'shebah': '', 'poço na palestina': '', 'seba': 'Sebá'},
   'H7686': {
     'por extensão ao movimento cambaleante': '',
     'arrebatar-se': '',
@@ -6701,6 +6701,29 @@ const _reviewedGlosses = {
     'parafusos de fogo': '',
   },
   'H7566': {'israelita': '', 'reseph': ''},
+  'H7582': {'para desolado': '', 'apressar': '', 'bateram em ruínas': ''},
+  'H7583': {'olhar': '', 'atordoar': ''},
+  'H7588': {'alvoroço': '', 'destruição': '', 'din': '', 'crash': ''},
+  'H7613': {
+    'elevação ou crosta leprosa': '',
+    'exaltação': '',
+    'exaltação ou alegria': '',
+    'exaltação em posição ou caráter': '',
+    'insurreição': '',
+  },
+  'H7623': {
+    'alto': '',
+    'abordar em voz alta': '',
+    'pacificar': '',
+    'vangloriar': '',
+  },
+  'A7624': {'adular': '', 'louvor': '', 'loud': ''},
+  'H7650': {'sete si mesmo': '', 'jurados com': '', 'juramentos': ''},
+  'H7652A': {'seba': 'Sebá'},
+  'H7652B': {'seba': 'Sebá'},
+  'H7657': {'seba': 'Sebá'},
+  'H7659': {'seba': 'Sebá'},
+  'H7674': {'repouso': '', 'interrupção': '', 'cessação': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
