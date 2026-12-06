@@ -11190,6 +11190,31 @@ const _reviewedGlosses = {
     'comprimento de caminho': '',
   },
   'H3531': {'net': ''},
+  'H3547': {
+    'colocar em regalia': '',
+    'agir como sacerdote': '',
+    'oficializar como sacerdote': '',
+  },
+  'H3562': {'conanjah': ''},
+  'H3563': {
+    'muito': '',
+    'muitas vezes': '',
+    'também algum pássaro impuro': '',
+    'taça': '',
+  },
+  'H3568': {'também de um israelita': ''},
+  'H3569': {'descendente de cuxe': '', 'cushita': ''},
+  'H3570': {'cushi': ''},
+  'H3571': {'cushite': ''},
+  'H3581': {
+    'em um bom ou mau sentido ou figurativamente capacidade': '',
+    'produzir': '',
+    'vigor': '',
+    'dosagem': '',
+    'meios': '',
+    'também um grande lagarto': '',
+    'potência': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
