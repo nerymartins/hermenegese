@@ -12401,6 +12401,39 @@ const _reviewedGlosses = {
   'H7168': {'trapo': '', 'pedaço rasgado': ''},
   'H7172': {'de um edifício ou do mar': ''},
   'H7173': {'lugar na palestina': '', 'karka': ''},
+  'H7175': {
+    'placa ou uma tábua': '',
+    'convés de navio': '',
+    'tabuleiro': '',
+    'placas': '',
+  },
+  'H7188': {
+    'ser': '',
+    'fazer insensível': '',
+    'mal tratar': '',
+    'dificultar': '',
+  },
+  'H7193': {'por conseguinte': '', 'escala': '', 'camada de correio': ''},
+  'H7197': {
+    'para forragem de palha': '',
+    'montar': '',
+    'recolher barba': '',
+    'barbato ou madeira': '',
+  },
+  'H7210': {'vista': ''},
+  'H7223': {
+    'no lugar': '',
+    'tempo': '',
+    'tempo ou classificação': '',
+    'ou classificação': '',
+  },
+  'H7286': {
+    'para sobrepor': '',
+    'bater para baixo': '',
+    'pisar em pedaços': '',
+    'conquistar': '',
+  },
+  'H7287': {'pisar': '', 'regra': '', 'subjugar': '', 'desmoronar-se': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
