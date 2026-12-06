@@ -8387,6 +8387,43 @@ const _reviewedGlosses = {
   'H7584': {'tempestade': ''},
   'H7590': {'quadro': '', 'tratamento com apesar': ''},
   'H7614': {'shebâ': ''},
+  'H7617': {'para o transporte em cativeiro': '', 'tomar em cativeiro': ''},
+  'H7641': {
+    'ramo': '',
+    'fluxo fluindo': '',
+    'córrego': '',
+    'também uma espiga de grão': '',
+  },
+  'A7662': {'permitir permanecer': '', 'demitir-se': '', 'sair': ''},
+  'H7679': {'ampliar': ''},
+  'A7680': {'aumentar': '', 'crescer grande': ''},
+  'H7689': {'poderoso': '', 'ótimo': ''},
+  'A7690': {
+    'grande em tamanho': '',
+    'quantidade ou número': '',
+    'também adverbial': '',
+    'ótimo': '',
+  },
+  'H7723': {
+    'mal': '',
+    'vazio': '',
+    'idolatria como falso': '',
+    'subjetivo': '',
+    'inutilidade como enganador': '',
+    'objetivo': '',
+    'também': '',
+    'vaidade': '',
+  },
+  'H7769': {'gritar': '', 'opulência': ''},
+  'H7770': {'cananeu': ''},
+  'H7771': {
+    'livre': '',
+    'liberal': '',
+    'opulento': '',
+    'também um gritar': '',
+    'independente': '',
+  },
+  'H7772': {'povo oriental': '', 'shoa': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
