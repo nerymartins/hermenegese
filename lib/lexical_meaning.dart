@@ -6240,6 +6240,28 @@ const _reviewedGlosses = {
   },
   'H4583': {'de deus': '', 'por isso': '', 'homens ou animais': ''},
   'H4584': {'de deus': '', 'por isso': '', 'homens ou animais': ''},
+  'H4608': {
+    'elevação': '',
+    'inclinação ou plataforma': '',
+    'aumento ou prioridade': '',
+  },
+  'H4630': {'ponto aberto': ''},
+  'H4634': {'linha de batalha': '', 'pilha': '', 'fileiras': ''},
+  'H4662': {'local designado': '', 'mandato': ''},
+  'H4663': {'amontoar': '', 'miphkad': ''},
+  'H4679': {'rapidez': '', 'velocidade da montanha': ''},
+  'H4685A': {'rapidez': '', 'velocidade da montanha': ''},
+  'H4685B': {'rapidez': '', 'velocidade da montanha': ''},
+  'H4685C': {'rapidez': '', 'velocidade da montanha': ''},
+  'H4685D': {'rapidez': '', 'velocidade da montanha': ''},
+  'H4686A': {'rapidez': '', 'velocidade da montanha': ''},
+  'H4686B': {'rapidez': '', 'velocidade da montanha': ''},
+  'H4743': {'fluir': '', 'fester': '', 'rot': '', 'moldador de distância': ''},
+  'H4768': {
+    'grande número': '',
+    'também descendência': '',
+    'juros específicos': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
