@@ -10188,6 +10188,30 @@ const _reviewedGlosses = {
     'bom para nada': '',
     'inutilidade': '',
   },
+  'H481': {
+    'seja burro': '',
+    'por isso ser atado em língua': '',
+    'amarrar rápido': '',
+    'ligar-se': '',
+  },
+  'H525': {
+    'amom': '',
+    'habilidoso': '',
+    'arquiteto': '',
+    'artífice': '',
+    'mestre-trabalhador': '',
+  },
+  'H527': {'artesão': '', 'operário especializado': ''},
+  'H528': {'artesão': '', 'operário especializado': '', 'amom ou amn': ''},
+  'H529': {
+    'estabelecer': '',
+    'estabelecido': '',
+    'fidedigno': '',
+    'também confiança': '',
+  },
+  'H533': {'poderoso': ''},
+  'H541': {'tomar a estrada à direita': ''},
+  'H570': {'noite passada': '', 'ontem à noite': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
