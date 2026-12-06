@@ -8624,6 +8624,34 @@ const _reviewedGlosses = {
   'G737': {'neste momento': ''},
   'G769': {'fragilidade': ''},
   'G873': {'limite': '', 'definir por limite': ''},
+  'G907': {
+    'baptizados': '',
+    'lavagem': '',
+    'purificação': '',
+    'fazer submerso': '',
+    'da ordenança do batismo cristão': '',
+    'totalmente molhado': '',
+  },
+  'G915': {'não- grego': 'não grego', 'estrangeiro': ''},
+  'G916': {
+    'estar completamente adormecido': '',
+    'ter ficado muito sonolento': '',
+    'pesar para baixo': '',
+  },
+  'G949': {'fiável': '', 'conhecido como verdadeiro': ''},
+  'G950': {
+    'prova': '',
+    'confirmação': '',
+    'provar que é verdade e certo': 'provar',
+    'receber mais força interior': 'fortalecer-se interiormente',
+  },
+  'G1006': {
+    'causar comer': '',
+    'para o rebanho': 'pastorear',
+    'por extensão às forragens': '',
+  },
+  'G1064': {'matriz': '', 'gourmand': ''},
+  'G1085': {'individual ou coletivo': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
