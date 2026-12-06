@@ -12675,6 +12675,21 @@ const _reviewedGlosses = {
   'H8083': {'número cardinal': '', 'também oitavo': ''},
   'H8084': {'também oitenta': ''},
   'H8092': {'shima': ''},
+  'H8130': {'ódio': ''},
+  'H8166': {'ela-cabra': ''},
+  'H8167': {'lugar na palestina': '', 'seirah': '', 'caprino': ''},
+  'H8168': {'palma': '', 'punhado de': '', 'mão oca': ''},
+  'H8192': {'ser soprado pelo vento': '', 'desgastar por atrito': ''},
+  'H8227': {'espécie de rocha-rabilho': '', 'hyrax': ''},
+  'H8229': {'quantidade': ''},
+  'H8231': {
+    'seja bonita': '',
+    'ser': '',
+    'brilhar': '',
+    'justo': '',
+    'fazer justo': '',
+    'formoso': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
