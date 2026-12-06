@@ -5290,6 +5290,29 @@ const _reviewedGlosses = {
     'medo ou tristeza': 'medo',
     'liqfação': 'liquefação',
   },
+  'H4592': {'pouco ou poucos': ''},
+  'H4692': {'monte': '', 'rapidez': '', 'cerco-encerramento': ''},
+  'H4693': {'monte': '', 'rapidez': '', 'cerco-encerramento': ''},
+  'H4705': {'pequena coisa': ''},
+  'H4706': {'mitsar': '', 'pico do líbano': ''},
+  'H4791': {'local elevado': '', 'elevação': ''},
+  'H4843': {'ser': '', 'fazer amargo': ''},
+  'H4931': {
+    'ato': '',
+    'observar': '',
+    'conservação objectiva ou segura': '',
+    'dever ou uso ou partido': 'dever',
+  },
+  'H5064': {
+    'morrer de forma violenta': 'morrer violentamente',
+    'entregar': '',
+    'desaparecer': '',
+    'fluxo': '',
+    'esticar': '',
+    'esticar-se': '',
+    'split': '',
+    'despeje-se': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
