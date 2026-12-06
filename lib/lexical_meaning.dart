@@ -11665,6 +11665,40 @@ const _reviewedGlosses = {
     'neto de jacó': '',
     'também a tribo desceu dele': '',
   },
+  'H4522': {
+    'corpo de trabalhadores forçados': '',
+    'tarefa- trabalho': '',
+    'fardo': '',
+    'imposto sob a forma de trabalho forçado': '',
+    'tarefas-trabalhadores': '',
+    'banda de trabalho': '',
+    'gang': '',
+    'serviço forçado': '',
+    'servidão': '',
+  },
+  'H4525': {'fecho': '', 'calabouço': ''},
+  'H4526': {
+    'de um painel': '',
+    'margem de uma região': '',
+    'aro': '',
+    'rapidez': '',
+  },
+  'H4537': {'vinho': '', 'produzido por mistura': ''},
+  'H4550': {'quebrar': '', 'puxar para cima': '', 'estação': '', 'marchar': ''},
+  'H4551': {
+    'por assim dizer': '',
+    'míssil': '',
+    'também uma pedreira de onde as pedras são': '',
+    'ejectadas': '',
+    'pedreiras': '',
+  },
+  'H4560': {
+    'oferta': '',
+    'separar': '',
+    'se separar': '',
+    'apostatar': '',
+    'transgressão contra': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
