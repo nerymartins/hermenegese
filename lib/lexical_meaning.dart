@@ -6317,6 +6317,46 @@ const _reviewedGlosses = {
   'G5316': {'de dar a conhecer': ''},
   'G5348': {'ser antes': '', 'antecipar ou preceder': ''},
   'G5442': {'manter de': '', 'estar em guarda': '', 'evitar': ''},
+  'G5456': {
+    'chorar': 'chorar',
+    'tom articulado': '',
+    'bestial ou artificial': '',
+    'endereço': '',
+    'ditado ou idioma': '',
+  },
+  'G5483': {
+    'em bondade': '',
+    'conceder como um favor': '',
+    'perdão ou resgate': '',
+  },
+  'G5485': {
+    'grace': 'graça',
+    'obrigado': 'obrigado',
+    'de maneira ou ato abstrato ou concreto': '',
+    'ou espiritual': '',
+    'influência divina sobre o coração': '',
+    'incluir gratidão': '',
+  },
+  'G5530': {
+    'dar um oráculo': '',
+    'luz sobre': '',
+    'empregar ou para agir em direção a um de uma determinada maneira': '',
+  },
+  'G5561': {
+    'terras': 'terras',
+    'distrito': '',
+    'muitas vezes incluindo seus habitantes': '',
+    'sala': '',
+    'espaço de território mais ou menos extenso': '',
+  },
+  'G5562': {'estar em espaço': '', 'passar': ''},
+  'G5563': {
+    'ao divórcio': 'divorciar',
+    'de sair': '',
+    'colocar espaço entre': '',
+    'ir embora': '',
+    'parte': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
