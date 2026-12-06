@@ -11752,6 +11752,24 @@ const _reviewedGlosses = {
     'pão ázimo': '',
     's': '',
   },
+  'H4688': {'profundo': '', 'profundidade': '', 'lugar profundo': ''},
+  'H4694': {
+    'hemming em': '',
+    'montículo': '',
+    'muralha': '',
+    'trabalhos de cerco': '',
+  },
+  'H4699': {'sombra': '', 'bacia': '', 'oco': ''},
+  'H4703': {'companhia': '', 'passo': ''},
+  'H4704': {'pequenez': '', 'diminutivo': ''},
+  'H4714': {'alto e baixo egipto': '', 'mitsrajim': ''},
+  'H4717': {'perforatrix': ''},
+  'H4720': {
+    'lugar sagrado': '',
+    'coisa consagrada ou lugar': '',
+    'palácio': '',
+    'santuário ou asilo': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
