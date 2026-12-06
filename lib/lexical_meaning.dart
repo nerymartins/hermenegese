@@ -12083,6 +12083,28 @@ const _reviewedGlosses = {
     'retirada': '',
   },
   'H5631': {'valet': '', 'ministro de estado': ''},
+  'H5633': {'par': ''},
+  'H5656': {'trabalho de qualquer tipo': ''},
+  'H5669': {'mantido sobre': '', 'produção': '', 'rendimento': ''},
+  'H5680': {
+    'eberita': '',
+    'hebraico': '',
+    'hebraico ou descendente de eber': '',
+  },
+  'H5681': {'israelita': ''},
+  'H5689': {
+    'ter afeição desordenada': '',
+    'respirar depois': '',
+    'amar': '',
+    'luxúria': '',
+  },
+  'H5712': {
+    'agir de forma concertada': '',
+    'assembleia declarada': '',
+    'reunião': '',
+    'família ou multidão': '',
+    'empresa reunida por nomeação': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
