@@ -7891,6 +7891,47 @@ const _reviewedGlosses = {
   'H4820': {'fraude': ''},
   'H4821': {'israelita': ''},
   'H4830': {'pastoso': '', 'pastejamento': '', 'pastoreio': ''},
+  'H4832': {'curativa': '', 'medicamento': '', 'libertação': '', 'saúde': ''},
+  'H4904': {
+    'local de mentira': '',
+    'ato de mentir': '',
+    'dormir': '',
+    'bier': '',
+    'relações sexuais carnais': '',
+  },
+  'H4906': {
+    'parede ou qualquer objeto': '',
+    'mostra- peça': '',
+    'figura': '',
+    'figura esculpida em pedra': '',
+  },
+  'H4908': {
+    'local de habitação': '',
+    'suas paredes de madeira': '',
+    'residência incluindo uma cabana de pastor': '',
+    'covil de animais': '',
+    'sepultura': '',
+    'também o templo': '',
+    'tabernáculo propriedade': '',
+  },
+  'H4929': {
+    'local de confinamento': '',
+    'observar': '',
+    'guarda o homem': '',
+    'posto ou a prisão': '',
+    'depósito': '',
+    'também um uso': '',
+    'exemplo': '',
+    'observância': '',
+  },
+  'H4945': {
+    'causar beber': '',
+    'porta-copos': '',
+    'mordomo': '',
+    'região bem regada': '',
+  },
+  'H4948': {'assim': '', 'pesar': ''},
+  'H4960': {'também um banquete ou festa': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
