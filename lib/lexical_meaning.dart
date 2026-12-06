@@ -8197,6 +8197,37 @@ const _reviewedGlosses = {
   'H6079': {'pestana': '', 'raio matinal': '', 'pálpebra': ''},
   'H6099': {'pata': '', 'numerosos': ''},
   'H6121': {'fraudulento ou rastreado': '', 'insidioso': ''},
+  'H6131': {'para os isquiotibiais': '', 'exterminar': ''},
+  'A6132': {
+    'para os isquiotibiais': '',
+    'exterminar': '',
+    'ser enraizados': '',
+  },
+  'H6140': {'para nós ou distorcer': '', 'torto de maneiras': ''},
+  'H6141': {
+    'portanto': '',
+    'distorcido': '',
+    'torcidos': '',
+    'pervertidos': '',
+  },
+  'H6142': {'israelita': '', 'ikkesh': ''},
+  'H6191': {
+    'ser desnuda': '',
+    'mas usado apenas no sentido derivado para ser astuto': '',
+    'ele é extremamente astuto': '',
+  },
+  'H6192': {'empilhar': ''},
+  'H6193': {'estratagema': ''},
+  'H6206': {
+    'por isso': '',
+    'causar o tremor': '',
+    'sentir medo': '',
+    'temor ou a temor': '',
+    'assediar': '',
+    'treme': '',
+  },
+  'H6207': {'comer': '', 'também dor': '', 'ranger': ''},
+  'H6218': {'por abreviação formar dez cordas': '', 'década': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
