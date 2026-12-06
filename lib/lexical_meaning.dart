@@ -6951,6 +6951,34 @@ const _reviewedGlosses = {
   'G4014': {'remover ao redor': '', 'arrematar': '', 'expiar': ''},
   'G4029': {'deitar ao redor': ''},
   'G4100': {'sobre': '', 'pessoa ou coisa': '', 'crédito': ''},
+  'G4121': {
+    'fazer': '',
+    'fazer ou ser mais': '',
+    'aumentar': '',
+    'superabundar': '',
+  },
+  'G4127': {'calamidade': '', 'traço': ''},
+  'G4135': {
+    'realizar plenamente': '',
+    'inteiramente realizar': '',
+    'assegurar': '',
+  },
+  'G4245': {'israelita sanhedrist também': '', 'como': '', 'sénior': ''},
+  'G4298': {
+    'com o tempo': '',
+    'estar bem ao longo': '',
+    'crescer': '',
+    'avançar em quantidade': '',
+  },
+  'G4337': {
+    'manter o olhar para fora para': '',
+    'ser cauteloso sobre': '',
+    'manter a mente para': '',
+    'aderir': '',
+    'aplicar-se a': '',
+  },
+  'G4369': {'colocar': '', 'colocar ao lado': '', 'anexo': '', 'repetir': ''},
+  'G4374': {'levar a': '', 'suportar': '', 'terno': '', 'fazer ao': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
