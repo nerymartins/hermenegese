@@ -4400,6 +4400,50 @@ const _reviewedGlosses = {
     'meramente': '',
     'fina': '',
   },
+  'H7788': {'tomar conta de': '', 'viajar sobre': '', 'viagem': ''},
+  'H7789': {
+    'tomar conta de': '',
+    'cuidado com': 'cuidar',
+    'pesquisa': 'pesquisar',
+  },
+  'H7919': {
+    'fazer nota de': '',
+    'ter consideração para': '',
+    'ser': '',
+    'colocar transversalmente': '',
+    'portanto': '',
+  },
+  'A7920': {
+    'fazer nota de': '',
+    'ter consideração para': '',
+    'ser': '',
+    'portanto': '',
+  },
+  'H7926': {
+    'declive montanhoso': '',
+    'voltar as costas': '',
+    'pescoço como o lugar dos encargos': '',
+  },
+  'H7927': {
+    'declive montanhoso': '',
+    'voltar as costas': '',
+    'lugar na palestina': '',
+  },
+  'H7929': {'declive montanhoso': '', 'voltar as costas': '', 'pescoço': ''},
+  'H8003': {'amigo/ aliado': 'amigo'},
+  'H8004': {'amigo/ aliado': 'amigo', 'nome antigo de jerusalém': ''},
+  'A8075': {
+    'virar deserto': 'desolar-se',
+    'ficar estupefato': '',
+    'ficar dormente': '',
+    'devastar ou estopefar': 'devastar',
+  },
+  'H8173': {
+    'deleitar-se em': 'deleitar-se',
+    'por favor ou diversão': '',
+    'olhar': '',
+    'ceguem-se e sejam cegos': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
@@ -4754,7 +4798,13 @@ const _reviewedGlosses = {
   'H370': {'onde? apenas em conexão com prefixo preposicional': ''},
   'H100': {'bumbush': ''},
   'H1035': {'bete-lechem': 'Belém'},
-  'H8074': {'devastar ou estopefar': 'devastar'},
+  'H8074': {
+    'devastar ou estopefar': 'devastar',
+    'virar deserto': 'desolar-se',
+    'ficar estupefato': '',
+    'ficar dormente': '',
+    'admirado': '',
+  },
   'A5020': {'nebukadnetstsar ou -retsar': 'Nabucodonosor'},
   'H7307': {
     'insubstancialidade': '',
