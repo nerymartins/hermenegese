@@ -11244,6 +11244,49 @@ const _reviewedGlosses = {
     'sacrifício inteiramente consumido': '',
     'inteiro': '',
   },
+  'H3637': {
+    'colocar à vergonha': '',
+    'mas apenas': '',
+    'ferir': '',
+    'provocar ou insultar': '',
+    'humilhar-se': '',
+    'desonrar': '',
+    'envergonhado': '',
+    'desonrado': '',
+    'confuso': '',
+  },
+  'H3643': {'israelita': '', 'kimham': ''},
+  'H3648': {
+    'ser': '',
+    'crescer quente': '',
+    'entrelaçar ou contrair': '',
+    'encolher': '',
+    'concurso': '',
+    'ser profundamente afetado com paixão': '',
+  },
+  'H3655': {
+    'para endereço por um nome adicional': '',
+    'por isso': '',
+    'eu te chamei pelo teu nome': '',
+    'dado um título': '',
+    'elogiar': '',
+  },
+  'H3664': {'por isso': '', 'envolver': '', 'recolher': ''},
+  'H3667': {
+    'filho um presunto': '',
+    'kenaan': '',
+    'também o país habitado por ele': '',
+  },
+  'H3669': {
+    'kenaanite ou habitante de kenaan': '',
+    'vendedor ambulante os cananeus em pé para seus vizinhos os ismaelitas': '',
+  },
+  'H3671': {
+    'quarto': '',
+    'borda ou extremidade': '',
+    'aba': '',
+    'pináculo': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
