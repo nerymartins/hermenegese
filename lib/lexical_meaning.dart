@@ -9414,6 +9414,38 @@ const _reviewedGlosses = {
     'partir de g3700 com enclise de origem': '',
     'partir da retaguarda': '',
   },
+  'G3704': {
+    'de que forma': '',
+    'para efeitos de': '',
+    'para que isso': 'para que',
+    'da maneira que como ou conjunção de coincidência': '',
+    'intencional ou real': '',
+  },
+  'G3741': {
+    'deus': '',
+    'promessas de deus': '',
+    'do g2413': '',
+    'direito por caráter intrínseco ou divino': '',
+    'desta forma distinguiu-se de 1342': '',
+    'santificado por deus': '',
+  },
+  'G3751': {
+    'genital': '',
+    'poder procriativo interno': '',
+    'lombo': '',
+    'quadril': '',
+  },
+  'G3752': {'desde que': '', 'também causativamente na medida em que': ''},
+  'G3754': {'em vez de': '', 'saber': '', 'causador': ''},
+  'G3781': {
+    'alguém que é obrigado a': 'obrigado',
+    'infrator': '',
+    'em verdade': '',
+    'pessoa em dívida': '',
+    'transgressor': '',
+  },
+  'G3783': {'montante devido': '', 'devido': ''},
+  'G3796': {'tarde do dia': '', 'após o fim do dia': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
