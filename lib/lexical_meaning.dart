@@ -11723,6 +11723,35 @@ const _reviewedGlosses = {
   'H4622': {'obstáculo': '', 'limitação': '', 'impedimentos': ''},
   'H4623': {'controle': '', 'limitação': ''},
   'H4626': {'lugar nu': '', 'genitais': '', 'espaço vago': ''},
+  'H4627': {
+    'bens mercantis': '',
+    'tráfego': '',
+    'artefactos de troca': '',
+    'mercadoria': '',
+  },
+  'H4632': {'lugar na palestina': '', 'mearah': ''},
+  'H4635': {'linha': '', 'pilha': '', 'arranjo': ''},
+  'H4643': {'décima parte': ''},
+  'H4651': {
+    'recusar': '',
+    'queda': '',
+    'cascas de grãos': '',
+    'também algo pendular': '',
+    'aba': '',
+    'peças penduradas': '',
+  },
+  'H4658': {'decadência': '', 'ruína': ''},
+  'H4666': {'espalhar-se': '', 'coisas espalhadas': '', 'expansão': ''},
+  'H4682': {
+    'doçura': '',
+    'festa da páscoa': 'Festa dos Pães Ázimos',
+    'bolo': '',
+    'bolo ou pão não fermentado': '',
+    'doce': '',
+    'não azeda com levedura': '',
+    'pão ázimo': '',
+    's': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
