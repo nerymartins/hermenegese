@@ -7450,6 +7450,36 @@ const _reviewedGlosses = {
     'lisonja': '',
     'também um loteamento': '',
   },
+  'H2524': {'pai do marido': ''},
+  'H2526': {
+    'filho de noé': '',
+    'cham': '',
+    'também seus descendentes ou seu país': '',
+    'perna': '',
+  },
+  'H2549': {'também um quinto': ''},
+  'H2554': {
+    'ser violento': '',
+    'tratar violentamente': '',
+    'errar': '',
+    'errado': '',
+  },
+  'H2555': {
+    'por meton. ganho injusto': '',
+    'erro': '',
+    'errar': '',
+    'errado': '',
+  },
+  'H2574': {'lugar na síria': ''},
+  'H2578': {'hamate-tsobah': ''},
+  'H2579': {'grande hamate': '', 'fortaleza': '', 'hamate-rabbah': ''},
+  'H2580': {
+    'favor': '',
+    'favor ou objetiva': '',
+    'graciosidade': '',
+    'subjetiva bondade': '',
+  },
+  'H2581': {'nome figurativo para um israelita': '', 'favor': '', 'chen': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
