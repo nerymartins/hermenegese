@@ -9524,6 +9524,44 @@ const _reviewedGlosses = {
     'transportar': '',
   },
   'G3918': {'estar lá': '', 'estar à mão': '', 'estar perto': ''},
+  'G3930': {
+    'continuar a ser': 'permanecer',
+    'causar o que acontece': '',
+    'causar a experiência': '',
+    'manter perto': '',
+    'fornecer ocasião': '',
+  },
+  'G3933': {'jovem mulher': '', 'filha solteira': '', 'moça': ''},
+  'G3957': {
+    'dia': '',
+    'festa ou os sacrifícios especiais ligados a ela': '',
+    'páscoa a refeição': '',
+  },
+  'G3961': {'pisar para baixo': '', 'atropelar': ''},
+  'G4043': {
+    'para se comportar': '',
+    'ir em frente fazendo': '',
+    'fazer como outros fazem': '',
+    'andar em geral': '',
+    'pisar em todo o redor': '',
+    'deportar-se': '',
+  },
+  'G4045': {
+    'bater contra': '',
+    'correr para dentro': '',
+    'ser cercado por': '',
+    'ser cercado com': '',
+    'luz entre ou sobre': '',
+  },
+  'G4077': {
+    'primavera': 'fonte',
+    'bem': 'poço',
+    'fluxo menstrual': '',
+    'perda de sangue': '',
+    'sangue': '',
+    'gozo': '',
+  },
+  'G4095': {'passar por uma experiência difícil': '', 'embeber': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
