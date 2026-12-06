@@ -10262,6 +10262,19 @@ const _reviewedGlosses = {
     'articulação': '',
   },
   'H686': {'esconder': '', 'guardar acima': '', 'armazenar': ''},
+  'H692': {'israelita e seus descendentes': '', 'areli ou arelite': ''},
+  'H702': {'quarenta': '', 'quatro vezes': '', 'quadruplicado': ''},
+  'A703': {'quarenta': '', 'quatro vezes': '', 'quadruplicado': ''},
+  'H705': {'quatro': '', 'quatro vezes': '', 'quadruplicado': ''},
+  'H706': {'quatro': '', 'quarenta': ''},
+  'H722': {'arodita ou descendente de arod': ''},
+  'H723': {
+    'estrebaria': '',
+    'cercado para gado': '',
+    'local de pastoreio para um animal': '',
+    'berço': '',
+  },
+  'H724': {'reforma': '', 'integridade': '', 'restauração': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
