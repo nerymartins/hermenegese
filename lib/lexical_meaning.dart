@@ -10078,6 +10078,48 @@ const _reviewedGlosses = {
     'animado em distinção': '',
   },
   'G5610': {'neste momento': 'agora', 'neste exato momento': ''},
+  'H14': {
+    'querer ter a ver com': '',
+    'ser aquiescente': '',
+    'respirar depois': '',
+    'consentimento': '',
+    'rendimento para': '',
+  },
+  'H82': {'mover': ''},
+  'H98': {
+    'daí uma corrida': '',
+    'daí uma estofada de canas': '',
+    'perturbação': '',
+    'lamacento': '',
+    'piscinas': '',
+    'pântanos': '',
+  },
+  'H117': {'largo ou grande': ''},
+  'H127': {'adamá': '', 'terreno': ''},
+  'H128': {
+    'terra': '',
+    'superfície da terra': '',
+    'barro': '',
+    'solo': '',
+    'pó': '',
+    'lugar na palestina': '',
+    'adamah': '',
+  },
+  'H142': {
+    'ser majestoso': '',
+    'ser grande': '',
+    'tornar glorioso e respeitado': '',
+    'tornar importante': '',
+    'ser grande ou magnífico': '',
+    'majestoso': '',
+    'glorioso': '',
+  },
+  'H145': {
+    'amplitude': '',
+    'também esplendor': '',
+    'glória': '',
+    'magnificência': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
