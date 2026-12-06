@@ -4356,6 +4356,50 @@ const _reviewedGlosses = {
     'tsophim': 'Zofim',
   },
   'H6884': {'prova': '', 'sortido': '', 'refinador': ''},
+  'H7136': {
+    'para impor madeiras': '',
+    'colocar as vigas de': '',
+    'aparelhagem com vigas': '',
+  },
+  'H7225': {
+    'principal força': 'força principal',
+    'no lugar': '',
+    'tempo': '',
+    'ordem ou classificação': 'ordem',
+    'início': '',
+  },
+  'H7227': {
+    'mais numerosos do que': 'mais numerosos',
+    'idade': '',
+    'tamanho': '',
+    'número': '',
+    'classificação': '',
+    'qualidade': '',
+    'abundar em': 'abundar',
+  },
+  'H7249': {'oficial da babilônia': ''},
+  'H7262': {'oficial da babilônia': ''},
+  'H7301': {
+    'beber a porção de sofrimento': '',
+    'saciar a sede': '',
+    'tomaremos o nosso quinhão de amor': '',
+  },
+  'H7413': {'alto-lugar': 'lugar alto'},
+  'H7414': {'ramah': 'Ramá'},
+  'H7434': {'lugar na palestina': '', 'ramate-ham-mitspeh': 'Ramate-Mispá'},
+  'H7437': {'lugar na palestina': '', 'ramate-lechi': 'Ramate-Leí'},
+  'H7521': {
+    'estar satisfeito com': '',
+    'ficar satisfeito com': '',
+    'favorável a': 'favorável',
+    'fique satisfeito': '',
+  },
+  'H7535': {
+    'apenas adverbial': '',
+    'limitação': '',
+    'meramente': '',
+    'fina': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
