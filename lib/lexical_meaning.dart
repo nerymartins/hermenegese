@@ -9062,6 +9062,43 @@ const _reviewedGlosses = {
     'inimigo': '',
     'calor': '',
   },
+  'G2233': {
+    'ter um parecer': '',
+    'manter uma visão': '',
+    'para chumbo': '',
+    'ordem': '',
+    'comando': '',
+    'liderar': '',
+  },
+  'G2240': {'estar lá': '', 'acontecir-se': '', 'estar presente': ''},
+  'G2244': {
+    'vida útil': '',
+    'duração da vida': '',
+    'de idade': '',
+    'primo': '',
+    'prazo de vencimento': '',
+  },
+  'G2270': {
+    'para não dizer nada': '',
+    'manter-se parado': '',
+    'abster-se de trabalho': '',
+    'intromissão ou fala': '',
+  },
+  'G2271': {
+    'vida não perturbada': 'tranquilidade',
+    'circunstâncias tranquilas': '',
+    'manter-se quieto': '',
+    'vida pacífica': '',
+    'quietude': '',
+    'desistência da agitação ou linguagem': '',
+  },
+  'G2288': {'morrer': '', 'adequadamente': ''},
+  'G2307': {
+    'coisa': '',
+    'determinação adequada': '',
+    'volição ou inclinação': '',
+  },
+  'G2310': {'colocado para baixo': '', 'sub-estrutura de um edifício': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
