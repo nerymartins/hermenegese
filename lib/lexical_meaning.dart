@@ -9204,6 +9204,35 @@ const _reviewedGlosses = {
   },
   'G2749': {'mentir': 'deitar-se', 'ser': 'estar', 'mentir estendido': ''},
   'G2768': {'trompa': 'chifre', 'projecção': '', 'poder poderoso': ''},
+  'G2784': {'verdade divina': ''},
+  'G2841': {
+    'participar em fazer': 'participar',
+    'compartilhar em fazer': '',
+    'ser uma pessoa': '',
+    'ser um ser físico': 'ser humano',
+    'compartilhar com outros': '',
+  },
+  'G2842': {'bolsa': '', 'contribuição pronta': '', 'relação sexual': ''},
+  'G2853': {'para se tornar uma parte de': '', 'alcançar o céu alto': ''},
+  'G2872': {
+    'ao trabalho': '',
+    'labial': '',
+    'perder a coragem': '',
+    'sentir fadiga': '',
+  },
+  'G2927': {
+    'não pode ser dado a conhecer': '',
+    'ser mais íntimo': '',
+    'conhecimento secreto': '',
+    'informações secretas': '',
+  },
+  'G2932': {'salvar-se a si mesmo': '', 'adquirir por qualquer meio': ''},
+  'G2975': {
+    'decidir por jogo': '',
+    'seleccionar por lote': '',
+    'para o lote': '',
+    'determinar por': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
