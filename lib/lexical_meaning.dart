@@ -11333,6 +11333,19 @@ const _reviewedGlosses = {
   },
   'H3784': {'sussurrar um feitiço': '', 'encantar ou praticar magia': ''},
   'H3788': {'vantagem': ''},
+  'H3805': {
+    'coroação': '',
+    'capital': '',
+    'capital de uma coluna': '',
+    'circundante': '',
+  },
+  'H3813': {'cobertura': '', 'abafar': ''},
+  'H3828': {'offincense': ''},
+  'H3829': {'lugar na palestina': '', 'lebonah': ''},
+  'H3838': {'dos netinins': '', 'lebana ou lebanah': ''},
+  'H3842': {'branco': ''},
+  'H3845': {'israelita': ''},
+  'H3846': {'libnite ou descendentes de libni': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
