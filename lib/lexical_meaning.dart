@@ -8823,6 +8823,50 @@ const _reviewedGlosses = {
     'punição': '',
     'vindicação': '',
   },
+  'G1578': {
+    'manter longe de': '',
+    'não ter nada a ver com': '',
+    'para se afastarem de': '',
+    'declinar': '',
+  },
+  'G1598': {
+    'exame': '',
+    'teste': '',
+    'tentar encurralar': '',
+    'tentar pegar em um erro': 'apanhar em erro',
+    'armadilha': '',
+    'testar cuidadosamente': '',
+  },
+  'G1624': {
+    'para a chave inglesa': 'torcer',
+    'entorse': '',
+    'para se desviar': '',
+    'para se desviar depois': '',
+    'virar e seguir': '',
+  },
+  'G1627': {'trazer adiante': '', 'suportar': ''},
+  'G1640': {'idade ou qualidade': '', 'quantidade': '', 'menor em tamanho': ''},
+  'G1646': {
+    'de muito pouca importância': '',
+    'última': '',
+    'menos em tamanho': '',
+    'quantidade': '',
+    'dignidade': '',
+  },
+  'G1690': {
+    'insistir com severidade': 'insistir',
+    'denunciar duramente': '',
+    'sentir-se fortemente': '',
+    'ter indignação': '',
+    'suspirar com tristeza': '',
+    'enjoar': '',
+  },
+  'G1705': {
+    'ter o seu preenchimento': '',
+    'encher com alimentos': '',
+    'preencher': '',
+    'satisfazer': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
