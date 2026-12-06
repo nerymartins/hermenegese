@@ -7727,6 +7727,40 @@ const _reviewedGlosses = {
   'H3988': {'espúrbar': '', 'também desaparecer': ''},
   'H4013': {'castelo ou cidade fortificada': ''},
   'H4014': {'edomita': '', 'mibtsar': ''},
+  'H4042': {
+    'entregar com segurança': '',
+    'resgatar': '',
+    'englobar com': '',
+    'rendição': '',
+  },
+  'H4048': {'eles são jogados à espada': '', 'render-se': '', 'precipitar': ''},
+  'H4066': {'concurso ou disputa': ''},
+  'H4067': {
+    'medida': '',
+    'altura': '',
+    'largo': '',
+    'extensividade': '',
+    'vestuário de pano': '',
+    'ampliado': '',
+  },
+  'H4068': {'lugar na palestina': '', 'madon': ''},
+  'H4102': {'ser relutante': '', 'questionar ou hesitar': '', 'demora': ''},
+  'H4133': {
+    'portanto': '',
+    'arco de bois': '',
+    'jugo quer': '',
+    'pólo': '',
+    'barra': '',
+  },
+  'H4138': {
+    'natividade': '',
+    'linhagem': '',
+    'país nativo': '',
+    'também descendência': '',
+    'família': '',
+    'kinred': '',
+  },
+  'H4154': {'feito para escorregar': '', 'deslocar-se': '', 'deslocado': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
