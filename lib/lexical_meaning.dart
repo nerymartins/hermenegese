@@ -11480,6 +11480,24 @@ const _reviewedGlosses = {
     'descendência familiar': '',
     'também um esgoto': '',
   },
+  'H4174': {
+    'como arquitetura': '',
+    'talvez uma festa': '',
+    'ornamental': '',
+    'inclinação': '',
+  },
+  'H4180': {'posse': '', 'deleite': ''},
+  'H4181': {'posse': ''},
+  'H4187': {'levita': ''},
+  'H4188': {'mushite ou descendentes de musi': ''},
+  'H4201': {'porta-postal': '', 'posto da porta': '', 'portão-postal': ''},
+  'H4204': {'traição': '', 'enredo': '', 'net': '', 'ampliado': ''},
+  'H4205': {
+    'portanto': '',
+    'ligadura': '',
+    'remédio': '',
+    'pressionado para fora': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
