@@ -9233,6 +9233,42 @@ const _reviewedGlosses = {
     'para o lote': '',
     'determinar por': '',
   },
+  'G2986': {'espumante': 'luminoso', 'magnífico ou suntuoso': 'magnífico'},
+  'G2990': {
+    'escapar do aviso': '',
+    'para não lembrar': '',
+    'perder de vista': '',
+    'para mentirem escondidos': '',
+  },
+  'G3007': {
+    'estar em necessidade de': 'necessitar',
+    'falta': '',
+    'para não ser possuído': '',
+    'ser falta': 'faltar',
+    'ainda deveria': '',
+    'ainda necessita de': '',
+    'falhar ou estar ausente': 'faltar',
+  },
+  'G3009': {
+    'servir': '',
+    'desempenhar deveres religiosos': '',
+    'função pública ou esmolador': '',
+  },
+  'G3037': {'pedra do túmulo': ''},
+  'G3141': {'testemunhar': '', 'testemunha': '', 'provas apresentadas': ''},
+  'G3170': {
+    'louvar a grandeza de': '',
+    'manter em alta honra': '',
+    'pagar um respeito especial': '',
+    'aumentar ou exaltar': '',
+  },
+  'G3191': {
+    'deixar a mente da pessoa ficar': '',
+    'fixar a atenção em': '',
+    'planejar agir': '',
+    'continuar a fazer': '',
+    'giram na mente': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
