@@ -37,7 +37,7 @@ final _repeatedTerm = RegExp(
 // Explanatory or periphrastic expressions (relative clauses, euphemism
 // paraphrases, journey idioms) are not meanings of the word itself.
 final _expressionGloss = RegExp(
-  r'^(?:-self\b|portanto\s|epíteto\s+de\b|por\s+hebraismo\b|significando\b|particípio\b|tendo\s|como\s+(?:uma|um)\b|(?:usad|utilizad|empregad)\w*\b|e\s+(?!se\b)|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
+  r'^(?:-self\b|se\s+(?:literal|figurativ\w*)\b|portanto\s|epíteto\s+de\b|por\s+hebraismo\b|significando\b|particípio\b|tendo\s|como\s+(?:uma|um)\b|(?:usad|utilizad|empregad)\w*\b|e\s+(?!se\b)|(?:por\s+)?eufemisticamente\b|quem\s|que\s|o que\s|a que\s|os que\s|as que\s|aquele que\b|aquela que\b|pôr-se\s+a\b|por-se\s+a\b|continuar\s+(?:sua|seu)\b|levantar\s+(?:seu|sua)\b|cobrir\s+(?:os|as)\s+(?:pés|pé)\b|aliviar\s+(?:o\s+ventre|a\s+barriga)\b)',
   caseSensitive: false,
 );
 
@@ -335,11 +335,15 @@ const _reviewedGlosses = {
     'em uma grande variedade de': '',
     'ficar perpendicular': '',
     'tornar certo': '',
-    'adequado ou próspero': 'prosperar',
+    'adequado ou próspero': '',
     'soprar': '',
     'aplicar': '',
     'controlar a vida': '',
     'dirigir os passos': 'dirigir',
+    'se literal estabelecer': '',
+    'figurativo nomear': '',
+    'fixar': '',
+    'prosperar': '',
   },
   'G4255': {
     'para determinar com antecedência': 'determinar antes',
@@ -1002,6 +1006,7 @@ String _withoutExplanations(String gloss) {
   if (text.toLowerCase().startsWith('por implicação')) return '';
   final lowerText = text.toLowerCase();
   if (lowerText.startsWith('nome de ') ||
+      lowerText.contains('variedade de aplicações') ||
       lowerText.contains('no sentido mais amplo') ||
       lowerText.contains('no mesmo sentido')) {
     return '';
