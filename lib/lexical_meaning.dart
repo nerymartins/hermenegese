@@ -4185,6 +4185,41 @@ const _reviewedGlosses = {
     'apenas no os lombos': '',
     'cintura ou pequena da parte de trás': '',
   },
+  'H5034': {
+    'perder a coragem': '',
+    'ser um tolo': 'ser tolo',
+    'ser tolo ou iníquo': '',
+    'se foste insensato': '',
+    'desonrar': '',
+  },
+  'H5066': {
+    'ser ou vir': '',
+    'por inversão': '',
+    'como inimigo': '',
+    'aproximai-vos': 'aproximar-se',
+    'mentir com uma mulher': 'deitar-se com',
+    'religiosa para adorar': 'adorar',
+    'acrescentar um argumento': '',
+  },
+  'H5080': {
+    'empurrar para fora': '',
+    'impulso': '',
+    'empurrado para longe': '',
+  },
+  'H5130': {
+    'rocha para cima e para trás': '',
+    'vibrar para cima e para baixo': 'vibrar',
+    'golpes de vara': '',
+    'aspergi o meu sofá com mirra': '',
+  },
+  'H5183': {'descida': '', 'repouso': '', 'desfavorável ou favorável': ''},
+  'H5184': {'descida': '', 'nacate': 'Naate'},
+  'H5286': {'sacudir de si': 'sacudir-se', 'sacudir de mãos': ''},
+  'H5287': {
+    'sacudir de si': 'sacudir-se',
+    'sacudir de mãos': '',
+    'cair ao redor': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
