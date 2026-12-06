@@ -10275,6 +10275,38 @@ const _reviewedGlosses = {
     'berço': '',
   },
   'H724': {'reforma': '', 'integridade': '', 'restauração': ''},
+  'H745': {'leão': '', 'israelita': '', 'arjeh': ''},
+  'H758': {
+    'aram ou síria': '',
+    'também o nome do filho de sem': '',
+    'neto de naor': '',
+  },
+  'H766': {'orém': '', 'árvore de cinzas': '', 'fir': ''},
+  'H767': {
+    'pinheiro': '',
+    'abeto': '',
+    'cedro': '',
+    'loureiro': '',
+    'israelita': '',
+    'oren': '',
+    'abeto-árvore': '',
+  },
+  'H779': {'rogar uma praga': '', 'execrar': ''},
+  'H793': {
+    'encostas': '',
+    'parte inferior': '',
+    'fundo': '',
+    'efusão': '',
+    'fundação': '',
+  },
+  'H794': {'encostas': '', 'fundação': '', 'inclinação': ''},
+  'H804': {
+    'sua região e seu império': '',
+    'segundo filho de sem': '',
+    'ashsur': '',
+    'também seus descendentes e o país ocupado por eles': '',
+    'ashur': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
