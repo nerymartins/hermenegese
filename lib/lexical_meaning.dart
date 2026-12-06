@@ -5008,6 +5008,49 @@ const _reviewedGlosses = {
     'definir': '',
     'assentar hover': '',
   },
+  'G2531': {
+    'ao grau que': 'conforme',
+    'assim como': 'assim como',
+    'em comparação com': '',
+    'que': '',
+  },
+  'G2540': {'tempo determinado ou adequado': 'tempo oportuno'},
+  'G2570': {
+    'ajustar': 'adequado',
+    'lindo': 'lindo',
+    'mas principalmente boa': '',
+    'bela': '',
+    'valiosa ou virtuosa para aparência ou uso': '',
+  },
+  'G2647': {
+    'destruição': '',
+    'arruinar completamente': 'arruinar',
+    'fazer com que não se torne nada': '',
+    'tornar inválido': '',
+    'parar para a noite': 'pernoitar',
+    'afrouxar': '',
+    'demolir': '',
+  },
+  'G2673': {
+    'fazer com que não se torne nada': '',
+    'pôr um ponto final': '',
+    'para não causar a função': '',
+    'para não mais acontecer': '',
+    'ser inteiramente ocioso': '',
+  },
+  'G2719': {
+    'para se apropriar desonestamente': 'apropriar-se desonestamente',
+    'resíduos': 'desperdiçar',
+    'devorar': '',
+  },
+  'G2836': {'estar grávida de': 'estar grávida', 'no abdómen': 'abdômen'},
+  'G2902': {
+    'prevalecer sobre': '',
+    'de prender': 'prender',
+    'causar a continuação': '',
+    'utilizar força': 'usar força',
+    'apreender ou reter': 'reter',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
