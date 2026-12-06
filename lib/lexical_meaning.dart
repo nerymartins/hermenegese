@@ -10484,6 +10484,28 @@ const _reviewedGlosses = {
     'tosquiar aflock ou raspar o cabelo': '',
     'tosquia': '',
   },
+  'H1508': {
+    'corte': '',
+    'figura ou pessoa': '',
+    'também um encerramento': '',
+    'separação': '',
+  },
+  'H1509': {'terra solitária': '', 'deserto': '', 'separação': ''},
+  'H1518A': {'fluir com força': ''},
+  'H1524': {'revolução de tempo': '', 'também alegria': '', 'regozijo': ''},
+  'H1548': {
+    'para se barbear': '',
+    'ser careca': '',
+    'colocar desperdícios': '',
+  },
+  'H1549': {'tabela': '', 'comprimido': ''},
+  'H1566': {
+    'estourar de raiva': '',
+    'expor': '',
+    'obstinar-se': '',
+    'despir': '',
+  },
+  'H1572': {'deixe-me beber um pouco de água': '', 'rezar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
