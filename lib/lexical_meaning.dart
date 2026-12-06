@@ -9601,6 +9601,53 @@ const _reviewedGlosses = {
     'por para estrangular': '',
     'chiar': '',
   },
+  'G4159': {
+    'de que forma': '',
+    'partir do qual ou o que lugar': '',
+    'fonte ou causa': 'fonte',
+    'estado': '',
+  },
+  'G4165': {
+    'pastor': '',
+    'orientar e cuidar de': '',
+    'cuidar como pastor de': '',
+  },
+  'G4181': {
+    'em muitas partes': '',
+    'em muitas porções': '',
+    'várias quanto ao tempo e à agência': '',
+  },
+  'G4214': {
+    'quão extenso': '',
+    'como': '',
+    'longo ou muitos': '',
+    'interrogativo quanto grande': '',
+  },
+  'G4221': {
+    'fazer com que alguém não experimente': '',
+    'tirar o copo de': '',
+    'passar por uma experiência difícil': '',
+    'muito ou destino': '',
+    'seu conteúdo': '',
+    'recipiente de bebida': '',
+  },
+  'G4229': {'acontecer': '', 'processo': '', 'escritura': ''},
+  'G4238': {
+    'escritura': '',
+    'para tarifa': '',
+    'executar repetidamente ou habitualmente diferendo assim de g4160': '',
+    'coletar': '',
+    'tarifa': '',
+  },
+  'G4281': {
+    'ir em frente': '',
+    'seguir em frente': '',
+    'ir junto': '',
+    'vir/ir antes de': '',
+    'para vir/ir antes': '',
+    'para chumbo': '',
+    'mostrar o caminho para': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
