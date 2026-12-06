@@ -9162,6 +9162,48 @@ const _reviewedGlosses = {
     'terminar': '',
     'exultar contra': '',
   },
+  'G2621': {
+    'mentir': 'deitar-se',
+    'deitados': '',
+    'estar na mesa': '',
+    'comer uma refeição': '',
+    'deitar': '',
+    'reclinar em uma refeição': '',
+  },
+  'G2658': {'vir para ser': '', 'enfrentar': ''},
+  'G2675': {
+    'fazer com que seja plenamente qualificado': '',
+    'adequação': '',
+    'fornecer completamente': '',
+    'causar o que acontece': '',
+    'completar completamente': '',
+    'reparar ou ajustar': 'reparar',
+  },
+  'G2680': {
+    'preparar para': 'preparar o caminho',
+    'preparar-se para': '',
+    'preparar o caminho para': '',
+    'por equipamento externo': '',
+    'considerar que o g2090 se refere mais à aptidão interna': '',
+    'preparar cuidadosamente adequadamente': '',
+    'criar': '',
+  },
+  'G2729': {
+    'ser completamente capaz': '',
+    'ser capaz de': 'poder',
+    'ter a força para': '',
+    'ser forte o suficiente para': 'ser forte',
+    'dominar': '',
+  },
+  'G2745': {
+    'para se vangloriar': 'vangloriar-se',
+    'razão para estar orgulhoso': '',
+    'ato em um bom ou um mau sentido': '',
+    'objeto': '',
+    'vangloriar-se devidamente': '',
+  },
+  'G2749': {'mentir': 'deitar-se', 'ser': 'estar', 'mentir estendido': ''},
+  'G2768': {'trompa': 'chifre', 'projecção': '', 'poder poderoso': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
