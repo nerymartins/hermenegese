@@ -5965,6 +5965,21 @@ const _reviewedGlosses = {
     'desmamar uma criança': '',
     'urso maduro': '',
   },
+  'H1584': {'completo': ''},
+  'A1585': {'completo': ''},
+  'H1637': {'qualquer área aberta': ''},
+  'H1696': {'talvez': '', 'raramente para subjugar': ''},
+  'H1730': {'amor-token': '', 'amar': ''},
+  'H1755': {'idade': '', 'revolução do tempo': '', 'também uma habitação': ''},
+  'H1756': {'lugar na palestina': ''},
+  'H1800': {
+    'porta': '',
+    'baixo': '',
+    'fraco': '',
+    'pobre': '',
+    'pendurada': '',
+    'fina': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
