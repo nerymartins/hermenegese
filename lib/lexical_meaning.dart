@@ -10339,6 +10339,14 @@ const _reviewedGlosses = {
     'besta burra': '',
     'bestas selvagens': '',
   },
+  'H937': {'buz': '', 'falta de respeito': '', 'desacato': ''},
+  'H940': {'buzi': '', 'buzito ou descendente de buz': ''},
+  'H941': {'buzita': '', 'israelita': ''},
+  'H944': {'produto de': '', 'bul': '', 'crescimento': ''},
+  'H945': {'produto de': '', 'produção': ''},
+  'H958': {'arrastar': 'transbordar', 'cortar através': '', 'rachar': ''},
+  'H988': {'deixar de trabalhar': '', 'cessar': '', 'desistir do trabalho': ''},
+  'A1001': {'palácio': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
