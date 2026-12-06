@@ -12113,6 +12113,14 @@ const _reviewedGlosses = {
   'H5759': {'jovem rapaz': '', 'bebê': ''},
   'H5760': {'perverso': '', 'injusto': ''},
   'H5763': {'dar leite': '', 'dar uma chupada': '', 'mamar': ''},
+  'H5779': {'plano': '', 'conselho': '', 'consultar': ''},
+  'H5781': {'causa cambaleante': '', 'acondicionar': '', 'cambalear': ''},
+  'H5785': {'esconder': ''},
+  'H5807': {'pode': '', 'dosagem': '', 'forçabilidade': '', 'ferocidade': ''},
+  'H5826': {'ajuda': '', 'proteger ou ajudar': '', 'cercar': ''},
+  'H5827': {'ezer': ''},
+  'H5828': {'auxílios': '', 'sucuração': ''},
+  'H5829': {'ezer': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
