@@ -7234,6 +7234,31 @@ const _reviewedGlosses = {
     'parede desligada': '',
     'construir uma parede': '',
   },
+  'H1449': {'lugar na palestina': '', 'gederah': ''},
+  'H1460': {'parte de trás': '', 'voltar': '', 'meio': ''},
+  'H1481': {
+    'permanecer': '',
+    'desviar-se da estrada': '',
+    'medo': '',
+    'permanência': '',
+    'também para diminuir': '',
+    'também para reunir a hostilidade': '',
+    'permaneça': '',
+  },
+  'H1486': {'porção ou destino': '', 'muito': '', 'pedra': ''},
+  'H1488': {'corte de relva': '', 'lã': '', 'também grama cortada': ''},
+  'H1530': {
+    'fonte de água': '',
+    'pilha': '',
+    'rolado': '',
+    'montão de pedra ou esterco': '',
+  },
+  'H1610': {
+    'por extensão do corpo ou de si próprio': '',
+    'parte de trás': '',
+    'altura': '',
+    'elevação': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
