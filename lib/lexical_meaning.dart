@@ -8012,6 +8012,52 @@ const _reviewedGlosses = {
   },
   'H5201': {'guarda': '', 'acariciar': ''},
   'A5202': {'reter': ''},
+  'H5237': {
+    'em uma variedade de graus e aplicações estrangeiro': '',
+    'diferente': '',
+    'não-relativo': '',
+    'adúltero': '',
+    'maravilhoso': '',
+    'alienígena': '',
+  },
+  'H5251': {
+    'também uma vela': '',
+    'mastro': '',
+    'símbolo': '',
+    'padrão': '',
+    'alferes': '',
+  },
+  'H5255': {'casa dos homens orgulhosos': '', 'derrubar': '', 'rasgar': ''},
+  'A5256': {'rasgar': '', 'arrancar-se': '', 'puxar para longe': ''},
+  'H5257': {
+    'vinho da sua oferta de libação': '',
+    'derramado': '',
+    'também uma imagem derretida': '',
+    'príncipe': '',
+  },
+  'H5263': {'desvanecer': '', 'enjoar': ''},
+  'H5264': {
+    'ser alto': '',
+    'levantar um sinal': '',
+    'visível': '',
+    'aumentados': '',
+    'proeminente': '',
+  },
+  'H5276': {'como és adorável': '', 'delicioso': '', 'lindo': ''},
+  'H5278': {
+    'esplendor ou graça': '',
+    'agradável': '',
+    'adequação': '',
+    'deleitosidade': '',
+  },
+  'H5327': {
+    'ser expulso': '',
+    'colocar resíduos': '',
+    'ir em frente': '',
+    'discutir': '',
+    'luta uns com os outros': '',
+    'também': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
