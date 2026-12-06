@@ -9479,6 +9479,51 @@ const _reviewedGlosses = {
     'anteriormente': '',
   },
   'G3820': {'velho eu': '', 'não recente': ''},
+  'G3825': {
+    'mas por sua vez': '',
+    'de novo': '',
+    'mais uma vez': '',
+    'além disso ou por outro lado': '',
+  },
+  'G3854': {
+    'estar presente para ajudar': '',
+    'vir para ser': '',
+    'para se aproximar': 'aproximar-se',
+    'aproximação': '',
+  },
+  'G3855': {
+    'ir junto': '',
+    'deixar de existir': '',
+    'ir junto ou para longe': '',
+    'levar perto': '',
+  },
+  'G3877': {
+    'para se conformar com': '',
+    'ser um seguidor de': '',
+    'investigar cuidadosamente': '',
+    'verificar diligentemente': '',
+    'acontecer junto com': '',
+    'acontecer ao mesmo tempo': '',
+    'seguir próximo': '',
+    'conformar-se com': '',
+  },
+  'G3878': {'desobediência': '', 'não prestar atenção': '', 'desobedecer': ''},
+  'G3879': {
+    'para se curvar': 'curvar-se',
+    'descer e olhar para': 'espiar',
+    'desejar aprender': '',
+    'inclinar-se sobre': '',
+    'dobrar ao lado': '',
+  },
+  'G3911': {
+    'conduzir ao longo': '',
+    'induzir em erro': '',
+    'fazer com que alguém não experimente': '',
+    'tirar o copo de': '',
+    'suportar junto ou à parte': '',
+    'transportar': '',
+  },
+  'G3918': {'estar lá': '', 'estar à mão': '', 'estar perto': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
