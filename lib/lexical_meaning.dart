@@ -301,6 +301,35 @@ const _reviewedGlosses = {
     'substância respiratória ou o ser': '',
   },
   'H3284': {'ganância': ''},
+  'H3559': {
+    'estar no lugar': '',
+    'ficar no lugar': 'permanecer',
+    'colocar no lugar': '',
+    'aprontar': '',
+    'tornar confiante': '',
+    'estar compromissado': 'comprometer-se',
+    'estar compromissado (a algo ou alguém)': 'comprometer-se',
+    'estar pronto (para agir)': 'aprontar-se',
+    'fazer durar': '',
+    'fazer provisões': 'prover',
+    'deixar pronto': '',
+    'estar certo': '',
+    'com certeza': '',
+    'estar seguro': '',
+    'dar segurança': 'assegurar',
+    'olhar firmemente': '',
+    'ter sucesso': '',
+    'para ser ereto': 'estar ereto',
+    'se estabelecer': '',
+    'em uma grande variedade de': '',
+    'ficar perpendicular': '',
+    'tornar certo': '',
+    'adequado ou próspero': 'prosperar',
+    'soprar': '',
+    'aplicar': '',
+    'controlar a vida': '',
+    'dirigir os passos': 'dirigir',
+  },
   'G4255': {
     'para determinar com antecedência': 'determinar antes',
     'para decidir com antecedência': 'decidir antes',
@@ -988,5 +1017,10 @@ String _withoutExplanations(String gloss) {
     return '';
   }
   if (text.contains('"') || text.contains('“')) return '';
+  final participle = RegExp(r'^(?:estar|ser)\s+(\w+)ado$')
+      .firstMatch(text.toLowerCase());
+  if (participle != null) {
+    return _normalizeGloss('${participle.group(1)}ar-se');
+  }
   return _normalizeGloss(text);
 }
