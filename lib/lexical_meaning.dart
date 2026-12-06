@@ -9790,6 +9790,56 @@ const _reviewedGlosses = {
     'esperar ansiosamente': '',
     'impulso em': '',
   },
+  'G4704': {
+    'fazer rapidamente': '',
+    'apressar a': 'apressar-se',
+    'fazer o melhor de si': '',
+    'ânsia': '',
+    'devoção': '',
+    'ser rápido ou sério': '',
+    'fazer esforço': '',
+    'usar a velocidade': '',
+  },
+  'G4714': {
+    'questionamento acalorado': '',
+    'ato': '',
+    'posição': '',
+    'posição em pé': '',
+    'revolta popular': '',
+  },
+  'G4732': {'para se tornar forte': '', 'solidificar': ''},
+  'G4735': {
+    'prémio': '',
+    'sinal de realização': '',
+    'mas mais evidente e elaborado do que o simples filé': '',
+    'coroa pequena como um emblema de realeza': '',
+    'prêmio nos jogos públicos ou um símbolo de honra em geral': '',
+    'g1238': '',
+  },
+  'G4739': {
+    'continuar a ser': '',
+    'honra ou desgraça depende da pessoa a quem se serve': '',
+    'ser estacionário': '',
+  },
+  'G4741': {
+    'causar a fixação': '',
+    'definir rapidamente': '',
+    'girar resolutamente em uma determinada direção': '',
+    'confirmar': '',
+  },
+  'G4747': {
+    'poderes sobrenaturais sobre este mundo': 'poderes espirituais',
+    'ordenado em arranjo': '',
+    'constituinte serial basal': '',
+    'fundamental': '',
+    'inicial': '',
+  },
+  'G4768': {
+    'parecer sombrio': '',
+    'tornar sombrio': '',
+    'brilho ser nublado com nuvens': '',
+    'sombreamento da fala': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
