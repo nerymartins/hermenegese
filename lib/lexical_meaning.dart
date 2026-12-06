@@ -6553,6 +6553,22 @@ const _reviewedGlosses = {
     'asa': '',
   },
   'H6732': {'lugar na palestina': '', 'tsits': ''},
+  'H6805': {'passo': '', 'passo regular': '', 'ritmo': ''},
+  'H6808': {
+    'homens inclinando': '',
+    'dobrar': '',
+    'aprisionar ou conquistar': '',
+    'descida': '',
+    'inclinação': '',
+  },
+  'H6810': {'pouco': '', 'ignorável': ''},
+  'H6811': {'lugar em idumaea': '', 'tsair': ''},
+  'H6862A': {'duro como pedra': ''},
+  'H6862B': {'duro como pedra': ''},
+  'H6862C': {'duro como pedra': ''},
+  'H6862D': {'duro como pedra': ''},
+  'H6864B': {'duro como pedra': ''},
+  'H6908': {'recolher': '', 'agarrar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
