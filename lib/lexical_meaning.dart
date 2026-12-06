@@ -5102,6 +5102,41 @@ const _reviewedGlosses = {
     'sem valor ou pródigo': 'pródigo',
     'agitar': '',
   },
+  'H2280': {
+    'fazer uma bandagem': 'fazer bandagem',
+    'ligar': '',
+    'enrole firmemente especialmente um turbante': 'enrolar firmemente',
+    'compressa ou sela': 'compressa',
+  },
+  'H2363': {'para se apressar': '', 'estar ansioso de emoção ou de prazer': ''},
+  'H2439': {'para se apressar': '', 'fazer pressa': ''},
+  'H2502': {'por isso para tirar': '', 'puxar': '', 'equipar': ''},
+  'H2563': {
+    'habitar em casas de barro': 'ser mortal',
+    'de terra': '',
+    'da água': '',
+    'medida de amortecimento ou seca': '',
+    'borbulhar acima': 'borbulhar',
+    'onda': '',
+    'lama ou argila': 'lama',
+    'também um montão': '',
+  },
+  'H2565': {
+    'habitar em casas de barro': 'ser mortal',
+    'de terra': '',
+    'da água': '',
+    'medida de amortecimento ou seca': '',
+    'borbulhar acima': 'borbulhar',
+    'onda': '',
+    'lama ou argila': 'lama',
+    'também um montão': '',
+  },
+  'H2603': {
+    'dobrar ou inclinar-se em bondade para um inferior': '',
+    'favorecer': '',
+    'implorar': '',
+  },
+  'H2604': {'favorecer ou suplicar': 'favorecer', 'implore favor': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
