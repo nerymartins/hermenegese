@@ -8563,6 +8563,17 @@ const _reviewedGlosses = {
     'cambalear ou vaguear': '',
     'também causador de ambos': '',
   },
+  'H8596': {'pandeiro': '', 'tamborina': ''},
+  'H8602': {'branco': '', 'gesso ou lodo': '', 'frivolidade': ''},
+  'H8609': {'eles costuraram juntos': ''},
+  'H8622': {
+    'curso': '',
+    'aproximar-se': '',
+    'revolução': '',
+    'lapso': '',
+    'circuito': '',
+  },
+  'H8666': {'recorrência': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
