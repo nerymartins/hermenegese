@@ -5980,6 +5980,10 @@ const _reviewedGlosses = {
     'pendurada': '',
     'fina': '',
   },
+  'H1814': {'perseguição quente': 'perseguição'},
+  'A1815': {'perseguição quente': 'perseguição'},
+  'H1892': {'vazio ou vaidade': '', 'transitório e insatisfatório': ''},
+  'H1893': {'vazio ou vaidade': '', 'transitório e insatisfatório': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
