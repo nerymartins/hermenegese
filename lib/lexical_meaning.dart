@@ -4106,6 +4106,43 @@ const _reviewedGlosses = {
     'até cambalear ou vacilar através da fraqueza das pernas': '',
     'tornozelo': '',
   },
+  'H3811': {
+    'estar cansado de conter': '',
+    'aborrecer': 'aborrecer-se',
+    'para o pneu': '',
+  },
+  'H3820': {
+    'lebe-kamai': '',
+    'vontade e até mesmo o intelecto': '',
+    'também utilizado muito amplamente para os sentimentos': '',
+    'também para o centro de qualquer coisa': '',
+  },
+  'A3821': {
+    'lebe-kamai': '',
+    'vontade e até mesmo o intelecto': '',
+    'também utilizado muito amplamente para os sentimentos': '',
+    'também para o centro de qualquer coisa': '',
+  },
+  'H4058': {'dar a devida retribuição': 'retribuir', 'ser longo': ''},
+  'H4059': {
+    'dar a devida retribuição': 'retribuir',
+    'ser longo': '',
+    'voo': '',
+  },
+  'H4131': {'resvalar': '', 'ficar pobre': ''},
+  'H4150': {
+    'local de reunião': '',
+    'hora ou estação fixas': '',
+    'hora marcada': '',
+    'devidamente': '',
+    'convencionalmente um ano': '',
+    'também um sinal': 'sinal',
+  },
+  'H4487': {
+    'colocar ou constituir oficialmente': '',
+    'também para enumerar ou se inscrever': 'enumerar',
+    'contagem': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
