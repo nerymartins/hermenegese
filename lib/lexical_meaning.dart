@@ -8730,6 +8730,51 @@ const _reviewedGlosses = {
     'decadência totalmente': '',
     'pervertido': '',
   },
+  'G1339': {
+    'seguir em frente': '',
+    'de sair': '',
+    'partir de': 'afastar-se',
+    'passagem': '',
+    'para se afastar': '',
+  },
+  'G1342': {
+    'apenas': '',
+    'estar numa relação certa com': 'justificado',
+    'direita': '',
+    'equânime': '',
+  },
+  'G1344': {
+    'causar estar em uma relação correta com': 'justificar',
+    'colocar direito com': '',
+    'remover a culpa': '',
+    'absolvição': '',
+    'para obedecerem às ordens justas': '',
+    'tornar': '',
+    'mostrar ou considerar como justo ou inocente': 'justificar',
+  },
+  'G1345': {
+    'remover a culpa': '',
+    'absolvição': '',
+    'ato equitativo': '',
+    'estatuto ou decisão': 'estatuto',
+  },
+  'G1382': {
+    'tentar determinar a autenticidade de': '',
+    'teste': '',
+    'prova de autenticidade': '',
+    'prova do fato de que': '',
+    'vale a pena': '',
+    'prova': '',
+    'confiança': '',
+  },
+  'G1384': {'respeitada': '', 'aceitável': '', 'aprovado': ''},
+  'G1398': {
+    'ser um escravo': 'ser escravo',
+    'ser um escravo para': '',
+    'ser controlada por': 'estar controlado por',
+    'involuntário ou voluntário': '',
+  },
+  'G1432': {'sem pagar': '', 'gratuitamente': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
