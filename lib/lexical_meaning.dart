@@ -12160,6 +12160,25 @@ const _reviewedGlosses = {
   },
   'H6061': {'cananeu': ''},
   'H6064': {'instar': '', 'infligir pena': '', 'multa': ''},
+  'H6108': {
+    'por isso': '',
+    'corpo': '',
+    'pode': '',
+    'potência': '',
+    'ossos': '',
+  },
+  'H6115': {
+    'encerramento': '',
+    'restrição': '',
+    'limitação': '',
+    'coerção': '',
+  },
+  'H6116': {'em festas ou feriados': '', 'assembleia': ''},
+  'H6128': {'enrolamento': '', 'torto': ''},
+  'H6144': {'lugar em moabe': ''},
+  'H6145': {'teu adversário': ''},
+  'H6166': {'também de um cananeu e de um israelita': ''},
+  'H6174': {'parcial ou totalmente': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
