@@ -234,6 +234,14 @@ no mesmo termo. Infinitivos precedidos de “para” aparecem sem a preposição
 explicativas (“espírito está agitado”) são omitidas e idiomatismos
 literais com partes do corpo (“abrir ouvidos”) são reduzidos ao núcleo
 (“ouvir”) ou omitidos quando o sentido já consta de outra forma.
+Gerúndios aparecem como infinitivo (“brilhando” → “brilhar”, “continuar
+pensando sobre” → “pensar sobre”), advérbios meta isolados
+(“especificamente”) são omitidos, “algo escrito” aparece sem o pronome
+(“escrito”) e idiomatismos literais com olhos, boca e coração (“fechar os
+olhos”, “guardar no coração”) são reduzidos ao verbo ou omitidos quando o
+núcleo já consta do sentido; compostos nominais (“coração de pedra”),
+frases verbais completas com “alguém” e verbetes adverbiais (“eternamente”)
+permanecem.
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas

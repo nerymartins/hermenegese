@@ -80,6 +80,16 @@ const _metaGlossWords = {
   'reflexivamente',
   'subjetivamente',
   'transitivamente',
+  'especificamente',
+  'consequentemente',
+  'causalmente',
+  'intensamente',
+  'intensivamente',
+  'fisicamente',
+  'respectivamente',
+  'simbolicamente',
+  'interiormente',
+  'transitoriamente',
 };
 
 // Pure grammatical labels ("advérbio", "pronome demonstrativo masculino").
@@ -1318,6 +1328,17 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
     'abatido': 'abater',
     'pervertido': 'perverter',
     'obstinado': 'obstinar-se',
+    'endurecido': 'endurecer',
+    'fortalecido': 'fortalecer',
+    'envelhecido': 'envelhecer',
+    'enriquecido': 'enriquecer',
+    'esclarecido': 'esclarecer',
+    'aquecido': 'aquecer',
+    'aparecido': 'aparecer',
+    'desaparecido': 'desaparecer',
+    'agradecido': 'agradecer',
+    'adormecido': 'adormecer',
+    'desfalecido': 'desfalecer',
   };
   final participle = RegExp(r'^(.+?)(ado|ada|ido|ida)$');
   final existing = {for (final p in parts) p.toLowerCase()};
@@ -1344,7 +1365,97 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
     return toks.length > 1 && infinitiveToken(toks.first);
   }
 
+  // Idiomatismos literais com olhos/boca/coração ("fechar os olhos",
+  // "guardar no coração", "ter o coração endurecido"): como os ouvidos,
+  // a frase literal não é o significado. Com outros termos no grupo,
+  // sai; sozinha, reduz ao núcleo verbal (sem a cauda com o corpo, ou
+  // pelo particípio quando o início é auxiliar: ter/endurecido ->
+  // endurecer). Substantivos e compostos ("coração de pedra",
+  // "pingente de orelha") não são frases verbais e ficam intactos.
+  const bodyTokens = {'olho', 'olhos', 'boca', 'coracao', 'coracoes'};
+  bool isBodyIdiom(String p) {
+    final toks = fold(p)
+        .split(RegExp(r'[^\p{L}]+', unicode: true))
+        .where((t) => t.isNotEmpty)
+        .toList();
+    if (toks.length < 2) return false;
+    if (!toks.any(bodyTokens.contains)) return false;
+    bool infinitiveToken(String t) =>
+        t.length >= 4 &&
+        (t.endsWith('ar') || t.endsWith('er') || t.endsWith('ir')) &&
+        !infinitiveNouns.contains(t);
+    if (verbStarts.contains(toks.first)) return true;
+    if (toks.first == 'para' && toks.length > 1 && infinitiveToken(toks[1])) {
+      return true;
+    }
+    return infinitiveToken(toks.first);
+  }
+
+  String reduceBodyIdiom(String p) {
+    final origWords = p.trim().split(RegExp(r'\s+'));
+    final foldedWords = [
+      for (final w in origWords)
+        fold(w).replaceAll(RegExp(r'^[^\p{L}]+|[^\p{L}]+$', unicode: true), ''),
+    ];
+    final bodyIdx = foldedWords.indexWhere(bodyTokens.contains);
+    if (bodyIdx < 0) return p;
+    const auxFirst = {'ter', 'ser', 'estar', 'fazer'};
+    if (auxFirst.contains(foldedWords.first)) {
+      for (final fw in foldedWords.sublist(bodyIdx + 1)) {
+        final conv = irregularParticiples[fw];
+        if (conv != null) return conv;
+        final m = RegExp(r'^(.+?)(ado|ada|ido|ida)$').firstMatch(fw);
+        if (m != null && m.group(1)!.length >= 3) {
+          return m.group(2) == 'ado' || m.group(2) == 'ada'
+              ? '${m.group(1)}ar'
+              : '${m.group(1)}ir';
+        }
+      }
+    }
+    const tailStop = {
+      'o',
+      'a',
+      'os',
+      'as',
+      'um',
+      'uma',
+      'uns',
+      'umas',
+      'no',
+      'na',
+      'nos',
+      'nas',
+      'de',
+      'do',
+      'da',
+      'dos',
+      'das',
+      'em',
+      'ao',
+      'aos',
+      'à',
+      'com',
+      'por',
+      'para',
+      'seu',
+      'sua',
+      'seus',
+      'suas',
+      'que',
+      'sobre',
+    };
+    var end = bodyIdx;
+    while (end > 0 && tailStop.contains(foldedWords[end - 1])) {
+      end--;
+    }
+    if (end <= 0) return p;
+    final reduced = origWords.sublist(0, end).join(' ');
+    if (auxFirst.contains(fold(reduced).trim())) return p;
+    return reduced;
+  }
+
   final hasNonEar = parts.any((p) => !isEarIdiom(p));
+  final hasNonBody = parts.any((p) => !isBodyIdiom(p));
   var earConverted = false;
   final result = <String>[];
   for (final part in parts) {
@@ -1354,6 +1465,15 @@ List<String> _homogenizeVerbGlosses(List<String> parts) {
         result.add('ouvir');
       }
       earConverted = true;
+      continue;
+    }
+    if (isBodyIdiom(part)) {
+      if (hasNonBody) continue;
+      final reduced = reduceBodyIdiom(part);
+      final key = reduced.toLowerCase();
+      if (key != part.toLowerCase() && existing.contains(key)) continue;
+      existing.add(key);
+      result.add(reduced);
       continue;
     }
     if (trimmed.contains(' ') || trimmed.contains('-')) {
@@ -1435,6 +1555,40 @@ String _normalizeGloss(String gloss) => gloss
     .trim()
     .replaceAll(_glossWhitespace, ' ');
 
+/// Infinitivo correspondente a um gerúndio solto ("brilhando" ->
+/// "brilhar", "vendo" -> "ver"), ou null se o token não for gerúndio
+/// verbal (exceções nominais: "lindo", "bando", "comando", "quando").
+String? _gerundToInfinitive(String token) {
+  final t = token.toLowerCase();
+  if (t.endsWith('-se')) {
+    final base = _gerundToInfinitive(t.substring(0, t.length - 3));
+    return base == null ? null : '$base-se';
+  }
+  if (t.contains('-')) return null;
+  const exceptions = {
+    'lindo',
+    'linda',
+    'bando',
+    'quando',
+    'comando',
+    'memorando',
+  };
+  if (exceptions.contains(t)) return null;
+  if (t == 'pondo') return 'pôr';
+  final String? suffix;
+  if (t.endsWith('ando')) {
+    suffix = 'ar';
+  } else if (t.endsWith('endo')) {
+    suffix = 'er';
+  } else if (t.endsWith('indo')) {
+    suffix = 'ir';
+  } else {
+    return null;
+  }
+  if (t.length < 4) return null;
+  return '${t.substring(0, t.length - 4)}$suffix';
+}
+
 String _withoutExplanations(String gloss) {
   var text = gloss.replaceAll(
     RegExp(r'\[não traduzido\]', caseSensitive: false),
@@ -1472,6 +1626,27 @@ String _withoutExplanations(String gloss) {
       lowerText.contains('no sentido mais amplo') ||
       lowerText.contains('no mesmo sentido')) {
     return '';
+  }
+  // Fragmentos truncados com reticências ("alguém ... seu irmão") e
+  // advérbios meta isolados ("especificamente") não são glosas.
+  if (text.contains('...') || text.contains('…')) return '';
+  const metaSingleAdverbs = {
+    'especificamente',
+    'consequentemente',
+    'causalmente',
+    'intensamente',
+    'intensivamente',
+    'fisicamente',
+    'respectivamente',
+    'simbolicamente',
+    'interiormente',
+    'transitoriamente',
+  };
+  if (metaSingleAdverbs.contains(text.toLowerCase())) return '';
+  // "algo escrito/cozido/separado" é estilo definicional: o núcleo é o
+  // restante sem o pronome indefinido.
+  if (lowerText.startsWith('algo ')) {
+    text = text.substring(5).trim();
   }
   // Cláusulas explicativas com sujeito ("espírito está agitado", "sol
   // está quente", "algo que não está certo") não são glosas do termo.
@@ -1569,6 +1744,36 @@ String _withoutExplanations(String gloss) {
             ).hasMatch(second) &&
             !{'altar', 'lugar', 'pomar'}.contains(second));
     if (isInfinitive) text = restText.trim();
+  }
+  // Gerúndios viram infinitivo ("brilhando" -> "brilhar"); perífrases
+  // com continuar/ir/estar/ser/ficar + gerúndio idem ("continuar
+  // pensando sobre" -> "pensar sobre", "ir desaparecendo" ->
+  // "desaparecer"). Gerúndio inicial de frase idem ("dando à luz" ->
+  // "dar à luz").
+  final gerundWords = text.split(' ');
+  final gerundLower = [for (final w in gerundWords) w.toLowerCase()];
+  if (gerundWords.length >= 2 &&
+      (gerundLower.first == 'continuar' || gerundLower.first == 'ir') &&
+      _gerundToInfinitive(gerundLower[1]) != null) {
+    text = [
+      _gerundToInfinitive(gerundLower[1]),
+      ...gerundWords.sublist(2),
+    ].join(' ');
+  } else if (gerundWords.length == 2 &&
+      (gerundLower.first == 'estar' ||
+          gerundLower.first == 'ser' ||
+          gerundLower.first == 'ficar') &&
+      _gerundToInfinitive(gerundLower[1]) != null) {
+    text = _gerundToInfinitive(gerundLower[1])!;
+  } else if (gerundWords.length == 1 &&
+      _gerundToInfinitive(gerundLower.first) != null) {
+    text = _gerundToInfinitive(gerundLower.first)!;
+  } else if (gerundWords.length > 1 &&
+      _gerundToInfinitive(gerundLower.first) != null) {
+    text = [
+      _gerundToInfinitive(gerundLower.first),
+      ...gerundWords.sublist(1),
+    ].join(' ');
   }
   final participle = RegExp(
     r'^(?:estar|ser)\s+([\p{L}]+)ado$',
