@@ -12617,6 +12617,19 @@ const _reviewedGlosses = {
   'H7855': {'oposição': ''},
   'H7856': {'sitnah': '', 'hostilidade': ''},
   'H7858': {'dilúvio': ''},
+  'H7870': {'retorno': '', 'restauração': ''},
+  'H7871': {'residência': '', 'permaneça': ''},
+  'H7873': {
+    'longe': '',
+    'movimento para trás': '',
+    'retirada': '',
+    'escória': '',
+  },
+  'H7875': {'branco': '', 'calcário': '', 'lima': ''},
+  'H7916': {'homem ao salário de dia ou de ano': ''},
+  'H7917': {'contratação': '', 'contratado': ''},
+  'H7937A': {'bêbar-se': ''},
+  'H7938': {'salários': '', 'contratar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
