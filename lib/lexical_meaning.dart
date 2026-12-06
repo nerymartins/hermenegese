@@ -12065,6 +12065,24 @@ const _reviewedGlosses = {
     'transformar-se em tolice': '',
   },
   'H5537': {'pesar': '', 'suspender num equilíbrio': ''},
+  'H5574': {'apontado': '', 'senuá': ''},
+  'H5585': {'fissura': '', 'também um ramo': ''},
+  'H5603': {'esconder-se por cobertura': '', 'reservar': ''},
+  'H5620': {
+    'mal- humorado': '',
+    'pievish': '',
+    'ressentido': '',
+    'implacável': '',
+  },
+  'H5627': {
+    'virar de lado': '',
+    'apostasia': '',
+    'crime': '',
+    'remissão': '',
+    'deserção': '',
+    'retirada': '',
+  },
+  'H5631': {'valet': '', 'ministro de estado': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
