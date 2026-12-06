@@ -7406,6 +7406,26 @@ const _reviewedGlosses = {
     'reconstruir': '',
     'reparação': '',
   },
+  'H2336': {
+    'anel': '',
+    'anel para o nariz': '',
+    'arbusto espinhoso': '',
+    'rangido': '',
+  },
+  'H2337': {'fenda': ''},
+  'H2342': {
+    'ser firme': '',
+    'forte': '',
+    'torcer ou girar': '',
+    'dançar': '',
+    'contorcer-se em dor ou medo': '',
+    'perverter': '',
+  },
+  'H2352': {'fenda de uma serpente': '', 'célula de aprisão': ''},
+  'H2353': {'linho branco': '', 'material branco': ''},
+  'H2354': {'chur': ''},
+  'H2355': {'linho branco': '', 'material branco': ''},
+  'H2377': {'revelação': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
