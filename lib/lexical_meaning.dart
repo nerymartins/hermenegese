@@ -7670,6 +7670,50 @@ const _reviewedGlosses = {
   'H3629': {'mente': ''},
   'H3634': {'completar': '', 'completo': '', 'perfeito': ''},
   'A3635': {'completar': '', 'ele acabou-o': ''},
+  'H3644': {
+    "forma do prefixo 'k-": '',
+    'portanto': '',
+    'mas usada separadamente como': '',
+    'tipo de o que': '',
+  },
+  'H3665': {
+    'por isso': '',
+    'subjugar': '',
+    'dobrar o joelho': '',
+    'derrotar': '',
+    'subjugado': '',
+  },
+  'H3676': {
+    'sinal': '',
+    'bandeira': '',
+    'também uma vela': '',
+    'mastro': '',
+    'símbolo': '',
+  },
+  'H3678': {'coberto': ''},
+  'H3682': {'véu': '', 'vestuário': ''},
+  'H3689': {
+    'por do lombo ou das vísceras': '',
+    'gordura': '',
+    'também tolice ou confiança': '',
+    'lombos': '',
+    'estupidez': '',
+  },
+  'H3730': {
+    'mas utilizado apenas no sentido arquitectónico': '',
+    'na capital da acoluna, num botão ou num disco tipo grinalda no candelabro':
+        '',
+    'na capital da acoluna': '',
+    'num botão ou num disco tipo grinalda no candelabro': '',
+    'num botão': '',
+    'disco tipo grinalda no candelabro': '',
+    'grinalda': '',
+    'capital': '',
+    'botão': '',
+    'bulbo': '',
+  },
+  'H3731': {'sede original dos filisteus': '', 'ilha em forma de grinalda': ''},
+  'H3787': {'ser aceitável': '', 'também para ter sucesso ou prosperar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
