@@ -253,9 +253,9 @@ com ficar/deixar/dar aparecem como verbo simples (“ficar com medo” →
 sorteio” → “sortear”), formas conjugadas (“sorte caiu”, “deus julgou”) são
 omitidas e idiomatismos com cara, rosto e face seguem a mesma redução dos
 demais (“levantar o rosto” → “levantar”). Verbos muito longos e
-frequentes (נתן, שוב) passaram por revisão editorial individual dos
-sentidos, com as locuções substituídas pelo núcleo usual (“dar honra” →
-“honrar”, “trazer de volta à vida” → “reviver”).
+frequentes (נתן, שוב, נשׂא, בוא, יצא, קום) passaram por revisão editorial
+individual dos sentidos, com as locuções substituídas pelo núcleo usual
+(“dar honra” → “honrar”, “trazer de volta à vida” → “reviver”).
 Passe o cursor sobre **Análise lexical** para ver as fontes utilizadas. A revisão em português
 traduz anglicismos identificados, como “potsherd” para “caco de cerâmica”,
 e prefere formas correntes, como “recompensa” para “galardão”. Glosas
