@@ -5873,6 +5873,18 @@ const _reviewedGlosses = {
     'tornar-se invisível no passivo': '',
     'tornar pouco aparente': 'tornar invisível',
   },
+  'G868': {
+    'causar a rebelião': '',
+    'de sair': '',
+    'deserto': '',
+    'instigar a revolta': '',
+  },
+  'G891': {'até ou até': ''},
+  'G926': {'túbulos': '', 'peso': ''},
+  'G1024': {'local': '', 'quantidade ou número': '', 'curto de hora': ''},
+  'G1074': {'geração': ''},
+  'G1110': {'informações': 'o que é conhecido'},
+  'G1119': {'ajoelhar-se': 'ajoelhar-se'},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
