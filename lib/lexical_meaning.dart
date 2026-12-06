@@ -4331,6 +4331,31 @@ const _reviewedGlosses = {
     'justo': '',
     'seja justo': '',
   },
+  'H5794': {'de aparência feroz': ''},
+  'H6697': {
+    'como comprimido': '',
+    'rocha ou pedra': '',
+    'penhasco ou pedra afiada': 'penhasco',
+    'também uma borda': 'borda',
+  },
+  'H6698': {'tsur': 'Zur'},
+  'H6762': {'lugar na palestina': '', 'tsela': 'Zela'},
+  'H6763': {
+    'ou figurativamente de uma porta': '',
+    'ou figurativamente de um objeto ou do céu': '',
+    'portanto': '',
+    'madeira ou tábua single ou coletiva': '',
+    'arquitectónica': '',
+    'soalho': '',
+  },
+  'H6822': {'para se inclinar para a frente': '', 'perscrutar a distância': ''},
+  'H6823': {'eles estendem o tapete': ''},
+  'H6839': {
+    'lugar a leste do jordão': '',
+    'manter a vigilância': '',
+    'tsophim': 'Zofim',
+  },
+  'H6884': {'prova': '', 'sortido': '', 'refinador': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
@@ -4428,7 +4453,12 @@ const _reviewedGlosses = {
   'H5098': {'bramir': 'rugir'},
   'H5265': {'desarraigar': 'arrancar'},
   'H5342': {'renovo': 'broto'},
-  'H5749': {'admoestar': 'advertir'},
+  'H5749': {
+    'admoestar': 'advertir',
+    'ter algo testemunhado': '',
+    'cercar': '',
+    'duplicar ou repetir': 'repetir',
+  },
   'H6118': {'galardão': 'recompensa'},
   'H6635': {'hoste': 'exército'},
   'H6969': {'prantear': 'lamentar'},
