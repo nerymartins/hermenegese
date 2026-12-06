@@ -6796,6 +6796,22 @@ const _reviewedGlosses = {
     'coro de adoradores': '',
     'elogiar': '',
   },
+  'H8535': {'completo': '', 'devotos': '', 'gentil': '', 'querido': ''},
+  'H8615': {'expectativa': '', 'cabo': ''},
+  'H8616': {'tikvah': ''},
+  'H8626': {
+    'para compor': '',
+    'colocar em linha reta': '',
+    'organizar em ordem': '',
+    'igualar': '',
+  },
+  'H8630': {'prevaleça sobre': ''},
+  'A8631': {
+    'tornar-se': '',
+    'tornar poderoso ou obstinado': '',
+    'crescer arrogante': '',
+    'poderoso ou obstinado': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
