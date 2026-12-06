@@ -6297,6 +6297,26 @@ const _reviewedGlosses = {
     'grilhão': '',
     'meretriz': '',
   },
+  'G5224': {'coisas existentes ou na mão': ''},
+  'G5274': {
+    'responder a responder': 'responder',
+    'supor': 'supor',
+    'tirar de baixo': '',
+    'continuar um discurso ou tópico': '',
+    'transportar para cima': '',
+  },
+  'G5278': {
+    'para não ser movido': '',
+    'permanecer mais do que': '',
+    'permanecer em': '',
+    'submeter-se': '',
+    'urso': '',
+  },
+  'G5302': {'para não ter uma vantagem': 'não ter vantagem'},
+  'G5311': {'céu': 'céu', 'elevação': '', 'altitude': ''},
+  'G5316': {'de dar a conhecer': ''},
+  'G5348': {'ser antes': '', 'antecipar ou preceder': ''},
+  'G5442': {'manter de': '', 'estar em guarda': '', 'evitar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
