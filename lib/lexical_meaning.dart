@@ -4220,6 +4220,63 @@ const _reviewedGlosses = {
     'sacudir de mãos': '',
     'cair ao redor': '',
   },
+  'H5324': {
+    'responsável por': 'responsável',
+    'se posicionar': 'posicionar-se',
+    'em várias aplicações': '',
+    'estar de pé': '',
+    'manter a firmeza': '',
+    'tomar uma posição': 'tomar posição',
+    'à estação': 'estação',
+    'estacionar-se': '',
+    'tome uma posição vertical': '',
+    'prefeito': 'oficial',
+  },
+  'H5344': {
+    'fazer um furo': '',
+    'fazer uma abertura': '',
+    'fazer um buraco': '',
+    'com mais ou menos violência ou figurativamente para especificar': '',
+    'designar': '',
+    'difamar': '',
+    'maldição': '',
+  },
+  'H5532': {
+    'ser útil para': 'ser útil',
+    'ser de utilização': '',
+    'estar familiarizado com': '',
+    'ministrar para': 'ministrar',
+  },
+  'H5590': {
+    'sair como um furacão': '',
+    'para se apressar': 'apressar-se',
+    'eles': '',
+    'tempestade ao longo': 'tempestade',
+  },
+  'H5595': {
+    'varrer a vida': 'matar',
+    'mas geralmente figurativamente juntos ou afastado ou seja dispersar':
+        'dispersar',
+    'remover ou arruinar': 'remover',
+  },
+  'H5716': {
+    'equipamento': '',
+    'cabeçada do animal': '',
+    'ornamentos': '',
+    'enfeitado': '',
+  },
+  'H5790': {
+    'fazer torto': '',
+    'fazer com que fracasse': 'frustrar',
+    'dizer boa palavra': '',
+    'sustentar com palavras': '',
+  },
+  'H5791': {
+    'fazer torto': '',
+    'fazer com que fracasse': 'frustrar',
+    'dizer boa palavra': '',
+    'sustentar com palavras': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
