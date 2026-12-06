@@ -6506,6 +6506,18 @@ const _reviewedGlosses = {
     'atos maravilhosos': '',
   },
   'H6424': {'fazer o nível': '', 'rolar plano': '', 'também para girar': ''},
+  'H6452': {'saltar': '', 'também para mancar': ''},
+  'H6500': {'dar frutos': '', 'mostrar fecundidade': ''},
+  'H6509': {
+    'dar frutos': '',
+    'mostrar fecundidade': '',
+    'causa para dar frutos': '',
+  },
+  'H6504': {'espalhar ou separar': ''},
+  'H6529': {'frutos': ''},
+  'H6536': {'quebrar em pedaços': '', 'dividir': '', 'distribuir': ''},
+  'A6537A': {'quebrar em pedaços': '', 'dividir': '', 'distribuir': ''},
+  'H6557': {'perets': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
