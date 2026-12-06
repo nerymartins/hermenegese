@@ -5655,6 +5655,56 @@ const _reviewedGlosses = {
   },
   'G4412': {'ótimo': 'ótimo', 'lugar': '', 'ordem ou importância': 'ordem'},
   'G4698': {'intestino': '', 'piedade ou simpatia': 'piedade'},
+  'G4820': {
+    'reflectir sobre': 'refletir sobre',
+    'pensar profundamente sobre': '',
+    'debate': 'debater',
+    'considerar': '',
+    'conversar': '',
+  },
+  'G4921': {
+    'dar a conhecer por ação': '',
+    'ficar perto': '',
+    'definir juntos': '',
+    'exibir': '',
+  },
+  'G4972': {
+    'dar de forma segura': 'entregar com segurança',
+    'virar de forma segura': 'entregar com segurança',
+    'de dar a conhecer': '',
+    'manter em segredo': '',
+    'selo para segurança ou conservação': 'selo',
+  },
+  'G5021': {
+    'causar a ser': '',
+    'atribuir ou alienar': '',
+    'organizar de forma ordenada': 'organizar',
+  },
+  'G5046': {
+    'com g3588 completitude': '',
+    'como': '',
+    'completo em várias aplicações de trabalho': '',
+    'crescimento': '',
+    'caráter mental e moral': '',
+  },
+  'G5055': {
+    'até o fim': '',
+    'pagar os direitos aduaneiros': 'pagar direitos aduaneiros',
+    'executar': '',
+    'concluir': '',
+  },
+  'G5132': {
+    'tabela': 'mesa',
+    'para alimentos': '',
+    'mesa ou fezes': '',
+    'também um contador para dinheiro': '',
+    'escritório de um corretor para empréstimos a juros': '',
+  },
+  'G5217': {
+    'de sair': '',
+    'levar para baixo': '',
+    'retirar ou aposentar': 'retirar',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
