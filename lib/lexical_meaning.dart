@@ -7582,6 +7582,42 @@ const _reviewedGlosses = {
   'H3064': {'descendente de jeudá': '', 'jeudita': ''},
   'H3065': {'israelita': '', 'jeúdi': ''},
   'H3066': {'em judeu': '', 'língua judaica': '', 'na língua judaica': ''},
+  'H3148': {
+    'como': '',
+    'portanto': '',
+    'redundante': '',
+    'além disso': '',
+    'superioridade': '',
+    'excesso': '',
+  },
+  'H3173': {
+    'apenas': '',
+    'unidos': '',
+    'sole': '',
+    'amado': '',
+    'solitário': '',
+    'apenas um': '',
+    'também solitário': '',
+  },
+  'H3201': {
+    'ser capaz': '',
+    'ter capacidade': '',
+    'pode': '',
+    'dosagem': '',
+    'prevalece': '',
+    'poderia ou pode': '',
+  },
+  'A3202': {'ser capaz': '', 'pode': '', 'poderia ou pode': ''},
+  'H3225': {
+    'olho de uma pessoa ou outro objeto': '',
+    'localmente': '',
+    'mão direita': '',
+    'mão direita ou o lado perna': '',
+    'mão direita ou o lado': '',
+  },
+  'H3226': {'jamin': ''},
+  'H3271': {'cobertura': ''},
+  'A3272': {'aconselhar': '', 'consultar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
