@@ -6996,6 +6996,23 @@ const _reviewedGlosses = {
     'independente de': '',
     'distância': '',
   },
+  'G819': {'desrespeito': '', 'indignidade comparativa': '', 'desgraça': ''},
+  'G820': {'falta de honra': '', 'sem honra ou desonrada': ''},
+  'G822': {'neblina': ''},
+  'G823': {
+    'relâmpago': '',
+    'instantânea': '',
+    'uncut': '',
+    'momento': 'momento',
+  },
+  'G825': {'attalia': 'Atália', 'lugar em panfília': '', 'attaleia': ''},
+  'G826': {
+    'fazer com que seja claro para': 'revelar',
+    'causar a ser visto': '',
+    'para a frente': '',
+  },
+  'G827': {'nascer do sol': '', 'brilho': ''},
+  'G828': {'augustus': 'Augusto', 'título do imperador romano': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
