@@ -7429,6 +7429,18 @@ const _reviewedGlosses = {
   'G1148': {'dalmanutha': 'Dalmanuta', 'lugar na palestina': ''},
   'G1149': {'região da europa': ''},
   'G1150': {'manter em controle': 'dominar', 'controlar': '', 'domesticar': ''},
+  'G1152': {'mulher ateniense': '', 'talvez gentil': ''},
+  'G1153': {'damasceno ou habitante de damasco': ''},
+  'G1154': {'cidade da síria': ''},
+  'G1155A': {
+    'fazer um empréstimo': 'emprestar',
+    'emprestar dinheiro': '',
+    'pedir dinheiro emprestado': 'pedir emprestado',
+  },
+  'G1156': {'semelhante à base de g1325': '', 'dívida': ''},
+  'G1158': {'israelita': ''},
+  'G1162': {'fundamento': '', 'petição': ''},
+  'G1164': {'meios pelos quais algo é conhecido': '', 'espécime': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
