@@ -7709,6 +7709,32 @@ const _reviewedGlosses = {
     'então': '',
     'através de que coisa': '',
   },
+  'G1354': {'farrista': ''},
+  'G1355': {
+    'por esta razão': 'por isso',
+    'por esta mesma razão': '',
+    'então': '',
+    'em que muito conta': '',
+    'consequentemente': '',
+  },
+  'G1356': {'caiu do céu': '', 'aerolita': 'meteorito'},
+  'G1358': {'romper': '', 'invadir': '', 'penetrar furtivamente': 'penetrar'},
+  'G1359': {
+    'dioscuri significa gêmeos celestiais': 'Dióscuros',
+    'filhos de júpiter': '',
+    'gêmeos dioscuri': 'Castor e Polux',
+  },
+  'G1361': {
+    'diótrefos': 'Diótrefes',
+    'jovem-nutrido': '',
+    'diotrephes': '',
+    'adversário do cristianismo': 'adversário da igreja',
+  },
+  'G1362': {'duas vezes mais': ''},
+  'G1363': {
+    'causar o dobro do que': '',
+    'renderizar duas vezes': 'produzir o dobro',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
