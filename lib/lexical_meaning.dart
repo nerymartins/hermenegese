@@ -18881,6 +18881,26 @@ const _reviewedGlosses = {
   'H5880': {'lugar perto da palestina': '', 'en-mishpat': ''},
   'H5881': {'israelita': ''},
   'H5882': {'lugar na palestina': '', 'en-eglajim': ''},
+  'H5883': {'lugar perto de jerusalém': ''},
+  'H5884': {'lugar na palestina': '', 'en-rimmon': ''},
+  'H5885': {'lugar na palestina': ''},
+  'H5886': {
+    'en-tannim': '',
+    'piscina perto de jerusalém': '',
+    'espiga de perdiz': '',
+  },
+  'H5887': {'lugar na palestina': '', 'en-tapuach': ''},
+  'H5897': {'anterior ao dilúvio': '', 'irad': ''},
+  'H5898': {
+    'lugar perto da palestina': '',
+    'cidade de sal': '',
+    'irham-melach': '',
+  },
+  'H5899': {
+    'lugar na palestina': '',
+    'ir-hat-temarim': '',
+    'cidade de palmas': '',
+  },
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
