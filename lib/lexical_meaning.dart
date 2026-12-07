@@ -17098,6 +17098,18 @@ const _reviewedGlosses = {
   },
   'H3658': {'lira': ''},
   'H3662': {'israelita': '', 'kenani': ''},
+  'H3666': {'embalagem': '', 'pacote': ''},
+  'H3672': {'lugar na palestina': '', 'kinneroth ou quinerete': ''},
+  'A3679': {
+    'descendente de kesed': '',
+    'kasdita': '',
+    'também um astrólogo como se proverbial desse povo': '',
+  },
+  'H3681': {'cobertura': '', 'coberto': ''},
+  'H3683': {'longe': '', 'cortado': ''},
+  'H3687': {'tolices': '', 'estupidez': ''},
+  'H3691': {'kisselu': '', '9o mês hebraico': '', 'kislew': ''},
+  'H3692': {'israelita': '', 'kislon': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
