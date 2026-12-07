@@ -19325,6 +19325,22 @@ const _reviewedGlosses = {
   'A6460': {'psalterion': '', 'lira': ''},
   'H6461': {'dispersar': ''},
   'H6462': {'israelita': '', 'pispah': ''},
+  'H6463': {'geme': ''},
+  'H6465': {
+    'para uma divindade adorado lá': '',
+    'baal peor': '',
+    'montanha a leste da jordânia': '',
+  },
+  'H6469': {'israelita': '', 'peullethai': ''},
+  'H6472': {'bater': '', 'curso': '', 'sino': ''},
+  'H6473': {
+    'abrir bem (literalmente ou figurativamente)': '',
+    'aberto largo': '',
+    'bocejar': '',
+  },
+  'H6474': {'israelita': '', 'aberto largo': ''},
+  'H6477': {'rubor': ''},
+  'H6479': {'descascamento': '', 'manchas descascadas': '', 'listra': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
