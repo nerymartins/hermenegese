@@ -14462,6 +14462,18 @@ const _reviewedGlosses = {
     'oferenda comemorativa': '',
   },
   'H237': {'pedra memorial na palestina': '', 'ezel': ''},
+  'H242': {
+    'de ela’ ́ra': '',
+    'porção': '',
+    'lugar na palestina': '',
+    'uzzen-seerá': '',
+  },
+  'H243': {'lugar na palestina': '', 'aznoth-tabor': '', 'picos': ''},
+  'H245': {'israelita': '', 'azanjah': ''},
+  'H246': {'algemas': '', 'algema': ''},
+  'H250': {'esdraquita ou descendente de zeraque': ''},
+  'H257': {'israelita': '', 'achban': '', 'irmão de um inteligente': ''},
+  'H260': {'bumbush ou qualquer grama pantanosa': '', 'canas': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
