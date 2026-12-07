@@ -16735,6 +16735,23 @@ const _reviewedGlosses = {
   'H3178': {'jachleelite ou descendente de jachleel': ''},
   'H3180': {'espécie de veado': '', 'roebuck': ''},
   'H3181': {'israelita': '', 'jacmai': ''},
+  'H3182': {'não-sandalado': ''},
+  'H3183': {'israelita': '', 'jachtseel': ''},
+  'H3184': {'jachtseelite ou descendentes de jachtseel': ''},
+  'H3185': {
+    'israelita': '',
+    'jachtsiel': '',
+    'deus divide': '',
+    'aportioneth': '',
+  },
+  'H3187': {
+    'para se inscrever por pedigree': '',
+    'ser matriculado por genealogia': '',
+    'inscrever-se': '',
+  },
+  'H3188': {'lista genealógica ou familiar': '', 'genealogia': ''},
+  'H3189': {'jacate': ''},
+  'H3192': {'vantagem': '', 'lugar na palestina': '', 'jotbah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
