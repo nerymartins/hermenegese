@@ -13820,6 +13820,23 @@ const _reviewedGlosses = {
     'antecipar': '',
     'surpresa': '',
   },
+  'G4306': {
+    'por meio de manutenção para outros': '',
+    'olhar para fora de antemão activamente': '',
+    'considerar com antecedência': '',
+    'voz média por meio de circunspecção para si mesmo': '',
+  },
+  'G4308': {
+    'para ver com antecedência': '',
+    'manter na visão': '',
+    'notar anteriormente': '',
+  },
+  'G4311': {'enviar para a frente': '', 'escoltar ou ajudar na viagem': ''},
+  'G4317': {'conduzir para': '', 'conduzir próximo summon': ''},
+  'G4323': {'para além disso': '', 'transmitir ou para consultar': ''},
+  'G4328': {'antecipar em pensamento': '', 'esperança ou medo': ''},
+  'G4335': {'oratório': ''},
+  'G4341': {'chamar para si mesmo': '', 'convocar': '', 'convidar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
