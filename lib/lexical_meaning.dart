@@ -16143,6 +16143,14 @@ const _reviewedGlosses = {
     'confiscar': '',
   },
   'H2415': {'ramo': '', 'riz': ''},
+  'H2416E': {'em bruto': ''},
+  'H2419': {'israelita': '', 'eu vivo': '', 'chiel': ''},
+  'H2424': {'vida': '', 'viúvas vivas': ''},
+  'H2431': {'lugar a leste da palestina': '', 'chelam': ''},
+  'H2434': {'parede de festa': '', 'parede': ''},
+  'H2437': {'chirah': '', 'adulamita': ''},
+  'H2440': {'logo rapidamente': '', 'pressa': ''},
+  'H2442': {'por isso': '', 'à espera dele': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
