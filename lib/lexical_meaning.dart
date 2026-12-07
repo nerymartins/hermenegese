@@ -16100,6 +16100,14 @@ const _reviewedGlosses = {
   'H2350': {'chufamita ou descendente de chufam': ''},
   'H2359': {'israelita': '', 'churi': ''},
   'H2360': {'israelita': '', 'churai': ''},
+  'H2362': {'chavran': '', 'região a leste da jordânia': ''},
+  'H2364': {'israelita': '', 'chushah': ''},
+  'H2365': {'israelita': '', 'chushai': ''},
+  'H2366': {'chushim': ''},
+  'H2367': {'edomita': '', 'chusham': ''},
+  'H2371': {'rei da síria': '', 'eu vejo': '', 'chazael': ''},
+  'H2375': {'chazo': '', 'sobrinho de abraão': ''},
+  'A2376': {'visões': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
