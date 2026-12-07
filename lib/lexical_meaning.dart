@@ -17123,7 +17123,12 @@ const _reviewedGlosses = {
   'H3715B': {'leão jovem': ''},
   'H3716': {'lugar na palestina': '', 'kephirah': ''},
   'H3719': {'ter fome': '', 'desejo faminto': '', 'fome': '', 'dobrar': ''},
-  'H3726': {'lugar na palestina': '', 'kefar-ha-ammoni': '', 'aldeia': ''},
+  'H3726': {
+    'aldeia dos amonitas': '',
+    'lugar na palestina': '',
+    'kefar-ha-ammoni': '',
+    'aldeia': '',
+  },
   'H3727': {'cobrir o pecado': '', 'cobertura': '', 'propiatório': ''},
   'H3728': {
     'fazer bent': '',
