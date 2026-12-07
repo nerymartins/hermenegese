@@ -14404,6 +14404,25 @@ const _reviewedGlosses = {
   'H161': {'israelita': '', 'ohad': ''},
   'H162': {'oh': ''},
   'H163': {'rio de babilônia': '', 'ahava': ''},
+  'H170': {
+    'oholah': '',
+    'nome simbólico para samaria': '',
+    'mulher-tenda': '',
+    'ela que tem uma tenda': '',
+    "oh'la": '',
+  },
+  'H171': {'israelita': '', 'tenda do pai': '', 'oholiab': '', "oh'liab": ''},
+  'H172': {
+    'nome simbólico para judá': '',
+    'tenda em ela': '',
+    'oholibah': '',
+    'oh oliba': '',
+  },
+  'H173': {'mulher de esaú': '', 'oholibama': ''},
+  'H174': {'madeira de aloé': '', 'paus': '', 'aloe': ''},
+  'H175': {'aaron': '', 'irmão de moisés': ''},
+  'H176': {'também se': ''},
+  'H177': {'vontade de deus': '', 'uel e israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
