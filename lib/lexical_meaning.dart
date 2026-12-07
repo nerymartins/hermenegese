@@ -20149,6 +20149,28 @@ const _reviewedGlosses = {
   'H7687': {'segub': ''},
   'H7688': {'olhar bruscamente para': '', 'espiar': ''},
   'H7691': {'erro moral': ''},
+  'H7692': {
+    'aberração': '',
+    'poema em louvor ou divagando': '',
+    'desviem-se': '',
+    'carretel': '',
+  },
+  'H7693': {'copular com': '', 'mulheres serão violentadas': ''},
+  'H7698': {'jovem': '', 'feto': '', 'descendência': ''},
+  'H7702': {
+    'desgastar por atrito': '',
+    'gradear o solo no campo': '',
+    'trinca': '',
+  },
+  'H7703': {
+    'para devastação': '',
+    'ser corpulento': '',
+    'poderoso': '',
+    'inexpugnável': '',
+  },
+  'H7707': {'israelita': '', 'shedejur': ''},
+  'H7708': {'vale de siddim': '', 'vale na palestina': '', 'siddim': ''},
+  'H7709': {'campo cultivado': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
