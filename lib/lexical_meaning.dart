@@ -7958,6 +7958,37 @@ const _reviewedGlosses = {
     'mudar para um estado de espírito adequado': '',
     'despertar fora de estupor': '',
   },
+  'G1595': {
+    'de bom grado': 'voluntário',
+    'de livre arbítrio': '',
+    'se desejar': '',
+    'voluntarismo': '',
+  },
+  'G1600': {'esticar': '', 'alcançar': '', 'voar para fora': ''},
+  'G1602': {
+    'navegar para fora do porto': 'navegar',
+    'navegar para longe de': '',
+    'partir de navio': '',
+  },
+  'G1603': {
+    'causar o que acontece': '',
+    'acontecer': '',
+    'realizar inteiramente': '',
+  },
+  'G1605': {
+    'de ficar muito assombrado': 'espantar-se',
+    'atacar com espanto': '',
+  },
+  'G1606': {'expirar o último': '', 'expirar': ''},
+  'G1608': {
+    'para se envolver em sexo ilícito': 'fornicar',
+    'imoralidade sexual': '',
+    'fornicação': '',
+    'cometer fornicação': '',
+    'prostituição': '',
+    'ser totalmente impuro': '',
+  },
+  'G1609': {'ter desdém por': '', 'cuspir': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
