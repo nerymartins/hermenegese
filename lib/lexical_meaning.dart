@@ -18623,6 +18623,22 @@ const _reviewedGlosses = {
   'H5515': {'região oriental distante': ''},
   'H5518B': {},
   'H5519': {'massa entrelaçada': '', 'matagal de homens': ''},
+  'H5521': {'cabana ou covil': '', 'matagal': '', 'cabine': ''},
+  'H5522': {'cabina': ''},
+  'H5523': {'succoth': '', 'cabines': ''},
+  'H5524': {
+    'estandes de filhas': '',
+    'bordéis': '',
+    'tendas ioalatrosas para fins impuros': '',
+  },
+  'H5525': {
+    'habitante de algum lugar perto do egito': '',
+    'sukkita': '',
+    'moradores de cabanas': '',
+  },
+  'H5527': {'lugar na palestina': '', 'secacah': ''},
+  'H5531': {'tolices': ''},
+  'H5535': {'mostrar silêncio': '', 'observar silenciosamente': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
