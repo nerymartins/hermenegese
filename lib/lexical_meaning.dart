@@ -18260,6 +18260,17 @@ const _reviewedGlosses = {
     'pronunciar uma profecia': '',
   },
   'H5003': {'apostasar': ''},
+  'H5006': {'condenar': ''},
+  'H5008': {'geme': ''},
+  'H5009': {'gemer': '', 'geme': '', 'gemendo': ''},
+  'H5010': {'abominar': '', 'espon': ''},
+  'H5011': {'lugar na palestina': '', 'nob': ''},
+  'H5012': {'falar por inspiração': '', 'profetas pagãos': ''},
+  'A5013': {
+    'falar por inspiração para profetizar': '',
+    'falar por inspiração': '',
+  },
+  'H5016': {'previsão': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
