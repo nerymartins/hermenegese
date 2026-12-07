@@ -15484,6 +15484,27 @@ const _reviewedGlosses = {
   'H1527': {'israelita': '', 'ginath': ''},
   'A1528': {'lima': ''},
   'A1529': {'israelita': ''},
+  'H1532': {'barbar': ''},
+  'H1533': {'montanha da palestina': ''},
+  'H1544': {'log': '', 'ídolos': '', 'logs': '', 'blocos': ''},
+  'H1545': {'vestuário': '', 'embrulho': ''},
+  'H1546': {'coletivamente': ''},
+  'A1547': {'exilados': ''},
+  'H1552': {
+    'circuito ou região': '',
+    'limite': '',
+    'circuito': '',
+    'território': '',
+    'galileia': '',
+  },
+  'H1553': {
+    'lugar na palestina': '',
+    'do jordão': '',
+    'diante da terra de canaã': '',
+    'geliloth': '',
+    'círculos': '',
+    'além dos filhos de israel': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
