@@ -7641,6 +7641,23 @@ const _reviewedGlosses = {
   'G1305': {},
   'G1306': {'brilhar através': ''},
   'G1307': {'aparecer através': ''},
+  'G1309': {'fugir com sucesso': ''},
+  'G1310': {'divulgar informações sobre': '', 'informar exaustivamente': ''},
+  'G1313': {'variada': '', 'também superando': ''},
+  'G1314': {'manter a segurança': '', 'guardar': ''},
+  'G1315': {
+    'agarrar e matar': 'matar',
+    'prender e causar a morte de': '',
+    'colocar mãos violentas sobre': '',
+  },
+  'G1316': {
+    'de sair': 'sair',
+    'partir de': '',
+    'remover totalmente': 'remover',
+    'aposentar-se': '',
+  },
+  'G1317': {'pode ensinar': ''},
+  'G1318': {'instruído': '', 'comunicados pelo ensino': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
