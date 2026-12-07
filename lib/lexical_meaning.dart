@@ -257,6 +257,14 @@ const _reviewedGlosses = {
   },
   'H7021': {'frasco-gourde': 'cabaça', 'ricinus': 'mamona'},
   'H7292': {'sobrepujar': 'impressionar profundamente'},
+  'H0001': {'pai': ''},
+  'H0007': {'Abias': ''},
+  'H0017': {'Agathopoios': ''},
+  'H0024': {'Agakanthēsis': ''},
+  'H0030': {'Aggeion': ''},
+  'H0030a': {'Angos': ''},
+  'H0045': {'Agkura': ''},
+  'H0057': {'Agnostos': ''},
   // נפל: expressões incomuns e compostos desnecessários fora; ficam os
   // núcleos usuais ("mostrar desagrado" para a face, "capturar" para cair
   // nas mãos, "afetar" para levar a, "esterilizar-se/definhar" para os
