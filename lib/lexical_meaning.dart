@@ -20037,6 +20037,17 @@ const _reviewedGlosses = {
   'H7446': {'lugar no deserto': '', 'rissah': ''},
   'H7450': {'humedecer': ''},
   'H7459': {'falta de alimentos': ''},
+  'H7460': {'treme': ''},
+  'H7467': {
+    'nome do sogro de moisés': '',
+    'também de um edomita e de um israelita': '',
+  },
+  'H7471': {'pastagem': ''},
+  'H7472': {'israelita': '', 'rei': ''},
+  'H7474': {'associada feminina': '', 'acompanhante': ''},
+  'H7479': {'longo véu': ''},
+  'H7480': {'israelita': '', 'reelajah': ''},
+  'H7485': {'israelita': '', 'raamjah': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
