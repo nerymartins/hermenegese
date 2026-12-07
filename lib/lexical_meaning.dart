@@ -19062,6 +19062,23 @@ const _reviewedGlosses = {
   'A6074': {'galho': ''},
   'H6078': {'opnite ou habitantes de ofen': ''},
   'H6080': {'ser pó': '', 'com pó': ''},
+  'H6085A': {},
+  'A6088': {'afligir': ''},
+  'H6093': {
+    'trabalho de parto ou dor': '',
+    'dor': '',
+    'inquietação': '',
+    'labuta': '',
+  },
+  'H6094': {'dor ou ferida': '', 'ídolo': '', 'também': '', 'prejuízo': ''},
+  'H6100': {'lugar no mar vermelho': '', 'etsjon-geber': ''},
+  'H6101': {
+    'ser indolente ou preguiçoso': '',
+    'ser lento': '',
+    'inclinar-se ocioso': '',
+  },
+  'H6102': {'indolente': '', 'lento': ''},
+  'H6104': {'indolência': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
