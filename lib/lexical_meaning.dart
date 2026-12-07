@@ -12946,6 +12946,18 @@ const _reviewedGlosses = {
     'genitivo ou por': '',
     'recuperação': '',
   },
+  'G390': {
+    'permanecer': '',
+    'derrubar': '',
+    'ocupar-se': '',
+    'também para retornar': '',
+    'para retornar': '',
+  },
+  'G403': {'recuperação da respiração': '', 'reavivamento': ''},
+  'G425': {'relaxamento ou alívio': ''},
+  'G430': {'para se manter contra': '', 'aturar': ''},
+  'G454': {'raiva': '', 'estupidez': ''},
+  'G467': {'recompensar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
