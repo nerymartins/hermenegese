@@ -6650,6 +6650,22 @@ const _reviewedGlosses = {
     'conciliar plenamente': '',
   },
   'G605': {'causar novamente a ser': '', 'restaurar': '', 'reconstituição': ''},
+  'G608': {'fechar completamente': ''},
+  'G609': {'amputar': '', 'mutilar': ''},
+  'G613': {'ocultar': ''},
+  'G614': {'não pode ser conhecido': '', 'valorizada': ''},
+  'G617': {
+    'causar a rolar': 'rolar',
+    'rolar para longe': '',
+    'para se afastar': '',
+  },
+  'G619': {'prazer total': ''},
+  'G623': {
+    'apollion significa destruidor': 'Apolião',
+    'destruidor': '',
+    'satanás': '',
+  },
+  'G624': {'apolonia': 'Apolônia', 'lugar na macedônia': '', 'apollonia': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
