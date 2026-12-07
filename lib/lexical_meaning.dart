@@ -8042,6 +8042,26 @@ const _reviewedGlosses = {
     'pela graça divina': '',
   },
   'G1655': {'compassivo': ''},
+  'G1656': {
+    'ser misericordioso com': '',
+    'ter piedade de': '',
+    'compaixão humana ou divina': 'compaixão',
+    'ativa': '',
+  },
+  'G1657': {
+    'ser livre': '',
+    'moral ou cerimonial': '',
+    'liberdade legítima ou licenciosa': 'liberdade legítima',
+  },
+  'G1659': {
+    'isentar de responsabilidade moral': 'isentar',
+    'cerimonial ou mortal': '',
+  },
+  'G1660': {},
+  'G1661': {'elefantina': '', 'composta de marfim': ''},
+  'G1662': {'eliakim': 'Eliaquim', 'israelita': ''},
+  'G1663': {'eliezer': 'Eliézer', 'israelita': ''},
+  'G1664': {'eliud': 'Eliúde', 'israelita': '', 'deus da majestade': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
