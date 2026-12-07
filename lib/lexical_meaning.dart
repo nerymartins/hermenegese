@@ -6343,6 +6343,17 @@ const _reviewedGlosses = {
     'escravidão': '',
   },
   'G406': {'andrew': '', 'andreas': 'André', 'israelita': '', 'viril': ''},
+  'G407': {'ser corajoso': 'agir com coragem', 'agir de forma viril': ''},
+  'G408': {'homem de vitória': '', 'andrónicos': '', 'israelita': ''},
+  'G410': {'não acusado': ''},
+  'G411': {'além das palavras': '', 'não exposto na totalidade': ''},
+  'G413': {'infarte': '', 'nunca diminuir': '', 'não deixado de fora': ''},
+  'G414': {'mais suportável': ''},
+  'G416': {
+    'ser conduzido ou transportado pelo vento': 'levar pelo vento',
+    'jogar com o vento': '',
+  },
+  'G417': {'soprar': '', 'quartos': 'os quatro ventos'},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
