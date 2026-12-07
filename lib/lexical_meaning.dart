@@ -18235,6 +18235,18 @@ const _reviewedGlosses = {
   'H4935': {'inspecção': '', 'inspeção': '', 'limpeza': ''},
   'H4936': {'israelita': '', 'misham': ''},
   'H4937A': {},
+  'H4963': {'palha no montão': '', 'palha-peso': ''},
+  'H4967': {'patriarca anterior ao dilúvio': '', 'methusael': ''},
+  'H4968': {
+    'homem do dardo': '',
+    'patriarca anterior ao dilúvio': '',
+    'methushelach': '',
+  },
+  'H4969': {'esticar': '', 'espalhar': ''},
+  'H4970': {'extensão': ''},
+  'H4974': {'saúde': '', 'também completamente': '', 'solidez': ''},
+  'H4976': {'s': ''},
+  'H4979': {'oferta de sacrifício': '', 'suborno': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
