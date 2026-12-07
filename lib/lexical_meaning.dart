@@ -15750,6 +15750,14 @@ const _reviewedGlosses = {
   'H1867': {'darejavesh': '', 'título de vários reis persas': ''},
   'A1868': {'darejavesh': '', 'título de vários reis persas': ''},
   'H1871': {'«dracma» ou uma moeda': '', 'daric': ''},
+  'H1873': {'israelita': '', 'filhos de maol': '', 'etã': '', 'esdrasita': ''},
+  'H1874': {'dos servos de solomon': '', 'darkon': ''},
+  'H1881': {'decreto': '', 'edito real ou estatuto': '', 'comissão': ''},
+  'A1882': {'edito real ou estatuto': ''},
+  'A1883': {'broto': ''},
+  'H1885': {'israelita': ''},
+  'H1886': {'lugar na palestina': '', 'dothan': ''},
+  'H1889': {'aha': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
