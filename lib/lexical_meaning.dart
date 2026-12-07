@@ -18215,6 +18215,18 @@ const _reviewedGlosses = {
   'H4894': {'local de propagação': '', 'espalhar-lugar': ''},
   'H4895': {'inimizade': '', 'animosidade': ''},
   'H4896': {'regra': '', 'jurisdição': ''},
+  'H4897': {'seda': ''},
+  'H4898': {'israelita': '', 'meshezabel': ''},
+  'H4899': {
+    'pessoa consagrada como um rei': '',
+    'sacerdote': '',
+    'messias': '',
+  },
+  'H4905': {'instrutivo': '', 'poema didático': '', 'poema contemplativo': ''},
+  'H4909': {'salários ou uma recompensa': '', 'salários': ''},
+  'H4916A': {},
+  'H4916B': {},
+  'H4919': {'israelita': '', 'meshillemote': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
