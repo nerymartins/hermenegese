@@ -6000,6 +6000,32 @@ const _reviewedGlosses = {
   'G137': {'aenon': 'Enom', 'lugar na palestina': '', 'enon': ''},
   'G138': {'tomar para si mesmo': 'tomar'},
   'G140': {'fazer uma escolha': ''},
+  'G141': {},
+  'G143': {
+    'ser capaz de perceber': 'perceber',
+    'ter a capacidade de compreender': 'compreender',
+    'compreensão': '',
+    'apreender adequadamente': 'apreender pelos sentidos',
+    'pelos sentidos': '',
+  },
+  'G144': {
+    'ser capaz de perceber': '',
+    'ter a capacidade de compreender': '',
+    'compreensão': '',
+  },
+  'G145': {
+    'ser capaz de perceber': '',
+    'ter a capacidade de compreender': '',
+    'compreensão': '',
+  },
+  'G146': {'avareza': 'avarento', 'sórdido': ''},
+  'G147': {
+    'vergonhosamente ganancioso': 'de modo ganancioso',
+    'avareza': '',
+    'sordididamente': '',
+  },
+  'G148': {'conversa suja': '', 'conversa vil': ''},
+  'G150': {'base': '', 'vergonhosa': '', 'venal': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
