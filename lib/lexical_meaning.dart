@@ -15305,7 +15305,7 @@ const _reviewedGlosses = {
   'H1255': {'rei da babilônia': '', 'berodaque-baladão': ''},
   'H1256': {'israelita': '', 'berajah': ''},
   'H1257': {'aves de capoeira': ''},
-  'H1258': {'granizo': ''},
+  'H1258': {'para granizo': '', 'granizo': ''},
   'H1260': {'bered': '', 'também de um israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
