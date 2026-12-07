@@ -13787,6 +13787,14 @@ const _reviewedGlosses = {
     'com paredes': '',
     'cidade propriedade': '',
   },
+  'G4174': {'comunidade': ''},
+  'G4189': {'malícia': '', 'depravação': '', 'tramas': '', 'pecados': ''},
+  'G4192': {'trabalho': '', 'angústia': ''},
+  'G4197': {'viagens': '', 'processo': '', 'carreira': ''},
+  'G4206': {'para a frente': ''},
+  'G4207': {'de longe': '', 'à distância': '', 'distantemente': ''},
+  'G4210': {'vermelho azulado': '', 'purpureal': ''},
+  'G4213': {'corrente de ar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
