@@ -14241,6 +14241,14 @@ const _reviewedGlosses = {
     'divinamente íntimo': '',
     'constituir uma empresa para o negócio': '',
   },
+  'G5544': {'utilidade': '', 'excelência': ''},
+  'G5549': {'levar tempo': '', 'demorar': ''},
+  'G5557': {'como ornamento ou moeda': '', 'artigo de ouro': ''},
+  'G5565': {'num espaço': '', 'separado de': ''},
+  'G5584': {'procurar': '', 'manipular': '', 'verificar por contacto': ''},
+  'G5585': {'usar seixos em enumeração': ''},
+  'G5595': {'fornecer bits': '', 'nutrir': ''},
+  'G5602': {'neste mesmo lugar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
