@@ -15890,6 +15890,14 @@ const _reviewedGlosses = {
   'H2075': {'zebulonita ou descendente de zebulom': '', 'zebulonitas': ''},
   'H2081': {'israelita': '', 'comprado': ''},
   'A2084': {'adquirir por compra': ''},
+  'H2085': {'pele de uma uva': ''},
+  'H2086': {'presunçoso': ''},
+  'H2092': {'odioso': '', 'ser rançoso': '', 'ser falta': '', 'odiar': ''},
+  'H2093': {'israelita': '', 'zaham': ''},
+  'A2095': {'admoestai-vos': ''},
+  'H2101': {'fluxo seminal ou menstrual': '', 'questão': ''},
+  'H2104': {'tribo aborígene da palestina': '', 'zuzitas': ''},
+  'H2105': {'israelita': '', 'zoquete': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
