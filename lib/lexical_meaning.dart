@@ -13570,6 +13570,25 @@ const _reviewedGlosses = {
     'absurdo': '',
   },
   'G3475': {'moseus': '', 'legislador hebraico': ''},
+  'G3485': {'fane': ''},
+  'G3500': {'falecimento': '', 'impotência': ''},
+  'G3501': {'regenerar': ''},
+  'G3525': {'ser discreto': '', 'abster-se de vinho': ''},
+  'G3540': {
+    'em si mesmo': '',
+    'percepção': '',
+    'propósito': '',
+    'intelecto': '',
+    'disposição': '',
+  },
+  'G3542': {'espalhar de uma gangrena': '', 'alimentação': ''},
+  'G3543': {
+    'ser habitual': '',
+    'por lei': '',
+    'considerar ou a considerar': '',
+    'habituar': '',
+  },
+  'G3558': {'próprio bairro sul': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
