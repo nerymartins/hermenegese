@@ -8592,6 +8592,18 @@ const _reviewedGlosses = {
     'suportar': '',
     'apresentar como prova pessoal ou judicialmente acusação': '',
   },
+  'G2019': {'falar alto': '', 'chamar': '', 'ligar para alguma coisa': ''},
+  'G2020': {
+    'para se tornar luz': '',
+    'ao amanhecer': 'amanhecer',
+    'começar a crescer luz': '',
+  },
+  'G2021': {'colocar a mão sobre': ''},
+  'G2024': {'disposição': ''},
+  'G2025': {'colocar': '', 'manchar sobre': ''},
+  'G2028': {'para se considerar': '', 'nomear mais adiante': ''},
+  'G2029': {'inspecionar': ''},
+  'G2030': {'olhar- em': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
