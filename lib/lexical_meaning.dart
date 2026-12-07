@@ -7816,6 +7816,23 @@ const _reviewedGlosses = {
   },
   'G1461': {'enxertia': '', 'bud': ''},
   'G1462': {'caso': '', 'indiciamento': '', 'alegada infração': 'infração'},
+  'G1463': {'engir-se': ''},
+  'G1466': {'auto- controle': 'controle', 'controlar-se': ''},
+  'G1467': {'auto- controle': '', 'exercer auto-controle': ''},
+  'G1468': {
+    'auto- controlado': 'autocontrolado',
+    'forte em uma coisa': 'forte',
+    'auto-controlado no apetite': '',
+  },
+  'G1469': {'contar entre': 'incluir', 'julgar': ''},
+  'G1470': {
+    'para se esconder': 'esconder',
+    'colocar em': '',
+    'esconder em': '',
+    'incorporar com': 'incorporar',
+  },
+  'G1471': {'inchaço no interior': ''},
+  'G1472': {'colocar': '', 'besmear': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
