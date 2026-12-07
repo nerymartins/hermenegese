@@ -7619,6 +7619,28 @@ const _reviewedGlosses = {
     'acordo': '',
     'instituição': '',
   },
+  'G1297': {
+    'comando': '',
+    'decreto': '',
+    'portaria': '',
+    'instruções': '',
+    'edito': '',
+  },
+  'G1298': {
+    'ser profundamente perturbado': 'perturbar-se',
+    'estar muito desanimado': '',
+    'perturbar totalmente': '',
+  },
+  'G1300': {'continuar até o fim': '', 'realizar completamente': ''},
+  'G1301': {
+    'para não fazer': '',
+    'observar estritamente': '',
+    'evitar totalmente': '',
+  },
+  'G1304': {'ficar': ''},
+  'G1305': {},
+  'G1306': {'brilhar através': ''},
+  'G1307': {'aparecer através': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
