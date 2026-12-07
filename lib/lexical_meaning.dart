@@ -16663,6 +16663,14 @@ const _reviewedGlosses = {
   'H3077': {'jeojada': ''},
   'H3078': {'rei judeu': '', 'jeojakin': ''},
   'H3081': {'israelita': '', 'jehukal': ''},
+  'H3083': {'jeonatã': ''},
+  'H3084': {'filho de jacó': '', 'jeósef': ''},
+  'H3085': {'israelita': '', 'jeoaddá': ''},
+  'H3086': {'israelitas': '', 'jeoaddin ou jeoaddan': ''},
+  'H3087': {'israelita': '', 'jehotsadaque': ''},
+  'H3088': {'três israelitas': ''},
+  'H3089': {'israelita': ''},
+  'H3090': {'é um juramento': '', 'israelita': '', 'jeosabath': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
