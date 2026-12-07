@@ -6026,6 +6026,21 @@ const _reviewedGlosses = {
   },
   'G148': {'conversa suja': '', 'conversa vil': ''},
   'G150': {'base': '', 'vergonhosa': '', 'venal': ''},
+  'G151': {'agir de forma vergonhosa': ''},
+  'G152': {'agir de forma vergonhosa': ''},
+  'G153': {
+    'para se sentirem desonrados': 'envergonhar-se',
+    'sentir vergonha': '',
+  },
+  'G154': {'em defesa de': ''},
+  'G155': {'procura': 'solicitação', 'coisa perguntada ou uma pergunta': ''},
+  'G160': {
+    'subitamente': 'repentino',
+    'imediatamente': 'súbito',
+    'de repente': '',
+  },
+  'G162': {'capturar alguém na guerra': ''},
+  'G164': {'um': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
