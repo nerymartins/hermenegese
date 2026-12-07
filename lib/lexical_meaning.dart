@@ -19313,6 +19313,18 @@ const _reviewedGlosses = {
   'H6448': {'passar entre': '', 'cortar': '', 'contemplar': ''},
   'H6449': {'montanha a leste da jordânia': '', 'pisgah': '', 'fenda': ''},
   'H6450': {'lugar na palestina': '', 'pas-dammim': ''},
+  'H6451': {'espalhar': '', 'expansão': ''},
+  'H6456': {'ídolo': ''},
+  'H6457': {'israelita': '', 'pasak': ''},
+  'H6458': {
+    'talhar na forma desejada': '',
+    'madeira ou pedra': '',
+    'talhar': '',
+  },
+  'H6459': {'ídolo': ''},
+  'A6460': {'psalterion': '', 'lira': ''},
+  'H6461': {'dispersar': ''},
+  'H6462': {'israelita': '', 'pispah': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
