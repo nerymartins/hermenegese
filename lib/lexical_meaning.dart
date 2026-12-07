@@ -8179,6 +8179,27 @@ const _reviewedGlosses = {
   'G1759': {'aqui': 'aqui', 'dentro': ''},
   'G1760': {'ser inspírito': ''},
   'G1761': {'parecer': ''},
+  'G1762': {'ser': '', 'há dentro ou entre': ''},
+  'G1763': {'tempo': ''},
+  'G1770': {
+    'para movimento': '',
+    'ao gesto': '',
+    'acenar com a cabeça': '',
+    'acenar ou comunicar por gesto': '',
+  },
+  'G1774': {'estar em': '', 'viver em': '', 'habitar em': '', 'residir em': ''},
+  'G1775': {'unicidade': '', 'unanimidade': ''},
+  'G1778': {'preceito religioso': ''},
+  'G1779': {
+    'preparar-se para o enterro': 'preparar',
+    'preparação para o enterro': '',
+    'para inswathe com cerements para interment': '',
+    'inswathe com cerements para sepultamento': '',
+  },
+  'G1780': {
+    'preparação para o enterro': 'preparação',
+    'preparação para o período': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
