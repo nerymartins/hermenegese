@@ -7253,6 +7253,26 @@ const _reviewedGlosses = {
     'característica desta vida': '',
     'relativa à existência actual': '',
   },
+  'G984': {'dano': '', 'bem': '', 'dificultar': ''},
+  'G986': {'blastus': '', 'oficial de herodes agripa': ''},
+  'G987': {
+    'reviver': '',
+    'difamar': '',
+    'inverter': '',
+    'falar maldosamente': '',
+  },
+  'G989': {'insultos': '', 'currilhos': '', 'caluniosos': '', 'caluniador': ''},
+  'G992': {
+    'necessário para ser colocado': '',
+    'aptos para serem fundidos': '',
+    'aplicados': '',
+  },
+  'G993': {
+    'boanerges significando filhos do trovão': '',
+    'filhos da comoção': '',
+  },
+  'G995': {'chorar': '', 'gritar': 'grito', 'chamada para ajuda': ''},
+  'G997': {'ajudar ou aliviar': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
