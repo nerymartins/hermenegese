@@ -17211,6 +17211,22 @@ const _reviewedGlosses = {
   'H3800': {'esculpido': '', 'por isso': '', 'esculpir': '', 'minério': ''},
   'H3806': {'bunda ou libra': '', 'libra fina': '', 'libra': '', 'zurrar': ''},
   'H3810': {'lugar na palestina': ''},
+  'H3814': {'devidamente': '', 'abafado': '', 'silenciosamente': ''},
+  'H3815': {'pertencente a deus': '', 'lael um israelita': ''},
+  'H3816': {'pessoas': '', 'comunidade': ''},
+  'H3817': {'leum mim': '', 'árabe': ''},
+  'H3818': {
+    'nome simbólico de um filho de oséias': '',
+    'lo-ammi': '',
+    'não meu povo': '',
+  },
+  'H3819': {
+    'nome simbólico de um filho de oséias': '',
+    'lo-ruchamah': '',
+    'descompassivo': '',
+  },
+  'H3822': {'lugar na palestina': ''},
+  'H3830': {'por uma esposa': '', 'vestuário': '', 'vestes': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
