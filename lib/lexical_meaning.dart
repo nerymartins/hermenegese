@@ -17678,6 +17678,17 @@ const _reviewedGlosses = {
   'H4274': {'corte': '', 'pedras talhado': '', 'pedreira': ''},
   'H4277': {'aniquilado': '', 'destruir completamente': '', 'aniquilar': ''},
   'H4278': {'escrutinado': '', 'recesso': '', 'intervalo': ''},
+  'H4280': {'casa de drenagem': '', 'bacia': ''},
+  'H4281': {'picareta': ''},
+  'H4282': {'enxada': '', 'repartição de arados': ''},
+  'H4283': {'dia': '', 'amanhã ou amanhã': '', 'amanhã': ''},
+  'H4286': {'descascamento': '', 'pousada nua': '', 'listras': ''},
+  'H4287': {'machath': ''},
+  'H4290': {'roubo': '', 'exame inesperado': '', 'arrombar': ''},
+  'H4292': {
+    "vassoura como remoção de sujeira compare o inglês 'para poeira": '',
+    'remover poeira': '',
+  },
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
