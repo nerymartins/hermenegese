@@ -8415,6 +8415,27 @@ const _reviewedGlosses = {
   'G1891': {'cristão': ''},
   'G1892': {'despertar sobre': '', 'excitar contra': ''},
   'G1893': {'em vez de': '', 'na medida em que': '', 'então': ''},
+  'G1895': {'em vez de': '', 'na medida em que': '', 'na verdade': ''},
+  'G1896': {
+    'para se preocupar com': '',
+    'tomar conhecimento de': '',
+    'consideração': '',
+  },
+  'G1898': {'começar': '', 'superintrodução': ''},
+  'G1900': {'no lado posterior de': '', 'sobre essas partes de': ''},
+  'G1902': {
+    'vestir sobre': 'vestir',
+    'vestir uma roupa adicional': '',
+    'investir em si mesmo': '',
+  },
+  'G1903': {
+    'camuflagem': '',
+    'revestimento': '',
+    'invólucro': '',
+    'vestuário exterior': '',
+  },
+  'G1906': {'recurso': '', 'inquérito': ''},
+  'G1908': {'caluniar': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
