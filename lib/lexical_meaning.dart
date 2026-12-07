@@ -19464,6 +19464,18 @@ const _reviewedGlosses = {
   'H6614': {'manto figurado para viajar': '', 'roupão rico': ''},
   'H6615': {'tolice': ''},
   'H6616': {'cordéis': '', 'cabo': '', 'torcidos': ''},
+  'H6618': {'tortuoso': '', 'tortuosa': ''},
+  'H6619': {'lugar no egito': '', 'pithom': ''},
+  'H6620': {'serpente': '', 'cobra': '', 'asp': ''},
+  'H6621': {
+    'piscar': '',
+    'rapidamente ou inesperadamente': '',
+    'repentino': '',
+  },
+  'H6622': {'abrir': ''},
+  'H6624': {'parte do egito': '', 'pathros': ''},
+  'H6625': {'habitante de patros': '', 'patrusita': ''},
+  'H6626': {'abrir': '', 'quebrar': '', 'separar-se': '', 'desmoronar': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
