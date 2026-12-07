@@ -12865,6 +12865,12 @@ const _reviewedGlosses = {
     'também o nome de um persa e de um israelita': '',
   },
   'H8672': {'nove ou nono': '', 'nonad': ''},
+  'G11': {'patriarca hebreu': ''},
+  'G19': {'bondade': '', 'virtude ou beneficência': ''},
+  'G26': {'festa de amor': '', 'afeição ou benevolência': ''},
+  'G32': {'compare g34': '', 'pastor': ''},
+  'G42': {'sacralidade': '', 'qualidade': ''},
+  'G48': {'tornar limpo': '', 'santificar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
