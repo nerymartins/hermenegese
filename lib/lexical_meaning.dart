@@ -19641,6 +19641,22 @@ const _reviewedGlosses = {
   'H6832': {'excremento': ''},
   'H6835': {'disco': '', 'jarro': ''},
   'H6837': {'israelita': '', 'olhar': '', 'tsiphjon': ''},
+  'H6838': {'bolo fino e plano': '', 'bolo plano': '', 'hóstia': ''},
+  'H6842': {'bode macho': '', 'cabrito': ''},
+  'H6844': {'sentinela': '', 'delineado': ''},
+  'H6846': {'tsefania': ''},
+  'H6847': {
+    'nome egípcio de josé': '',
+    'deus fala e ele vive': '',
+    'tsophnath-paneach': '',
+  },
+  'H6848': {
+    'víbora como empurrando para fora a língua': '',
+    'assobiar': '',
+    'víbora': '',
+  },
+  'H6849': {'coisa pária': '', 'ramificação': ''},
+  'H6850': {'para coo ou chiar': '', 'chiar': '', 'peep': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
