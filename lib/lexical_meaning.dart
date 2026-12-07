@@ -16031,6 +16031,26 @@ const _reviewedGlosses = {
   'H2262': {'chabatstsanjah': '', 'recabita': ''},
   'H2265': {'profeta': '', 'chabacuque': ''},
   'H2272': {'como no tigre': '', 'marcar': '', 'raia': '', 'listra': ''},
+  'A2273': {'associado': ''},
+  'H2274': {'companhia': '', 'empresa': '', 'associação': ''},
+  'H2275': {
+    'lugar na palestina': '',
+    'companhia': '',
+    'chebron': '',
+    'também o nome de dois israelitas': '',
+    'hebron': '',
+    'liga': '',
+  },
+  'H2276': {'habitante de chebron': '', 'chebronita': ''},
+  'H2277': {'chebrite ou descendentes de cheber': ''},
+  'H2278': {'consorte': ''},
+  'H2279': {'coisa que se junta': '', 'articulação': '', 'junta-se': ''},
+  'H2281': {
+    'bolo de chapa de cozinhar': '',
+    'frito': '',
+    'bolos planos': '',
+    'wafers': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
