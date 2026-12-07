@@ -14940,6 +14940,29 @@ const _reviewedGlosses = {
   'A895': {'incluir babilônia e o império da babilônia': ''},
   'H897': {'alimentos': ''},
   'H900': {'homens de traição': '', 'traições': ''},
+  'H902': {'israelita': ''},
+  'H903': {'bigtha': '', 'eunuco de xerxes': ''},
+  'H904': {
+    'bigthan ou bigthana': '',
+    'eunuco de xerxes': '',
+    'dom de deus': '',
+  },
+  'H909': {
+    'isolado': '',
+    'ser solitário': '',
+    'separar-se': '',
+    'dividir': '',
+    'isolar': '',
+  },
+  'H910': {
+    'separado': '',
+    'separadamente': '',
+    'isolamento': '',
+    'separação': '',
+  },
+  'H911': {'edomita': ''},
+  'H912': {'israelita': '', 'bedejah': ''},
+  'H913A': {'fio de prumo': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
