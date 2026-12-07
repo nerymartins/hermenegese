@@ -14617,6 +14617,21 @@ const _reviewedGlosses = {
   'H445': {'israelita': '', 'deus tem sido gracioso': '', 'elchanan': ''},
   'H448': {'israelita': ''},
   'H449': {'israelita': '', 'elidad': ''},
+  'H451': {
+    'cauda gorda das ovelhas orientais': '',
+    'parte forte': '',
+    'cauda gorda': '',
+  },
+  'H452': {
+    'nome do famoso profeta e de outros dois israelitas': '',
+    'elijah': '',
+  },
+  'H455': {'israelita': '', 'deus esconde-se': '', 'eljachba': ''},
+  'H456': {'israelita': '', 'deus do outono': '', 'elicoref': ''},
+  'H458': {'israelita': '', 'deus é o rei': ''},
+  'A459': {'destes': ''},
+  'H460': {'eljasafe': ''},
+  'H462': {'israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
