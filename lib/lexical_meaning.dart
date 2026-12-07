@@ -8636,6 +8636,33 @@ const _reviewedGlosses = {
   'G2063': {},
   'G2066': {},
   'G2069': {'israelita': ''},
+  'G2074': {
+    'hezron': 'Esrom',
+    'esrom': 'Esrom',
+    'chetsron': '',
+    'israelita': '',
+  },
+  'G2079': {'na extremidade da vida': '', 'finalmente': ''},
+  'G2083': {'camarada': ''},
+  'G2084': {
+    'em uma língua estranha': 'em língua estrangeira',
+    'falando em uma língua estranha': '',
+    'falar em uma língua estranha': '',
+    'estrangeiro': '',
+    'outras línguas': '',
+  },
+  'G2085': {
+    'ensinar uma doutrina diferente': 'ensinar doutrina diferente',
+    'ensinar algo diferente': '',
+    'instruir de forma diferente': '',
+  },
+  'G2086': {
+    'ser erradamente igualado': '',
+    'associar-se discordantemente': '',
+    'unir-se de forma diferente': '',
+  },
+  'G2091': {'estar pronto para': '', 'disponibilidade para': 'disponibilidade'},
+  'G2092': {'ajustado': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
