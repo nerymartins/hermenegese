@@ -15596,6 +15596,19 @@ const _reviewedGlosses = {
     'desânimo': '',
   },
   'H1671': {'definhar': '', 'angustiante': ''},
+  'H1672': {'em causa': '', 'medo': ''},
+  'H1673': {'edomita': '', 'doeg': ''},
+  'H1674': {'cuidado ansioso': ''},
+  'H1675': {'para dardo': '', 'voar rapidamente': ''},
+  'H1676': {'papagaio': ''},
+  'H1679': {'descanso': '', 'silêncio': ''},
+  'H1680': {
+    'para se mover lentamente': '',
+    'mover suavemente': '',
+    'deslizar': '',
+    'planar': '',
+  },
+  'H1686': {'talvez uma raiz bulbosa': '', 'algum vegetal': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
