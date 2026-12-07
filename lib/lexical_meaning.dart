@@ -14826,6 +14826,18 @@ const _reviewedGlosses = {
   'H725': {'lugar na palestina': '', 'arumah': ''},
   'H727': {'peito': ''},
   'H728': {'aravna': '', 'jebuseu': '', 'araunah': ''},
+  'H729': {'de cedro': ''},
+  'H730': {'cedro-árvore': ''},
+  'H731': {
+    'cedro wainscoating': '',
+    'painéis de cedro': '',
+    'trabalhos de cedro': '',
+  },
+  'H736': {'companhia de viagens': ''},
+  'H737': {'ração de alimentos': '', 'refeição': '', 'subsídio': ''},
+  'H743': {'filho de hamã': ''},
+  'H746': {'arjok': ''},
+  'H747': {'filho de hamã': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
