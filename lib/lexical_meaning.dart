@@ -16649,6 +16649,20 @@ const _reviewedGlosses = {
   'H3050': {'nome sagrado': ''},
   'H3054': {'judaizar': '', 'tornar-se um judeu': ''},
   'H3056': {'israelita': '', 'jedai': ''},
+  'H3060': {'dois reis israelitas': ''},
+  'H3063': {
+    'também da tribo desceu do primeiro': '',
+    'nação': '',
+    'filho de jacó e de léia': '',
+    'tribo': '',
+    'jeúda': '',
+  },
+  'H3067': {'jeúdite': '', 'cananéia': ''},
+  'H3068': {'nome nacional judeu de deus': '', 'jeová': ''},
+  'H3071': {'nome simbólico de um altar no deserto': '', 'jeová-nissi': ''},
+  'H3077': {'jeojada': ''},
+  'H3078': {'rei judeu': '', 'jeojakin': ''},
+  'H3081': {'israelita': '', 'jehukal': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
