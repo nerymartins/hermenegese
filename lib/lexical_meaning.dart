@@ -14632,6 +14632,14 @@ const _reviewedGlosses = {
   'A459': {'destes': ''},
   'H460': {'eljasafe': ''},
   'H462': {'israelita': ''},
+  'H463': {'israelita': '', 'elião': ''},
+  'H465': {'israelita': ''},
+  'H466': {'israelita': '', 'eliphelehu': ''},
+  'H468': {'israelita': '', 'rocha é deus': '', 'elitsur': ''},
+  'H470': {'israelita': '', 'elika': ''},
+  'H471': {'eljaquim': ''},
+  'H472': {'deus é um juramento': '', 'esposa de arão': ''},
+  'H473': {'filho de javan': '', 'eliseu': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
