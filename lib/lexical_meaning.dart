@@ -14923,6 +14923,23 @@ const _reviewedGlosses = {
   'H881': {'lugar na palestina': ''},
   'H885': {'lugar no deserto': '', 'beerote-bene-jaakan': ''},
   'H886': {'beerotite ou habitante de beerotite': ''},
+  'H890': {
+    'erva fedorenta ou qualquer outra planta nociva ou inútil': '',
+    'fedorenta': '',
+    'ervas daninhas nocivas': '',
+  },
+  'H891': {
+    'bagas venenosas': '',
+    'fedorenta': '',
+    'inútil': '',
+    'uvas selvagens': '',
+  },
+  'H892': {'oco': '', 'pupila do olho': '', 'maçã do seu olho': ''},
+  'H893': {'israelita': ''},
+  'H894': {'incluir babilônia e o império da babilônia': '', 'babylon': ''},
+  'A895': {'incluir babilônia e o império da babilônia': ''},
+  'H897': {'alimentos': ''},
+  'H900': {'homens de traição': '', 'traições': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
