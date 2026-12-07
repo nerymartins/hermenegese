@@ -15812,6 +15812,19 @@ const _reviewedGlosses = {
   'H1967': {'edomita': '', 'hemam': ''},
   'H1968': {'heman': '', 'fiel': ''},
   'H1969': {'medida hin ou líquida': ''},
+  'H1970': {
+    'eu errado': '',
+    'ferir': '',
+    'você me faz pensar': '',
+    'você mal lida comigo': '',
+  },
+  'H1971': {'olhar': '', 'respeito': '', 'expressão': ''},
+  'H1972': {'remover ou ser remoto': '', 'removido para muito longe': ''},
+  'H1975': {'isto ou aquilo': '', 'isto': ''},
+  'H1976': {'isto': '', 'esta muito': ''},
+  'H1977': {'que': ''},
+  'H1978': {'passeio': ''},
+  'H1989': {'martelo de trabalhador': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
