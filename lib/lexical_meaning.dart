@@ -13333,6 +13333,17 @@ const _reviewedGlosses = {
   'G2156': {'decorosamente': ''},
   'G2158': {'bem formado': '', 'apropriado': '', 'noble': ''},
   'G2168': {'dar graças em uma refeição': '', 'expressar gratidão': ''},
+  'G2170': {'bem favorecido': '', 'grato': ''},
+  'G2171': {
+    'em obrigação votiva': '',
+    'desejo': '',
+    'expresso como uma petição a deus': '',
+  },
+  'G2172': {'orar a deus': ''},
+  'G2180': {'efésio ou habitante de éfeso': ''},
+  'G2191': {'víbora ou outra cobra venenosa': ''},
+  'G2208': {'partidário para a independência política judaica': ''},
+  'G2210': {'em prejuízo': '', 'ferir': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
