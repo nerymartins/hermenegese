@@ -13630,6 +13630,14 @@ const _reviewedGlosses = {
     'coabitar': '',
   },
   'G3618': {'ser um construtor de casas': '', 'construir ou confirmar': ''},
+  'G3636': {'atraso': '', 'indolente': '', 'iraksome': ''},
+  'G3639': {'morte': '', 'punição': ''},
+  'G3654': {'em toda a parte': '', 'não por qualquer meio': ''},
+  'G3666': {'tornar-se semelhante': '', 'assimilar': ''},
+  'G3679': {'difamar': '', 'trilho em': '', 'provocação': ''},
+  'G3691': {'perspicaz': '', 'rápida': ''},
+  'G3650': {'tempo ou grau': '', 'quantidade': '', 'completos em extensão': ''},
+  'G3694': {'para trás': '', 'para trás como ou de tempo ou lugar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
