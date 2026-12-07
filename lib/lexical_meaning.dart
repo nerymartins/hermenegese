@@ -19280,6 +19280,18 @@ const _reviewedGlosses = {
   'H6394': {'parente de abraão': '', 'pildash': ''},
   'H6396': {'israelita': '', 'pallu': ''},
   'H6401': {'israelita': '', 'pilcha': ''},
+  'A6402': {'adoração': ''},
+  'H6413': {'porção escapada': '', 'escapar': '', 'libertação': ''},
+  'H6414': {'magistrado': ''},
+  'H6415': {'justiça': '', 'função do juiz': '', 'árbitro': ''},
+  'H6416': {'para um juiz': ''},
+  'H6417': {
+    'judicatura': '',
+    'tomada de uma decisão': '',
+    'a tomada de uma decisão': '',
+  },
+  'H6421': {'israelita': '', 'tem interposto': '', 'pelaljah': ''},
+  'H6422': {'mais ou menos': '', 'determinado': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
