@@ -8493,6 +8493,33 @@ const _reviewedGlosses = {
   'G1953': {'não recordar': '', 'negligência': ''},
   'G1954': {'outros': '', 'descanso': '', 'sobrar': '', 'restar': ''},
   'G1955': {'explicar': '', 'significado': '', 'aplicação': ''},
+  'G1957': {'atestar mais': ''},
+  'G1958': {
+    'fornecer o que for necessário': '',
+    'cuidado': '',
+    'atenção gentil': 'atenção',
+  },
+  'G1959': {
+    'fornecer o que for necessário': '',
+    'para se preocupar com': 'considerar',
+    'dar atenção para responder': '',
+    'pensar em': '',
+  },
+  'G1962': {'ao parecer favorável': '', 'acenar com a cabeça': ''},
+  'G1963': {'finalidade': '', 'atenção da mente': ''},
+  'G1969': {'censura': '', 'denunciar': ''},
+  'G1972': {
+    'ansiando por': 'ansiar',
+    'ansiar por': 'ansiar',
+    'anseio por': '',
+    'desejo profundo': 'desejo',
+  },
+  'G1973': {
+    'muito querido': '',
+    'afetuosamente afetuosa': '',
+    'ansiado por': '',
+    'ansiados sobre': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
