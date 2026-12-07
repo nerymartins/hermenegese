@@ -13664,6 +13664,19 @@ const _reviewedGlosses = {
   },
   'G3810': {'formador': '', 'mestre ou um disciplinador': ''},
   'G3817': {'picada': ''},
+  'G3821': {'antiquadez': ''},
+  'G3822': {'fazer': '', 'tornar-se desgastado': '', 'declarar obsoleto': ''},
+  'G3824': {'renovação espiritual': '', 'restauração messiânica': ''},
+  'G3838': {'completo': '', 'inteiro usado como': '', 'complete': ''},
+  'G3840': {'em todas as faces': '', 'partir de': ''},
+  'G3843': {
+    'em todos os casos': '',
+    'com negativo': '',
+    'seguir em nenhum caso': '',
+    'inteiramente': '',
+  },
+  'G3845': {'ir ao contrário': '', 'violar um comando': ''},
+  'G3858': {'aceitar perto': '', 'admitir ou deliciar-se em': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
