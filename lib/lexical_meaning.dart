@@ -12989,6 +12989,18 @@ const _reviewedGlosses = {
   'G586': {'dízimo': ''},
   'G592': {'desunir por um limite': '', 'partido': ''},
   'G600': {'no lar ou na organização': '', 'reconstituir na saúde': ''},
+  'G611': {'concluir por si mesmo': ''},
+  'G615': {'destruir': '', 'matar de imediato': ''},
+  'G616': {'procriar': '', 'gerar': ''},
+  'G627': {'apelo': ''},
+  'G635': {'desviar': '', 'desviar-se': ''},
+  'G638': {'sufocar': ''},
+  'G652': {
+    'delegado': '',
+    'embaixador do evangelho': '',
+    'oficialmente um comissário de cristo': '',
+  },
+  'G667': {'suportar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
