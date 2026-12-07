@@ -19665,6 +19665,18 @@ const _reviewedGlosses = {
   'H6860': {'lugar na palestina': '', 'tsiklag ou tsikelag': ''},
   'H6861': {'vestuário': ''},
   'H6866': {'queimar': '', 'chamuscar': ''},
+  'H6870': {'israelita': '', 'tserujah': ''},
+  'H6871': {'israelita': '', 'tseruah': ''},
+  'H6873': {
+    'ser claro em tom': '',
+    'estridente': '',
+    'lá ruge amargamente um herói': '',
+  },
+  'H6874': {'israelita': '', 'tseri': ''},
+  'H6875': {'destilação': ''},
+  'H6876': {'de tiro': '', 'tsorite ou habitante de tsor': '', 'sírio': ''},
+  'H6877': {'cidadela': '', 'escavação': '', 'câmara subterrânea': ''},
+  'H6879': {'ser atingido com lepra': '', 'ao flagelo': '', 'leproso': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
