@@ -12814,6 +12814,40 @@ const _reviewedGlosses = {
     'oferta de obras': '',
   },
   'H8574': {'bomba de fogo': '', 'fogão': '', 'fire-pot': ''},
+  'H8580': {
+    'respirador duro': '',
+    'lagarto e um pássaro': '',
+    'sapo-árvore e o': '',
+    'ibis': '',
+    'água- hen': '',
+  },
+  'H8584': {'testemunho': '', 'uso': '', 'atestado': '', 'preceito': ''},
+  'H8585': {
+    'curso de água': '',
+    'também um curativo ou gesso': '',
+    'trincheira': '',
+  },
+  'H8586': {
+    'capricho': '',
+    'vexação': '',
+    'tirano': '',
+    'desvanecimento': '',
+    'caprice': '',
+  },
+  'H8587': {'coisa escondida': '', 'secreto': ''},
+  'H8593': {
+    'também uma bainha como estando nua': '',
+    'vazia': '',
+    'navalha': '',
+    'faca ou navalha': '',
+  },
+  'H8598': {
+    'como o marmelo': '',
+    'fruto ou a árvore inclui outras da ordem do pomo': '',
+    'laranja': '',
+    'macieira-árvore': '',
+  },
+  'H8599': {'tapuach': '', 'também de um israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
