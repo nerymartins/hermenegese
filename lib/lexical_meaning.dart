@@ -8682,6 +8682,18 @@ const _reviewedGlosses = {
     'agradavelmente': '',
     'totalmente agradável': '',
   },
+  'G2102': {
+    'agradável a': 'agradável',
+    'agradavelmente': '',
+    'bastante agradável': '',
+  },
+  'G2103': {'eubulus': 'Êubulo', 'de boa vontade': '', 'cristão': ''},
+  'G2105': {'bom tempo': '', 'céu límpido': ''},
+  'G2107': {'desejo': '', 'satisfação': ''},
+  'G2108': {'beneficência': 'beneficência'},
+  'G2109': {'ser filantrópico': ''},
+  'G2110': {'ajudante do povo': '', 'trabalhador do bem': '', 'filantropo': ''},
+  'G2112': {'então': '', 'de uma vez ou de imediato': '', 'diretamente': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
