@@ -19833,6 +19833,33 @@ const _reviewedGlosses = {
   'A7149': {'edifício': ''},
   'H7150': {'proclamação': ''},
   'H7151': {'edifício': ''},
+  'H7153': {
+    'lugar na palestina': '',
+    'cidade quádrupla': '',
+    'quiriate-arba ou quiriate-ha-arba': '',
+  },
+  'H7154': {'lugar na palestina': ''},
+  'H7155': {'lugar em moabe': '', 'quiriate-chutsoth': ''},
+  'H7156': {'kirjathaim': ''},
+  'H7157': {
+    'lugar na palestina': '',
+    'cidade de florestas': '',
+    'quiriate-jearim ou quiriate-arim': '',
+  },
+  'H7159': {'vou espalhar a pele por cima de ti': ''},
+  'H7163': {
+    'das filhas de job': '',
+    'chifre de antimónio': '',
+    'keren-hap-puk': '',
+    'embelezamento': '',
+  },
+  'H7164': {
+    'para palpite': '',
+    'ser corcunda-backed': '',
+    'curvar para baixo': '',
+    'inclinar': '',
+    'agachar-se': '',
+  },
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
