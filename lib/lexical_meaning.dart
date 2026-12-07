@@ -17052,6 +17052,32 @@ const _reviewedGlosses = {
     'ídolo': '',
     'estabelecido': '',
   },
+  'H3597': {'taco ou marreta-marreta': '', 'machado': ''},
+  'H3598': {'aglomerado de estrelas': ''},
+  'H3599': {'copo': '', 'também um saco para dinheiro ou pesos': ''},
+  'H3600': {
+    'gama de cozinhar constituída por duas pedras paralelas': '',
+    'através das quais a caldeira é colocada': '',
+    'cozinhar-forno': '',
+  },
+  'H3601': {
+    'eixo ou haste de roca de fiar': '',
+    'pelo qual é girado': '',
+    'realizador': '',
+    'roca de fiar': '',
+  },
+  'H3602': {
+    'apenas assim': '',
+    'referir-se ao contexto anterior ou seguinte': '',
+  },
+  'H3609': {'israelita': '', 'kilab': ''},
+  'H3610': {
+    'dois': '',
+    'duas heterogeneidades': '',
+    'ambos': '',
+    'reservatórios': '',
+    'não faça teu gado procriar': '',
+  },
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
