@@ -16051,6 +16051,14 @@ const _reviewedGlosses = {
     'bolos planos': '',
     'wafers': '',
   },
+  'H2283': {'medo': '', 'movimento cambaleante': '', 'vertigens': ''},
+  'H2286': {'dos netinins': '', 'chagaba ou chagabah': ''},
+  'H2288': {'fenda em rochas': '', 'locais de ocultação': '', 'retiros': ''},
+  'H2289': {'cingidos': '', 'cercado': ''},
+  'H2293': {'israelita': '', 'festa de yah': '', 'chaggijah': ''},
+  'H2294': {'esposa de davi': '', 'chaggith': '', 'festivo': ''},
+  'H2295': {'israelita': '', 'choglah': '', 'perdiz': ''},
+  'H2297': {'afiado um': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
