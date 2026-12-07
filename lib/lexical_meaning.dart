@@ -17086,6 +17086,18 @@ const _reviewedGlosses = {
   'H3633': {'israelita': ''},
   'H3638': {'lugar aparentemente no império assírio': '', 'kilmad': ''},
   'H3640': {'desgraça': '', 'desonra': ''},
+  'H3641': {'lugar no império assírio': '', 'calneh ou calno': ''},
+  'H3642': {'desmaiar': '', 'pinhar depois': ''},
+  'H3645': {'deus dos moabitas': '', 'quemosh': '', 'chemosh': ''},
+  'H3646': {'«cominho»': '', 'cummina': ''},
+  'H3647': {'guardar acima': '', 'na memória': '', 'guardar': ''},
+  'H3650': {
+    'tristeza': '',
+    'obscurecimento como se de encolhimento da luz': '',
+    'eclipse': '',
+  },
+  'H3658': {'lira': ''},
+  'H3662': {'israelita': '', 'kenani': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
