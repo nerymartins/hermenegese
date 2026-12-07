@@ -12974,6 +12974,14 @@ const _reviewedGlosses = {
     'em uma parte anterior do livro': '',
   },
   'G514': {'merecedor': '', 'comparável ou adequado': ''},
+  'G518': {'anunciar': ''},
+  'G543': {'descrença': ''},
+  'G548': {'estar longe': ''},
+  'G549': {'ir embora': ''},
+  'G550': {'dizer para si mesmo': '', 'renegar': ''},
+  'G553': {'esperar plenamente': ''},
+  'G561': {'de frente': '', 'antes ou contra': ''},
+  'G572': {'individualidade': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
