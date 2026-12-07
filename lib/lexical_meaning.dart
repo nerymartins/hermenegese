@@ -13489,6 +13489,18 @@ const _reviewedGlosses = {
   'G2922': {'regra de julgamento': ''},
   'G2943': {'em toda a volta': '', 'partir do círculo': ''},
   'G2963': {'domínio': '', 'governantes': ''},
+  'G2964': {'dar autoridade': '', 'ratificar': ''},
+  'G2974': {'da audição ou da fala': '', 'embotado': ''},
+  'G2980': {'palavras completas': ''},
+  'G3008': {
+    'ser um servidor público': '',
+    'obedecer': '',
+    'aliviar': '',
+    'desempenhar funções religiosas ou caritativas adorar': '',
+  },
+  'G3027': {'bandido': '', 'straughman': ''},
+  'G3042': {'escassez de alimentos': ''},
+  'G3052': {'fluente': '', 'orador': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
