@@ -8734,6 +8734,22 @@ const _reviewedGlosses = {
     'bem em pé ao redor': '',
     'frustrar em todas as direções': '',
   },
+  'G2140': {'bem-fazer': ''},
+  'G2141': {'ser bom para passar': '', 'têm meios pecuniários': ''},
+  'G2143': {'boa adequação': '', 'graciosidade': ''},
+  'G2146': {
+    'desejar mostrar': '',
+    'fazer uma exibição': '',
+    'ser de bom rosto': '',
+  },
+  'G2150': {'esquema do evangelho': ''},
+  'G2152': {'devotos': '', 'bem-reverente': ''},
+  'G2153': {'religioso': '', 'devoto': '', 'devotos': ''},
+  'G2154': {
+    'facilmente compreensível': '',
+    'bem indicado': '',
+    'significativo': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
