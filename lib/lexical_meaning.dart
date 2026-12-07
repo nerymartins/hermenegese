@@ -6869,6 +6869,37 @@ const _reviewedGlosses = {
   'G771': {'escrúpulo de consciência': ''},
   'G773': {'apenas a sua costa ocidental': ''},
   'G774': {'asiático ou um habitante da ásia': ''},
+  'G775': {
+    'autoridade provincial': 'Asiarca',
+    'funcionário local': '',
+    'asiarch ou presidente das festividades públicas em uma cidade da ásia menor':
+        '',
+  },
+  'G776': {'sem alimentos': '', 'sem desejar alimentos': ''},
+  'G778': {
+    'para se esforçar': 'exercitar',
+    'fazer o melhor de si': '',
+    'lutar': '',
+    'elaborar': '',
+    'treinar por': '',
+  },
+  'G779': {
+    'pele de vinho': 'saco de couro',
+    'saco de couro usado como frasco': '',
+  },
+  'G783': {'saudações': ''},
+  'G785': {'cobra': '', 'asp': 'áspide', 'víbora': '', 'fivela': ''},
+  'G786': {
+    'não querendo estar em paz com os outros': '',
+    'sem libação': '',
+    'sem tréguas': '',
+  },
+  'G787': {
+    'moeda': 'assário',
+    'assarion': '',
+    'moeda romana': '',
+    'assário ou como': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
