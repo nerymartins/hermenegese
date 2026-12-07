@@ -13075,6 +13075,19 @@ const _reviewedGlosses = {
   'G1025': {'criança': ''},
   'G1031': {'raspar os dentes': '', 'ralar os dentes': ''},
   'G1033': {'artigos permitidos ou proibidos pela lei judaica': ''},
+  'G1036': {'afogar': ''},
+  'G1049': {
+    'casa de tesouro': '',
+    'tribunal no templo para as caixas de recolha': '',
+  },
+  'G1062': {'nupciais': ''},
+  'G1063': {
+    'com outras partículas': '',
+    'atribuir uma razão utilizada em argumento': '',
+    'explicação ou intensificação': '',
+  },
+  'G1081': {'produzir': ''},
+  'G1125': {'descrever': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
