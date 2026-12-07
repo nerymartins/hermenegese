@@ -12781,6 +12781,14 @@ const _reviewedGlosses = {
     'medição': '',
     'proporção': '',
   },
+  'H8510': {'montículo': ''},
+  'H8513': {'dificuldade': '', 'fadiga': ''},
+  'H8518': {'suspender': ''},
+  'H8530': {'coisa fatal': '', 'alto': '', 'esbelto': '', 'exitialia': ''},
+  'A8531': {'classificação terciária': ''},
+  'A8532': {'três ou terceiro': ''},
+  'H8539': {'estar em consternação': ''},
+  'H8558': {'palmeira': '', 'palmeira-árvore': '', 'palm-date': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
