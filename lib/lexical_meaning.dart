@@ -14042,6 +14042,19 @@ const _reviewedGlosses = {
   'G4976': {'figura': '', 'condição externa': ''},
   'G4977': {'dividir ou cortar': ''},
   'G4978': {'split ou gap': ''},
+  'G4980': {
+    'ser vago': '',
+    'estar no lazer para por': '',
+    'tirar férias': '',
+    'devotar-se totalmente a': '',
+  },
+  'G4987': {'acumular': ''},
+  'G4991': {'resgate ou segurança': ''},
+  'G4993': {'ser de mente sã': '', 'sã': '', 'moderada': ''},
+  'G4995': {'disciplina': '', 'autocontrole': ''},
+  'G4997': {'solidez da mente': '', 'sanidade ou autocontrole': ''},
+  'G5009': {'local para a reforma': '', 'dispensário ou uma revista': ''},
+  'G5014': {'depressão': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
