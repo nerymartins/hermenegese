@@ -6041,6 +6041,22 @@ const _reviewedGlosses = {
   },
   'G162': {'capturar alguém na guerra': ''},
   'G164': {'um': ''},
+  'G167': {},
+  'G169': {'impuro ceremonialmente': ''},
+  'G170': {
+    'falta de uma oportunidade': 'não ter oportunidade',
+    'não ter nenhuma chance de': '',
+    'ser inoportuno': '',
+    'falhar de uma ocasião adequada': '',
+  },
+  'G171': {'quando não é a hora certa': '', 'desfavorável': ''},
+  'G174': {'coroa de espinhos': ''},
+  'G176': {'acima da crítica': '', 'além da reprovação': ''},
+  'G177': {'revelado': ''},
+  'G179': {
+    'não pode ser levado ao fim': '',
+    'não pode ser causado para terminar': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
