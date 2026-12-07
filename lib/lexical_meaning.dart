@@ -12754,6 +12754,18 @@ const _reviewedGlosses = {
     'encanto': '',
   },
   'H8379': {'marcar': '', 'limite': '', 'extensão total': ''},
+  'H8380': {'gêmeo': ''},
+  'H8388': {
+    'desenhar em contorno': '',
+    'delinear': '',
+    'reflexo. para estender': '',
+    'rastrear': '',
+  },
+  'H8393': {'rendimento': '', 'produto': ''},
+  'H8396': {'montanha na palestina': '', 'também uma cidade adjacente': ''},
+  'H8414': {'coisa inútil': '', 'deserto': '', 'falta de forma': ''},
+  'H8415': {'profundo': '', 'fundo': ''},
+  'H8442': {'erro': '', 'impiedade': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
