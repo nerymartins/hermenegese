@@ -12713,6 +12713,24 @@ const _reviewedGlosses = {
     'calor de queima': '',
     'expectativa. a miragem': '',
   },
+  'H8276': {'intwine': '', 'estão entrelaçados': ''},
+  'H8282': {'nobre fêmea': '', 'nobre senhora': '', 'amante': ''},
+  'H8283': {'esposa de abraão': ''},
+  'H8295': {'ao corte': '', 'não deve fazer nenhuma incisão': ''},
+  'H8301': {'lugar na palestina': '', 'sarid': ''},
+  'H8311': {
+    'ser deformado pelo excesso de membros': '',
+    'prolongar': '',
+    'ampliar': '',
+    'ampliado': '',
+  },
+  'H8317': {
+    'se contorcer': '',
+    'enxame': '',
+    'enxame ou abundar': '',
+    'teem': '',
+  },
+  'H8322': {'zombaria': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
