@@ -5865,6 +5865,18 @@ const _reviewedGlosses = {
   'G8': {'israelita': ''},
   'G9': {'região da síria': ''},
   'G10': {'abiud': 'Abiúde', 'israelita': ''},
+  'G12': {'sem profundidade': 'sem fundo'},
+  'G13': {'israelita': '', 'agabus': ''},
+  'G14': {'boas obras': ''},
+  'G15': {'boas obras': ''},
+  'G16': {'boas obras': '', 'bem-fazer': 'beneficência'},
+  'G20': {
+    'ser extremamente alegre': '',
+    'alegrar-se muito': '',
+    'bem-vindo': '',
+  },
+  'G21': {'ficar muito feliz': ''},
+  'G22': {'não-casado': 'solteiro'},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
