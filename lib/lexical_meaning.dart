@@ -14254,6 +14254,27 @@ const _reviewedGlosses = {
   'G5611': {'pertencente à hora ou estação certa': '', 'florescer': ''},
   'G5616': {'como se': ''},
   'G5623': {'ser útil': '', 'beneficiar': ''},
+  'H5': {'abagtha': '', 'eunuco de xerxes': ''},
+  'H9': {
+    'coisa perdida': '',
+    'perdido': '',
+    'resumo': '',
+    'destruição': '',
+    'hades': '',
+  },
+  'H10': {'perecer': ''},
+  'H11': {
+    'perecer': '',
+    'resumo': '',
+    'hades': '',
+    'destruição': '',
+    'ruína': '',
+    'abaddôn': '',
+  },
+  'H12': {'perecer': ''},
+  'H13': {'perecer': ''},
+  'H15': {'saudade': '', 'suplicar': ''},
+  'H17': {'desejar': '', 'oh': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
