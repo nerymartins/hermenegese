@@ -13753,6 +13753,14 @@ const _reviewedGlosses = {
   'G4026': {'ser um espectador': '', 'manter longe de': ''},
   'G4041': {'ser além do normal': ''},
   'G4046': {'fazer em torno de si mesmo': ''},
+  'G4047': {'aquisição': '', 'conservação': ''},
+  'G4050': {'excedente': '', 'superabundância': ''},
+  'G4060': {'colocar ao redor': '', 'apresentar': ''},
+  'G4061': {'circuncisão rito': '', 'condição ou as pessoas': ''},
+  'G4071': {'animal voador': ''},
+  'G4080': {'em tamanho ou dignidade': '', 'quanto': ''},
+  'G4084': {'na caça': '', 'apertar': '', 'apreender': ''},
+  'G4087': {'amargurar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
