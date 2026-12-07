@@ -6759,6 +6759,22 @@ const _reviewedGlosses = {
   'G682': {'apphia': 'Afia', 'mulher de collosæ': ''},
   'G685': {'oração': '', 'imprecação': ''},
   'G688': {'região da ásia': ''},
+  'G690': {'árabe ou nativo da arábia': ''},
+  'G691': {
+    'estar ocioso': 'não funcionar',
+    'não estar em vigor': '',
+    'não estar operacional': '',
+    'retardar': '',
+  },
+  'G695': {'ouriveseiro': 'ourives', 'trabalhador de prata': '', 'espião': ''},
+  'G698': {
+    'membro do conselho': '',
+    'areopagita ou membro do tribunal realizado em marte\' hill': '',
+  },
+  'G699': {'meios de favor': 'adulação', 'complaisance': ''},
+  'G700': {'ser agradável ou por': '', 'procurar ser assim': ''},
+  'G702': {'árabe': ''},
+  'G705': {'ao número': '', 'enumerar ou contar': 'enumerar'},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
