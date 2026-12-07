@@ -12848,6 +12848,23 @@ const _reviewedGlosses = {
     'macieira-árvore': '',
   },
   'H8599': {'tapuach': '', 'também de um israelita': ''},
+  'H8608': {'tocar no tamborim': '', 'tambor': '', 'chilreio': ''},
+  'H8611': {'desprezo': '', 'golpe': ''},
+  'H8612': {'lugar perto de jerusalém': ''},
+  'H8641': {
+    'em sacrifício ou como tributo': '',
+    'separado': '',
+    'descolado': '',
+  },
+  'A8651': {'porta': '', 'palácio': ''},
+  'H8658': {'talvez o topázio': '', 'jóia': '', 'jaspe amarelo': ''},
+  'H8659': {
+    'lugar no mediterrâneo': '',
+    'portanto': '',
+    'efiteto de um navio mercante': '',
+    'também o nome de um persa e de um israelita': '',
+  },
+  'H8672': {'nove ou nono': '', 'nonad': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
