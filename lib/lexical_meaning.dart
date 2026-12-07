@@ -14423,6 +14423,18 @@ const _reviewedGlosses = {
   'H175': {'aaron': '', 'irmão de moisés': ''},
   'H176': {'também se': ''},
   'H177': {'vontade de deus': '', 'uel e israelita': ''},
+  'H179': {'ismaelita': '', 'piloto de camelos': ''},
+  'H180': {'rio': '', 'fluxo': ''},
+  'H181': {'marca de fogo': '', 'marca': '', 'poker': ''},
+  'H186': {'israelita': ''},
+  'H187': {'filho de joktan': ''},
+  'H188': {
+    'ai de mim': '',
+    'lamentação': '',
+    'também interjeccionalmente oh': '',
+  },
+  'H189': {'desejo': '', 'chefe midianita': ''},
+  'H190': {'lamentação': '', 'também interjeccionalmente oh': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
