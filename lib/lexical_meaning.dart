@@ -6137,6 +6137,18 @@ const _reviewedGlosses = {
   'G224': {'farinha': ''},
   'G225': {'na verdade': '', 'realmente': ''},
   'G226': {},
+  'G229': {'moer': ''},
+  'G231': {'marinheiro': ''},
+  'G232': {'ser um pescador': ''},
+  'G233': {
+    'restaurar o sabor ao sal': 'salgar',
+    'aplicar sal a algo': '',
+    'ao sal': '',
+  },
+  'G234': {'aviltamento': ''},
+  'G236': {'fazer diferente': 'mudar'},
+  'G238': {'empregar uma': '', 'alegorizar': ''},
+  'G239': {'louvar a deus': '', 'louvai a jah': '', 'exclamação adoradora': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
