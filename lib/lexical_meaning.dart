@@ -6402,6 +6402,18 @@ const _reviewedGlosses = {
   'G451': {'anna': 'Ana', 'israelita': ''},
   'G452': {'annas': '', 'israelita': '', 'anás': 'Anás', 'g367': ''},
   'G453': {'sem compreensão': '', 'ininteligente': '', 'sensual': ''},
+  'G457': {'completar': '', 'endereço': '', 'começar a falar': ''},
+  'G458': {
+    'vida sem lei': '',
+    'viver sem lei': '',
+    'violação da lei ou maldade': 'iniquidade',
+  },
+  'G460': {'sem a lei': '', 'não passível de lei': ''},
+  'G462': {'sem deus': '', 'impious': '', 'perversos': ''},
+  'G463': {'ser paciente': '', 'ser paciente com': '', 'auto-retenção': ''},
+  'G465': {'dado em troca': 'substituto', 'equivalente ou resgate': ''},
+  'G466': {'encher': '', 'complementar': ''},
+  'G469': {'recompensa': 'recompensa', 'ato': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
