@@ -7329,6 +7329,30 @@ const _reviewedGlosses = {
   'G1067': {'vale do hinom': '', 'vale de jerusalém': '', 'ge-henna': ''},
   'G1068': {'óleo-prensa': '', 'jardim perto de jerusalém': ''},
   'G1069': {'irmão': '', 'amigo': ''},
+  'G1072': {'preencher inteiramente': ''},
+  'G1073': {'estar cheio de': 'estar cheio', 'conter': '', 'inchar': ''},
+  'G1075': {
+    'estar na linhagem de': '',
+    'contar por gerações': '',
+    'traço na genealogia': '',
+  },
+  'G1076': {'traçado por gerações': ''},
+  'G1077': {
+    'celebração de aniversário': '',
+    'cerimónias de aniversário': '',
+    'cerimônias de aniversário': '',
+  },
+  'G1082': {
+    'gennesaret': 'Genesaré',
+    'quinerete': '',
+    'lago e planície na palestina': '',
+  },
+  'G1086': {
+    'gergesene': '',
+    'gergesene ou um dos aborígenes da palestina': '',
+    'aborígenes da palestina': '',
+  },
+  'G1087': {'alto conselho dos judeus': '', 'ancião': '', 'sinédrio judeu': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
