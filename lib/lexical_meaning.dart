@@ -16243,6 +16243,19 @@ const _reviewedGlosses = {
   'A2597': {'consagração': ''},
   'H2598': {'iniciação': '', 'consagração': ''},
   'H2599': {'chanokita ou descendentes de chanok': ''},
+  'H2601': {'israelita': '', 'chanamel': ''},
+  'H2602': {'talvez o aphis ou plantlouse': ''},
+  'H2606': {
+    'de quem foi nomeada uma torre de jerusalém': '',
+    'israelita': '',
+    'eu sou gracioso': '',
+    'chananel': '',
+  },
+  'H2607': {'chanani': ''},
+  'H2608': {'chananjah': ''},
+  'H2609': {'lugar no egito': '', 'chanes': ''},
+  'H2613': {'falta de reverência': '', 'profanação': '', 'poluição': ''},
+  'H2615': {'lugar na palestina': '', 'channathon': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
