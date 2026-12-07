@@ -14846,6 +14846,22 @@ const _reviewedGlosses = {
   'H760': {'aram de tsoba': '', 'aramæans': '', 'aramaeans': ''},
   'H761': {'aramita ou aramaeano': ''},
   'H762': {'em aramean': '', 'em aramaico': ''},
+  'H763': {'aram dos dois rios ou mesopotâmia': ''},
+  'H764': {'israelita': '', 'palatino': ''},
+  'H769': {
+    'rio a leste do jordão': '',
+    'arnon': '',
+    'também o seu território': '',
+  },
+  'H770': {'israelita': '', 'arnan': ''},
+  'H771': {'ornan': '', 'jebuseu': ''},
+  'H774': {'lugar na síria': '', 'arpad': ''},
+  'H775': {
+    'filho de noé': '',
+    'arpakshad': '',
+    'também a região por ele estabelecida': '',
+  },
+  'H777': {'israelita': '', 'artsa': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
