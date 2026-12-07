@@ -16719,6 +16719,14 @@ const _reviewedGlosses = {
   'H3157': {'deus semeia': '', 'jizreel': ''},
   'H3158': {'jizreelite ou nativo de jizreel': ''},
   'H3159': {'jezreelitess': ''},
+  'H3162B': {'unidade': ''},
+  'H3163': {'israelita': '', 'jacdo': ''},
+  'H3164': {'israelita': '', 'deus dá alegria': '', 'jachdiel': ''},
+  'H3165': {'jecdijah': ''},
+  'H3166': {'jachaziel': ''},
+  'H3167': {'israelita': '', 'jaczeia': '', 'sim': '', 'vê': ''},
+  'H3168': {'jechezkel': ''},
+  'H3170': {'israelita': '', 'jaczera': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
