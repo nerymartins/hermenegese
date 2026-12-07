@@ -14188,6 +14188,29 @@ const _reviewedGlosses = {
   'G5376': {'afeiçoado a cavalos': '', 'filipo': ''},
   'G5421': {'abertura no solo': '', 'cisterna ou um poço': '', 'abismo': ''},
   'G5428': {'ação ou atividade mental': '', 'visão intelectual ou moral': ''},
+  'G5445': {
+    'talvez semelhante a g5453 através da ideia de inchaço em massa': '',
+    'talvez semelhante a g5453 através da idéia de inchaço em massa': '',
+    'massa de massa': '',
+    'significa amassar': '',
+  },
+  'G5448': {'inflar': '', 'orgulhar-se': ''},
+  'G5449': {
+    'crescimento': '',
+    'produção natural': '',
+    'género ou uma espécie': '',
+    'disposição nativa': '',
+    'constituição ou uso': '',
+  },
+  'G5458': {'iluminador': ''},
+  'G5460': {'lustrosos': '', 'transparentes ou bem iluminados': ''},
+  'G5461': {'brilhar ou para iluminar': '', 'derramar raios': ''},
+  'G5462': {'iluminação': ''},
+  'G5463': {
+    'estar bem': '',
+    'como saudação': '',
+    'calmamente feliz ou bem-': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
