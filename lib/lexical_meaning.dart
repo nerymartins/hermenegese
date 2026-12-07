@@ -20502,6 +20502,18 @@ const _reviewedGlosses = {
     'fazer em forma de amêndoa': '',
     'copos em forma de amêndoa': '',
   },
+  'H8254': {'pesar para fora': '', 'suspender ou levantar': ''},
+  'H8255': {'peso': '', 'shekel': ''},
+  'H8256': {'árvore de sycomore': ''},
+  'H8258': {'oco': ''},
+  'H8261': {
+    'embrasura ou abertura com geleia biselada': '',
+    'quadro': '',
+    'invólucro': '',
+  },
+  'H8268': {'cocho': '', 'trituração de água': ''},
+  'H8272': {'sharetser': ''},
+  'H8274': {'serebia': '', 'enviou o calor ardente': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
