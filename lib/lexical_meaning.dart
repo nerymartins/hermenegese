@@ -13589,6 +13589,25 @@ const _reviewedGlosses = {
     'habituar': '',
   },
   'G3558': {'próprio bairro sul': ''},
+  'G3559': {'chamar a atenção': '', 'leve repreensão ou aviso': ''},
+  'G3563': {
+    'em pensamento': '',
+    'mente divina ou humana': '',
+    'intelecto': '',
+    'sentimento': '',
+    'significado': '',
+  },
+  'G3565': {
+    'jovem casada': '',
+    'esposa de um filho': '',
+    'incluir uma menina noiva': '',
+  },
+  'G3568': {
+    'transição ou ênfase': '',
+    'também como ou presente ou imediato': '',
+  },
+  'G3576': {'lento': ''},
+  'G3578': {'lugar de entretenimento': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
