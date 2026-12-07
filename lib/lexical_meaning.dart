@@ -7405,6 +7405,22 @@ const _reviewedGlosses = {
   'G1123': {'inscrito': ''},
   'G1126': {'como as mulheres velhas dizem': '', 'como as velhas fazem': ''},
   'G1129': {'formação': '', 'ascetismo': ''},
+  'G1130': {
+    'usar roupas desgrenhadas': '',
+    'ficar mal vestida': '',
+    'desfiar': '',
+  },
+  'G1133': {'mulher frívola': '', 'pouco mulher': ''},
+  'G1136': {'gogue': 'Gog', 'nome simbólico para algum futuro anticristo': ''},
+  'G1137': {},
+  'G1138': {'david': 'Davi', 'rei israelita': '', 'dabid': ''},
+  'G1139': {'exercer por um servidor': ''},
+  'G1141': {'diabólico': '', 'tipo demônio': ''},
+  'G1142': {
+    'demónio': 'demônio',
+    'espírito maligno': '',
+    'demônio ou espírito sobrenatural': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
