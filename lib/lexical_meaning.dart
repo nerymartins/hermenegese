@@ -15299,6 +15299,14 @@ const _reviewedGlosses = {
   'H1231': {'bukki': ''},
   'H1232': {'israelita': '', 'buquiia': '', 'provado de': ''},
   'A1236': {'vale de nível largo entre montanhas': '', 'divisão': ''},
+  'H1243': {'cuidado após': '', 'procura': ''},
+  'H1244': {'exame': '', 'punição': ''},
+  'H1246': {'súplica': ''},
+  'H1255': {'rei da babilônia': '', 'berodaque-baladão': ''},
+  'H1256': {'israelita': '', 'berajah': ''},
+  'H1257': {'aves de capoeira': ''},
+  'H1258': {'granizo': ''},
+  'H1260': {'bered': '', 'também de um israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
