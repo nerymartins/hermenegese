@@ -17845,6 +17845,18 @@ const _reviewedGlosses = {
   'H4463': {'morte': '', 'doença mortal': '', 'cadáver': ''},
   'H4464': {'mestiço': '', 'nascido de um pai judeu e de uma mãe pagão': ''},
   'H4466': {'venda': ''},
+  'H4468': {'propriedade ou o país': ''},
+  'H4469': {'vinho misturado': '', 'bebida mista': '', 'mistura': ''},
+  'H4470': {'tristeza': ''},
+  'H4471': {'mamre': '', 'amorreu': ''},
+  'H4472': {'coisa amarga': '', 'calamidade': ''},
+  'H4473': {
+    'com asas estendidas': '',
+    'estendido': '',
+    'querubim de expansão': '',
+  },
+  'H4476': {'local de detenção': '', 'local possuído por': ''},
+  'H4477': {'doçura': '', 'coisas doces': '', 'doce': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
