@@ -14533,6 +14533,19 @@ const _reviewedGlosses = {
     'sátrapa ou governador da província principal': '',
     'governadores persas': '',
   },
+  'H325': {
+    'mas neste caso xerxes': '',
+    'achashverosh': '',
+    'assuero ou artaxerxes': '',
+    'título de um rei persa': '',
+  },
+  'H326': {'achastarite': '', 'correio': '', 'designação de um israelita': ''},
+  'H327': {'mula': ''},
+  'H330': {'linha': '', 'retorcidos': '', 'tapeçarias': '', 'fios': ''},
+  'H333': {'aglutinante': ''},
+  'H334': {'cale-se': '', 'impedido': '', 'cala-te': '', 'ligado': ''},
+  'H342': {'hostilidade': ''},
+  'H343': {'por infortúnio': '', 'opressão': '', 'ruína': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
