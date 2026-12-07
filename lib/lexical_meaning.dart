@@ -13203,6 +13203,15 @@ const _reviewedGlosses = {
   'G1614': {'prolongar': ''},
   'G1617': {'mais atentamente': ''},
   'G1619': {'intencionalmente': ''},
+  'G1620': {'para expor': '', 'declarar': ''},
+  'G1625': {'até à maturidade': '', 'estimar ou treinar': ''},
+  'G1642': {'diminuir': ''},
+  'G1654': {'compaixão': '', 'beneficência': ''},
+  'G1658': {'sem restrições': '', 'não um escravo': ''},
+  'G1672': {
+    'por extensão uma pessoa de língua grega': '',
+    'hellen ou habitante de hellas': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
