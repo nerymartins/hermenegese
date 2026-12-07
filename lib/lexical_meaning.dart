@@ -13520,6 +13520,18 @@ const _reviewedGlosses = {
   'G3142': {'probatório': '', 'decálogo': ''},
   'G3143': {'ser adduzido como testemunha': '', 'obstinar': ''},
   'G3146': {'para flag': ''},
+  'G3148': {'chicote': '', 'flagelo romano para criminosos': ''},
+  'G3168': {'soberba': '', 'glória ou esplendor': ''},
+  'G3169': {'grandiosidade ou magnificência própria': ''},
+  'G3172': {'divindade': ''},
+  'G3184': {'beber à intoxicação': '', 'embebedar-se': ''},
+  'G3303': {
+    'primeiro': '',
+    'indicativo adequado de afirmação ou concessão': '',
+    'seguido por uma cláusula contrastada com g1161 este': '',
+  },
+  'G3308': {'solicitude': ''},
+  'G3310': {'parte': '', 'participação': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
