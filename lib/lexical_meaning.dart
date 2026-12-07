@@ -13344,6 +13344,14 @@ const _reviewedGlosses = {
   'G2191': {'víbora ou outra cobra venenosa': ''},
   'G2208': {'partidário para a independência política judaica': ''},
   'G2210': {'em prejuízo': '', 'ferir': ''},
+  'G2214': {'ato': '', 'busca': '', 'disputa ou seu tema': ''},
+  'G2218': {'acoplamento': '', 'também o feixe do equilíbrio': ''},
+  'G2219': {'fermento': ''},
+  'G2224': {'ligar cerca': ''},
+  'G2225': {'ser salvo da morte': '', 'resgatar': '', 'engendrar vivo': ''},
+  'G2226': {'coisa viva': ''},
+  'G2232': {'lugar de uma província': ''},
+  'G2235': {'mesmo agora': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
