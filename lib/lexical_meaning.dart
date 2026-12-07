@@ -12902,6 +12902,20 @@ const _reviewedGlosses = {
   'G115': {'cancelamento': ''},
   'G135': {'dito obscuro': '', 'obscuridade': ''},
   'G158': {'razão ou crime': ''},
+  'G166': {
+    'passado e futuro também': '',
+    'perpétuo também usado de tempo passado': '',
+  },
+  'G172': {'nada mal': '', 'inocente ou insuspeita': ''},
+  'G175': {'estéril': ''},
+  'G203': {
+    'estado ou pessoa incircuncidado': '',
+    'prepúcio': '',
+    'gentio': '',
+    'não regenerado': '',
+  },
+  'G206': {'extremidade': ''},
+  'G214': {'vociferato': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
