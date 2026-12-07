@@ -13939,6 +13939,21 @@ const _reviewedGlosses = {
     'murmurar': '',
     'rezar inaudível': '',
   },
+  'G4731': {'rígido': '', 'estável': ''},
+  'G4737': {'adornar com uma coroa honorária': ''},
+  'G4740': {'estabilidade': ''},
+  'G4742': {'marca incisa ou perfurada': '', 'cicatriz de serviço': ''},
+  'G4748': {
+    'para se conformar à virtude e piedade': '',
+    'marchar em posto': '',
+  },
+  'G4753': {'corpo de tropas': '', 'armamento': ''},
+  'G4754': {
+    'servir em uma campanha militar': '',
+    'executar o apostolado': '',
+    'enfrentar com inclinações carnais': '',
+  },
+  'G4755': {'chefe do temple-guardas': '', 'governador': '', 'general': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
