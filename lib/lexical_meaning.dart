@@ -3223,6 +3223,8 @@ const _reviewedGlosses = {
     'por em perecer': '',
   },
   'H68': {
+    'pedra memorial na palestina': '',
+    'ezel': '',
     'pedra na qual se tropeça': 'pedra de tropeço',
     'estender o prumo do caos sobre': '',
     'não-disposição': '',
@@ -14448,6 +14450,18 @@ const _reviewedGlosses = {
   'H201': {'neto de esaú': '', 'eloquente': ''},
   'H207': {'lugar na palestina': '', 'vigoroso': ''},
   'H209': {'filho de judá': '', 'vigoroso': ''},
+  'H210': {'uphaz': '', 'região de ouro famosa': ''},
+  'H223': {'chama do senhor': '', 'minha luz é o senhor': ''},
+  'A228': {'ao calor': '', 'acender': ''},
+  'H229': {'israelita': ''},
+  'A230': {'firme': ''},
+  'H233': {'na altura': '', 'nesse caso': ''},
+  'H234': {
+    'oferta de recordação': '',
+    'lembrete': '',
+    'oferenda comemorativa': '',
+  },
+  'H237': {'pedra memorial na palestina': '', 'ezel': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
