@@ -6149,6 +6149,25 @@ const _reviewedGlosses = {
   'G236': {'fazer diferente': 'mudar'},
   'G238': {'empregar uma': '', 'alegorizar': ''},
   'G239': {'louvar a deus': '', 'louvai a jah': '', 'exclamação adoradora': ''},
+  'G241': {'não um judeu': ''},
+  'G243': {},
+  'G244': {
+    'nos costumes dos gentios': '',
+    'supervisionar os assuntos dos outros': '',
+  },
+  'G248': {'sair': '', 'triturar grãos': ''},
+  'G252': {'briny': ''},
+  'G253': {
+    'aliviado de ansiedade': 'sem ansiedade',
+    'já não é triste': 'sem tristeza',
+    'mais sem dor': '',
+  },
+  'G255': {
+    'sem benefício especial': 'inútil',
+    'incompreensível': '',
+    'pernicioso': '',
+  },
+  'G256': {'alfaeus': 'Alfeu', 'israelita': '', 'alphæus': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
