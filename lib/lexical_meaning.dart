@@ -5988,6 +5988,18 @@ const _reviewedGlosses = {
     'somente para a frente': '',
   },
   'G127': {'bashfulness': '', 'modéstia ou temor': 'temor'},
+  'G130': {'fazer o sangue fluir': '', 'causar hemorragia': ''},
+  'G131': {'ter uma hemorragia': '', 'fluir sangue': ''},
+  'G132': {'israelita': '', 'æns': ''},
+  'G133': {'louvar': ''},
+  'G136': {
+    'mas usada no sentido de g1868': '',
+    'história': '',
+    'louvado seja deus': '',
+  },
+  'G137': {'aenon': 'Enom', 'lugar na palestina': '', 'enon': ''},
+  'G138': {'tomar para si mesmo': 'tomar'},
+  'G140': {'fazer uma escolha': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
