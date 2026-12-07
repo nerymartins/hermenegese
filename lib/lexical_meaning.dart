@@ -15960,6 +15960,14 @@ const _reviewedGlosses = {
     'inventar': '',
   },
   'H2162': {'parcela': '', 'dispositivo': ''},
+  'H2163': {'fixar-se': '', 'fixar': '', 'nomear': ''},
+  'A2164': {'concordar': ''},
+  'H2165': {'hora marcada': '', 'ocasião designada': ''},
+  'A2166': {'ocasião designada': ''},
+  'H2174': {'zimri': ''},
+  'H2175': {'filho de abraão': '', 'junto a quetura': '', 'zimran': ''},
+  'H2177': {'tipo': '', 'adequado': '', 'nutrido': '', 'sort': ''},
+  'A2178': {'sort': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
