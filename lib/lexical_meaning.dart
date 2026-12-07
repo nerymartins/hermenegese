@@ -14317,6 +14317,14 @@ const _reviewedGlosses = {
     'lugar na palestina': '',
     'abel de bete-maacá': '',
   },
+  'H63': {'lugar na palestina': '', 'abel hash-shittim': ''},
+  'H64': {'lugar na palestina': '', 'abel-keramim': ''},
+  'H65': {'lugar na palestina': '', 'abel-mecholah': ''},
+  'H66': {'lugar na palestina': '', 'abel-majim': ''},
+  'H67': {'lugar na palestina': '', 'abel-mistrajim': '', 'prado': ''},
+  'H71': {'rio perto de damasco': '', 'abanah': ''},
+  'H72': {'lugar na palestina': '', 'pedra': '', 'eben-ha-ezer': ''},
+  'H73': {'cinta': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
