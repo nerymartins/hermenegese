@@ -13302,6 +13302,17 @@ const _reviewedGlosses = {
   'G1992': {'mensagem escrita': ''},
   'G1995': {'reversão': '', 'revolução': ''},
   'G1996': {'recolher no mesmo lugar': ''},
+  'G1997': {'coleção completa': '', 'reunião cristã': ''},
+  'G2003': {'mandamento ou decreto': ''},
+  'G2008': {'tributar': '', 'censura ou admoestação': '', 'proibir': ''},
+  'G2012': {'comissário': '', 'gerente doméstico': ''},
+  'G2013': {'ao acaso sobre': '', 'alcançar': ''},
+  'G2014': {'tornar-se visível ou conhecido': '', 'brilhar': ''},
+  'G2023': {
+    'para além disso': '',
+    'ajuda ou contribuir': '',
+    'fornecimento total': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
