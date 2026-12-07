@@ -14386,6 +14386,14 @@ const _reviewedGlosses = {
   'H131': {'adummim': '', 'passe na palestina': ''},
   'H132': {'avermelhado': ''},
   'H133': {'nobre persa': '', 'admatha': '', 'desenfreado': ''},
+  'H134': {'base de um edifício': '', 'coluna': '', 'pedestais': ''},
+  'H135': {'israelita': '', 'addan': ''},
+  'H137': {'rei cananeu': '', 'adoni-bezek': ''},
+  'H139': {'rei cananeu': '', 'adoni-tsedeque': ''},
+  'H140': {'adonikam': '', 'meu senhor ressuscitou': ''},
+  'H141': {'israelita': '', 'meu senhor é exaltado': ''},
+  'A148': {'adivinho principal': ''},
+  'A149': {'rápida ou cuidadosamente': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
