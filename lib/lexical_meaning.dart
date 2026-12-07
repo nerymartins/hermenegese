@@ -13837,6 +13837,23 @@ const _reviewedGlosses = {
   'G4328': {'antecipar em pensamento': '', 'esperança ou medo': ''},
   'G4335': {'oratório': ''},
   'G4341': {'chamar para si mesmo': '', 'convocar': '', 'convidar': ''},
+  'G4348': {'ocasião de apostasia': ''},
+  'G4349': {'tropeço': '', 'ocasião do pecado': ''},
+  'G4352': {
+    'prostrar-se em homenagem fazer reverência': '',
+    'bajular ou agachar-se': '',
+  },
+  'G4357': {
+    'com uma pessoa': '',
+    'permanecer mais longe': '',
+    'permanecer em um lugar': '',
+    'aderir': '',
+    'perseverar em': '',
+  },
+  'G4363': {'cair': '', 'correr sobre': '', 'prostrar-se': ''},
+  'G4367': {'organizar': ''},
+  'G4377': {'convocar': '', 'soar': '', 'exclamar': ''},
+  'G4379': {'para impor': '', 'colocar um dedo sobre': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
