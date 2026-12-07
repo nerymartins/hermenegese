@@ -8621,6 +8621,21 @@ const _reviewedGlosses = {
     'deitar desperdícios': '',
   },
   'G2055': {'criança': ''},
+  'G2056': {'cabrito ou caprino': 'cabrito'},
+  'G2057': {'cristão': ''},
+  'G2060': {
+    'nome do mensageiro das divindades gregas': '',
+    'também de um cristão': '',
+  },
+  'G2061': {
+    'hermogenes': 'Hermógenes',
+    'nascido de hermes': '',
+    'cristão apóstata': '',
+  },
+  'G2062': {'cobra': '', 'pequeno animal': ''},
+  'G2063': {},
+  'G2066': {},
+  'G2069': {'israelita': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
