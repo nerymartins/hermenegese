@@ -8062,6 +8062,21 @@ const _reviewedGlosses = {
   'G1662': {'eliakim': 'Eliaquim', 'israelita': ''},
   'G1663': {'eliezer': 'Eliézer', 'israelita': ''},
   'G1664': {'eliud': 'Eliúde', 'israelita': '', 'deus da majestade': ''},
+  'G1665': {'elizabeth': 'Isabel', 'elisabet': 'Isabel', 'israelita': ''},
+  'G1666': {'elissaeus': '', 'israelita': ''},
+  'G1667': {'rolar': 'enrolar', 'transformar em um rolo': ''},
+  'G1669': {
+    'estar cheio de feridas': '',
+    'ter úlceras': '',
+    'ser ulcerosa': '',
+  },
+  'G1670': {'desenhar': ''},
+  'G1671': {'hellas': '', 'país da europa': ''},
+  'G1673': {'helénica': '', 'grega': ''},
+  'G1675': {
+    'judeu de língua grega': 'helenista',
+    'helenista ou judeu de língua grega': 'helenista',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
