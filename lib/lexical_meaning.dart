@@ -15522,6 +15522,14 @@ const _reviewedGlosses = {
     'também o nome de três israelitas': '',
   },
   'H1569': {'giladita ou descendente de gilad': ''},
+  'H1570': {'para alcaparra': '', 'sentar': '', 'sente-se': '', 'reclinar': ''},
+  'H1574': {'span': '', 'côvado': ''},
+  'H1575': {'homens valorosos': '', 'guerreiro': ''},
+  'H1579': {'lugar na palestina': '', 'gimzo': '', 'jimzu': ''},
+  'H1582': {'israelita': '', 'gemalli': ''},
+  'H1583': {'israelita': '', 'recompensa de deus': '', 'gamliel': ''},
+  'H1587': {'gemarjah': ''},
+  'H1592': {'genubath': '', 'príncipe edomita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
