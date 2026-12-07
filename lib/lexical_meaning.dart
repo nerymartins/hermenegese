@@ -6354,6 +6354,28 @@ const _reviewedGlosses = {
     'jogar com o vento': '',
   },
   'G417': {'soprar': '', 'quartos': 'os quatro ventos'},
+  'G418': {'não admitido': '', 'não suponha': ''},
+  'G419': {
+    'impossível de entender': '',
+    'impossível de compreender': '',
+    'não pesquisado': '',
+    'inescrutável': '',
+  },
+  'G420': {'doente': '', 'perseverante do mal': ''},
+  'G421': {
+    'impossível de entender': '',
+    'impossível de compreender': '',
+    'não rastreável': '',
+  },
+  'G422': {'não sentir desgraça': ''},
+  'G423': {
+    'acima da crítica': '',
+    'além da reprovação': '',
+    'não detidos': '',
+    'inculpáveis': 'inculpável',
+  },
+  'G426': {},
+  'G428': {},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
