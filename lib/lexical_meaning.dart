@@ -8099,6 +8099,18 @@ const _reviewedGlosses = {
     'para rave em': '',
     'raiva em': '',
   },
+  'G1694': {'emmanuel': 'Emanuel', 'deus connosco': 'Deus conosco'},
+  'G1695': {'lugar na palestina': ''},
+  'G1697': {'cananeu': '', 'emmor': '', 'chamor': ''},
+  'G1701': {'ao ridículo': '', 'zombar': ''},
+  'G1702': {'ao ridículo': '', 'fazer de bobo': ''},
+  'G1703': {'falso mestre': 'falso professor', 'derider': ''},
+  'G1704': {
+    'estar com': '',
+    'ser ocupado entre pessoas': '',
+    'perambular sobre um lugar': '',
+  },
+  'G1707': {'envolver-se': 'envolver', 'envolver com': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
