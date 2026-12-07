@@ -8717,6 +8717,23 @@ const _reviewedGlosses = {
     'melhor para o trabalho': '',
   },
   'G2124': {'respeito reverente': '', 'reverenciar': '', 'pavor': ''},
+  'G2126': {'devotos': '', 'tomar bem': '', 'circunspecto religioso': ''},
+  'G2128': {'louvar-se': 'digno de louvor', 'adorável': ''},
+  'G2130': {
+    'liberal': 'generoso',
+    'generoso em partilhar': '',
+    'bom em transmitir': '',
+  },
+  'G2131': {'vitorioso': '', 'judia': ''},
+  'G2133': {'de todo o coração': '', 'ânsia': '', 'dever conjugal': ''},
+  'G2136': {'euodia': 'Evódia', 'mulher cristã': '', 'boa viagem': ''},
+  'G2138': {'bom para persuasão': '', 'queixa': ''},
+  'G2139': {
+    'estar no controle da': 'facilmente enredado',
+    'controlar firmemente': '',
+    'bem em pé ao redor': '',
+    'frustrar em todas as direções': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
