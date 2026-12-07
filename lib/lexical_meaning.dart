@@ -20388,6 +20388,18 @@ const _reviewedGlosses = {
   'H8078': {'apalamento': ''},
   'H8079': {'lagarto': ''},
   'H8093': {'israelita': '', 'simá': ''},
+  'H8095': {
+    'dos filhos de jacó': '',
+    'simon': '',
+    'também a tribo desceu dele': '',
+  },
+  'H8097': {'shimite ou descendentes de simei': ''},
+  'H8099': {'simonita ou descendentes de simão': ''},
+  'H8100': {'simate': '', 'amonita': ''},
+  'H8101': {'simatita ou descendentes de simá': ''},
+  'H8102': {'impressão': '', 'sussurre': ''},
+  'H8103': {'sussurros desprezíveis': '', 'sussurre': '', 'zombaria': ''},
+  'H8107': {'observar': '', 'observância': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
