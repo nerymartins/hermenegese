@@ -18148,6 +18148,23 @@ const _reviewedGlosses = {
   'H4824': {'habitante de alguns meronote': '', 'merotonita': ''},
   'H4825': {'persa': ''},
   'H4826': {'persa': ''},
+  'H4827': {'maldade': ''},
+  'H4828': {'acompanhante': ''},
+  'H4829': {
+    'pastagem': '',
+    'também a assombração de animais selvagens': '',
+    'pastoso': '',
+  },
+  'H4831': {'lugar na palestina': '', 'maralah': ''},
+  'H4833': {'água confusa': '', 'desfolhado': ''},
+  'H4836': {'instrumento de tédio': ''},
+  'H4840': {'erva picante': '', 'especiaria': '', 'perfume': ''},
+  'H4842': {
+    'também um pomada-pot': '',
+    'unguente aromático': '',
+    'mistura de pomada': '',
+    'pomada-pot': '',
+  },
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
