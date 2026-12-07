@@ -19020,6 +19020,18 @@ const _reviewedGlosses = {
     'meek': '',
   },
   'H6036': {'israelita': '', 'anub': ''},
+  'H6037': {'brandura': '', 'também oprimido': ''},
+  'H6038': {
+    'divina e objetiva': '',
+    'condescendência': '',
+    'humana e subjetiva': '',
+  },
+  'H6039': {'aflições': ''},
+  'H6043': {'anaia': ''},
+  'H6044': {'lugar na palestina': ''},
+  'H6045': {'tarefa': '', 'ado': '', 'emprego ou um caso': '', 'ocupação': ''},
+  'H6046': {'lugar na palestina': '', 'anem': ''},
+  'H6047': {'com seu país': '', 'filho de mizraim e seus descendentes': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
