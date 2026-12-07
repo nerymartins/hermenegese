@@ -14838,6 +14838,14 @@ const _reviewedGlosses = {
   'H743': {'filho de hamã': ''},
   'H746': {'arjok': ''},
   'H747': {'filho de hamã': ''},
+  'A749': {'para adequar': '', 'montagem': ''},
+  'A754': {'comprimento': '', 'um alongamento': ''},
+  'A756': {'arkevita ou nativo de erek': ''},
+  'H757': {'archite ou nativo de erek': ''},
+  'H759': {'castelo': ''},
+  'H760': {'aram de tsoba': '', 'aramæans': '', 'aramaeans': ''},
+  'H761': {'aramita ou aramaeano': ''},
+  'H762': {'em aramean': '', 'em aramaico': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
