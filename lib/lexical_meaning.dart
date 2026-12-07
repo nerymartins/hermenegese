@@ -7013,6 +7013,18 @@ const _reviewedGlosses = {
   },
   'G827': {'nascer do sol': '', 'brilho': ''},
   'G828': {'augustus': 'Augusto', 'título do imperador romano': ''},
+  'G829': {'auto-proporção': '', 'auto-agradável': ''},
+  'G830': {
+    'de livre arbítrio': 'espontâneo',
+    'se desejar': '',
+    'auto-escolhido': '',
+  },
+  'G831': {'dominá-lo': '', 'agir de si mesmo': '', 'controlar': ''},
+  'G832': {'tocar a flauta': ''},
+  'G834': {'tocador de flauta': ''},
+  'G835': {'ao ar livre': '', 'passar a noite devidamente': ''},
+  'G839': {'muito em breve': '', 'logo': ''},
+  'G840': {'exactar': 'severo', 'exactando': 'severo', 'rugoso': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
