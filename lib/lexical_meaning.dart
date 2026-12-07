@@ -20613,6 +20613,22 @@ const _reviewedGlosses = {
     'contencioso': '',
     'hostilidade': '',
   },
+  'H8410': {
+    'duradouro': '',
+    'espécie de madeira ou árvore duradoura': '',
+    'elm': '',
+  },
+  'A8411': {'permanência': '', 'constantemente': ''},
+  'A8412': {'lugar perto da palestina': '', 'tadmor': ''},
+  'H8412': {'lugar perto da palestina': ''},
+  'H8413': {'cananeu': ''},
+  'H8419': {
+    'perversidade ou fraude': '',
+    'coisa perversa': '',
+    'perversidade': '',
+  },
+  'H8420': {'marcar': '', 'assinatura': ''},
+  'H8423': {'patriarca antidiluviano': '', 'tubal-kajin': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
