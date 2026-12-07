@@ -17168,7 +17168,7 @@ const _reviewedGlosses = {
   'H3767': {'perna de homens ou gafanhotos': '', 'perna': ''},
   'H3768': {'linho fino': '', 'lã de bísso ou de vegetais finos': ''},
   'H3769': {'dança': '', 'girar': ''},
-  'H3770': {'barriga': ''},
+  'H3770': {'panquecas ou barriga': '', 'barriga': ''},
   'H3771': {'karshena': '', 'cortesã de xerxes': ''},
   'H3773': {
     'fazer um pacto': '',
