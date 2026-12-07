@@ -20206,6 +20206,20 @@ const _reviewedGlosses = {
     'hedge': '',
     'cerca para cima': '',
   },
+  'H7755': {'sokoh ou soko': ''},
+  'H7756': {
+    'sukathite ou descendente de um israelita desconhecido chamado sukah': '',
+  },
+  'H7757': {'borda inferior': ''},
+  'H7758': {'nu': '', 'cativa': '', 'descalço': ''},
+  'H7759': {
+    'tranquilo com o artigo sempre prefixado': '',
+    'tornando-o um nome de animal de estimação': '',
+    'epíteto da rainha de salomão': '',
+  },
+  'H7763': {'shomer': ''},
+  'H7766': {'lugar em pal': ''},
+  'H7767': {'habitantes femininos de suném': '', 'shunamites': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
