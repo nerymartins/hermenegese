@@ -13974,6 +13974,46 @@ const _reviewedGlosses = {
     'julgar uma coisa em conexão com outra': '',
     'combinar ou colidir': '',
   },
+  'G4802': {
+    'controvertido': '',
+    'discutir': '',
+    'investigar em conjunto': '',
+    'controverter': '',
+    'cavil': '',
+  },
+  'G4823': {
+    'dar aconselhamento em conjunto': '',
+    'recomendar': '',
+    'deliberar ou determinar': '',
+  },
+  'G4824': {
+    'aconselhar': '',
+    'órgão deliberativo': '',
+    'avaliadores provinciais ou o tribunal leigo': '',
+  },
+  'G4845': {
+    'para pântano': '',
+    'ser completo': '',
+    'realizar passivo': '',
+    'implementar completamente': '',
+  },
+  'G4848': {'viajar juntos': ''},
+  'G4851': {'suportar juntos': '', 'recolher': '', 'vantagem': ''},
+  'G4856': {
+    'ser harmonioso': '',
+    'concordar ser adequado': '',
+    'concordar ou estipular': '',
+  },
+  'G4862': {
+    'por companhia': '',
+    'com ou em conjunto': '',
+    'companhia': '',
+    'posse': '',
+    'processo': '',
+    'semelhança': '',
+    'instrumentalidade': '',
+    'adição': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
