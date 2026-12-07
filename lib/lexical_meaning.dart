@@ -15920,6 +15920,19 @@ const _reviewedGlosses = {
   'H2111': {'agitar': '', 'sacudir': '', 'treme': '', 'terremoto': ''},
   'A2112': {'agitar': ''},
   'H2113': {'medo': '', 'agitação': ''},
+  'H2117': {'israelita': ''},
+  'H2118': {'empurrar ou deslocar': ''},
+  'H2120': {
+    'coisa rastejante': '',
+    'pedra de fronteira na palestina': '',
+    'serpente': '',
+    'zoelete': '',
+  },
+  'H2121': {'fervura de água': '', 'onda': '', 'insolente': '', 'raivoso': ''},
+  'H2125': {'israelita': '', 'zizah': ''},
+  'H2126': {'israelita': ''},
+  'H2127': {'israelita': ''},
+  'H2128': {'também de um israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
