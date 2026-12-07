@@ -17330,6 +17330,23 @@ const _reviewedGlosses = {
   'A3961': {'nação': '', 'discurso': ''},
   'H3962': {'lugar a leste do jordão': '', 'lesha': ''},
   'H3963': {'medida para as coisas secas': '', 'medida de cevada': ''},
+  'A3964': {'que': ''},
+  'H3965': {'local de forragem': '', 'granário': ''},
+  'H3972': {'com negativo': '', 'ponto': '', 'nada': ''},
+  'H3973': {'recusar': ''},
+  'H3975': {
+    'abertura': '',
+    'iluminado': '',
+    'fenda ou buraco': '',
+    'furo de luz': '',
+  },
+  'H3976': {'par de escalas': '', 'saldos': '', 'escalas': ''},
+  'A3977': {'par de escalas': ''},
+  'H3978': {
+    'alimentos': '',
+    'carne e os frutos': '',
+    'comestível incluindo a forragem': '',
+  },
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
