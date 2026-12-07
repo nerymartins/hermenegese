@@ -16529,6 +16529,18 @@ const _reviewedGlosses = {
   'A2917': {'argila': ''},
   'H2919': {'night-mist': ''},
   'H2922': {'cordeiro': ''},
+  'H2923': {'lugar na palestina': ''},
+  'H2925': {'derrube ou rejeição': '', 'arrepio': ''},
+  'H2928': {'telem': '', 'também de um porteiro do templo': ''},
+  'H2929': {'talmon': '', 'porteiro do templo': ''},
+  'H2932': {'impureza religiosa': ''},
+  'H2933': {
+    'ser impuro em sentido religioso': '',
+    'estamos parados': '',
+    'estúpido': '',
+  },
+  'H2935': {'cesta': ''},
+  'H2936': {'para o solo': '', 'solo': '', 'contaminar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
