@@ -19468,6 +19468,8 @@ const _reviewedGlosses = {
   'H6619': {'lugar no egito': '', 'pithom': ''},
   'H6620': {'serpente': '', 'cobra': '', 'asp': ''},
   'H6621': {
+    'um piscar de olhos': '',
+    'piscar de olhos': '',
     'piscar': '',
     'rapidamente ou inesperadamente': '',
     'repentino': '',
