@@ -7544,6 +7544,36 @@ const _reviewedGlosses = {
     'impedir completamente': '',
     'proibir totalmente': '',
   },
+  'G1255': {
+    'falar em toda uma empresa': '',
+    'conversar ou publicar': '',
+    'discutir': '',
+  },
+  'G1257': {
+    'cessar': '',
+    'abandonar': '',
+    'deixar no meio': '',
+    'intermit': '',
+  },
+  'G1258': {'discurso': ''},
+  'G1259': {
+    'fazer as pazes com': '',
+    'reconciliar-se': 'reconciliar',
+    'mudar completamente': '',
+    'conciliar': '',
+  },
+  'G1262': {'causar dispersão': '', 'dissolver completamente': ''},
+  'G1264': {
+    'protestar fortemente': 'combater',
+    'combater ferozmente': '',
+    'enfrentar': '',
+  },
+  'G1269': {
+    'para movimento': '',
+    'ao gesto': '',
+    'acenar através de um espaço interveniente': '',
+  },
+  'G1270': {'parecer': '', 'pensado': '', 'sentimento': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
