@@ -8168,6 +8168,17 @@ const _reviewedGlosses = {
   'G1746': {'colocar': '', 'investir com roupas': ''},
   'G1749': {'planejamento de um ataque secreto': '', 'desenho assassino': ''},
   'G1751': {},
+  'G1752A': {'devido a': '', 'por razões de': ''},
+  'G1753': {'estar no trabalho': '', 'trabalhar': '', 'prática': ''},
+  'G1755': {'escritura': ''},
+  'G1756': {'capaz de trazer': '', 'operacional': ''},
+  'G1757': {
+    'agir com bondade para com': '',
+    'conferir uma prestação a': 'beneficiar',
+  },
+  'G1759': {'aqui': 'aqui', 'dentro': ''},
+  'G1760': {'ser inspírito': ''},
+  'G1761': {'parecer': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
