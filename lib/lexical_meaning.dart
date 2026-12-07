@@ -16569,6 +16569,7 @@ const _reviewedGlosses = {
   'H2960': {'ônus': ''},
   'H2961': {'portanto': '', 'gotejar': '', 'recentemente feito tal': ''},
   'H2962': {
+    'ainda não ou antes': '',
     'antes disso': '',
     'ainda não': '',
     'não-ocorrência': '',
