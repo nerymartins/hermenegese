@@ -15673,6 +15673,14 @@ const _reviewedGlosses = {
   },
   'H1750': {'primavera': '', 'dança': '', 'danceth desânimo': ''},
   'A1757': {'lugar na babilônia': ''},
+  'H1760A': {'empurrar para baixo': ''},
+  'A1761': {'instrumento musical': ''},
+  'H1762': {'empurrão': '', 'tropeço': ''},
+  'H1769': {'dibon': ''},
+  'H1770': {'peixes para': '', 'captura': ''},
+  'H1771': {'fisher': ''},
+  'H1772': {'falcão': ''},
+  'H1774': {'lugar no deserto': '', 'dizahab': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
