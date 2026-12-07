@@ -15120,7 +15120,7 @@ const _reviewedGlosses = {
   'H1055': {'casa grande': '', 'casa': ''},
   'H1058': {'chorar sobre': '', 'chorai amargamente': ''},
   'H1060': {'por isso': '', 'chefe': '', 'homens e mulheres': ''},
-  'H1061': {'primícias': ''},
+  'H1061': {'primícias da cultura': '', 'primícias': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
