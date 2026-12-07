@@ -20596,6 +20596,23 @@ const _reviewedGlosses = {
     'produtivo': '',
   },
   'H8399': {'consumo': ''},
+  'H8400': {'catarata': '', 'confusão': '', 'obscuridade': ''},
+  'H8401': {'recusar haum ou caules de grãos': '', 'material adequado': ''},
+  'H8402': {'israelita': ''},
+  'H8404': {'lugar no deserto': '', 'taberah': '', 'gravação': ''},
+  'H8405': {'lugar na palestina': '', 'tebets': ''},
+  'H8407': {
+    'rei assírio': '',
+    'tiglath-pileser ou tilgath-pilneser': '',
+    'tiglathpileser': '',
+  },
+  'H8408': {'doação': '', 'benefício': ''},
+  'H8409': {
+    'conflito': '',
+    'infligição': '',
+    'contencioso': '',
+    'hostilidade': '',
+  },
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
