@@ -14014,6 +14014,23 @@ const _reviewedGlosses = {
     'instrumentalidade': '',
     'adição': '',
   },
+  'G4871': {'reunir': '', 'acumular': ''},
+  'G4884': {'apanhar juntos': '', 'apreender': ''},
+  'G4886': {
+    'controle': '',
+    'ligação articular': '',
+    'ligamento': '',
+    'princípio de união': '',
+  },
+  'G4892': {
+    'tribunal subordinado': '',
+    'sessão conjunta': '',
+    'sinédrio judaico': '',
+  },
+  'G4907': {'agrupamento mental': '', 'inteligência ou o intelecto': ''},
+  'G4920': {'para juntos': '', 'agir piamente': ''},
+  'G4933': {'para se manterem juntos': '', 'conservar': ''},
+  'G4936': {'para se apressarem ou de cabeça': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
