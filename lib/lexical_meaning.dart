@@ -6241,6 +6241,8 @@ const _reviewedGlosses = {
   'H4583': {'de deus': '', 'por isso': '', 'homens ou animais': ''},
   'H4584': {'de deus': '', 'por isso': '', 'homens ou animais': ''},
   'H4608': {
+    'adummim': '',
+    'passe na palestina': '',
     'elevação': '',
     'inclinação ou plataforma': '',
     'aumento ou prioridade': '',
@@ -14371,6 +14373,19 @@ const _reviewedGlosses = {
   'H112': {'israelita': ''},
   'H113': {'soberano': '', 'controlador': ''},
   'H114': {'aparentemente um israelita': '', 'addon': ''},
+  'H115': {'lugar na palestina': '', 'duas colinas': '', 'adorajim': ''},
+  'H118': {'filho de hamã': '', 'adalja': ''},
+  'H123': {
+    'daí a região ocupada por ele': '',
+    'irmão gémeo mais velho de jacó': '',
+  },
+  'H129': {'lugar na palestina': '', 'adami': ''},
+  'H5346': {'passar': '', 'nekeb': '', 'lugar na palestina': '', 'adami': ''},
+  'H130': {'descendentes de edom': ''},
+  'H726': {'descendentes de edom': ''},
+  'H131': {'adummim': '', 'passe na palestina': ''},
+  'H132': {'avermelhado': ''},
+  'H133': {'nobre persa': '', 'admatha': '', 'desenfreado': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
