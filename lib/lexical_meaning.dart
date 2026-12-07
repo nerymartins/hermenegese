@@ -15498,6 +15498,7 @@ const _reviewedGlosses = {
     'galileia': '',
   },
   'H1553': {
+    'em gelilote do jordão': '',
     'lugar na palestina': '',
     'do jordão': '',
     'diante da terra de canaã': '',
