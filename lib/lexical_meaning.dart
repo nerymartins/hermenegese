@@ -16356,6 +16356,21 @@ const _reviewedGlosses = {
     'espinheiro ou outra erva daninha espinhosa': '',
     'grão-de-bico': '',
   },
+  'H2739': {'israelita': '', 'charumaph': ''},
+  'H2744': {'dos netinins': '', 'charchur': ''},
+  'H2745': {'israelita': '', 'charchas': ''},
+  'H2746': {'calor violento': '', 'febre': ''},
+  'H2748': {
+    'horoscopista': '',
+    'gravador': '',
+    'escritor': '',
+    'divinizador': '',
+    'astrólogo': '',
+    'mágico': '',
+  },
+  'A2749': {'horoscopista': ''},
+  'H2754': {'cortado': '', 'bolso': ''},
+  'H2756': {'charífo': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
