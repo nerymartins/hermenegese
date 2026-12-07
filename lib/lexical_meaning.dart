@@ -8604,6 +8604,23 @@ const _reviewedGlosses = {
   'G2028': {'para se considerar': '', 'nomear mais adiante': ''},
   'G2029': {'inspecionar': ''},
   'G2030': {'olhar- em': ''},
+  'G2031': {'em certo sentido': '', 'por assim dizer': ''},
+  'G2035': {'sete vezes mil': ''},
+  'G2037': {'amado': '', 'cristão': ''},
+  'G2043': {
+    'fixar-se': 'fixar',
+    'gelear rapidamente': '',
+    'obter rapidamente': '',
+  },
+  'G2044': {'falar': '', 'arrotar': ''},
+  'G2047': {'solidão': ''},
+  'G2049': {
+    'destruir-se': 'destruir',
+    'sofrer destruição': '',
+    'sofrer desolação': 'desolar',
+    'deitar desperdícios': '',
+  },
+  'G2055': {'criança': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
