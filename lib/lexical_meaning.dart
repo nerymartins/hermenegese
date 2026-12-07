@@ -6900,6 +6900,27 @@ const _reviewedGlosses = {
     'moeda romana': '',
     'assário ou como': '',
   },
+  'G788': {},
+  'G789': {'cidade da ásia minor': '', 'assus': ''},
+  'G791': {'lindo': 'bonito', 'urbano': ''},
+  'G792': {'estrela brilhante no céu da manhã': ''},
+  'G793': {'não fixado': '', 'vacilante': ''},
+  'G794': {
+    'sem afeição humana normal': 'sem afeição',
+    'de coração duro em direção a parentesco': '',
+  },
+  'G795': {
+    'perder o caminho da pessoa': 'perder o caminho',
+    'perder a marca': '',
+    'desvio da verdade': '',
+  },
+  'G797': {
+    'para o brilho': 'relampejar',
+    'brilhar': '',
+    'deslumbrar': '',
+    'relâmpago': '',
+    'brilhar como um relâmpago': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
