@@ -7207,6 +7207,27 @@ const _reviewedGlosses = {
     'muito bem': '',
     'muito bem.': '',
   },
+  'G958': {'benjamin': 'Benjamim', 'israelita': ''},
+  'G959': {
+    'bernice': 'Berenice',
+    'membro da família herodiana': '',
+    'vitorioso': '',
+  },
+  'G960': {'lugar na macedônia': '', 'berœa': ''},
+  'G961': {'beréia': 'beréiano', 'beroean ou nativo de beroea': ''},
+  'G963': {'lugar na palestina': '', 'bete-any': '', 'date-house': ''},
+  'G964': {
+    'bethzatha': 'Betesda',
+    'casa de bondade': '',
+    'bete-esda': '',
+    'piscina em jerusalém': '',
+  },
+  'G965': {'lugar na palestina': '', 'bete-lechem': '', 'bethleem': ''},
+  'G966': {
+    'bethsaida': 'Betsaida',
+    'lugar na palestina': '',
+    'centro de pesca': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
