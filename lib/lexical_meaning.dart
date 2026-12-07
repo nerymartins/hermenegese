@@ -15858,6 +15858,14 @@ const _reviewedGlosses = {
     'lareira': '',
   },
   'H2026': {'destruir': '', 'ferir com intenção mortal': '', 'ruína': ''},
+  'H2028': {'abate': ''},
+  'H2029': {'estar grávida': '', 'concertar': ''},
+  'A2031': {'concepção mental': ''},
+  'H2033': {'harorita ou montanhista': ''},
+  'H2034': {'demolido': '', 'ruína': ''},
+  'H2035': {'derrubar': '', 'demolição': ''},
+  'H2036': {'rei cananeu': '', 'horam': ''},
+  'H2037': {'israelita': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
