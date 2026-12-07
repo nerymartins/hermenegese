@@ -16510,6 +16510,25 @@ const _reviewedGlosses = {
   },
   'H2907': {'atacar como uma ave de rapina': '', 'pressa': '', 'dardo': ''},
   'A2908': {'fome': ''},
+  'H2909': {'atirar': '', 'esticar um arco': '', 'vomitar': ''},
+  'H2911': {
+    'portanto': '',
+    'pedra de moinho': '',
+    'moinho de mão': '',
+    'moinho de moagem': '',
+    'hand-mill': '',
+  },
+  'H2913': {
+    'moinho de mão': '',
+    'por isso': '',
+    'moinho': '',
+    'mastigação': '',
+  },
+  'H2915': {'argamassa ou gesso': '', 'revestimento': ''},
+  'H2916': {'calamidade': '', 'lama ou argila': '', 'mire': ''},
+  'A2917': {'argila': ''},
+  'H2919': {'night-mist': ''},
+  'H2922': {'cordeiro': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
