@@ -19573,6 +19573,23 @@ const _reviewedGlosses = {
   'H6726': {'montanha de jerusalém': '', 'tsijon': '', 'zion': ''},
   'H6727': {'tsicha': ''},
   'H6729': {'pelourinho': ''},
+  'H6730': {'lugar na palestina': '', 'tsior': ''},
+  'H6733': {'coisa brilhante': ''},
+  'H6734': {
+    'projecção floral ou tipo asa': '',
+    'antebraço de cabelo': '',
+    'borrego': '',
+    'bloqueio': '',
+  },
+  'H6738': {},
+  'H6742': {'bolo': '', 'pão redondo': ''},
+  'H6745': {'prolongado ou achatado para fora': '', 'bandeja': '', 'pote': ''},
+  'H6746': {
+    'prolongado ou alto': '',
+    'frasco para injetáveis ou uma célula de sal': '',
+    'jarro': '',
+  },
+  'H6747': {'avançado ou profundo': '', 'tigela': '', 'seio': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
