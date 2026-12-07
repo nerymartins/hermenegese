@@ -20847,6 +20847,15 @@ const _reviewedGlosses = {
   'H8662': {'divindade dos avvites': '', 'tartak': ''},
   'H8663': {'grito de choque ou alto': '', 'ruído': ''},
   'H8664': {'tishbite ou habitante de tishbeh': ''},
+  'H8665': {'material xadrez': 'xadrez', 'trabalho': ''},
+  'H8667': {},
+  'H8668': {'pessoas': '', 'nacionais ou espirituais': ''},
+  'H8669': {
+    'ficar maravilhado por': 'maravilhar-se com',
+    'voltar sua atenção para': 'atentar para',
+    'concentrar suas energias em': 'concentrar-se em',
+  },
+  'A8674': {'tattenai': 'tatenai', 'persa': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
