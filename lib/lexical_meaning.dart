@@ -265,6 +265,14 @@ const _reviewedGlosses = {
   'H0030a': {'Angos': ''},
   'H0045': {'Agkura': ''},
   'H0057': {'Agnostos': ''},
+  'H0100': {'Abarim': ''},
+  'H0104': {'Abba': ''},
+  'H0112': {'Abiathar': ''},
+  'H0120': {'Abiud': ''},
+  'H0125': {'Abram': ''},
+  'H0132': {'Acha': ''},
+  'H0135': {'Achaiai': ''},
+  'H0136': {'Achaikos': ''},
   // נפל: expressões incomuns e compostos desnecessários fora; ficam os
   // núcleos usuais ("mostrar desagrado" para a face, "capturar" para cair
   // nas mãos, "afetar" para levar a, "esterilizar-se/definhar" para os
