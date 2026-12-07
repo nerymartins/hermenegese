@@ -14222,6 +14222,25 @@ const _reviewedGlosses = {
     'estação chuvosa': '',
   },
   'G5500': {'ser um espião de mão ou eleitor': '', 'selecionar ou nomear': ''},
+  'G5509': {'túnica ou uma camisa': ''},
+  'G5517': {'empoeirados ou sujos': ''},
+  'G5521': {'veneno ou um anódino madeira': '', 'papoula': ''},
+  'G5526': {'para forragens': '', 'devorar': ''},
+  'G5528': {'de pastagem herbário ou vegetação': ''},
+  'G5532': {
+    'caso': '',
+    'emprego': '',
+    'também ocasião': '',
+    'demanda': '',
+    'exigência ou destituição': '',
+  },
+  'G5536': {'útil ou necessário': '', 'preço': ''},
+  'G5537': {
+    'ter como título': '',
+    'proferir um oráculo': '',
+    'divinamente íntimo': '',
+    'constituir uma empresa para o negócio': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
