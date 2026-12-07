@@ -18061,6 +18061,22 @@ const _reviewedGlosses = {
     'local de fumo sacrificial': '',
   },
   'H4730': {'fumar': '', 'panela de carvão': ''},
+  'H4732': {'lugar no deserto': '', 'mikloth': ''},
+  'H4734': {'esculpir': '', 'escultura': ''},
+  'H4737': {'israelita': '', 'posse de': '', 'micnéia': ''},
+  'H4738': {'augúrio': '', 'adivinhação': ''},
+  'H4739': {'lugar na palestina': '', 'makats': ''},
+  'H4740': {'ângulo ou recesso': ''},
+  'H4741': {
+    'raspador': '',
+    'cinzel de escultura': '',
+    'ferramenta de raspagem': '',
+  },
+  'H4757': {
+    'rei da babilônia': '',
+    'merodak-baladan': '',
+    'marduk deu um filho': '',
+  },
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
