@@ -15163,6 +15163,14 @@ const _reviewedGlosses = {
   'H1094': {'coisas desgastadas': ''},
   'H1095': {'nome da babilônia de daniel': '', 'belteshatstsar': ''},
   'A1096': {'nome da babilônia de daniel': '', 'belteshatstsar': ''},
+  'H1098': {'mistura': '', 'ração': '', 'forragens': ''},
+  'H1102': {'manter em': '', 'amordaçar': '', 'lift': ''},
+  'H1103': {'recolher figos': '', 'beliscar figos de sicômoro': ''},
+  'H1108': {'belaíta ou descendentes de bela': ''},
+  'H1111': {'rei moabita': '', 'devastador': ''},
+  'H1112': {'rei da babilônia': '', 'bel': '', 'protege o rei': ''},
+  'H1113': {'rei da babilônia': ''},
+  'H1114': {'israelita': '', 'bilshan': '', 'inquiridor': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
