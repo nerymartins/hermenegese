@@ -7880,6 +7880,22 @@ const _reviewedGlosses = {
     'fazer as coisas certas': '',
     'ser um pacificador': '',
   },
+  'G1518': {},
+  'G1520': {},
+  'G1522': {
+    'atenção': '',
+    'prestar atenção ao que é dito': '',
+    'obediência': '',
+  },
+  'G1523': {
+    'de boas-vindas': '',
+    'ter como convidado': '',
+    'aceitar o favor de alguém': '',
+  },
+  'G1530': {'correr para dentro': 'correr'},
+  'G1531': {'mover para': ''},
+  'G1532': {'apressar para dentro': 'apressar'},
+  'G1541': {'100 anos': 'cem anos'},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
