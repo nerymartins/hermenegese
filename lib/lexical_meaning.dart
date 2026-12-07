@@ -7658,6 +7658,31 @@ const _reviewedGlosses = {
   },
   'G1317': {'pode ensinar': ''},
   'G1318': {'instruído': '', 'comunicados pelo ensino': ''},
+  'G1323': {'peça de dois dracmas': ''},
+  'G1324': {
+    'didymus significa gêmeo': 'Dídimo',
+    'duplo': '',
+    'didymus': '',
+    'cristão': '',
+  },
+  'G1327': {
+    'onde uma rua principal deixa a cidade': 'saída da cidade',
+    'saída através': '',
+  },
+  'G1328': {'tradutor': ''},
+  'G1331': {
+    'saber por inquérito': 'saber',
+    'aprender sobre': '',
+    'questionar ao longo de todo': '',
+    'verificar por interrogatório': 'verificar',
+  },
+  'G1332': {'de dois anos': ''},
+  'G1333': {'espaço de dois anos': ''},
+  'G1334': {
+    'dizer completamente': '',
+    'informar': '',
+    'para se relacionar plenamente': 'narrar',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
