@@ -20378,6 +20378,16 @@ const _reviewedGlosses = {
   },
   'H8060': {'shammai': ''},
   'H8061': {'israelita': '', 'nome sabe': ''},
+  'H8062': {'shemidaita ou descendentes de semida': ''},
+  'H8063': {'corrida': '', 'cobertor grosso': ''},
+  'A8065': {
+    'dual talvez aludindo ao arco visível em que as nuvens se movem': '',
+  },
+  'H8070': {'shemiramoth': ''},
+  'H8077a': {},
+  'H8078': {'apalamento': ''},
+  'H8079': {'lagarto': ''},
+  'H8093': {'israelita': '', 'simá': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
