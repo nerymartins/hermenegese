@@ -13513,6 +13513,13 @@ const _reviewedGlosses = {
   },
   'G3101': {'aluno': ''},
   'G3114': {'ser longo-espírito': '', 'por suportar ou paciente': ''},
+  'G3117': {'longo ou tempo': ''},
+  'G3120': {'fino': '', 'macio': '', 'catamita': ''},
+  'G3123': {'mais ou melhor': ''},
+  'G3140': {'ser testemunha': ''},
+  'G3142': {'probatório': '', 'decálogo': ''},
+  'G3143': {'ser adduzido como testemunha': '', 'obstinar': ''},
+  'G3146': {'para flag': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
