@@ -5947,6 +5947,23 @@ const _reviewedGlosses = {
     'continuamente': 'contínuo',
     'sem interferência': 'sem interrupção',
   },
+  'G89': {'não cessar': 'incessantemente', 'não parar': 'incessantemente'},
+  'G92': {'erro feito': 'erro'},
+  'G93': {
+    'ato': '',
+    'moral': '',
+    'injustiça devidamente': '',
+    'qualidade': '',
+    'vida ou ato': '',
+  },
+  'G97': {'inconcebível': 'sem engano'},
+  'G98': {
+    'de adramytium': 'de Adramítio',
+    'adramyttene ou pertencente a adramytium': '',
+  },
+  'G100': {'corpo volumoso': ''},
+  'G101': {'impossível': 'ser impossível'},
+  'G104': {'por qualificação regularmente': '', 'ever': '', 'seriamente': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
