@@ -6824,6 +6824,33 @@ const _reviewedGlosses = {
     'líder de uma sinagoga': '',
     'diretor dos serviços da sinagoga': '',
   },
+  'G753': {
+    'construtor especialista': 'mestre de obras',
+    'construtor mestre': '',
+    'construtor-chefe': '',
+    'architect': '',
+  },
+  'G754': {
+    'cobrador principal': 'chefe dos cobradores de impostos',
+    'diretor de cobradores de impostos': '',
+    'colector de princípio': '',
+    'coletor de princípio': '',
+    'colector fiscal de princípio': '',
+    'coletor fiscal de princípio': '',
+  },
+  'G755': {
+    'administrador principal': 'mestre de cerimônias',
+    'diretor do entretenimento': '',
+  },
+  'G756': {'iniciar': '', 'início': ''},
+  'G759': {'pomadas': '', 'pomada perfumada': '', 'aromático': ''},
+  'G762': {},
+  'G763': {'viver de maneira ímpia': '', 'abominável': '', 'maldade': ''},
+  'G764': {
+    'viver de maneira ímpia': 'ser ímpio',
+    'abominável': '',
+    'ser ímpio ou perverso': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
