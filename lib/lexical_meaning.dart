@@ -7494,6 +7494,28 @@ const _reviewedGlosses = {
   'G1219': {'aberto': '', 'em público': ''},
   'G1222': {'de fato': '', 'então': '', 'de afirmação': '', 'sem dúvida': ''},
   'G1224': {'passar por cima': '', 'cruzar': ''},
+  'G1226': {'confirmar cabalmente': '', 'asseverar': ''},
+  'G1227': {
+    'para ver': 'ver',
+    'ser capaz de distinguir': '',
+    'olhar através': '',
+    'recuperar visão completa': '',
+  },
+  'G1230': {'passagem': '', 'desvanecer': '', 'entretanto': ''},
+  'G1233': {
+    'chegar a um veredicto após exame': '',
+    'decidir um caso': '',
+    'exame': 'investigação',
+  },
+  'G1234': {'resmungar': '', 'reclamar através de uma multidão': ''},
+  'G1235': {'despertar cuidadosamente': ''},
+  'G1236': {
+    'para se comportar': '',
+    'comportamento': '',
+    'conduta': '',
+    'passar o tempo ou a vida': '',
+  },
+  'G1237': {'receber de': 'receber', 'ter sucesso em': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
