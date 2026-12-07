@@ -13120,6 +13120,19 @@ const _reviewedGlosses = {
   },
   'G1295': {'salvar completamente': '', 'preservar': ''},
   'G1299': {'organizar cuidadosamente': '', 'instituto': '', 'prescrever': ''},
+  'G1319': {'instrução': ''},
+  'G1322': {'instrução': ''},
+  'G1329': {'explicar detalhadamente': ''},
+  'G1337': {'som com uma saída dupla': ''},
+  'G1347': {'aquittal': ''},
+  'G1349': {
+    'sua execução': '',
+    'direito': '',
+    'justiça o princípio': '',
+    'decisão': '',
+  },
+  'G1357': {'rectificação': '', 'restauração messiânica': ''},
+  'G1360': {'na mesma conta que': '', 'na medida em que': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
