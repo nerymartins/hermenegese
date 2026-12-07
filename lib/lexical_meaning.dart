@@ -18558,6 +18558,18 @@ const _reviewedGlosses = {
     'cortados em pedaços': '',
   },
   'H5409': {'fragmento': '', 'peça': ''},
+  'H5410B': {},
+  'H5411': {'netinins': ''},
+  'A5412': {'netinins': ''},
+  'H5419': {'israelita': '', 'netã-meleque': ''},
+  'H5420': {'quebrar': '', 'rasgar': '', 'rasgo': ''},
+  'H5421': {'fora': '', 'arrancar': '', 'pausa': ''},
+  'H5427': {'potassa mineral': '', 'natron': '', 'carbonato de soda': ''},
+  'H5430': {
+    'talvez uma bota militar como proteção da lama': '',
+    'sandália': '',
+    'bota de soldado': '',
+  },
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
