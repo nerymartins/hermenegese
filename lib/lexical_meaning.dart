@@ -13133,6 +13133,16 @@ const _reviewedGlosses = {
   },
   'G1357': {'rectificação': '', 'restauração messiânica': ''},
   'G1360': {'na mesma conta que': '', 'na medida em que': ''},
+  'G1371': {'para bissect': '', 'para flag severamente': ''},
+  'G1372': {'sede de': ''},
+  'G1378': {'lei civil': '', 'cerimonial ou eclesiástica': ''},
+  'G1383': {'confiança': ''},
+  'G1400': {'subserviente': ''},
+  'G1401': {
+    'em um sentido qualificado de sujeição ou subserviência': '',
+    'portanto': '',
+    'involuntário ou voluntário': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
