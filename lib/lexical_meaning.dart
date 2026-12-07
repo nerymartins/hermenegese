@@ -14519,6 +14519,20 @@ const _reviewedGlosses = {
   'H306': {'jóia': ''},
   'H307': {'achmetha': '', 'capital de verão da pérsia': ''},
   'H308': {'israelita': '', 'achasbai': ''},
+  'H315': {'israelita': '', 'acraque': ''},
+  'H316': {'israelita': '', 'acharchel': ''},
+  'A317': {'outros': ''},
+  'A318': {'última': '', 'e até o fim': ''},
+  'A320': {'mais tarde': '', 'fim': ''},
+  'A321': {'outros': ''},
+  'H323': {
+    'sátrapa ou governador da província principal': '',
+    'governadores persas': '',
+  },
+  'A324': {
+    'sátrapa ou governador da província principal': '',
+    'governadores persas': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
