@@ -6057,6 +6057,26 @@ const _reviewedGlosses = {
     'não pode ser levado ao fim': '',
     'não pode ser causado para terminar': '',
   },
+  'G180': {
+    'nunca cessar': 'incessante',
+    'não parar': 'sem cessar',
+    'sem refracionamento': '',
+  },
+  'G182': {'não sujeito a': '', 'não controlada': '', 'não controlada por': ''},
+  'G184': {
+    'akeldama': 'Aceldama',
+    'lugar perto de jerusalém': '',
+    'correspondente a h2506 e h1818': '',
+  },
+  'G185': {'não misturados': '', 'inocentes': 'inocente'},
+  'G186': {'sem vacilar': '', 'firmemente': '', 'não inclinado': 'inabalável'},
+  'G187': {'fazer um ponto': '', 'maduro': ''},
+  'G188': {'agora mesmo': ''},
+  'G192': {
+    'falta de auto-controle': 'falta de autocontrole',
+    'falha em controlar-se': '',
+    'falta de auto- restrição': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
