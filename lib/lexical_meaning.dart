@@ -13694,6 +13694,32 @@ const _reviewedGlosses = {
     'inspecionar ao lado': '',
     'anotar insidiosamente ou escrupulosamente': '',
   },
+  'G3925': {
+    'arremesso ao lado': '',
+    'arremesso': '',
+    'acampamento ou um quartel': '',
+  },
+  'G3931': {'endereço ao lado': ''},
+  'G3939': {'habitar perto': '', 'residir como um estrangeiro': ''},
+  'G3942': {
+    'aparentemente um estado ao lado da suposição': '',
+    'adágio': '',
+    'ilustração enigmática ou fictícia': '',
+  },
+  'G3948': {'incitação': ''},
+  'G3952': {
+    'de cristo para punir jerusalém': '',
+    'ser próximo': '',
+    'voltar': '',
+    'advento muitas vezes': '',
+    'finalmente os ímpios': '',
+    'aspecto': '',
+  },
+  'G3955': {
+    'ser franco na expressão': '',
+    'confiante em espírito e comportamento': '',
+  },
+  'G3958': {'experimentar uma sensação ou impressão': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
