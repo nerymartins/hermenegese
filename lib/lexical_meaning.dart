@@ -7748,6 +7748,27 @@ const _reviewedGlosses = {
     'prescrever por estatuto': 'prescrever',
   },
   'G1385': {'vara de madeira': 'vara'},
+  'G1386': {'estranheza': ''},
+  'G1387': {'traição': '', 'ser ignóbil': 'trair'},
+  'G1388': {
+    'enganar': 'engano',
+    'enganar para dentro': '',
+    'para enganar para dentro': '',
+    'truque': '',
+  },
+  'G1389': {'fazer com que seja falso': '', 'enlaçar': ''},
+  'G1393': {
+    'dorcas significa gazela': 'Dorcas',
+    'cervo': '',
+    'mulher cristã': '',
+  },
+  'G1394': {'dom': ''},
+  'G1395': {'doador': ''},
+  'G1396': {
+    'preparar para o serviço': 'preparar',
+    'ser um escravista': '',
+    'escravizar': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
