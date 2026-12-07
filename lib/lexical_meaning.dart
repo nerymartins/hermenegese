@@ -15137,6 +15137,24 @@ const _reviewedGlosses = {
     'figo de primeira altura': '',
     'figo precoce': '',
   },
+  'H1074': {'israelita': '', 'bokeru': ''},
+  'H1075': {'israelita': '', 'bikri': '', 'bichritos': ''},
+  'H1076': {'bakrite ou descendentes de beker': ''},
+  'H1077': {
+    'de forma alguma': '',
+    'por nada': '',
+    'falha': '',
+    'também para que': '',
+  },
+  'H1078': {'baal dos babilônios': '', 'merodach': ''},
+  'A1079': {'ansiedade': '', 'coração': ''},
+  'H1081': {'ele deu um filho': '', 'baladan': '', 'abal-idinna': ''},
+  'H1082': {
+    'mostrar um sorriso': '',
+    'desistir ou invadir': '',
+    'romper ou soltar': '',
+    'parecem alegres': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
