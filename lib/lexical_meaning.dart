@@ -13169,6 +13169,32 @@ const _reviewedGlosses = {
   'G1521': {'introduzir': ''},
   'G1529': {'entrada': ''},
   'G1534': {'de sucessão': ''},
+  'G1553': {'emigrar': '', 'desocupar ou sair': ''},
+  'G1559': {'expulsar ou perseguir implacavelmente': ''},
+  'G1565': {
+    'muitas vezes intensificado pelo artigo prefixado': '',
+    'aquela coisa': '',
+  },
+  'G1567': {
+    'pesquisar': '',
+    'investigar': '',
+    'anseia': '',
+    'demanda': '',
+    'adoração': '',
+  },
+  'G1577': {
+    'chamado': '',
+    'chamar': '',
+    'reunião popular': '',
+    'congregação religiosa sinagoga judaica': '',
+    'comunidade cristã de membros na terra ou santos no céu ou ambos': '',
+  },
+  'G1581': {'cortar fora': '', 'frustrar': ''},
+  'G1582': {
+    'ouvir atentamente': '',
+    'pendurar sobre os lábios de um alto-falante': '',
+  },
+  'G1589': {'selecção': '', 'seleção': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
