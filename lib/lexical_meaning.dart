@@ -15712,6 +15712,18 @@ const _reviewedGlosses = {
   'H1828': {'chorume': ''},
   'H1829': {'lugar na palestina': '', 'dimnah': ''},
   'H1830': {'chorar': ''},
+  'H1832': {'choro': ''},
+  'H1833': {'tecido adamascado': '', 'seda': ''},
+  'H1834': {'cidade da síria': '', 'damasco': ''},
+  'H1835': {
+    'dos filhos de jacó': '',
+    'também a tribo desceu dele': '',
+    'também um lugar na palestina colonizado por eles': '',
+  },
+  'A1836': {'isto': ''},
+  'H1837': {'lugar na palestina': '', 'dannah': ''},
+  'H1838': {'cidade edomita': '', 'dinhabah': ''},
+  'H1839': {'dinamita ou descendentes de dã': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
