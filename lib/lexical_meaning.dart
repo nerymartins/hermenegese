@@ -17776,6 +17776,28 @@ const _reviewedGlosses = {
   'H4375': {'lugar na palestina': '', 'makpelah': ''},
   'H4379': {'cova': '', 'poço': ''},
   'H4380': {},
+  'H4381': {'israelita': '', 'mikri': ''},
+  'H4382': {'habitante de mequerá': ''},
+  'H4386': {
+    'fractura': '',
+    'esmagado': '',
+    'pulverizado': '',
+    'fragmentos esmagados': '',
+  },
+  'H4387': {'gravura': '', 'poema': '', 'mikhtām': ''},
+  'H4395': {
+    'cumprido': '',
+    'abundância': '',
+    'plenitude': '',
+    'produtos integrais': '',
+  },
+  'H4396': {'obturação': '', 'configuração': ''},
+  'H4397': {
+    'de deus': '',
+    'sacerdote ou mestre': '',
+    'anjo também um profeta': '',
+  },
+  'H4401': {'profeta': '', 'malaki': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
