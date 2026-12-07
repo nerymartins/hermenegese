@@ -18982,6 +18982,31 @@ const _reviewedGlosses = {
     'associar': '',
     'relação': '',
   },
+  'H6002': {
+    'descendente de esaú': '',
+    'também sua posteridade e seu país': '',
+    'amalek': '',
+  },
+  'H6003': {
+    'amalequita ou descendentes de amalequitas': '',
+    'ed': '',
+    'amalequitas': '',
+  },
+  'H6005': {
+    'nome do tipo do filho de isaías': '',
+    'immanuel': '',
+    'immanuēl': '',
+    'conosco está deus': '',
+  },
+  'H6007': {'israelita': '', 'amasjah': ''},
+  'H6008': {'lugar na palestina': '', 'amad': ''},
+  'H6010': {
+    'depressão generalizada': '',
+    'aprofundamento': '',
+    'profundidade': '',
+  },
+  'H6017': {'lugar na palestina': '', 'amorah': ''},
+  'H6018': {'israelita': '', 'omri': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
