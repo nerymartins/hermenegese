@@ -16436,6 +16436,36 @@ const _reviewedGlosses = {
     'pequena empresa': '',
     'retirado': '',
   },
+  'H2837': {'deleite': ''},
+  'H2838': {
+    'anel': '',
+    'ligado': '',
+    'corrimão ou uma haste que liga os postes ou pilares': '',
+    'filete': '',
+    'ligação': '',
+  },
+  'H2839': {
+    'conjuntamente': '',
+    'haste que liga o cubo com a aro': '',
+    'falado': '',
+    'ligação': '',
+  },
+  'H2840': {
+    'nave ou o cubo de roda': '',
+    'combinado': '',
+    'nave': '',
+    'hub': '',
+    'junta-se em': '',
+  },
+  'H2841': {
+    'de nuvens aquosas': '',
+    'massa': '',
+    'combinação ou recolha': '',
+    'coleção': '',
+  },
+  'H2842': {'erva seca': '', 'cascas de grãos': ''},
+  'H2843': {'chushatita ou descendente de chushah': ''},
+  'H2848': {'envernizados': '', 'ligadura': '', 'ligaduras': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
