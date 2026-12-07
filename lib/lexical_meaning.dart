@@ -16611,6 +16611,14 @@ const _reviewedGlosses = {
   'H3008': {'jigal': ''},
   'H3011': {'lugar a leste do jordão': '', 'exaltado': '', 'jogbehah': ''},
   'H3012': {'israelita': '', 'jigdalia': '', 'sim': '', 'u': '', 'é ótimo': ''},
+  'H3015': {'aflições': ''},
+  'H3016': {'medo': ''},
+  'H3017': {'lugar na palestina': ''},
+  'H3020': {'israelita': '', 'levado ao exílio': ''},
+  'H3024': {'fadiga': '', 'cansação': ''},
+  'H3025': {'medo': ''},
+  'H3026': {'testemunho': '', 'marco de pedras a leste do jordão': ''},
+  'H3030': {'lugar na palestina': '', 'jidalah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
