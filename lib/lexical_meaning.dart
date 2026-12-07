@@ -15009,6 +15009,14 @@ const _reviewedGlosses = {
   'H957': {'estragar': '', 'roubo': ''},
   'H959': {'desestima': ''},
   'H960': {'desprezado': ''},
+  'H962': {'espólio': ''},
+  'H963': {'disestima': '', 'desacato': ''},
+  'H964': {'lugar na palestina': '', 'bizjothjah': ''},
+  'H965': {'relâmpago de relâmpagos': '', 'relâmpago de raios': ''},
+  'H966': {'lugar na palestina': '', 'bezek': ''},
+  'H967': {'espalhamento': ''},
+  'H968': {'biztha': '', 'eunuco de xerxes': ''},
+  'H969': {'doseador ou metais': '', 'doseador': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
