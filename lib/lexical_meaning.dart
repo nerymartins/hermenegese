@@ -6216,6 +6216,17 @@ const _reviewedGlosses = {
   'G292': {'ajudar': ''},
   'G293': {'rede de fundição': '', 'rede': 'rede de pesca'},
   'G294A': {},
+  'G295': {'lugar na macedônia': '', 'cidade cercada por um rio': ''},
+  'G296': {'rua da cidade': 'rua', 'garfo na estrada': ''},
+  'G297': {},
+  'G298': {'ser alguém que não pode ser culpado': '', 'sem culpa': ''},
+  'G300': {'amos': 'Amós', 'israelita': '', 'amom': ''},
+  'G302': {'seja lá o que for': 'qualquer', 'seja quem for': ''},
+  'G304': {'passo': 'degrau', 'voo de degraus': '', 'escadaria': ''},
+  'G306': {
+    'parar uma audiência e adiar até mais tarde': '',
+    'suspender uma audiência': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
