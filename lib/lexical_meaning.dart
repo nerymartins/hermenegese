@@ -7046,6 +7046,28 @@ const _reviewedGlosses = {
   },
   'G850': {'escuro e miserável': 'escuro', 'obscuro': ''},
   'G852': {'não- aparente': ''},
+  'G854': {
+    'deixar de existir': '',
+    'morrer': '',
+    'desaparecer': '',
+    'abrogação': '',
+  },
+  'G855': {'não-manifestados': '', 'invisíveis': ''},
+  'G856': {'wc': '', 'lugar de sentar-se à parte': '', 'banheiro': ''},
+  'G857': {
+    'auto- controle grave': '',
+    'controle severo sobre': '',
+    'falta de equilíbrio': '',
+  },
+  'G858': {'suavidade': ''},
+  'G862': {'indecaying': ''},
+  'G864': {'conhecer': 'chegar', 'ir': '', 'espalhar adiante': ''},
+  'G865': {
+    'ser um inimigo para o que é bom': 'inimigo do bem',
+    'ser contra o que é bom': '',
+    'não amando o que é bom': '',
+    'hostil à virtude': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
