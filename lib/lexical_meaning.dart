@@ -13415,6 +13415,18 @@ const _reviewedGlosses = {
   'G2506': {'demolição': '', 'extinção': ''},
   'G2508': {'podar': '', 'expiar': ''},
   'G2518': {'deitar-se para descansar': '', 'adormecer': ''},
+  'G2521': {'semelhante à base de g1476': '', 'sentar-se': ''},
+  'G2526': {
+    'de acordo com qual coisa': '',
+    'como': '',
+    'na proporção como': '',
+  },
+  'G2530': {'de acordo com o qual certa coisa': '', 'tanto como': ''},
+  'G2542': {'cæsaria': ''},
+  'G2545': {'incendiar': '', 'incinerar ou consumir': ''},
+  'G2547': {'do mesmo modo daquele lugar': ''},
+  'G2554': {'ser um mau-fazer': '', 'pecar': ''},
+  'G2559': {'exasperar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
