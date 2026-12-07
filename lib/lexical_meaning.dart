@@ -20755,6 +20755,18 @@ const _reviewedGlosses = {
   'H8553': {'timnah': ''},
   'H8554': {'timnita ou habitante de timna': '', 'timnite': ''},
   'H8557': {'liquefacção': '', 'desaparecimento': '', 'fundição': ''},
+  'H8561': {
+    'pilastra parecido com a palma da mão': '',
+    'palmeira': '',
+    'figura': '',
+  },
+  'H8568': {'chacal feminino': ''},
+  'H8569': {'alienação': '', 'inimizade': '', 'oposição': ''},
+  'H8570': {'frutos': '', 'produção': ''},
+  'H8571': {'extremidade': '', 'pináculo': '', 'dica': '', 'lóbulo': ''},
+  'H8575': {'compaixão': ''},
+  'H8576': {'israelita': '', 'tanchumete': ''},
+  'H8588': {'deleite requintado': '', 'diminuição': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
