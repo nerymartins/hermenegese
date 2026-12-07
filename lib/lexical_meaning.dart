@@ -6602,6 +6602,33 @@ const _reviewedGlosses = {
     'arrematar': '',
   },
   'G580': {},
+  'G582': {'recenseamento': 'recenseamento'},
+  'G583': {
+    'colocar em uma lista de censos': '',
+    'anular': '',
+    'inscrever-se': '',
+  },
+  'G585': {
+    'prova': 'demonstração',
+    'evidência': '',
+    'indicação': '',
+    'manifestação': '',
+  },
+  'G587': {},
+  'G589': {
+    'estar longe de casa em uma viagem': 'ausentar-se',
+    'deixar a casa em uma viagem': '',
+    'ir para o estrangeiro': '',
+    'visitar uma terra estrangeira': '',
+  },
+  'G590': {
+    'estar longe de casa': 'ausente',
+    'estar longe numa viagem': '',
+    'ausente do seu próprio povo': '',
+    'viajante estrangeiro': '',
+  },
+  'G593': {'considerar como não digno': '', 'desaprovar': '', 'repudiar': ''},
+  'G595': {},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
