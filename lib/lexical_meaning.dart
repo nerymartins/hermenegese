@@ -8007,6 +8007,26 @@ const _reviewedGlosses = {
   'G1626': {'nascimento inexorável': 'aborto', 'nascimento prematuro': ''},
   'G1628': {'fugir': '', 'fugir de': ''},
   'G1629': {'assustar muito': ''},
+  'G1630': {
+    'muito assustado': 'aterrorizado',
+    'muito medo': '',
+    'aterrorizado do juízo de alguém': '',
+  },
+  'G1631': {'brotar folhas': 'brotar', 'broto': ''},
+  'G1634': {'morte': '', 'expirar': ''},
+  'G1635': {
+    'de bom grado': 'voluntário',
+    'de livre arbítrio': '',
+    'se desejar': '',
+  },
+  'G1638': {'olival-orchard': ''},
+  'G1639': {'elamite': 'elamita', 'elamita ou persa': 'elamita'},
+  'G1641': {'ter muito pouco': ''},
+  'G1643': {
+    'levar junto': 'conduzir',
+    'empurrar como vento': '',
+    'remos ou poder dæmonical': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
