@@ -8077,6 +8077,28 @@ const _reviewedGlosses = {
     'judeu de língua grega': 'helenista',
     'helenista ou judeu de língua grega': 'helenista',
   },
+  'G1676': {'na língua grega': '', 'hellenisticly': ''},
+  'G1678': {'elmadam': 'Elmadã', 'elmodam': 'Elmadã', 'israelita': ''},
+  'G1679': {
+    'para esperança': '',
+    'esperança': '',
+    'esperar ou confiar': 'confiar',
+  },
+  'G1681': {'elymas': 'Elimas'},
+  'G1685': {'jogar em': '', 'sujeito a': ''},
+  'G1686': {
+    'etc. por contato com um fluido': '',
+    'submergir sobre': '',
+    'molhado uma parte da pessoa': '',
+  },
+  'G1688': {'subir a bordo': '', 'colocar': '', 'transferência': ''},
+  'G1693': {
+    'ser enfurecido': 'enfurecer-se',
+    'ser enfurecedo': '',
+    'para ficar loucamente zangado': '',
+    'para rave em': '',
+    'raiva em': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
