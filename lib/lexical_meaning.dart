@@ -12958,6 +12958,22 @@ const _reviewedGlosses = {
   'G430': {'para se manter contra': '', 'aturar': ''},
   'G454': {'raiva': '', 'estupidez': ''},
   'G467': {'recompensar': ''},
+  'G468': {'coisa': '', 'retribuição propriedade': ''},
+  'G470': {'contradizer ou disputar': ''},
+  'G476': {'satanás': ''},
+  'G482': {
+    'por sua vez': '',
+    'tomar conta': '',
+    'socor': '',
+    'também participar': '',
+  },
+  'G506': {'indevido': '', 'insubordinado': ''},
+  'G507': {'para cima ou para cima': ''},
+  'G511': {
+    'para um lugar mais visível': '',
+    'em uma parte anterior do livro': '',
+  },
+  'G514': {'merecedor': '', 'comparável ou adequado': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
