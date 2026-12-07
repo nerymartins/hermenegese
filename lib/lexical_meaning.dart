@@ -7938,6 +7938,26 @@ const _reviewedGlosses = {
   'G1579': {'escapar por natação': 'escapar'},
   'G1580': {'levar a cabo para o enterro': 'remover', 'levar adiante': ''},
   'G1583': {'apresentar um relatório sobre': '', 'informar': ''},
+  'G1584': {'ser resplandecente': 'resplandecer'},
+  'G1585': {'para não lembrar de tudo': '', 'ser totalmente alheio de': ''},
+  'G1586': {'selecionar': '', 'escolha': ''},
+  'G1588': {'selecionar': ''},
+  'G1591': {'limpar o seco': '', 'amassar': ''},
+  'G1592': {
+    'ao ridículo': '',
+    'mostrar desprezo por': '',
+    'escarnecer completamente em': 'escarnecer',
+  },
+  'G1593': {
+    'retirar-se em silêncio': '',
+    'retirar silenciosamente': '',
+    'deslizar': '',
+  },
+  'G1594': {
+    'para se tornar um bom senso': 'recuperar',
+    'mudar para um estado de espírito adequado': '',
+    'despertar fora de estupor': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
