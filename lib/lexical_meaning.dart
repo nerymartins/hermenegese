@@ -20346,6 +20346,18 @@ const _reviewedGlosses = {
   'H8015': {'israelita': '', 'shelomi': ''},
   'H8016': {'xilemita ou descendentes de silem': ''},
   'H8017': {'israelita': '', 'shelumiel': ''},
+  'H8019': {},
+  'H8020': {'rei aparentemente da assíria': '', 'shalman': ''},
+  'H8021': {'recompensa': ''},
+  'H8022': {'rei assírio': '', 'shalmaneser': ''},
+  'H8024': {'descendentes de selá': ''},
+  'H8029': {
+    'grande neto': '',
+    'descendente de terceiro grau': '',
+    'relativa ao terceiro': '',
+  },
+  'H8030': {'israelita': ''},
+  'H8031': {'lugar na palestina': '', 'shalishah': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
