@@ -16235,6 +16235,14 @@ const _reviewedGlosses = {
     'telhado abobadado': '',
     'arqueado': '',
   },
+  'H2590A': {'ao embalsamamento': ''},
+  'H2592': {'channiel': ''},
+  'H2593': {'iniciado': '', 'praticado': ''},
+  'H2594': {'favor': '', 'graciosidade': ''},
+  'H2595': {'como lançar uma tenda': '', 'lança para empurrar': ''},
+  'A2597': {'consagração': ''},
+  'H2598': {'iniciação': '', 'consagração': ''},
+  'H2599': {'chanokita ou descendentes de chanok': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
