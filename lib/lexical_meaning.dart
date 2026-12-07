@@ -20133,6 +20133,22 @@ const _reviewedGlosses = {
   'H7642': {'caramujo': ''},
   'H7644': {'israelita': ''},
   'H7653': {'saciedade': ''},
+  'A7672': {'emaranhar': '', 'perplexo': ''},
+  'H7677': {
+    'sabatismo ou férias especiais': '',
+    'observância dos sábados': '',
+    'sabatismo': '',
+  },
+  'H7678': {'shabbethai': ''},
+  'H7683': {'pecado': '', 'error': ''},
+  'H7684': {
+    'pecado de erro': '',
+    'erro ou transgressão inadvertida': '',
+    'inadvertência': '',
+  },
+  'H7687': {'segub': ''},
+  'H7688': {'olhar bruscamente para': '', 'espiar': ''},
+  'H7691': {'erro moral': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
