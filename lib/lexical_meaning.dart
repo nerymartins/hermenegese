@@ -6808,6 +6808,22 @@ const _reviewedGlosses = {
   'G736': {'velar': 'vela', 'pronto': '', 'vela de proa': ''},
   'G738': {'jovem convertido': ''},
   'G739': {'qualificado': '', 'completo': '', 'fresco': ''},
+  'G741': {'à estação': 'temperar', 'preparar': '', 'especiarias': ''},
+  'G742': {'arphaxad': 'Arfaxade', 'patriarca pós-diluviano': ''},
+  'G743': {'anjo-chefe': ''},
+  'G744': {
+    'por um longo tempo': '',
+    'desde o início': '',
+    'original ou primitivo': '',
+  },
+  'G745': {'rei judeu': '', 'governar as pessoas': ''},
+  'G748': {'do sumo sacerdote': '', 'alto sacerdote': '', 'alto padre': ''},
+  'G751': {'archippus': 'Arquipo', 'equino-regente': '', 'cristão': ''},
+  'G752': {
+    'presidente de uma sinagoga': 'chefe da sinagoga',
+    'líder de uma sinagoga': '',
+    'diretor dos serviços da sinagoga': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
