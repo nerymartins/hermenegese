@@ -16920,6 +16920,17 @@ const _reviewedGlosses = {
     'conquista': '',
     'também um patrimônio': '',
   },
+  'H3428': {'israelita': '', 'jesebabe': ''},
+  'H3429': {'israelita': '', 'joshebbash-shebeth': ''},
+  'H3430': {'jishbo-be-nob': '', 'filisteu': ''},
+  'H3431': {'israelita': '', 'jishbach': ''},
+  'H3432': {
+    'descendente de jasube': '',
+    'jashubita ou descendente de jashub': '',
+  },
+  'H3433': {'israelita': '', 'jasubi-lechem': ''},
+  'H3434': {'jasobam': ''},
+  'H3435': {'filho de abraão': '', 'jishbak': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
