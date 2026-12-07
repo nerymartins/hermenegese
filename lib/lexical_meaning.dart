@@ -16806,7 +16806,7 @@ const _reviewedGlosses = {
   'H3267': {'ser ousado ou obstinado': '', 'pessoas': '', 'bárbaro': ''},
   'H3268': {'israelita': ''},
   'H3269': {'israelita': '', 'jaazijah': ''},
-  'H3270': {'lugar a leste do jordão': '', 'jaazer ou jazer': ''},
+  'H3270': {'lugar a leste do jordão': '', 'jaazer ou jazer': 'Jazer'},
   'H3275': {'israelita': ''},
   'H3279': {'dos netinins': ''},
   'H3280': {'cabra montês': ''},
