@@ -5850,6 +5850,21 @@ const _reviewedGlosses = {
     'julgar cuidadosamente': '',
     'para escrutínio': '',
   },
+  'G2': {'aaron': 'Arão', 'irmão de moisés': ''},
+  'G3': {
+    'abaddon significa destruidor': 'Abadom, destruidor',
+    'anjo destruidor': '',
+  },
+  'G4': {
+    'não ser financeiramente onerosa': 'não ser oneroso',
+    'sem peso': 'leve',
+    'não onerosos': '',
+  },
+  'G5': {'padre': 'pai', 'pai como um vocativo': ''},
+  'G6': {'filho de adão': ''},
+  'G8': {'israelita': ''},
+  'G9': {'região da síria': ''},
+  'G10': {'abiud': 'Abiúde', 'israelita': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
