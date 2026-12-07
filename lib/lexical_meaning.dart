@@ -15100,6 +15100,27 @@ const _reviewedGlosses = {
     'bete-patstsets': '',
   },
   'H1049': {'lugar na palestina': '', 'casa de rocha': '', 'bete-tsur': ''},
+  'H1050': {
+    'lugar na palestina': '',
+    'local de rua': '',
+    'bete-rechob': '',
+    'mercado': '',
+  },
+  'H1051': {'israelita': ''},
+  'H1052': {
+    'lugar na palestina': '',
+    'local de silêncio': '',
+    'bete-shean ou bete-shan': '',
+  },
+  'H1054': {
+    'lugar na palestina': '',
+    'local das maçãs': '',
+    'bete-tapuach': '',
+  },
+  'H1055': {'casa grande': '', 'casa': ''},
+  'H1058': {'chorar sobre': '', 'chorai amargamente': ''},
+  'H1060': {'por isso': '', 'chefe': '', 'homens e mulheres': ''},
+  'H1061': {'primícias': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
