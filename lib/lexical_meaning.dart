@@ -14249,6 +14249,11 @@ const _reviewedGlosses = {
   'G5585': {'usar seixos em enumeração': ''},
   'G5595': {'fornecer bits': '', 'nutrir': ''},
   'G5602': {'neste mesmo lugar': ''},
+  'G5604': {'do parto': '', 'dor ou torção': ''},
+  'G5605': {'experimentar as dores do parto': ''},
+  'G5611': {'pertencente à hora ou estação certa': '', 'florescer': ''},
+  'G5616': {'como se': ''},
+  'G5623': {'ser útil': '', 'beneficiar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
