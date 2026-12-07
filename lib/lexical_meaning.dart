@@ -13894,6 +13894,23 @@ const _reviewedGlosses = {
   },
   'G4633': {'tenda ou cabana de pano': ''},
   'G4640': {'mover-se com simpatia': '', 'saltar': ''},
+  'G4645': {'para endurecê-lo': '', 'tornar teimoso': ''},
+  'G4646': {'perverso': '', 'deformadas': '', 'sinuosas': ''},
+  'G4647': {
+    'ponto ou espinhos': '',
+    'murcha à frente': '',
+    'aborrecimento corporal ou deficiência': '',
+  },
+  'G4650': {
+    'ser liberal': '',
+    'colocar em fuga': '',
+    'dissipar': '',
+    'desperdiçar': '',
+  },
+  'G4654': {'obscurecer': ''},
+  'G4656': {'obscurecer ou cego': ''},
+  'G4660': {'esfolar': ''},
+  'G4675': {'de ti': '', 'teu': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
