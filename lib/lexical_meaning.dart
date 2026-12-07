@@ -16396,6 +16396,20 @@ const _reviewedGlosses = {
     'cavernas': '',
     'ravinas': '',
   },
+  'H2774': {'israelita': '', 'charnefer': ''},
+  'H2777': {'caco de cerâmica': '', 'cerâmica': ''},
+  'H2784': {
+    'dor': '',
+    'grilhão': '',
+    'obrigação': '',
+    'rangido': '',
+    'pang': '',
+  },
+  'H2785': {'pedras de uva': '', 'uva azeda': '', 'cerefólios': ''},
+  'H2786': {'raspar os dentes': '', 'ranhura': '', 'moagem': ''},
+  'H2787B': {'ser quente': ''},
+  'H2788': {'local ressecado': '', 'árido': ''},
+  'H2797': {'dos netinins': '', 'charsha': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
