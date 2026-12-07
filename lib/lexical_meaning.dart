@@ -19699,6 +19699,27 @@ const _reviewedGlosses = {
   'H6897': {'quarto estômago': '', 'abdómen': ''},
   'H6898': {'tenda abobada grande': '', 'pavilhão': ''},
   'H6899': {'pilha': '', 'multidão': ''},
+  'H6906': {'cobrir': '', 'fraude': '', 'rob': ''},
+  'H6909': {
+    'lugar na palestina': '',
+    'eu arrebento': '',
+    'kabtseel': '',
+    'recolha de .l': '',
+  },
+  'H6910': {'tesouro': '', 'reunião': ''},
+  'H6911': {'lugar na palestina': '', 'duas pilhas': '', 'kibtsajim': ''},
+  'H6914': {
+    'lugar no deserto': '',
+    'kibroth-hat-taavh': '',
+    'sepulturas do desejo': '',
+  },
+  'H6915': {
+    'encolher': '',
+    'contrair ou dobrar o corpo em deferência': '',
+    'curvem-se': '',
+  },
+  'H6916': {'cassia bark': ''},
+  'H6917': {'da antiguidade': '', 'herói intocado': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
