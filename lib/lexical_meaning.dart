@@ -15799,6 +15799,19 @@ const _reviewedGlosses = {
     'abundância': '',
     'superabundância': '',
   },
+  'H1957': {'sonhar': '', 'sonho': '', 'rave': ''},
+  'H1958': {'lamentação': ''},
+  'H1959': {'gritar': '', 'alegria': '', 'aclamação': ''},
+  'H1960': {
+    'devidamente': '',
+    'aclamação': '',
+    'coro de cantores': '',
+    'canções de louvor': '',
+  },
+  'H1966': {'brilhante um': ''},
+  'H1967': {'edomita': '', 'hemam': ''},
+  'H1968': {'heman': '', 'fiel': ''},
+  'H1969': {'medida hin ou líquida': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
