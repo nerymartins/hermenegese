@@ -17300,6 +17300,18 @@ const _reviewedGlosses = {
   'H3927': {'nome simbólico de salomão': '', 'lemuel ou lemoel': ''},
   'H3929': {'lemek': ''},
   'H3930': {'gaivota': ''},
+  'H3931': {'ridicularizar': '', 'brincadeira': ''},
+  'H3935': {'israelita': '', 'ladah': ''},
+  'H3936': {'ladan': ''},
+  'H3937': {
+    'falar em língua estrangeira': '',
+    'falar indistintamente': '',
+    'ininteligivelmente': '',
+  },
+  'H3938': {'alimentar': '', 'engolir': '', 'avidamente': ''},
+  'H3941': {'marido de débora': '', 'lapidoth': ''},
+  'H3944': {'escarnecimento': ''},
+  'H3946': {'lugar na palestina': '', 'lakkum': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
