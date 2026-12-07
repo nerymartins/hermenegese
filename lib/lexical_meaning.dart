@@ -19983,6 +19983,18 @@ const _reviewedGlosses = {
   'H7373': {'fresco': '', 'humidade': '', 'húmido': '', 'suculento': ''},
   'H7374': {'terror': '', 'tremores': ''},
   'H7375': {'crescer fresco': '', 'rejuvenescer': ''},
+  'H7376': {'descer': '', 'desfaz-te em pedaços': ''},
+  'H7377': {'irrigação': '', 'chuveiro': '', 'humidade': ''},
+  'H7380': {'israelita': ''},
+  'H7383': {'grãos de cereais': ''},
+  'H7396': {'carro': '', 'equitação': ''},
+  'H7398': {'veículo': ''},
+  'H7399': {'mercadorias': ''},
+  'H7400': {
+    'escândalo-monstro': '',
+    'portador de contos': '',
+    'informante': '',
+  },
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
