@@ -20831,6 +20831,22 @@ const _reviewedGlosses = {
   'H8650': {'poste': ''},
   'H8653': {'movimento cambaleante': ''},
   'H8654': {'tiratita ou habitante de um tira desconhecido': ''},
+  'H8655': {'teraphim um ídolo de família': ''},
+  'H8656': {
+    'lugar na palestina': '',
+    'tirtsah': '',
+    'também os israelitas': '',
+  },
+  'H8657': {'teresh': '', 'eunuco de xerxes': ''},
+  'H8660': {
+    'tirshatha': '',
+    'título de deputado ou governador persa': '',
+    'tirshathâ': '',
+  },
+  'H8661': {'tartan': '', 'assírio': '', 'marechal de campo': ''},
+  'H8662': {'divindade dos avvites': '', 'tartak': ''},
+  'H8663': {'grito de choque ou alto': '', 'ruído': ''},
+  'H8664': {'tishbite ou habitante de tishbeh': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
