@@ -13954,6 +13954,26 @@ const _reviewedGlosses = {
     'enfrentar com inclinações carnais': '',
   },
   'G4755': {'chefe do temple-guardas': '', 'governador': '', 'general': ''},
+  'G4756': {
+    'da base de g4766': '',
+    'tal como acampada': '',
+    'camp-semelhança': '',
+    'exército': '',
+    'anjos': '',
+    'luminários celestes': '',
+  },
+  'G4758': {'reunir como um guerreiro': '', 'alistar-se no exército': ''},
+  'G4769': {'suporte': '', 'post': ''},
+  'G4776': {'dar um lugar em companhia com': ''},
+  'G4788': {
+    'para se fecharem juntos': '',
+    'incluir ou abraçar em uma sujeição comum a': '',
+  },
+  'G4791': {'co-participante': ''},
+  'G4793': {
+    'julgar uma coisa em conexão com outra': '',
+    'combinar ou colidir': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
