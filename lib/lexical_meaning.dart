@@ -12934,6 +12934,18 @@ const _reviewedGlosses = {
   'G326': {'recuperar a vida': ''},
   'G331': {'proibição ou excomungada': ''},
   'G333': {'olhar novamente': '', 'atentamente para': ''},
+  'G344': {'voltar': ''},
+  'G360': {'para se separar': '', 'separar-se': '', 'partir': ''},
+  'G363': {'recordar': ''},
+  'G371': {'irreverentemente': ''},
+  'G375': {'enviar ou voltar': '', 'para enviar ou voltar': ''},
+  'G377': {'deitar-se': '', 'inclinar-se para trás': '', 'recuar': ''},
+  'G386': {
+    'levantar-se novamente': '',
+    'ressurreição da morte caso individual': '',
+    'genitivo ou por': '',
+    'recuperação': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
