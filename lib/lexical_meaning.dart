@@ -16760,6 +16760,23 @@ const _reviewedGlosses = {
   'H3203': {'israelitas': '', 'foi capaz': '', 'jekoljah ou jekiljah': ''},
   'H3208': {'idade': '', 'infância': ''},
   'H3210': {'israelita': '', 'jalon': ''},
+  'H3213': {'fazer um uivo': '', 'uivar ou gritar': ''},
+  'H3215': {'uivar': ''},
+  'H3217': {
+    'escurf ou tetter': '',
+    'crosta de ferida': '',
+    'descamação da pele': '',
+  },
+  'H3218': {'gafanhoto jovem': '', 'devorador': '', 'gafanhotos': ''},
+  'H3219': {
+    'bolsa de viagem': '',
+    'receptáculo': '',
+    'carteira': '',
+    'colector': '',
+  },
+  'H3222': {'mola quente': '', 'molas termais': ''},
+  'H3223': {'israelita': ''},
+  'H3224': {'das filhas de jó': '', 'jemimah': '', 'pomba': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
