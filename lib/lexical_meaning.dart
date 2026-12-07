@@ -7683,6 +7683,32 @@ const _reviewedGlosses = {
     'informar': '',
     'para se relacionar plenamente': 'narrar',
   },
+  'G1335': {'conta': '', 'relatório': ''},
+  'G1336': {'eternamente': '', 'realizada': ''},
+  'G1338': {
+    'penetrar através': '',
+    'alcançar através': 'alcançar',
+    'penetrar': '',
+  },
+  'G1340': {'para o fazer passar': '', 'asservar': 'afirmar'},
+  'G1341': {'apenas veredito': 'veredicto', 'sentença de direito': ''},
+  'G1346': {
+    'apenas': 'justamente',
+    'direita': '',
+    'equitavelmente': 'equitativamente',
+  },
+  'G1351': {
+    'duas faces': '',
+    'hipócrita': '',
+    'contar uma história diferente': '',
+    'equivocado': 'equivocar',
+  },
+  'G1352': {
+    'por esta razão': 'por isso',
+    'por esta mesma razão': '',
+    'então': '',
+    'através de que coisa': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
