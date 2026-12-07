@@ -17199,6 +17199,18 @@ const _reviewedGlosses = {
     'gregos ou romanos nas margens opostas à palestina': '',
     'cipriota': '',
   },
+  'H3795': {'puro': '', 'batidos': '', 'óleo batido': ''},
+  'H3796': {'muro': ''},
+  'A3797': {'muro': ''},
+  'H3798': {'lugar na palestina': '', 'kithlish': ''},
+  'H3799': {
+    'para inscrevê-lo de forma indelével': '',
+    'esculpir ou gravar': '',
+    'manchar-se': '',
+  },
+  'H3800': {'esculpido': '', 'por isso': '', 'esculpir': '', 'minério': ''},
+  'H3806': {'bunda ou libra': '', 'libra fina': '', 'libra': '', 'zurrar': ''},
+  'H3810': {'lugar na palestina': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
