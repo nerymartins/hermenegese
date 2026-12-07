@@ -8543,6 +8543,32 @@ const _reviewedGlosses = {
     'investir com influência preternatural': '',
   },
   'G1986': {'desenhar': '', 'apagar a marca da circuncisão': ''},
+  'G1988': {'comandante': '', 'nomeado': ''},
+  'G1989': {
+    'enviar uma carta para': '',
+    'escrever uma carta': 'escrever',
+    'ordenar': '',
+    'comunicar por carta': 'comunicar',
+  },
+  'G1991': {'tornar mais firme': '', 'apoiar ainda mais': ''},
+  'G1993': {'para o silêncio': '', 'impedir que alguém fale': ''},
+  'G1998': {
+    'para a multidão para': '',
+    'correr juntos para um lugar': 'correr juntos',
+    'apressar juntos em um lugar': 'apressar',
+  },
+  'G2000': {},
+  'G2001': {
+    'persistir em': '',
+    'insistir em': 'insistir',
+    'aproveitar ainda mais': '',
+  },
+  'G2002': {
+    'aumentar muito': 'acumular',
+    'amontoar': '',
+    'procurar': '',
+    'acumular ainda mais': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
