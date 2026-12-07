@@ -14290,6 +14290,19 @@ const _reviewedGlosses = {
     'junto a quetura': '',
   },
   'H30': {'filho de arão': '', 'ele é o pai': ''},
+  'H31': {'meu pai é majestade': ''},
+  'H33': {'abiezrita ou descendente de abiezer': ''},
+  'H34': {
+    'destituído': '',
+    'na necessidade': '',
+    'destituir': '',
+    'necessitar de ajuda': '',
+  },
+  'H36': {'israelita': '', 'meu pai é bom': '', 'abitub': ''},
+  'H37': {'meu pai é': '', 'esposa do rei davi': '', 'ed': '', 'orvalho': ''},
+  'H38': {'rei de judá': '', 'abião': ''},
+  'H39': {'filho de joktan': '', 'pai é': ''},
+  'H42': {'israelita': '', 'meu pai é um prazer': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
