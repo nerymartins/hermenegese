@@ -20171,6 +20171,26 @@ const _reviewedGlosses = {
   'H7707': {'israelita': '', 'shedejur': ''},
   'H7708': {'vale de siddim': '', 'vale na palestina': '', 'siddim': ''},
   'H7709': {'campo cultivado': ''},
+  'H7710': {'chamuscar': '', 'clarão': ''},
+  'H7714': {
+    'nome da babilônia de um dos companheiros de daniel': '',
+    'shadrak': '',
+  },
+  'A7715': {
+    'nome da babilônia de um dos companheiros de daniel': '',
+    'shadrak': '',
+  },
+  'H7716': {
+    'de um rebanho': '',
+    'membro de um bando': '',
+    'ovelhas': '',
+    'ovino ou um caprino': '',
+    'caprino': '',
+  },
+  'H7720': {'pingente redondo para o pescoço': '', 'lua': '', 'crescente': ''},
+  'H7729': {'retorno': '', 'aposentação': '', 'retirada': ''},
+  'H7730': {'rede': '', 'matagal': '', 'ramos entrelaçados': ''},
+  'H7731': {'shobak': '', 'sírio': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
