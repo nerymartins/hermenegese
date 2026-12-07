@@ -7896,6 +7896,27 @@ const _reviewedGlosses = {
   'G1531': {'mover para': ''},
   'G1532': {'apressar para dentro': 'apressar'},
   'G1541': {'100 anos': 'cem anos'},
+  'G1543': {'capitão': ''},
+  'G1546': {'descartar': '', 'arremesso ao mar da carga': ''},
+  'G1549': {},
+  'G1550': {
+    'para se entregar completamente por': '',
+    'fazer tudo': '',
+    'gases de escape': '',
+  },
+  'G1552': {
+    'muito evidente': 'evidente',
+    'facilmente conhecido': '',
+    'bastante evidente': '',
+    'totalmente evidente': '',
+  },
+  'G1554': {'sair': '', 'à locação': '', 'dar adiante': ''},
+  'G1555': {
+    'dizer completamente': '',
+    'informar': '',
+    'narrar através completamente': 'narrar',
+  },
+  'G1558': {'realizar justiça': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
