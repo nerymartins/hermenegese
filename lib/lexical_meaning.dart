@@ -8663,6 +8663,25 @@ const _reviewedGlosses = {
   },
   'G2091': {'estar pronto para': '', 'disponibilidade para': 'disponibilidade'},
   'G2092': {'ajustado': ''},
+  'G2093': {'em prontidão': ''},
+  'G2095': {'benéfico': '', 'excelente': ''},
+  'G2096': {'eua ou eva': '', 'chavvah': '', 'primeira mulher': ''},
+  'G2097': {
+    'contar as boas novas': '',
+    'anunciar o evangelho': 'anunciar',
+    'anunciar boas novas especialmente o evangelho': 'evangelizar',
+  },
+  'G2098': {'boa mensagem': ''},
+  'G2099': {'pregador do evangelho': ''},
+  'G2100': {
+    'fazer com que fique satisfeito': 'satisfazer',
+    'gratificar inteiramente': '',
+  },
+  'G2101': {
+    'agradável a': 'agradável',
+    'agradavelmente': '',
+    'totalmente agradável': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
