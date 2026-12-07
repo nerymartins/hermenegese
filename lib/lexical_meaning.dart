@@ -14435,6 +14435,19 @@ const _reviewedGlosses = {
   },
   'H189': {'desejo': '', 'chefe midianita': ''},
   'H190': {'lamentação': '', 'também interjeccionalmente oh': ''},
+  'H191': {'insensato': ''},
+  'H192': {
+    'rei da babilônia': '',
+    'homem de merodaque': '',
+    'evil-merodak': '',
+  },
+  'H193': {'homem líder': '', 'nobre': '', 'também poderoso': ''},
+  'H197': {'vestíbulo': ''},
+  'H361': {'vestíbulo': ''},
+  'H200': {'tolices': ''},
+  'H201': {'neto de esaú': '', 'eloquente': ''},
+  'H207': {'lugar na palestina': '', 'vigoroso': ''},
+  'H209': {'filho de judá': '', 'vigoroso': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
