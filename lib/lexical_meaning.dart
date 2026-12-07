@@ -17363,6 +17363,28 @@ const _reviewedGlosses = {
   'H3998': {'perplexidade': ''},
   'H3999': {'inundação': ''},
   'H4001': {'para baixo- estriado': '', 'pisoteamento': '', 'subjugação': ''},
+  'H4002': {'primavera': ''},
+  'H4004': {
+    'selecionado': '',
+    'selecionar': '',
+    'bem fortificado': '',
+    'preferir-se': 'ser preferido',
+  },
+  'H4007': {'esperado': '', 'expectativa': ''},
+  'H4008': {'expressão precipitada': '', 'erupção': ''},
+  'H4009': {'ato': '', 'refúgio': '', 'segurança ou garantia': ''},
+  'H4010': {
+    'alegria': '',
+    'fonte de clareamento': '',
+    'desistência': '',
+    'sorrir': '',
+  },
+  'H4011': {
+    'como a estrutura de uma cidade': '',
+    'estrutura': '',
+    'edifício': '',
+  },
+  'H4012': {'israelita': '', 'mebunnai': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
