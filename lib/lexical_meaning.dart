@@ -6629,6 +6629,27 @@ const _reviewedGlosses = {
   },
   'G593': {'considerar como não digno': '', 'desaprovar': '', 'repudiar': ''},
   'G595': {},
+  'G596': {},
+  'G597': {'manter a segurança': '', 'para o tesouro longe': ''},
+  'G598': {'para se aglomerar contra': '', 'para a multidão': ''},
+  'G601': {
+    'tornar plenamente conhecido': '',
+    'revelação': '',
+    'retirar a capa': '',
+  },
+  'G602': {
+    'tornar plenamente conhecido': '',
+    'revelar': '',
+    'divulgar': '',
+    'divulgação': '',
+  },
+  'G603': {},
+  'G604': {
+    'acertar as coisas uns com os outros': '',
+    'reconciliação': '',
+    'conciliar plenamente': '',
+  },
+  'G605': {'causar novamente a ser': '', 'restaurar': '', 'reconstituição': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
