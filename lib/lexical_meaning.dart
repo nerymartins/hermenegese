@@ -13220,6 +13220,14 @@ const _reviewedGlosses = {
   'G1696': {'ficar no mesmo lugar': '', 'perseverar': ''},
   'G1706': {'ser aprisionado por': '', 'ser oprimido com': ''},
   'G1710': {'para o comércio': '', 'viajar em': ''},
+  'G1717': {'aparente em si próprio': ''},
+  'G1725': {'na frente': '', 'presença de': ''},
+  'G1731': {'indicar': ''},
+  'G1736': {'em casa': '', 'estar no próprio país': ''},
+  'G1741': {'em glória': '', 'nobre': ''},
+  'G1748': {'tramar assassinato': '', 'espreitar': ''},
+  'G1765': {'revigorar': ''},
+  'G1771': {'reflexão': '', 'compreensão moral': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
