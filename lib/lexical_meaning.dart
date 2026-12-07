@@ -5977,6 +5977,17 @@ const _reviewedGlosses = {
   'G113': {'não cumprimento da lei': '', 'criminosa': 'criminoso'},
   'G116': {'athenæ': '', 'capital da grécia': ''},
   'G117': {'atenas ou habitante de atenas': ''},
+  'G118': {'disputar nos jogos competitivos': ''},
+  'G119': {},
+  'G120': {'ser sem espírito': '', 'desanimar': '', 'desanimado': ''},
+  'G122': {'pertencente a uma cabra': ''},
+  'G124': {'egípcio ou habitante de ægípto': ''},
+  'G125': {'terra do nilo': '', 'egípto': ''},
+  'G126': {
+    'eternamente para a frente e para trás': '',
+    'somente para a frente': '',
+  },
+  'G127': {'bashfulness': '', 'modéstia ou temor': 'temor'},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
