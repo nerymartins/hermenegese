@@ -16871,6 +16871,17 @@ const _reviewedGlosses = {
   'H3379': {'jarobam': ''},
   'H3380': {'nome simbólico para gideão': '', 'jerubbesete': ''},
   'H3383': {'principal rio da palestina': '', 'jarden': '', 'jordânia': ''},
+  'H3385': {'lugar na palestina': '', 'fundada em .l': ''},
+  'H3386': {'israelita': '', 'jaroaque': ''},
+  'H3387': {'coisa verde': '', 'verde': ''},
+  'H3389': {'jerushalaim ou jerushalem': '', 'capital da palestina': ''},
+  'H3395': {'jerocham': ''},
+  'H3396': {'jerachmeel': ''},
+  'H3397': {
+    'jerachmeel ou descendente de jerachmeel': '',
+    'negebe dos yera?meelitas': '',
+  },
+  'H3398': {'jarcha': '', 'egípcio': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
