@@ -6245,6 +6245,23 @@ const _reviewedGlosses = {
     'tornar mais conhecido': '',
     'dar a conhecer a si mesmo': 'fazer-se reconhecer',
   },
+  'G323': {
+    'de dar a conhecer': '',
+    'deixar claro': '',
+    'mostrar': '',
+    'revelar': '',
+    'revelação': '',
+  },
+  'G328': {
+    'estar pronto para aprender e pensar': '',
+    'preparar a mente para ação': 'preparar-se',
+  },
+  'G329': {'fazer com que comece a ser ativo novamente': '', 'reativar': ''},
+  'G330': {'ser como antes era': '', 'estar novamente em posição de': ''},
+  'G332': {'declarar ou jurar sob pena de execução': ''},
+  'G334': {},
+  'G335': {'despudoração': 'descaramento'},
+  'G339': {'configurar': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
