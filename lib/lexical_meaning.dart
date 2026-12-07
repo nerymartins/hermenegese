@@ -6121,6 +6121,22 @@ const _reviewedGlosses = {
     'autoconfiança': '',
   },
   'G217': {'prudência': ''},
+  'G218': {'óleo': ''},
+  'G219': {
+    'antes do amanhecer': '',
+    'quando o galo canta': 'cantar do galo',
+    'terceiro relógio noturno': '',
+    'galo-corvo': '',
+  },
+  'G221': {
+    'alexandriano': 'alexandrino',
+    'alexandre ou habitante de alexandria': '',
+  },
+  'G222': {'pertencente a alexandria': '', 'alexandrina': ''},
+  'G223': {'alexander': '', 'defensor do homem': ''},
+  'G224': {'farinha': ''},
+  'G225': {'na verdade': '', 'realmente': ''},
+  'G226': {},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
