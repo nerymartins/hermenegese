@@ -18664,6 +18664,22 @@ const _reviewedGlosses = {
   'H5561': {'aroma': '', 'especiaria': ''},
   'H5562': {'samgar-nebo': '', 'general da babilônia': ''},
   'H5563': {'flor de videira': '', 'flor': '', 'florido': ''},
+  'H5565': {'israelita': '', 'tem sustentado': '', 'semakjah': ''},
+  'H5566': {'semelhança': '', 'estátua': ''},
+  'H5567': {
+    'porção determinada': '',
+    'designar': '',
+    'num lugar designado': '',
+  },
+  'H5568': {
+    'de medo de ti cerrou a minha carne': '',
+    'ser ereto': '',
+    'cerdas como cabelo': '',
+  },
+  'H5569': {'eriçado': '', 'peludo': '', 'áspero': ''},
+  'H5571': {'sambalat': '', 'sátrape persa de samaria': ''},
+  'H5572': {'arbusto espinhoso': '', 'espinheiro-preto': ''},
+  'H5573': {'seneh': '', 'rochedo na palestina': '', 'espinhoso': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
