@@ -7859,6 +7859,27 @@ const _reviewedGlosses = {
   },
   'G1495': {'imagem-adoração': ''},
   'G1496': {'imagem- adorador': ''},
+  'G1501': {'score': ''},
+  'G1502': {
+    'entregar': 'ceder',
+    'render': '',
+    'ser fraco': 'fraco',
+    'rendimento': '',
+  },
+  'G1505': {'pureza dos motivos': '', 'pureza': ''},
+  'G1506': {
+    'sem motivos ocultos': '',
+    'julgados pela luz solar': '',
+    'testados como genuínos': 'genuíno',
+  },
+  'G1512': {'se é que é verdade': 'se', 'afinal de contas': ''},
+  'G1514': {'para se comportar pacificamente': '', 'ser pacífico': 'pacificar'},
+  'G1516': {'livre de preocupações': ''},
+  'G1517': {
+    'fazer as pazes': 'reconciliar',
+    'fazer as coisas certas': '',
+    'ser um pacificador': '',
+  },
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
