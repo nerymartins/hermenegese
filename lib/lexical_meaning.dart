@@ -13741,6 +13741,18 @@ const _reviewedGlosses = {
   },
   'G4009': {'extremidade': ''},
   'G4013': {'dar uma volta': '', 'andar por aí': ''},
+  'G4016': {'jogar tudo ao redor': '', 'investir': ''},
+  'G4018': {'manto': '', 'jogado em torno de um': '', 'véu': ''},
+  'G4021': {
+    'trabalhar em todo o redor': '',
+    'intrometir': '',
+    'intrometido': '',
+  },
+  'G4022': {'vir tudo ao redor': '', 'passear': '', 'vacilar': '', 'veer': ''},
+  'G4024': {'prender o cinto': '', 'cingir ao redor': ''},
+  'G4026': {'ser um espectador': '', 'manter longe de': ''},
+  'G4041': {'ser além do normal': ''},
+  'G4046': {'fazer em torno de si mesmo': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
