@@ -20666,6 +20666,18 @@ const _reviewedGlosses = {
   'H8461': {'israelita': '', 'tachkemoni': ''},
   'H8462': {'rel. original': '', '-ly': ''},
   'H8463': {'doenças': ''},
+  'H8465': {'tacã': ''},
+  'H8469': {'pedido de favor': '', 'oração sincera': ''},
+  'H8470': {'tacanita ou descendentes de tacan': ''},
+  'H8471': {
+    'lugar no egito': '',
+    'tachpanches': '',
+    'techaphneches ou tachpenes': '',
+  },
+  'H8472': {'mulher egípcia': '', 'tachpenes': ''},
+  'H8473': {'corpete de linho': '', 'corselet': ''},
+  'H8475': {'israelita': '', 'tacreia': ''},
+  'H8481': {'mais fundo': '', 'mais baixo': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
