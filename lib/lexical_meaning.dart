@@ -13001,6 +13001,18 @@ const _reviewedGlosses = {
     'oficialmente um comissário de cristo': '',
   },
   'G667': {'suportar': ''},
+  'G674': {'expirar': ''},
+  'G677': {
+    'sem defeito': '',
+    'inofensivo': '',
+    'não levando ao pecado': '',
+    'não levado ao pecado': '',
+  },
+  'G683': {'empurrar': ''},
+  'G684': {'ruína ou perda física': '', 'espiritual ou eterna': ''},
+  'G696': {'nos artigos ou na moeda': '', 'prata o metal': ''},
+  'G697': {'lugar em atenas': '', 'rocha de ares': ''},
+  'G701': {'ajuste': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
