@@ -17385,6 +17385,18 @@ const _reviewedGlosses = {
     'edifício': '',
   },
   'H4012': {'israelita': '', 'mebunnai': ''},
+  'H4015': {'refugiado': '', 'voo': ''},
+  'H4016': {'suas partes íntimas': '', 'genitais': ''},
+  'H4018': {'lareira de cozinha': '', 'locais de cozinhar': ''},
+  'H4019': {'lugar na palestina': '', 'israelita': '', 'magbish': ''},
+  'H4020': {'fronteira': '', 'torcidos': '', 'cordas': ''},
+  'H4021': {'tampa': '', 'head-gear': ''},
+  'H4022': {
+    'como produto ou fruto': '',
+    'coisa distinta': '',
+    'excelência': '',
+  },
+  'H4023': {'lugar na palestina': '', 'megiddon ou megido': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
