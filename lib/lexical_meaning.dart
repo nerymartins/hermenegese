@@ -7798,6 +7798,24 @@ const _reviewedGlosses = {
   'G1449': {'escrever em': ''},
   'G1450': {'garantia': '', 'penhorado': ''},
   'G1451': {'de lugar ou tempo': ''},
+  'G1454': {'viver novamente': '', 'voltar à vida': '', 'ressuscitar-se': ''},
+  'G1455': {
+    'subinduzido': '',
+    'sub-repticiamente sub-ordenado como um lier-in-wait': '',
+  },
+  'G1456': {
+    'festa de dedicação do templo': 'festa de dedicação',
+    'inovação': '',
+  },
+  'G1457': {'pôr em vigor': '', 'renovar': ''},
+  'G1458': {'acusar': 'acusar', 'trazer à conta carga': '', 'cremação': ''},
+  'G1460': {
+    'viver entre': 'viver',
+    'habitar entre': '',
+    'para se estabelecer em um lugar': '',
+  },
+  'G1461': {'enxertia': '', 'bud': ''},
+  'G1462': {'caso': '', 'indiciamento': '', 'alegada infração': 'infração'},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
