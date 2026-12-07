@@ -19045,6 +19045,23 @@ const _reviewedGlosses = {
   'H6063': {'amorreu': '', 'também um lugar na palestina': ''},
   'H6067': {'israelita': ''},
   'H6068': {'também de um lugar em pal': ''},
+  'H6069': {'antotita ou habitante de anatote': ''},
+  'H6070': {'israelita': ''},
+  'H6071': {
+    'vinho doce': '',
+    'mosto ou sumo de uvas fresco': '',
+    'pressionado para fora': '',
+  },
+  'H6072': {
+    'oprimir': '',
+    'pisar para baixo': '',
+    'espremer suco': '',
+    'esmagamento': '',
+  },
+  'H6073': {'ramo': ''},
+  'A6074': {'galho': ''},
+  'H6078': {'opnite ou habitantes de ofen': ''},
+  'H6080': {'ser pó': '', 'com pó': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
