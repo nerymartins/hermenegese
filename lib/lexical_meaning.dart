@@ -17583,6 +17583,22 @@ const _reviewedGlosses = {
   'H4157': {'dificuldade': '', 'pressão': '', 'angústia': '', 'compressão': ''},
   'H4158': {'lugar na palestina': '', 'mophaath ou mephaath': ''},
   'H4160': {'oprimir': '', 'pressionar': '', 'espremedor': '', 'extorsor': ''},
+  'H4167': {'zombaria': '', 'blasfêmia': '', 'simular': ''},
+  'H4168': {
+    'fogo ou combustível': '',
+    'massa de queima': '',
+    'conflagração': '',
+  },
+  'H4169': {
+    'local de combustão': '',
+    'local do fogo no altar': '',
+    'combustível': '',
+  },
+  'H4170': {'forca': '', 'gancho': '', 'isco': '', 'isca': ''},
+  'H4173': {'trenó de debulha': '', 'debulhando-pescoço': ''},
+  'H4179': {'colina na palestina': '', 'moriyah': ''},
+  'H4182': {'lugar na palestina': ''},
+  'H4183': {'morashtite ou habitante de moresete-gate': ''},
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
