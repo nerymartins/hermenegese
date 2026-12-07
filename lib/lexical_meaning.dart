@@ -20366,6 +20366,18 @@ const _reviewedGlosses = {
   'H8043': {'israelita': '', 'simão': ''},
   'H8044': {'juiz israelita': '', 'shamgar': ''},
   'H8045': {'desolada': '', 'aniquilado': ''},
+  'H8049': {'israelita': '', 'shamhuth': ''},
+  'H8050': {},
+  'H8051': {'shammua': ''},
+  'H8052': {'ouvido': '', 'anúncio': ''},
+  'H8054': {'israelita': '', 'shammoth': ''},
+  'H8059': {
+    'remissão ou suspensão do trabalho': '',
+    'gota': '',
+    'remissioning': '',
+  },
+  'H8060': {'shammai': ''},
+  'H8061': {'israelita': '', 'nome sabe': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
