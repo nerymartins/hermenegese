@@ -15155,6 +15155,14 @@ const _reviewedGlosses = {
     'romper ou soltar': '',
     'parecem alegres': '',
   },
+  'H1084': {'israelita': ''},
+  'H1085': {'dos amigos do job': '', 'bildad': ''},
+  'H1090': {'bila': '', 'também de um lugar na palestina': ''},
+  'H1091': {'alarme': '', 'destruição': '', 'terrores': ''},
+  'A1093': {'impostos especiais de consumo': ''},
+  'H1094': {'coisas desgastadas': ''},
+  'H1095': {'nome da babilônia de daniel': '', 'belteshatstsar': ''},
+  'A1096': {'nome da babilônia de daniel': '', 'belteshatstsar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
