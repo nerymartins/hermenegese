@@ -14132,6 +14132,31 @@ const _reviewedGlosses = {
     'superioridade': '',
   },
   'G5248': {'super-abundante': ''},
+  'G5256': {'ser um subordinado': '', 'subservir': ''},
+  'G5263': {
+    'para exibir sob os olhos': '',
+    'exibir sob os olhos': '',
+    'exibir sob': '',
+    'exemplificar instruir': '',
+    'advertir': '',
+    'admoestar': '',
+  },
+  'G5279': {
+    'sua própria memória': '',
+    'lembrar silenciosamente': '',
+    'sugerir à voz média': '',
+  },
+  'G5287': {'cenário sob': ''},
+  'G5288': {'reter debaixo': '', 'ocultar': '', 'acovardar ou encolher': ''},
+  'G5293': {'subordinado': ''},
+  'G5294': {'ao perigo': '', 'colocar por baixo': '', 'sugerir': ''},
+  'G5299': {
+    'bater debaixo do olho': '',
+    'para bater debaixo do olho': '',
+    'bater debaixo': '',
+    'provocar ou irritar': '',
+    'subjugar': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
