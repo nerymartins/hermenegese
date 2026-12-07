@@ -7477,6 +7477,23 @@ const _reviewedGlosses = {
   'G1201': {'lugar de escravidão': '', 'masmorra': ''},
   'G1202': {'cativo': ''},
   'G1206': {'secundário': ''},
+  'G1211': {
+    'mas possivelmente refletido na ordem da palavra': '',
+    'realmente ou freqüentemente não traduzido': '',
+    'de ênfase ou explicitação': '',
+    'agora': '',
+  },
+  'G1214': {'cristão': ''},
+  'G1215': {
+    'endereço': '',
+    'ser um colecionador de pessoas': '',
+    'dirigir-se a uma assembleia pública': '',
+  },
+  'G1217': {'trabalhador para o povo': ''},
+  'G1218': {'assembleia': '', 'coleta': ''},
+  'G1219': {'aberto': '', 'em público': ''},
+  'G1222': {'de fato': '', 'então': '', 'de afirmação': '', 'sem dúvida': ''},
+  'G1224': {'passar por cima': '', 'cruzar': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
