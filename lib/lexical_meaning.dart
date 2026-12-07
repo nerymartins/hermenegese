@@ -20422,6 +20422,18 @@ const _reviewedGlosses = {
   'H8125': {'israelita': '', 'shamsherai': ''},
   'H8126': {'sumathita ou descendentes de sumah': ''},
   'H8134': {'cananeu': '', 'shinab': ''},
+  'H8135': {'odiar': ''},
+  'H8136': {'alteração': '', 'repetição': ''},
+  'H8137': {'israelita': '', 'shenatstsar': ''},
+  'H8143': {'presa de marfim': '', 'dente de elefantes': ''},
+  'H8144': {
+    'carmesim': '',
+    'inseto ou sua cor': '',
+    'também material tingido com ele': '',
+  },
+  'H8145': {'novamente': '', 'duplo': '', 'também': ''},
+  'H8146': {'mantido em aversão': ''},
+  'H8147': {'também duas vezes': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
