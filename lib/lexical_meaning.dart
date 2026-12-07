@@ -13795,6 +13795,14 @@ const _reviewedGlosses = {
   'G4207': {'de longe': '', 'à distância': '', 'distantemente': ''},
   'G4210': {'vermelho azulado': '', 'purpureal': ''},
   'G4213': {'corrente de ar': ''},
+  'G4218': {'sempre': ''},
+  'G4222': {'fornecer bebida': ''},
+  'G4225': {'em algum lugar': '', 'como de lugar': ''},
+  'G4226': {'para em que localidade': '', 'em por': '', 'como de lugar': ''},
+  'G4232': {'prætorium ou tribunal do governador': ''},
+  'G4234': {'ato': '', 'prática': ''},
+  'G4244': {'ordem dos anciãos': ''},
+  'G4260': {'em anos': '', 'andar para a frente': '', 'avançar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
