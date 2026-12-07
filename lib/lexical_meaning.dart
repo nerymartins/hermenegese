@@ -15845,6 +15845,19 @@ const _reviewedGlosses = {
   'A2002': {'colar': ''},
   'H2003': {'madeira de arbustos': '', 'galho seco ou madeira de pincel': ''},
   'H2012': {'lugar aparentemente na mesopotâmia': ''},
+  'H2014': {'relaxamento': ''},
+  'H2018': {'derrubar': ''},
+  'H2019': {'muito perverso': '', 'torto': ''},
+  'H2020': {'resgate': '', 'libertação': ''},
+  'H2021': {'arma de guerra': ''},
+  'H2024': {'região da mídia': ''},
+  'H2025': {
+    'local do fogo no altar': '',
+    'monte de deus': '',
+    'altar do holocausto': '',
+    'lareira': '',
+  },
+  'H2026': {'destruir': '', 'ferir com intenção mortal': '', 'ruína': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
