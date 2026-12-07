@@ -14333,6 +14333,23 @@ const _reviewedGlosses = {
   'H81': {'partículas leves': '', 'pós': ''},
   'H85': {'nome posterior de abrão': ''},
   'H86': {'ajoelhar': ''},
+  'H87': {
+    'nome original de abraão': '',
+    'pai exaltado': '',
+    'abram': '',
+    'abraão': '',
+  },
+  'H88': {'lugar no deserto': '', 'oboth': '', 'peles de água': ''},
+  'H89': {'israelita': '', 'idade': '', 'fugitivo': ''},
+  'H90': {'violento': '', 'agag': '', 'título de reis amalequistas': ''},
+  'H91': {'agagita ou descendente de agag': ''},
+  'H93': {'noz': '', 'castanhas': ''},
+  'H94': {
+    'nome fantasioso para salomão': '',
+    'contratação': '',
+    'colector': '',
+  },
+  'H95': {'talvez um grão ou baga': '', 'recolhido': '', 'pagamento': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
