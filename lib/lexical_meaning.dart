@@ -20466,6 +20466,23 @@ const _reviewedGlosses = {
   'H8194': {'nata': ''},
   'H8195b': {},
   'H8196': {'ato de decisão': '', 'sentença': ''},
+  'H8198': {'serva': ''},
+  'H8204': {'israelita': '', 'shiftan': '', 'sentença': ''},
+  'H8206': {'israelita': '', 'shupim': ''},
+  'H8207': {
+    'cobra cornuda': '',
+    'espécie de serpente': '',
+    'cerastes ou víbora chifre': '',
+  },
+  'H8208': {'lugar na palestina': '', 'shaphir': ''},
+  'A8209': {'lindo': ''},
+  'H8212': {
+    'vinho': '',
+    'tubo por exemplo': '',
+    'pénis': '',
+    'órgão masculino': '',
+  },
+  'H8218': {'depressão': '', 'humilhação': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
