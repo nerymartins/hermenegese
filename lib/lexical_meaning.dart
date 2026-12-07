@@ -20729,6 +20729,18 @@ const _reviewedGlosses = {
   'H8520': {'israelita': '', 'telach': ''},
   'H8521': {'lugar na babilônia': '', 'tel-charsha': ''},
   'H8522': {'tremedeira': '', 'enforcamento': ''},
+  'H8524': {'elevar': '', 'exaltado': '', 'exaltar': '', 'acumular': ''},
+  'H8525': {'banco ou terraço': ''},
+  'H8527': {'pupila': '', 'estudioso': ''},
+  'H8528': {'lugar na babilônia': '', 'tel-melach': ''},
+  'H8529': {
+    'para carmesim': '',
+    'tingir essa cor': '',
+    'folheado de escarlate': '',
+  },
+  'A8533': {'dez vezes três': ''},
+  'H8534': {'ramo que se arrasta': ''},
+  'H8541': {'consternação': '', 'desorientação': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
