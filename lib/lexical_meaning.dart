@@ -19557,6 +19557,22 @@ const _reviewedGlosses = {
   'H6709': {'fedor': ''},
   'H6710': {'lugar seco': '', 'deserto': '', 'região queimada': ''},
   'H6717': {'israelita': '', 'tsiba': ''},
+  'H6720': {'alimentos': '', 'disposição': ''},
+  'H6721': {'tsidon': '', 'sidôn': ''},
+  'H6722': {
+    'tsidônio ou habitante de tsidon': '',
+    'sidonianos': '',
+    'fenícios': '',
+  },
+  'H6724': {'secura': '', 'terreno seco': ''},
+  'H6725': {
+    'posto de sinalização': '',
+    'pilar monumental ou de orientação': '',
+    'monumento': '',
+  },
+  'H6726': {'montanha de jerusalém': '', 'tsijon': '', 'zion': ''},
+  'H6727': {'tsicha': ''},
+  'H6729': {'pelourinho': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
