@@ -18652,6 +18652,18 @@ const _reviewedGlosses = {
   'H5545': {'perdão': ''},
   'H5546': {'pronto para perdoar': '', 'perdoar': '', 'aplacável': ''},
   'H5548': {'lugar a leste do jordão': '', 'salcah': ''},
+  'H5550': {'monte': '', 'montículo militar': '', 'muralha de sitiadores': ''},
+  'H5552': {'galho': '', 'cesta': ''},
+  'H5555': {
+    'lugar na palestina': '',
+    'sela-ham-machlekoth': '',
+    'suavidade': '',
+  },
+  'H5556': {'espécie de gafanhoto': '', 'gafanhotos': ''},
+  'H5560': {'farinha fina': '', 'farinha': ''},
+  'H5561': {'aroma': '', 'especiaria': ''},
+  'H5562': {'samgar-nebo': '', 'general da babilônia': ''},
+  'H5563': {'flor de videira': '', 'flor': '', 'florido': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
