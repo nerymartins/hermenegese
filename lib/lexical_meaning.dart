@@ -7025,6 +7025,27 @@ const _reviewedGlosses = {
   'G835': {'ao ar livre': '', 'passar a noite devidamente': ''},
   'G839': {'muito em breve': '', 'logo': ''},
   'G840': {'exactar': 'severo', 'exactando': 'severo', 'rugoso': ''},
+  'G842': {
+    'contentar-se com o que se tem': '',
+    'contente com as circunstâncias em que existe': '',
+    'autocomplacente': '',
+  },
+  'G843': {'condenados pelas próprias ações': ''},
+  'G844': {
+    'por si só': '',
+    'sem qualquer causa': '',
+    'sem nada para causar isso': '',
+    'auto-movido': '',
+  },
+  'G845': {'auto-ver': ''},
+  'G847': {'pertencer ao mesmo lugar': '', 'neste lugar': ''},
+  'G849': {
+    'próprias mãos': 'pessoalmente',
+    'fazer pessoalmente': '',
+    'auto-mão': '',
+  },
+  'G850': {'escuro e miserável': 'escuro', 'obscuro': ''},
+  'G852': {'não- aparente': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
