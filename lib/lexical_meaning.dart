@@ -16129,6 +16129,20 @@ const _reviewedGlosses = {
     'escultura': '',
     'tapeçaria': '',
   },
+  'H2406': {'quer o grão': '', 'quer a planta': ''},
+  'H2407': {'chattush': ''},
+  'H2410': {'chatita': '', 'porteiro do templo': ''},
+  'H2411': {'dos criados de solomon': '', 'chattil': ''},
+  'H2412': {'dos netinins': '', 'chatipha': ''},
+  'H2413': {'manter em': '', 'parar': '', 'reprimir': ''},
+  'H2414': {
+    'para embreagem': '',
+    'por isso': '',
+    'tomar como prisioneiro': '',
+    'captura': '',
+    'confiscar': '',
+  },
+  'H2415': {'ramo': '', 'riz': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
