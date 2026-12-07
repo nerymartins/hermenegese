@@ -7574,6 +7574,22 @@ const _reviewedGlosses = {
     'acenar através de um espaço interveniente': '',
   },
   'G1270': {'parecer': '', 'pensado': '', 'sentimento': ''},
+  'G1273': {'sentar-me toda a noite': ''},
+  'G1276': {'passar por cima': '', 'cruzar inteiramente': ''},
+  'G1278': {'trabalhar através': '', 'preocupar-se': '', 'provocar-se': ''},
+  'G1279': {'viajar através de': 'viajar', 'viajar por todo o lado': ''},
+  'G1280': {
+    'ser muito confuso': '',
+    'não saber o que fazer': '',
+    'ser exaustivamente não superada': '',
+  },
+  'G1281': {
+    'ao lucro': '',
+    'ganhar nos negócios': '',
+    'ocupar-se completamente': '',
+  },
+  'G1282': {'enfurecer': '', 'enfurecer-se': '', 'serrar em pedaços': ''},
+  'G1283': {'roubar': '', 'apoderar-se de si': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
