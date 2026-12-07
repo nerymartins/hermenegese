@@ -6572,6 +6572,36 @@ const _reviewedGlosses = {
   'G556': {'ir embora': 'expulsar', 'forçar a sair': '', 'demitir': ''},
   'G557': {'críticas sérias': '', 'desprezo': '', 'refutação': ''},
   'G559': {'apelas': '', 'cristão': ''},
+  'G560': {
+    'para esperança': 'desesperar',
+    'esperar': '',
+    'esperar para fora': '',
+    'totalmente esperar': '',
+  },
+  'G562': {'inacabado': ''},
+  'G563': {
+    'não distraíndo': '',
+    'livre de solicitude': '',
+    'indistratamente': '',
+  },
+  'G564': {
+    'completamente inflexível': 'obstinado',
+    'teimoso': '',
+    'incircuncidado': '',
+  },
+  'G574': {'generoso': '', 'liberal': '', 'abundantemente': ''},
+  'G578': {
+    'fixar a atenção em': 'fixar a atenção em',
+    'pensar em': '',
+    'desviar o olhar de tudo o resto': '',
+    'considerar atentamente': '',
+  },
+  'G579': {
+    'ser rejeitado': 'rejeitável',
+    'tal como deve ser rejeitado': '',
+    'arrematar': '',
+  },
+  'G580': {},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
