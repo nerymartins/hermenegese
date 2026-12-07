@@ -8454,6 +8454,27 @@ const _reviewedGlosses = {
     'fazer-se à vontade': '',
   },
   'G1928': {'introduzir algo novo': 'introduzir', 'nomear além': ''},
+  'G1930': {
+    'definir a direita': '',
+    'pôr em ordem': '',
+    'endireitar ainda mais': '',
+  },
+  'G1931': {'para se pôr completamente': ''},
+  'G1932': {
+    'graciosidade': '',
+    'perseverança': '',
+    'adequação': '',
+    'equidade': '',
+  },
+  'G1933': {'suave': 'tolerante', 'forro': '', 'apropriado': ''},
+  'G1936': {'colocar': '', 'colocação': '', 'deposição': ''},
+  'G1940': {'entrar': '', 'montar': '', 'sentar-se sobre': ''},
+  'G1942': {
+    'meios de esconder': '',
+    'meios de encobrir a verdadeira natureza de algo': '',
+    'cobertura': '',
+  },
+  'G1943': {'causar perdão': '', 'ocultar': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
