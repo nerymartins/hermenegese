@@ -6077,6 +6077,32 @@ const _reviewedGlosses = {
     'falha em controlar-se': '',
     'falta de auto- restrição': '',
   },
+  'G193': {
+    'falta de auto-controle': 'sem autocontrole',
+    'não controlada': '',
+    'sem autocontrolo': '',
+    'impotente': '',
+  },
+  'G195': {'conformidade estrita com': '', 'exatidão': ''},
+  'G196': {
+    'com precisão': 'preciso',
+    'rígido': 'rigoroso',
+    'estritamente': '',
+    'mais exato': '',
+  },
+  'G198': {
+    'aprender': 'averiguar',
+    'descobrir com precisão': 'descobrir',
+    'ser exacto': '',
+  },
+  'G200': {
+    'gafanhotos': '',
+    'como iluminação no topo da vegetação': '',
+    'gafanhoto como apontado': '',
+  },
+  'G201': {'sala de audiência': ''},
+  'G202': {'ouvidor': ''},
+  'G204': {'pedra importante': '', 'pertencente ao canto extremo': ''},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
