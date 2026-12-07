@@ -14653,6 +14653,19 @@ const _reviewedGlosses = {
   'H484': {'madeira de sândalo': ''},
   'H485': {'ligado': ''},
   'H486': {'filho de joktan': '', 'almodad': ''},
+  'H487': {'lugar na palestina': '', 'allammelek': ''},
+  'H488': {'descartado': ''},
+  'H489': {'luto': '', 'viúva': ''},
+  'H490': {'também um lugar desolado': ''},
+  'H491': {'viúva': '', 'resumo': ''},
+  'H492': {
+    'sem dar o nome da pessoa ou lugar': '',
+    'assim': '',
+    'algum': '',
+    'não falado': '',
+  },
+  'H493': {'israelita': '', 'deus é agradável': '', 'elnaão': ''},
+  'H495': {'ellasar': '', 'país primitivo da ásia': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
