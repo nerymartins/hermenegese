@@ -15599,10 +15599,11 @@ const _reviewedGlosses = {
   'H1672': {'em causa': '', 'medo': ''},
   'H1673': {'edomita': '', 'doeg': ''},
   'H1674': {'cuidado ansioso': ''},
-  'H1675': {'para dardo': '', 'voar rapidamente': ''},
+  'H1675': {'dardo através': '', 'para dardo': '', 'voar rapidamente': ''},
   'H1676': {'papagaio': ''},
   'H1679': {'descanso': '', 'silêncio': ''},
   'H1680': {
+    'deslizar sobre': '',
     'para se mover lentamente': '',
     'mover suavemente': '',
     'deslizar': '',
