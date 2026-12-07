@@ -20228,6 +20228,22 @@ const _reviewedGlosses = {
   'H7780': {'shophak': '', 'sírio': ''},
   'H7781': {'sufamita ou descendentes de sephupham': ''},
   'H7782': {'corneta curvada': '', 'corno': ''},
+  'H7795': {'em linhas': '', 'linha': '', 'anel': ''},
+  'H7797': {'ser brilhante': '', 'alegre-se': '', 'alegre': '', 'exultar': ''},
+  'H7798': {'israelita': '', 'shavsha': ''},
+  'A7801': {
+    'sushankita ou habitantes de algum lugar desconhecido na assíria': '',
+  },
+  'H7803': {'sutelá': ''},
+  'A7804': {'sair': '', 'livre': ''},
+  'H7805': {
+    'para scan': '',
+    'olhar em': '',
+    'bronzeado': '',
+    'bronzear': '',
+    'captura de vista de': '',
+  },
+  'H7806': {'torção': '', 'torcir-se': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
