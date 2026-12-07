@@ -15072,6 +15072,22 @@ const _reviewedGlosses = {
     'bete-hash-shittah': '',
   },
   'H1030': {'habitante de bete-semes': '', 'bete-shimsite': ''},
+  'H1031': {
+    'lugar na palestina': '',
+    'local da perdiz': '',
+    'bete-choglah': '',
+  },
+  'H1032': {'bete-choron': ''},
+  'H1033': {'lugar na palestina': '', 'local de criação do cordeiro': ''},
+  'H1034': {'lugar na palestina': '', 'local de leoa': ''},
+  'H1036': {'lugar na palestina': '', 'bete-le-aphrah': ''},
+  'H1037': {'bete-millo': ''},
+  'H1039': {
+    'lugar a leste do jordão': '',
+    'local de leopardo': '',
+    'bete-nimrah': '',
+  },
+  'H1040': {'lugar na síria': '', 'bete-eden': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
