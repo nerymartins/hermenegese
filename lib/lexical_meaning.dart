@@ -20442,6 +20442,22 @@ const _reviewedGlosses = {
   'H8155': {'saquearam-no': ''},
   'H8158': {'abate': ''},
   'H8161': {'ruído de batidas': '', 'estampagem': ''},
+  'H8162': {
+    'coisas misturadas': '',
+    'tecido de linho e lã cardado e fiado em conjunto': '',
+    'linsey-woolsey': '',
+  },
+  'H8169': {
+    'lugar na palestina': '',
+    'shaalbim ou shaalabbin': '',
+    'raposas': '',
+  },
+  'H8170': {'shaalbonite ou habitante de shaalbin': ''},
+  'H8171': {'lugar na palestina': '', 'shaalim': ''},
+  'H8174': {'shaafe': ''},
+  'H8183': {'furacão': ''},
+  'H8184': {'barba': ''},
+  'H8185': {'cabelo': '', 'pilosidade': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
