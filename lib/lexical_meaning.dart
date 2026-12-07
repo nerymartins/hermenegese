@@ -13501,6 +13501,18 @@ const _reviewedGlosses = {
   'G3027': {'bandido': '', 'straughman': ''},
   'G3042': {'escassez de alimentos': ''},
   'G3052': {'fluente': '', 'orador': ''},
+  'G3053': {'cálculo': '', 'raciocínio consciência': '', 'conceito': ''},
+  'G3061': {'doença': ''},
+  'G3075': {'para o solo': '', 'insulto': ''},
+  'G3076': {'ser triste': '', 'ao sofrimento': ''},
+  'G3097': {'magiano': '', 'cientista oriental': ''},
+  'G3100': {
+    'para se tornar um aluno': '',
+    'para o discípulo': '',
+    'inscrever-se como estudioso': '',
+  },
+  'G3101': {'aluno': ''},
+  'G3114': {'ser longo-espírito': '', 'por suportar ou paciente': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
