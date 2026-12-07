@@ -16373,6 +16373,7 @@ const _reviewedGlosses = {
   'H2756': {'charífo': ''},
   'H2758': {'hora de arar': '', 'arar ou a sua estação': '', 'arar': ''},
   'H2759': {
+    'vento silencioso do leste': '',
     'ainda': '',
     'silencioso': '',
     'sensual como feminino': '',
