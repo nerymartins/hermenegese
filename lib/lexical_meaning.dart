@@ -16777,6 +16777,14 @@ const _reviewedGlosses = {
   'H3222': {'mola quente': '', 'molas termais': ''},
   'H3223': {'israelita': ''},
   'H3224': {'das filhas de jó': '', 'jemimah': '', 'pomba': ''},
+  'H3227A': {'mão direita': ''},
+  'H3227B': {'mão direita': ''},
+  'H3228': {'jeminita ou descendentes de jamin': ''},
+  'H3229': {'israelita': '', 'jimla ou jimlah': ''},
+  'H3230': {'israelita': '', 'jamlek': ''},
+  'H3233': {'mão direita': '', 'à direita': ''},
+  'H3234': {'israelita': '', 'jimna': ''},
+  'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
