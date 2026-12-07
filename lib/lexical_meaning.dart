@@ -18438,6 +18438,18 @@ const _reviewedGlosses = {
   'H5248': {'filho de cuxe': '', 'nimrod': ''},
   'H5249': {'lugar a leste da jordânia': ''},
   'H5250': {'pai de jeú': '', 'nimshi': ''},
+  'H5252': {
+    'virar': '',
+    'ambiente': '',
+    'circunstância ou viragem de coisas': '',
+  },
+  'H5268': {'ídolo da babilônia': ''},
+  'H5269': {'lugar na palestina': '', 'neah': ''},
+  'H5270': {'israelita': '', 'noé': ''},
+  'H5272': {'lugar na palestina': ''},
+  'H5279': {'de uma amonita': ''},
+  'H5280': {'descendente de naamã': ''},
+  'H5281': {'israelita': '', 'noomi': ''},
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
