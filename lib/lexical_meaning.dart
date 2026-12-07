@@ -18950,6 +18950,18 @@ const _reviewedGlosses = {
   'A5962': {'elamita ou habitante de elam': ''},
   'H5963': {'lugar em moabe': '', 'almom-diblatajema': ''},
   'H5964': {'alemeth': ''},
+  'H5966': {'tomar um gole': '', 'eles bebem': '', 'sangue': ''},
+  'A5967': {'costela': ''},
+  'H5969': {'de luto': '', 'coberto': '', 'envelope': '', 'incrustado': ''},
+  'H5970': {'saltar de alegria': '', 'alegre-se': ''},
+  'H5971': {'por isso tropas ou atendentes': '', 'tribo': '', 'rebanho': ''},
+  'A5972': {'por isso tropas ou atendentes': '', 'tribo': '', 'rebanho': ''},
+  'H5979': {'em pé-em-terra': '', 'estação': '', 'domicílio': ''},
+  'H5983': {
+    'filho de ló': '',
+    'também sua posteridade e seu país': '',
+    'amónia': '',
+  },
   'H4938': {'apoio': '', 'sustento ou uma bengala': ''},
   'H4940': {
     'por extensão uma tribo ou povo': '',
