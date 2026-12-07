@@ -5909,6 +5909,22 @@ const _reviewedGlosses = {
     'ignorância devidamente': '',
     'qualidade': '',
   },
+  'G53': {},
+  'G54': {'estar sem defeito moral': ''},
+  'G55': {'motivos sinceros': ''},
+  'G58': {
+    'quadrado da cidade': 'praça da cidade',
+    'mercado ou via': 'mercado ou rua',
+  },
+  'G61': {'capturar': '', 'também um lanço': 'pesca'},
+  'G62': {
+    'sem aprendizagem': '',
+    'não- educado': 'sem instrução',
+    'sem letras': '',
+    'analfabetos': 'analfabeto',
+  },
+  'G63': {'acampar fora': 'acampar'},
+  'G64': {'armadilha': '', 'apanhar um erro': 'apanhar em erro'},
   'G373': {'atualizar': 'revigorar'},
   'G509': {'de novo': '', 'partir de cima': '', 'desde o primeiro': ''},
   'G571': {
