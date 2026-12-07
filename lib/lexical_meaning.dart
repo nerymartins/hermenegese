@@ -16280,6 +16280,7 @@ const _reviewedGlosses = {
   'G2208': {'partidário para a independência política judaica': ''},
   'G2210': {'em prejuízo': '', 'ferir': ''},
   'G2213': {'Litígio': ''},
+  'G2214a': {'Especulação': ''},
   'G2214': {'ato': '', 'busca': '', 'disputa ou seu tema': ''},
   'G2215': {'Erva-da-índia': ''},
   'G2216': {'Zorobabel': ''},
