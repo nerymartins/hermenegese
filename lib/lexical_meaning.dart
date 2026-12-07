@@ -16220,6 +16220,21 @@ const _reviewedGlosses = {
   'H2547': {'lugar na palestina': '', 'chumtah': ''},
   'H2548': {'temperada': '', 'forragem de sal': ''},
   'H2551': {'comiseração': ''},
+  'H2553': {'pilar solar': ''},
+  'H2566': {'edomita': '', 'chamran': ''},
+  'H2576': {'lugar na palestina': '', 'hamate-dor': ''},
+  'H2577': {'chamathite ou nativo de chamath': ''},
+  'H2582': {'israelita': '', 'favor do hadad': '', 'chenadad': ''},
+  'H2585': {'chanok': '', 'patriach anterior ao dilúvio': ''},
+  'H2586': {'chanun': ''},
+  'H2588': {
+    'cofre ou uma célula': '',
+    'prisão': '',
+    'célula': '',
+    'curva': '',
+    'telhado abobadado': '',
+    'arqueado': '',
+  },
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
