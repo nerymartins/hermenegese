@@ -15641,6 +15641,18 @@ const _reviewedGlosses = {
   'H1720': {'descendentes ou habitantes de dedan': ''},
   'H1724': {'ser mudo': '', 'mudo': ''},
   'H1725': {'curvar ou mover-se irregularmente': ''},
+  'H1726': {'pressa': '', 'arrojado': ''},
+  'H1727': {'pinho de distância': '', 'lamechas': '', 'pinho': ''},
+  'H1729': {
+    'pesca propriamente dita': '',
+    'anzol para a pesca': '',
+    'pescarias': '',
+  },
+  'H1734': {'dodo': ''},
+  'H1735': {'israelita': '', 'dodava': ''},
+  'H1736': {'caldeira ou cabaz': '', 'navios': '', 'cestas': ''},
+  'H1737': {'israelita': ''},
+  'H1740': {'empurrar para longe': '', 'enxaguar': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
