@@ -14474,6 +14474,13 @@ const _reviewedGlosses = {
   'H250': {'esdraquita ou descendente de zeraque': ''},
   'H257': {'israelita': '', 'achban': '', 'irmão de um inteligente': ''},
   'H260': {'bumbush ou qualquer grama pantanosa': '', 'canas': ''},
+  'H261': {'echud': '', 'união': ''},
+  'H265': {'israelita': '', 'achoach': ''},
+  'H266': {'achochite ou descendente de achoach': ''},
+  'H267': {'israelita': '', 'acumai': ''},
+  'H272': {'apreendido': ''},
+  'H273': {'israelita': '', 'achzai': ''},
+  'H275': {'israelita': '', 'achuzzam': '', 'possuidor': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
   // sentido "dar uma festa" (os substantivos festa/banquete dos extras
   // duplicam); fragmentos dos extras duplicam cavar/abrir/tramar.
