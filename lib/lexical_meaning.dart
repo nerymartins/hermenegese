@@ -16953,6 +16953,22 @@ const _reviewedGlosses = {
   'H3458': {'nome do filho mais velho de abraão': ''},
   'H3459': {'jishmaelita ou descendente de jishmael': '', 'ismaelitas': ''},
   'H3461': {'israelita': '', 'jishmerai': ''},
+  'H3466': {'lugar na palestina': '', 'jeshanah': ''},
+  'H3469': {'jishi': ''},
+  'H3470B': {'sete israelitas': ''},
+  'H3471': {'jóia supostamente jaspe': '', 'jasper': ''},
+  'H3472': {'israelita': '', 'jishpah': ''},
+  'H3473': {'israelita': '', 'jishpan': ''},
+  'H3478': {
+    'nome simbólico de jacó': '',
+    'jisrael': '',
+    'também de sua posteridade': '',
+  },
+  'H3479': {
+    'nome simbólico de jacó': '',
+    'jisrael': '',
+    'também de sua posteridade': '',
+  },
   'H3234': {'israelita': '', 'jimna': ''},
   'H3236': {'israelita': '', 'jimrah': ''},
   // כרה: idiomatismo dos ouvidos vira o núcleo "ouvir"; a festa já é o
