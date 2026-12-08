@@ -33692,6 +33692,28 @@ const _reviewedGlosses = {
     'resíduos': 'ruína',
     'resíduos de postura': 'ruína',
   },
+  'H1121+H2011': {
+    'vale de ben-hinom': 'vale de ben-hinom',
+    'vale de ben hinom': 'vale de ben-hinom',
+    'vale do filho de hinom': 'vale de ben-hinom',
+  },
+  'H1146': {'edifício': 'edifício', 'estrutura': 'edifício'},
+  'A1147': {'edifício': 'edifício', 'estrutura': 'edifício'},
+  'A1159': {'oração': 'oração', 'pedido': 'oração', 'petição': 'oração'},
+  'H1196': {'Baaná': 'Baaná', 'nome de quatro israelitas': 'Baaná'},
+  'H1207': {
+    'pântano': 'pântano',
+    'banhado': 'pântano',
+    'lodo': 'pântano',
+    'charco': 'pântano',
+  },
+  'H1211': {'cebola': 'cebola'},
+  'H1213A': {
+    'Baslute': 'Baslute',
+    'batsluth ou batslith': 'Baslute',
+    'israelita': 'Baslute',
+    'striping': 'Baslute',
+  },
 };
 
 const _reviewedCompoundGlosses = {
