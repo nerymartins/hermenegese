@@ -27924,6 +27924,45 @@ const _reviewedGlosses = {
   'G4512': {'dobra': 'ruga', 'rugas': 'ruga'},
   'G4514': {'romæan': 'romano', 'roman': 'romano'},
   'G4515': {'romaisticamente': 'em latim', 'romanamente': 'em latim'},
+  'G4516': {'dosagem': 'Roma', 'capital da itália': ''},
+  'G4518': {
+    'abandonar': 'abandonaste-me',
+    'tu me abandonaste': 'abandonaste-me',
+    'grito de angústia': '',
+    'sabachthani': '',
+    'shebakthani': '',
+  },
+  'G4520': {
+    'período de repouso': 'descanso de sábado',
+    'repouso do cristianismo': 'descanso de sábado',
+    'sabatismo': 'descanso de sábado',
+  },
+  'G4523': {
+    'saducæan': 'saduceu',
+    'tsadokian': 'saduceu',
+    'seguidor de um certo israelita herético': '',
+  },
+  'G4524': {
+    'zadok': 'Sadoque',
+    'sadoc': 'Sadoque',
+    'tsadok': 'Sadoque',
+    'israelita': '',
+  },
+  'G4525': {
+    'voltar atrás de suas crenças': 'vacilar nas crenças',
+    'desistir das crenças da pessoa': 'vacilar nas crenças',
+    'abalada nas crenças da pessoa': 'vacilar nas crenças',
+    'abalado nas crenças': 'vacilar nas crenças',
+    'agitar': 'vacilar nas crenças',
+    'abanar': 'vacilar nas crenças',
+    'perturbar': 'vacilar nas crenças',
+  },
+  'G4526': {
+    'saco': 'pano de saco',
+    'mohair o material ou vestuário feito dele': 'pano de saco',
+    '"sack"-telha': 'pano de saco',
+  },
+  'G4528': {'salathiel': 'Salatiel', 'sealtiel': 'Salatiel', 'israelita': ''},
 };
 
 const _reviewedCompoundGlosses = {
