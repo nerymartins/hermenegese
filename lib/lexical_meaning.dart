@@ -24885,6 +24885,26 @@ const _reviewedGlosses = {
   'G2428': {'fundamento': '', 'tramitação': ''},
   'G2430': {'lugar na ásia menor': '', 'tipo imagem': ''},
   'G2434': {'meios de perdão': 'expiação', 'expiador': ''},
+  'G2437': {'ilírica': 'Ilírico', 'região da europa': ''},
+  'G2444': {'por que razão': '', 'por quê': ''},
+  'G2445': {
+    'joppa ou jaffa': 'Jope',
+    'lugar na palestina': '',
+    'joppe': '',
+    'jafo': 'Jope',
+  },
+  'G2446': {'rio da palestina': '', 'jordanes': '', 'jarden': ''},
+  'G2449': {
+    'terra judaiana': '',
+    'judaéia': 'Judéia',
+    'região da palestina': '',
+  },
+  'G2450': {'para se tornar um judaiano': '', 'judaize': ''},
+  'G2451': {'semelhante a um judæan': '', 'judaïc': ''},
+  'G2452': {
+    'judaico': 'à maneira judaica',
+    'judaicamente ou de uma forma semelhante a um judaiano': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
