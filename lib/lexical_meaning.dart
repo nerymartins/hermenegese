@@ -26269,6 +26269,14 @@ const _reviewedGlosses = {
   },
   'G3589': {'dez vezes oito': 'oitenta'},
   'G3591': {'carga': 'impedimento', 'massa': 'impedimento'},
+  'G3595': {'condutor': 'guia'},
+  'G3596': {'viagem': 'viajar', 'ser um viajante': 'viajar'},
+  'G3601': {'desgosto': 'grande angústia'},
+  'G3602': {'lamentar': 'lamentação', 'gemer': 'lamentação'},
+  'G3604': {'israelita': '', 'ozias': '', 'uzzijah': ''},
+  'G3605': {'perfumar': ''},
+  'G3607': {'pano de linho': 'folha', 'vela': 'folha'},
+  'G3608': {'ligadura de linho': 'tecido de linho'},
 };
 
 const _reviewedCompoundGlosses = {
