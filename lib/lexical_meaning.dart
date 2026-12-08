@@ -24816,6 +24816,14 @@ const _reviewedGlosses = {
   'G2383': {'israelita': '', 'jair': 'Jairo'},
   'G2384': {'jacob': 'Jacó', 'progenitor dos israelitas': ''},
   'G2385': {'james': 'Tiago', 'jacó': ''},
+  'G2386': {'capacidade de curar': 'poder de curar'},
+  'G2387': {'egípcio': ''},
+  'G2388': {'israelita': '', 'janna': 'Jannai'},
+  'G2389': {'egípcio': ''},
+  'G2390': {'fazer bem': 'curar', 'cura': 'curar'},
+  'G2391': {'jared': 'Jarede', 'anterior ao dilúvio': ''},
+  'G2393': {'jasper': 'jaspe', 'jóia': ''},
+  'G2394': {'prestes a curar': '', 'cristão': '', 'jason': 'Jasom'},
 };
 
 const _reviewedCompoundGlosses = {
