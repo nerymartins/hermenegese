@@ -36232,21 +36232,51 @@ List<List<String>> lexicalSenseGroups(
   List<Iterable<String>> senseGlosses,
   Iterable<String> extraGlosses, {
   String strong = '',
+}) => [
+  for (final section in lexicalStemGroups(
+    senseGlosses,
+    const [],
+    extraGlosses,
+    strong: strong,
+  ))
+    ...section.groups,
+];
+
+/// [lexicalSenseGroups] with the Hebrew verbal stem (tronco verbal) of
+/// each dictionary sense from [senseStems] (parallel to [senseGlosses],
+/// '' when unknown). When the displayed senses use at least two stems —
+/// the meaning of a root often changes across stems, e.g. למד "learn" in
+/// Qal but "teach" in Piel — senses are grouped under their stem, in
+/// order of first appearance; unlabelled senses (and extra glosses) form
+/// a final stemless section. Otherwise a single stemless section holds
+/// every group, as in [lexicalSenseGroups].
+List<({String stem, List<List<String>> groups})> lexicalStemGroups(
+  List<Iterable<String>> senseGlosses,
+  List<String> senseStems,
+  Iterable<String> extraGlosses, {
+  String strong = '',
 }) {
   final code = strongKey(strong);
   final seen = <String>{};
-  final groups = <List<String>>[];
-  for (final senses in senseGlosses) {
+  final labelled = <({String stem, List<String> group})>[];
+  for (var i = 0; i < senseGlosses.length; i++) {
     final parts = _homogenizeVerbGlosses(
-      _withoutContainedParaphrases(_cleanedParts(senses, code, seen)),
+      _withoutContainedParaphrases(_cleanedParts(senseGlosses[i], code, seen)),
     );
-    if (parts.isNotEmpty) groups.add(_byUsability(parts));
+    if (parts.isNotEmpty) {
+      labelled.add((
+        stem: i < senseStems.length ? senseStems[i] : '',
+        group: _byUsability(parts),
+      ));
+    }
   }
   final extra = _homogenizeVerbGlosses(
     _withoutContainedParaphrases(_cleanedParts(extraGlosses, code, seen)),
   );
-  if (extra.isNotEmpty) groups.add(_byUsability(extra));
-  if (groups.isEmpty) {
+  if (extra.isNotEmpty) {
+    labelled.add((stem: '', group: _byUsability(extra)));
+  }
+  if (labelled.isEmpty) {
     final fallback = _homogenizeVerbGlosses(
       _withoutContainedParaphrases(
         _fallbackParts(code, [
@@ -36255,25 +36285,72 @@ List<List<String>> lexicalSenseGroups(
         ]),
       ),
     );
-    if (fallback.isNotEmpty) groups.add(_byUsability(fallback));
+    if (fallback.isNotEmpty) {
+      labelled.add((stem: '', group: _byUsability(fallback)));
+    }
   }
-  return groups;
+  final stems = <String>{
+    for (final entry in labelled)
+      if (entry.stem.isNotEmpty) entry.stem,
+  };
+  if (stems.length < 2) {
+    return [
+      (stem: '', groups: [for (final entry in labelled) entry.group]),
+    ];
+  }
+  final order = <String>[];
+  final byStem = <String, List<List<String>>>{};
+  final unlabelled = <List<String>>[];
+  for (final entry in labelled) {
+    if (entry.stem.isEmpty) {
+      unlabelled.add(entry.group);
+    } else {
+      if (!byStem.containsKey(entry.stem)) {
+        byStem[entry.stem] = [];
+        order.add(entry.stem);
+      }
+      byStem[entry.stem]!.add(entry.group);
+    }
+  }
+  return [
+    for (final stem in order) (stem: stem, groups: byStem[stem]!),
+    if (unlabelled.isNotEmpty) (stem: '', groups: unlabelled),
+  ];
 }
 
-/// [lexicalSenseGroups] rendered as text: numbered senses separated by
-/// semicolons when there is more than one meaning.
-String lexicalMeaningGrouped(
-  List<Iterable<String>> senseGlosses,
-  Iterable<String> extraGlosses, {
-  String strong = '',
-}) {
-  final groups = lexicalSenseGroups(senseGlosses, extraGlosses, strong: strong);
+/// One section rendered as text: a single sense plainly, numbered senses
+/// separated by semicolons when there is more than one.
+String _numberedSenseGroups(List<List<String>> groups) {
   if (groups.length <= 1) {
     return groups.isEmpty ? '' : groups.first.join(', ');
   }
   return [
     for (var i = 0; i < groups.length; i++) '${i + 1}) ${groups[i].join(', ')}',
   ].join('; ');
+}
+
+/// [lexicalStemGroups] rendered as plain text: senses separated by
+/// semicolons when there is more than one meaning, with the verbal stem
+/// (when separated) as a prefix on its own line.
+String lexicalMeaningGrouped(
+  List<Iterable<String>> senseGlosses,
+  Iterable<String> extraGlosses, {
+  String strong = '',
+  List<String> senseStems = const [],
+}) {
+  final sections = lexicalStemGroups(
+    senseGlosses,
+    senseStems,
+    extraGlosses,
+    strong: strong,
+  );
+  final lines = [
+    for (final section in sections)
+      if (section.groups.isNotEmpty)
+        '${section.stem.isEmpty ? '' : '${section.stem}: '}'
+            '${_numberedSenseGroups(section.groups)}',
+  ];
+  return lines.join('\n');
 }
 
 List<String> _byUsability(List<String> parts) {

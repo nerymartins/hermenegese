@@ -5,6 +5,7 @@ import re
 import sys
 from pathlib import Path
 
+from apply_ubs_stems import add_stems
 from prepare_corpora import BOOKS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,7 +83,7 @@ def dictionary(pattern):
 
 
 asset = {
-    "hebrew": dictionary("UBSHebrewDic-*-pt.JSON"),
+    "hebrew": add_stems(dictionary("UBSHebrewDic-*-pt.JSON")),
     "greek": dictionary("UBSGreekNTDic-*-pt.JSON"),
     "hebrewDomains": domains("UBSHebrewDicLexicalDomains-*-pt.JSON"),
     "hebrewContexts": domains("UBSHebrewDicContextualDomains-*-pt.JSON"),

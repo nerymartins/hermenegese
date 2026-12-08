@@ -4577,10 +4577,14 @@ class _StudyScreenState extends State<StudyScreen>
         ? word.gloss.trim()
         : '';
     final editionTranslation = portugueseGlosses[editionGloss];
-    final meaning = lexicalMeaningGrouped(
+    final meaningSections = lexicalStemGroups(
       [
         for (final entry in ubsEntries)
           for (final sense in entry.senses) sense.glosses,
+      ],
+      [
+        for (final entry in ubsEntries)
+          for (final sense in entry.senses) sense.stem,
       ],
       [
         ...?editionTranslation,
@@ -4776,14 +4780,55 @@ class _StudyScreenState extends State<StudyScreen>
                             ) ??
                             word.morphology,
                       ),
-                    if (meaning.isNotEmpty) ...[
+                    if (meaningSections.any(
+                      (section) => section.groups.isNotEmpty,
+                    )) ...[
                       const Divider(height: 24),
                       Text(
                         'Significado',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 6),
-                      originalScriptSelectable(meaning),
+                      SelectableText.rich(
+                        originalScriptTypography(
+                          TextSpan(
+                            children: [
+                              for (
+                                var s = 0;
+                                s < meaningSections.length;
+                                s++
+                              ) ...[
+                                if (s > 0) const TextSpan(text: '\n'),
+                                if (meaningSections[s].stem.isNotEmpty)
+                                  TextSpan(
+                                    text: '${meaningSections[s].stem}: ',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                TextSpan(
+                                  text: meaningSections[s].groups.length <= 1
+                                      ? meaningSections[s].groups.isEmpty
+                                            ? ''
+                                            : meaningSections[s].groups.first
+                                                  .join(', ')
+                                      : [
+                                          for (
+                                            var i = 0;
+                                            i <
+                                                meaningSections[s]
+                                                    .groups
+                                                    .length;
+                                            i++
+                                          )
+                                            '${i + 1}) ${meaningSections[s].groups[i].join(', ')}',
+                                        ].join('; '),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                     if (usage != null) ...[
                       const Divider(height: 24),

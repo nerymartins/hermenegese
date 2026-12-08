@@ -9,6 +9,7 @@ typedef UbsSense = ({
   String comment,
   List<String> domains,
   List<String> references,
+  String stem,
 });
 typedef UbsEntry = ({String lemma, List<UbsSense> senses});
 
@@ -36,6 +37,7 @@ class UbsDictionary {
               comment: sense[2] as String,
               domains: (sense[3] as List).cast<String>(),
               references: (sense[4] as List).cast<String>(),
+              stem: sense.length > 5 ? sense[5] as String : '',
             ),
         ],
       );
@@ -81,6 +83,7 @@ class UbsDictionary {
                       comment: sense.comment,
                       domains: sense.domains,
                       references: sense.references,
+                      stem: sense.stem,
                     )
                   else
                     sense,

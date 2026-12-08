@@ -237,7 +237,13 @@ literais com partes do corpo (“abrir ouvidos”) são reduzidos ao núcleo
 todas as glosas de uma palavra são filtradas, o significado revisado do
 verbete é exibido em seu lugar, para que nenhuma palavra fique sem
 significado; verbos aparecem sempre no infinitivo e substantivos,
-adjetivos e artigos no nominativo singular. Gerúndios aparecem como
+adjetivos e artigos no nominativo singular. Quando o significado de uma
+raiz hebraica muda conforme o tronco verbal (binyan) — por exemplo למד,
+“aprender” no Qal e “ensinar” no Piel — ou o verbo só existe em
+determinados troncos, os sentidos são separados pelo tronco, exibido em
+negrito (**Qal**, **Piel**, **Hifil**…), com os significados na formatação
+normal logo em seguida; sentidos sem tronco identificado aparecem por
+último, sem rótulo. Gerúndios aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados
 (“especificamente”) são omitidos, “algo escrito” aparece sem o pronome
