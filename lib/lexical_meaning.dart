@@ -30071,6 +30071,49 @@ const _reviewedGlosses = {
     'promotor da virtude': 'amar o bem',
   },
   'G5359': {'lugar na ásia menor': ''},
+  'G5360': {
+    'amor ao irmão': 'amor fraterno',
+    'afeição por um irmão': 'amor fraterno',
+    'carinho fraterno': 'amor fraterno',
+  },
+  'G5361': {
+    'alguém que ama irmãos': 'que ama os irmãos',
+    'amando-nos uns aos outros como irmãos': 'que ama os irmãos',
+    'afeiçoado aos irmãos': 'que ama os irmãos',
+    'fraterno': 'que ama os irmãos',
+  },
+  'G5362': {
+    'ter amor pelo marido': 'amante do marido',
+    'ter afeição pelo marido': 'amante do marido',
+    'apaixonado pelo homem': 'amante do marido',
+    'afetuoso como uma esposa': 'amante do marido',
+  },
+  'G5364': {
+    'de uma forma amigável': 'com bondade',
+    'amavelmente': 'com bondade',
+    'carinhosamente ao homem': 'com bondade',
+    'humanamente': 'com bondade',
+  },
+  'G5365': {
+    'amor à riqueza': 'amor ao dinheiro',
+    'avareza': 'amor ao dinheiro',
+  },
+  'G5366': {
+    'riqueza amorosa': 'amante das riquezas',
+    'afeiçoado à prata': 'amante das riquezas',
+    'avareza': 'amante das riquezas',
+  },
+  'G5367': {
+    'amor egoísta': 'egoísta',
+    'amor egocêntrico': 'egoísta',
+    'afeiçoado a si mesmo': 'egoísta',
+  },
+  'G5369': {
+    'prazer amoroso': 'amante do prazer',
+    'dado ao prazer': 'amante do prazer',
+    'afeiçoado ao prazer': 'amante do prazer',
+    'voluptuosa': 'amante do prazer',
+  },
 };
 
 const _reviewedCompoundGlosses = {
