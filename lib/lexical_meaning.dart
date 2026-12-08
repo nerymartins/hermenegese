@@ -25307,6 +25307,28 @@ const _reviewedGlosses = {
     'manchar-se': 'enferrujar',
     'corroer': 'enferrujar',
   },
+  'G2730': {'para casa permanentemente': ''},
+  'G2731': {
+    'mas por': '',
+    'ato': '',
+    'residência': 'habitação',
+    'mansão': 'habitação',
+  },
+  'G2733': {
+    'mas por': '',
+    'condição': '',
+    'residência devidamente': 'habitação',
+    'própria morada': 'habitação',
+  },
+  'G2736': {'abaixo para': 'para baixo', 'até': ''},
+  'G2737': {'de hades': '', 'inferior localmente': 'baixo'},
+  'G2738': {'mas usada de um brilho': '', 'queimadura': 'calor'},
+  'G2740': {'estar em chamas': 'queima', 'queimar': 'queima', 'gravação': ''},
+  'G2741': {
+    'estar em chamas': 'queimar',
+    'gravação': 'queimar',
+    'incendiar': 'queimar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
