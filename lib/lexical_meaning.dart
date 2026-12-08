@@ -27483,13 +27483,54 @@ const _reviewedGlosses = {
     'rolar em direção': 'rolar até',
     'bloco contra': 'rolar até',
   },
-  'G4354': {'endereço': 'falar com', 'conversar': 'falar com'},
+  'G4354': {
+    'endereço': 'falar com',
+    'conversar': 'falar com',
+    'conversar com': 'falar com',
+  },
   'G4356': {'admissão': 'aceitação'},
   'G4358': {
     'amarrar': 'atracar',
     'ancorar': 'atracar',
     'terra em': 'atracar',
     'atracar para': 'atracar',
+  },
+  'G4359': {
+    'também deve': 'dever em troca',
+    'ser ainda mais endividados': 'dever em troca',
+  },
+  'G4360': {'provocar-se': 'irar-se', 'sentir-se indignado com': 'irar-se'},
+  'G4361': {
+    'fome': 'faminto',
+    'fome ainda mais': 'faminto',
+    'fome intensa': 'faminto',
+  },
+  'G4362': {'fixar': 'crucificar', 'empalar': 'crucificar'},
+  'G4364': {
+    'dar a impressão de que': 'fingir',
+    'agir como se': 'fingir',
+    'fazer para a frente para si mesmo': 'fingir',
+  },
+  'G4365': {
+    'de volta': 'avançar para',
+    'chegar perto de': 'avançar para',
+    'para a viajem': 'avançar para',
+    'viajem': 'avançar para',
+    'para a aproximação': 'avançar para',
+    'aproximação': 'avançar para',
+  },
+  'G4366': {
+    'estourar contra': 'atacar contra',
+    'rasgar em direção': 'atacar contra',
+    'estourar sobre': 'atacar contra',
+  },
+  'G4368': {
+    'ajudante': 'patrona',
+    'patrono': 'patrona',
+    'patrono (no sentido de alguém empenhado em apoiar um indivíduo ou empreendimento)':
+        'patrona',
+    'padroeira': 'patrona',
+    'assistente': 'patrona',
   },
 };
 
