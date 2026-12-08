@@ -27100,6 +27100,48 @@ const _reviewedGlosses = {
     'obtenção de dinheiro': 'lucro',
   },
   'G4201': {'porcius': 'Pórcio', 'romano': '', 'aparentemente suíno': ''},
+  'G4202': {
+    'para se envolver em sexo ilícito': 'imoralidade sexual',
+    'cometer fornicação': 'imoralidade sexual',
+    'fornicação': 'imoralidade sexual',
+    'prostituição': 'imoralidade sexual',
+    'meretriz': 'imoralidade sexual',
+    'idolatria': 'imoralidade sexual',
+  },
+  'G4203': {
+    'envolver-se em sexo ilícito': 'envolver-se em sexo ilícito',
+    'para se envolver em sexo ilícito': 'envolver-se em sexo ilícito',
+    'imoralidade sexual': 'envolver-se em sexo ilícito',
+    'fornicação': 'envolver-se em sexo ilícito',
+    'cometer fornicação': 'envolver-se em sexo ilícito',
+    'prostituição': 'envolver-se em sexo ilícito',
+    'agir a meretriz': 'envolver-se em sexo ilícito',
+    'praticar idolatria': 'envolver-se em sexo ilícito',
+    'saciar a luxúria ilegal': 'envolver-se em sexo ilícito',
+  },
+  'G4204': {'rameira': 'prostituta', 'idólatra': 'prostituta'},
+  'G4205': {
+    'prostituta': 'pessoa sexualmente imoral',
+    'debauchee': 'pessoa sexualmente imoral',
+  },
+  'G4209': {
+    'tecidos de escarlate': 'tecido púrpura',
+    'concha ¿púrpura¿': 'tecido púrpura',
+    'própria cor vermelho-azul': 'tecido púrpura',
+    'finalmente': 'tecido púrpura',
+    'vestuário tingido com': 'tecido púrpura',
+  },
+  'G4211': {'comerciante feminina em pano roxo': 'negociante em pano roxo'},
+  'G4212': {
+    'com que frequência': 'quantas vezes',
+    'tantas vezes': 'quantas vezes',
+  },
+  'G4215': {
+    'fluxo': 'rio',
+    'corrente': 'rio',
+    'ribeiro ou frescor': 'rio',
+    'água corrente': 'rio',
+  },
 };
 
 const _reviewedCompoundGlosses = {
