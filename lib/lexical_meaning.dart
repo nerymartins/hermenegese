@@ -29821,6 +29821,56 @@ const _reviewedGlosses = {
     'admitir sob o seu teto': 'receber bem',
     'entreter hospitaleiramente': 'receber bem',
   },
+  'G5265': {
+    'colocar': 'calçar sandálias',
+    'usar': 'calçar sandálias',
+    'amarrar': 'calçar sandálias',
+    'colocar sapatos ou sandálias': 'calçar sandálias',
+    'amarrar debaixo dos pés': 'calçar sandálias',
+  },
+  'G5266': {
+    'sapato': 'sandália',
+    'amarrado sob os pés': 'sandália',
+    'sapato ou sandália': 'sandália',
+  },
+  'G5267': {
+    'responsável a': 'responsável',
+    'passível de decisão': 'responsável',
+    'sob pena': 'responsável',
+    'condenado': 'responsável',
+  },
+  'G5268': {
+    'animais de equitação': 'animal de carga',
+    'embalagem animal': 'animal de carga',
+    'besta de carga': 'animal de carga',
+    'animal sob o jugo': 'animal de carga',
+    'jumento': 'animal de carga',
+  },
+  'G5269': {
+    'prender cordas ao redor': 'cintar com cabos',
+    'colar': 'cintar com cabos',
+    'cintar abaixo': 'cintar com cabos',
+    'dos lados e do convés': 'cintar com cabos',
+    'atar com cabos um navio com cabos através da quilha': 'cintar com cabos',
+  },
+  'G5270': {
+    'sob o controle total de': 'abaixo',
+    'sob o controlo total de': 'abaixo',
+  },
+  'G5271': {
+    'agir de forma hipócrita': 'fingir',
+    'pretenso': 'fingir',
+    'hipocrisia': 'fingir',
+    'decidir sob uma parte falsa': 'fingir',
+    'desmontar': 'fingir',
+  },
+  'G5272': {
+    'agir de forma hipócrita': 'hipocrisia',
+    'fingir': 'hipocrisia',
+    'pretenso': 'hipocrisia',
+    'agir sob uma parte fingida': 'hipocrisia',
+    'engano': 'hipocrisia',
+  },
 };
 
 const _reviewedCompoundGlosses = {
