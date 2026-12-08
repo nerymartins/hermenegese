@@ -32014,6 +32014,29 @@ const _reviewedGlosses = {
     'lucro': 'ganho',
     'ganho (caso específico ou genitivo)': 'ganho',
   },
+  'G2779': {'jardim': 'jardim', 'pomar': 'jardim', 'um jardim': 'jardim'},
+  'G2780': {
+    'jardineiro': 'jardineiro',
+    'um jardineiro, ou seja, um jardineiro': 'jardineiro',
+  },
+  'G2785': {
+    'peixe grande': 'peixe grande',
+    'peixe enorme': 'peixe grande',
+    'um peixe enorme (como um vazio para a presa)': 'peixe grande',
+  },
+  'G2788': {'harpa': 'harpa', 'lira': 'harpa', 'uma lira': 'harpa'},
+  'G2792A': {'canela': 'canela', 'Azeitonas': 'canela'},
+  'G2794': {'perigo': 'perigo', 'risco': 'perigo'},
+  'G2801': {
+    'fragmento': 'fragmento',
+    'peça': 'fragmento',
+    'uma peça (bit)': 'fragmento',
+  },
+  'G2802A': {
+    'Cauda': 'Cauda',
+    'cauda': 'Cauda',
+    'Claude, uma ilha perto de Creta': 'Cauda',
+  },
 };
 
 const _reviewedCompoundGlosses = {
