@@ -33772,6 +33772,28 @@ const _reviewedGlosses = {
     'mais velho': 'Gedolim',
     'também insolente': 'Gedolim',
   },
+  'H1421A': {
+    'insulto': 'insulto',
+    'humilhação': 'insulto',
+    'zombaria': 'insulto',
+    'xingamento': 'insulto',
+    'escárnio': 'insulto',
+    'vilificação': 'insulto',
+    'invasões': 'insulto',
+    'palavras injuriosas': 'insulto',
+  },
+  'H1436A': {'Gedalias': 'Gedalias', 'nome de cinco israelitas': 'Gedalias'},
+  'H1436B': {'Gedalias': 'Gedalias', 'nome de cinco israelitas': 'Gedalias'},
+  'H1448B': {'muro': 'muro', 'recipiente': 'muro', 'parede': 'muro'},
+  'H1480': {'cadáver': 'cadáver', 'corpo': 'cadáver'},
+  'H1489': {'tesoureiro': 'tesoureiro'},
+  'A1490': {'tesoureiro': 'tesoureiro'},
+  'H1511A': {
+    'gersita': 'gersita',
+    'grizite (coletivamente) ou membro de uma tribo nativa na Palestina':
+        'gersita',
+    'grizite ou membro de uma tribo nativa na Palestina': 'gersita',
+  },
 };
 
 const _reviewedCompoundGlosses = {
