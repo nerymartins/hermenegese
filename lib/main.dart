@@ -4627,8 +4627,8 @@ class _StudyScreenState extends State<StudyScreen>
     // nominative (lemma) form, verbs the Greek infinitive (Strong
     // lemma, e.g. "Infinitivo συμπίπτω" for the conjugated
     // συνέπεσεν). The Portuguese infinitive stays in Significado.
-    // In the transliterated Greek Bible the same pattern is kept with
-    // both scripts: "Infinitivo: συμπίπτω · sympiptō".
+    // In the transliterated Greek Bible the same pattern is kept in
+    // Latin script only: "Infinitivo: sympiptō" (no Greek letter).
     bool isGreekVerbLemma(String lemma) {
       final normalized = normalize(lemma);
       return normalized.endsWith('ω') ||
@@ -4652,10 +4652,10 @@ class _StudyScreenState extends State<StudyScreen>
             lexicalWord.lemma.isNotEmpty
         ? isGreekVerbLemma(lexicalWord.lemma)
               ? selectedTransliteration
-                    ? 'Infinitivo: ${lexicalWord.lemma} · ${transliterateGreek(lexicalWord.lemma)}'
+                    ? 'Infinitivo: ${transliterateGreek(lexicalWord.lemma)}'
                     : 'Infinitivo ${lexicalSpelling(lexicalWord.lemma, vocalized: lexicalWord.transliteration)}'
               : selectedTransliteration
-              ? 'Nominativo: ${lexicalWord.lemma} · ${transliterateGreek(lexicalWord.lemma)}'
+              ? 'Nominativo: ${transliterateGreek(lexicalWord.lemma)}'
               : 'Nominativo ${lexicalSpelling(lexicalWord.lemma)}'
         : '';
 
