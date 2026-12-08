@@ -27616,6 +27616,34 @@ const _reviewedGlosses = {
     'predizer eventos': 'profetizar',
     'exercer o cargo profético': 'profetizar',
   },
+  'G4397': {
+    'dos profetas': 'profético',
+    'relativo a um precursor': 'profético',
+  },
+  'G4398': {
+    'pregador inspirado': 'profetisa',
+    'mulher precursora ou uma mulher inspirada': 'profetisa',
+    'mulher inspirada': 'profetisa',
+  },
+  'G4399': {
+    'estar à frente de': 'antecipar',
+    'ser antecipado': 'antecipar',
+    'começar mais cedo': 'antecipar',
+  },
+  'G4400': {
+    'selecionar antecipadamente': 'escolher antecipadamente',
+    'designar antecipadamente': 'escolher antecipadamente',
+    'lidar com si mesmo com antecedência': 'escolher antecipadamente',
+    'propositar': 'escolher antecipadamente',
+  },
+  'G4401': {
+    'selecionar antecipadamente': 'escolher antecipadamente',
+    'designar antecipadamente': 'escolher antecipadamente',
+    'eleger antecipadamente': 'escolher antecipadamente',
+  },
+  'G4402': {'procorus': 'Prócoro', 'antes da dança': '', 'cristão': ''},
+  'G4403': {'popa de um navio': 'popa'},
+  'G4404': {'ao amanhecer': 'manhã cedo', 'relógio de dia': 'manhã cedo'},
 };
 
 const _reviewedCompoundGlosses = {
