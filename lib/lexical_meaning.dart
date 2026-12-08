@@ -24749,6 +24749,22 @@ const _reviewedGlosses = {
     'divinamente inalado': '',
   },
   'G2317': {'devoção': 'piedade'},
+  'G2318': {'devotos': 'devoto', 'reverente de deus': 'piedoso'},
+  'G2319': {
+    'odiar a deus': 'que odeia a Deus',
+    'odioso para deus': '',
+    'ímpio': '',
+  },
+  'G2320': {
+    'ser divino': 'divindade',
+    'natureza divina': 'divindade',
+    'deidade': 'divindade',
+  },
+  'G2321': {'amigo de deus': '', 'cristão': ''},
+  'G2325': {'colheita': 'colher', 'à colheita': ''},
+  'G2326': {'ou seja': ''},
+  'G2327': {'ceifeira': 'ceifeiro', 'colhedora': 'ceifeiro'},
+  'G2328': {'aquecer-se': 'aquecer'},
 };
 
 const _reviewedCompoundGlosses = {
