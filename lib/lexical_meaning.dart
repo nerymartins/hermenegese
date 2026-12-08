@@ -31166,6 +31166,29 @@ const _reviewedGlosses = {
   'G970': {'violência': 'força'},
   'G972': {'forte': 'violento', 'forcível': 'violento'},
   'G977': {'comer': 'comer'},
+  'G983': {'prejudicial': 'prejudicial'},
+  'G987A': {
+    'calúnia': 'difamar',
+    'para calúnia': 'difamar',
+    'falar maldosamente': 'difamar',
+  },
+  'G990': {
+    'visão concreto adequado': 'visão',
+    'abstracto': 'visão',
+    'o que é visto': 'visão',
+  },
+  'G994': {'gritar': 'gritar', 'halloo': 'gritar'},
+  'G1000': {
+    'arremesso': 'distância de arremesso',
+    'distância que se pode lançar': 'distância de arremesso',
+  },
+  'G1001': {
+    'levantar o chumbo': 'sondar com prumo',
+    'tomar sons': 'sondar com prumo',
+    'soltar um prumo': 'sondar com prumo',
+  },
+  'G1003B': {'booz': 'Boaz', 'israelita': ''},
+  'G1004': {'mire': 'lama'},
 };
 
 const _reviewedCompoundGlosses = {
