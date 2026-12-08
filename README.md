@@ -264,7 +264,10 @@ a mesma linha segue o padrão apenas em alfabeto latino:
 demais classes), sem incluir a letra grega. Quando a derivação remove
 um preverbo, a linha sempre exibe o infinitivo composto com o
 preverbo da forma conjugada (synepesen → sympiptō), mantendo os
-sentidos do verbo simples. Gerúndios
+sentidos do verbo simples. O duplo clique nessas linhas (Infinitivo,
+Nominativo ou Lema) preenche a linha de comando com a busca por número
+de Strong, trazendo todas as variações e derivações da palavra
+presentes nas versões bíblicas, e não apenas a forma do lema. Gerúndios
 aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados

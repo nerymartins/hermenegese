@@ -4452,51 +4452,62 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Widget lexicalSearchText(String value, VoidCallback search) => Tooltip(
-    message: 'Clique duas vezes para pesquisar as formas',
+    message:
+        'Clique duas vezes para pesquisar todas as formas na linha de comando',
     child: _LexicalSearchLink(value: value, onSearch: search),
   );
 
   void searchLexicalForm(Word word, {String? root}) {
     final source = selectedWordEdition;
     if (source == null || !editionEnabled(source)) return;
+    // Double-clicking the citation line (Infinitivo/Nominativo or
+    // Lema) searches the command line by Strong code, so every
+    // inflected form and derived spelling of the lemma in the
+    // biblical editions is found, not just the written lemma.
+    // Hebrew root searches keep their root-wide behaviour.
+    if (root != null) {
+      final codes = {
+        ...uhal.strongForRoot(root),
+        if (word.strong.isNotEmpty) word.strong,
+      };
+      if (codes.isNotEmpty) {
+        setState(() {
+          edition = source;
+          limits = null;
+          book = null;
+        });
+        runCommand('/${codes.map((code) => 'strong:$code').join(' ')}');
+        tabs.animateTo(0);
+        return;
+      }
+      findWord(word.lemma, SearchMode.lemma, source);
+      return;
+    }
+    if (word.strong.isNotEmpty &&
+        (word.strong.startsWith('G') ||
+            word.strong.startsWith('H') ||
+            word.strong.startsWith('A'))) {
+      findWord(word.strong, SearchMode.strong, source);
+      return;
+    }
+    // No Strong code (untagged form): fall back to the surface term.
     final hebrewAramaicWord =
-        word.strong.startsWith('H') ||
-        word.strong.startsWith('A') ||
-        word.morphology.startsWith('A') ||
-        library.rightToLeft.contains(source);
+        word.morphology.startsWith('A') || library.rightToLeft.contains(source);
     if (hebrewAramaicWord) {
-      final term = hebrewWithFinalForms(hebrewLetters(root ?? word.lemma));
+      final term = hebrewWithFinalForms(hebrewLetters(word.lemma));
       if (term.isNotEmpty) {
         searchReadingText(source, '.$term');
         return;
       }
     }
-    if (word.strong.startsWith('G')) {
-      final term = greekWithFinalSigma(normalize(root ?? word.lemma));
+    if (word.lemma.isNotEmpty) {
+      final term = greekWithFinalSigma(normalize(word.lemma));
       if (term.isNotEmpty) {
         searchReadingText(source, '.$term');
         return;
       }
     }
-    if (root == null) {
-      findWord(word.lemma, SearchMode.lemma, source);
-      return;
-    }
-    final codes = {
-      ...uhal.strongForRoot(root),
-      if (word.strong.isNotEmpty) word.strong,
-    };
-    if (codes.isEmpty) {
-      findWord(word.lemma, SearchMode.lemma, source);
-      return;
-    }
-    setState(() {
-      edition = source;
-      limits = null;
-      book = null;
-    });
-    runCommand('/${codes.map((code) => 'strong:$code').join(' ')}');
-    tabs.animateTo(0);
+    findWord(word.lemma, SearchMode.lemma, source);
   }
 
   Widget analysisTab(AnalysisPage page) {
