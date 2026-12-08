@@ -32485,6 +32485,49 @@ const _reviewedGlosses = {
     'tais como': 'semelhante',
     'similar (na aparência ou no carácter)': 'semelhante',
   },
+  'G3665': {
+    'semelhança': 'semelhança',
+    'ser semelhante': 'semelhança',
+    'sendo semelhante': 'semelhança',
+  },
+  'G3677': {'sonho': 'sonho', 'um sonho': 'sonho'},
+  'G3680': {'insulto': 'insulto', 'contumely': 'insulto'},
+  'G3688': {'burro': 'burro', 'cuzinho': 'burro', 'um burro': 'burro'},
+  'G3689': {
+    'realmente': 'realmente',
+    'Realmente': 'realmente',
+    'Realmente.': 'realmente',
+    'Certamente': 'realmente',
+    'certamente': 'realmente',
+    'Certamente.': 'realmente',
+    'Verdadeiramente': 'realmente',
+    'verdadeiramente': 'realmente',
+  },
+  'G3697': {
+    'de que tipo': 'de que tipo',
+    'Que tipo de': 'de que tipo',
+    'que tipo de': 'de que tipo',
+    'como grande': 'de que tipo',
+    'de que tipo, isto é, como (como) grande (excelente) (especialmente, como um correlativo indefinido ao antecedente definido G5108 de qualidade)':
+        'de que tipo',
+  },
+  'G3718': {
+    'ensinar': 'ensinar',
+    'Exponham': 'ensinar',
+    'exponham': 'ensinar',
+    'para ensinar corretamente': 'ensinar',
+    'Exponham corretamente': 'ensinar',
+    'exponham corretamente': 'ensinar',
+  },
+  'G3726A': {
+    'jurar': 'jurar',
+    'colocar sob juramento': 'jurar',
+    'insistir que se faça um juramento': 'jurar',
+    'exigir que um jure': 'jurar',
+    'para colocar sob juramento': 'jurar',
+    'para fazer juramento, ou seja, fazer juramento': 'jurar',
+    'por analogia, para solenemente enjoin': 'jurar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
