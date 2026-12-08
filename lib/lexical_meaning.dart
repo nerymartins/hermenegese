@@ -35739,6 +35739,52 @@ const _reviewedGlosses = {
     'shemarjah': 'Semarias',
     'nome de quatro israelitas': 'Semarias',
   },
+  'H8159B': {
+    'temer': 'temer',
+    'ter medo': 'temer',
+    'olhar para ou sobre': 'temer',
+    'por implicação': 'temer',
+    'para inspecionar': 'temer',
+    'considerar': 'temer',
+    'compassivo': 'temer',
+    'ser não-plussed ou desnorteado': 'temer',
+    'olhar': 'temer',
+    'consideração': 'temer',
+  },
+  'H8186A': {
+    'coisa horrível': 'coisa horrível',
+    'ultraje': 'coisa horrível',
+    'terrível': 'coisa horrível',
+    'algo terrível': 'coisa horrível',
+    'temeroso': 'coisa horrível',
+  },
+  'H8186B': {
+    'horrível': 'horrível',
+    'ultrajante': 'horrível',
+    'temeroso': 'horrível',
+  },
+  'H8195A': {
+    'Sefô': 'Sefô',
+    'Sefi': 'Sefô',
+    'sefi': 'Sefô',
+    'shepho ou shephi': 'Sefô',
+    'idumaeano': 'Sefô',
+  },
+  'H8197A': {
+    'Sufã': 'Sufã',
+    'Sefufam ou Sefufam': 'Sufã',
+    'sefufam ou sefufam': 'Sufã',
+    'israelita': 'Sufã',
+  },
+  'H8197B': {
+    'Sufã': 'Sufã',
+    'Sefufã': 'Sufã',
+    'sefufã': 'Sufã',
+    'sefufam ou sefufam': 'Sufã',
+    'israelita': 'Sufã',
+  },
+  'H8203A': {'Sefatias': 'Sefatias', 'nome de dez israelitas': 'Sefatias'},
+  'H8203B': {'Sefatias': 'Sefatias', 'nome de dez israelitas': 'Sefatias'},
 };
 
 const _reviewedCompoundGlosses = {
