@@ -34639,6 +34639,18 @@ const _reviewedGlosses = {
     'Mefibosete': 'Mefibosete',
     'nome de dois israelitas': 'Mefibosete',
   },
+  'H4695': {'briga': 'briga', 'discussão': 'briga'},
+  'H4733': {'refúgio': 'refúgio', 'asilo': 'refúgio'},
+  'H4818': {
+    'carruagem': 'carruagem',
+    'carroça': 'carruagem',
+    'carro': 'carruagem',
+  },
+  'H4822': {'Meremote': 'Meremote', 'nome de dois israelitas': 'Meremote'},
+  'H4837': {'pavimento': 'pavimento', 'base': 'pavimento'},
+  'H4858': {'conflagração': 'conflagração', 'elevado': 'conflagração'},
+  'H4859': {'empréstimo': 'empréstimo', 'dívida': 'empréstimo'},
+  'H4870': {'erro': 'erro', 'engano': 'erro'},
 };
 
 const _reviewedCompoundGlosses = {
