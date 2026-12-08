@@ -31189,6 +31189,14 @@ const _reviewedGlosses = {
   },
   'G1003B': {'booz': 'Boaz', 'israelita': ''},
   'G1004': {'mire': 'lama'},
+  'G1015': {'monte': 'colina'},
+  'G1019': {'ser lento': 'demorar', 'atrasar': 'demorar'},
+  'G1020': {'navegar lentamente': 'navegar lentamente'},
+  'G1022': {'atraso': 'lentidão'},
+  'G1027': {'trovão': 'trovão'},
+  'G1028': {'chuva': 'chuva'},
+  'G1034': {'comestível': 'comestível'},
+  'G1051': {'leite': 'leite'},
 };
 
 const _reviewedCompoundGlosses = {
