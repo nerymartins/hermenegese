@@ -28248,6 +28248,49 @@ const _reviewedGlosses = {
   },
   'G4670': {'lugar na palestina': '', 'sedom': 'Sodoma'},
   'G4672': {'filho de davi': '', 'selomo': 'Salomão'},
+  'G4673': {
+    'bier': 'maca',
+    'receptáculo fúnebre urn': 'maca',
+    'caixão': 'maca',
+  },
+  'G4674': {'de você': 'seu', 'sua': 'seu', 'teu': 'seu', 'o teu': 'seu'},
+  'G4676': {
+    'tecido facial': 'lenço',
+    'guardanapo': 'lenço',
+    'lenços de papel': 'lenço',
+    'toalha': 'lenço',
+    'sudarium': 'lenço',
+    'toalha para limpar a transpiração do rosto': 'lenço',
+    'amarrar': 'lenço',
+  },
+  'G4677': {
+    'susanna': 'Susana',
+    'susannah': 'Susana',
+    'shoshannah': 'Susana',
+    'israelitas': '',
+    'lírio': '',
+  },
+  'G4681': {'spania': 'Espanha', 'região da europa': ''},
+  'G4682': {
+    'lançar num ajuste': 'lançar em convulsões',
+    'aparentemente fortalecido de g4685 através da ideia de contração espasmódica':
+        'lançar em convulsões',
+    'aparentemente fortalecido de g4685 através da ideia de contração espasmódica)':
+        'lançar em convulsões',
+    'mutilar': 'lançar em convulsões',
+    'convluse com epilepsia': 'lançar em convulsões',
+  },
+  'G4683': {
+    'para invólucro em panos': 'envolver em faixas',
+    'vestir em tiras de pano': 'envolver em faixas',
+    'embrulhar em tiras de pano': 'envolver em faixas',
+    'swathe': 'envolver em faixas',
+  },
+  'G4684': {
+    'ser voluptuosa': 'viver indulgentemente',
+    'voluptuoso': 'viver indulgentemente',
+    'ser voluptuoso': 'viver indulgentemente',
+  },
 };
 
 const _reviewedCompoundGlosses = {
