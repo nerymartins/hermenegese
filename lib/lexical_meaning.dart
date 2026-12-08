@@ -32892,6 +32892,43 @@ const _reviewedGlosses = {
     'grãos': 'trigo',
     'grãos, especialmente trigo': 'trigo',
   },
+  'G4621A': {
+    'alimentos': 'alimentos',
+    'grãos': 'alimentos',
+    'grãos, especialmente trigo': 'alimentos',
+  },
+  'G4629': {'vestuário': 'roupa'},
+  'G4634': {
+    'festa dos tabernáculos': 'festa dos tabernáculos',
+    'celebração das tendas': 'festa dos tabernáculos',
+    'o Festival dos Tabernáculos (assim chamado do costume de erigir cabines para casas temporárias)':
+        'festa dos tabernáculos',
+  },
+  'G4635': {
+    'fabricante de tendas': 'fabricante de tendas',
+    'um fabricante de tendas': 'fabricante de tendas',
+  },
+  'G4651': {
+    'escorpião': 'escorpião',
+    'um "escorpião" (da sua picada)': 'escorpião',
+  },
+  'G4685': {
+    'puxar': 'puxar',
+    'arrastar': 'puxar',
+    'desenhar': 'puxar',
+    'para desenhar': 'puxar',
+  },
+  'G4687A': {
+    'semear sobre': 'semear sobre',
+    'portar': 'semear sobre',
+    'além disso': 'semear sobre',
+    'semear em cima de': 'semear sobre',
+    'para portar, além disso': 'semear sobre',
+    'para semear em cima de': 'semear sobre',
+    'para dispersão, ou seja, porca (literalmente ou figurativamente)':
+        'semear sobre',
+  },
+  'G4699': {'esponja': 'esponja', 'um "esponja"': 'esponja'},
 };
 
 const _reviewedCompoundGlosses = {
