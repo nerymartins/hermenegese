@@ -25534,6 +25534,19 @@ const _reviewedGlosses = {
     'discriminativo': 'capaz de julgar',
   },
   'G2925': {'rap': ''},
+  'G2926': {'lugar escondido': 'local secreto'},
+  'G2929': {'fazer': '', 'assemelhar-se gelo': ''},
+  'G2930': {'i.e. (por analogia) pedra "cristal"': ''},
+  'G2933': {'aquisição': 'propriedade'},
+  'G2934': {'animal doméstico': 'besta de carga', 'propriedade': ''},
+  'G2936': {
+    'criação no nt': 'criar',
+    'encontrar': '',
+    'encontrado': '',
+    'fabricar': 'criar',
+  },
+  'G2938': {'formação original': 'criação', 'produto': 'criação'},
+  'G2939': {'deus': '', 'fundador': 'criador'},
 };
 
 const _reviewedCompoundGlosses = {
