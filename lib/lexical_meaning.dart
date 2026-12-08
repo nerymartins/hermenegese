@@ -27282,6 +27282,35 @@ const _reviewedGlosses = {
     'ser o primeiro a esperar': 'esperar de antemão',
     'esperar com antecedência de outra confirmação': 'esperar de antemão',
   },
+  'G4278': {
+    'começar anteriormente': 'começar antes',
+    'começar já': 'começar antes',
+  },
+  'G4279': {'promessa do velho': 'prometer de antemão'},
+  'G4282': {'caber com antecedência': 'preparar com antecedência'},
+  'G4283': {
+    'anunciar boas notícias com antecedência':
+        'trazer as boas novas antes do tempo',
+  },
+  'G4284': {
+    'ter um benefício maior': 'superar',
+    'experimentar uma vantagem superior': 'superar',
+    'manter-se diante dos outros': 'superar',
+  },
+  'G4287': {
+    'definir hora': 'tempo designado',
+    'dia designado': 'tempo designado',
+    'fixado previamente': 'tempo designado',
+  },
+  'G4288': {'desejo': 'ânsia', 'alegria': 'ânsia', 'predisposição': 'ânsia'},
+  'G4289': {
+    'de bom grado': 'ansioso',
+    'se desejar': 'ansioso',
+    'ansiosamente': 'ansioso',
+    'em espírito': 'ansioso',
+    'predisposto': 'ansioso',
+    'prontidão': 'ansioso',
+  },
 };
 
 const _reviewedCompoundGlosses = {
