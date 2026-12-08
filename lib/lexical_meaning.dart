@@ -28262,6 +28262,9 @@ const _reviewedGlosses = {
     'sudarium': 'lenço',
     'toalha para limpar a transpiração do rosto': 'lenço',
     'amarrar': 'lenço',
+    'para amarrar': 'lenço',
+    'amarrar o rosto de um cadáver': 'lenço',
+    'para amarrar o rosto de um cadáver': 'lenço',
   },
   'G4677': {
     'susanna': 'Susana',
@@ -28291,6 +28294,41 @@ const _reviewedGlosses = {
     'voluptuoso': 'viver indulgentemente',
     'ser voluptuoso': 'viver indulgentemente',
   },
+  'G4686': {
+    'bando de soldados': 'coorte',
+    'massa de homens': 'coorte',
+    'bobina spira': 'coorte',
+    'também um pelotão de zeladores levíticos': 'coorte',
+    'pelotão de zeladores levíticos': 'coorte',
+  },
+  'G4687': {'para dispersão': 'semear', 'porca': 'semear'},
+  'G4689': {
+    'derramar como uma libação': 'derramar uma libação',
+    'derramar uma oferta': 'derramar uma libação',
+    'devotar uma vida ou sangue': 'derramar uma libação',
+  },
+  'G4693': {
+    'den': 'caverna',
+    'esconderijo': 'caverna',
+    'esconderijo ou resort': 'caverna',
+    'resort': 'caverna',
+  },
+  'G4695': {
+    'localizar': 'manchar',
+    'manchar ou solo': 'manchar',
+    'solo': 'manchar',
+  },
+  'G4696': {'local': 'mancha', 'defeito': 'mancha', 'desgraça': 'mancha'},
+  'G4697': {
+    'ter grande afeição por': 'ter compaixão',
+    'amor': 'ter compaixão',
+    'compaixão': 'ter compaixão',
+    'sentir compaixão por': 'ter compaixão',
+    'ter os intestinos anseiam': 'ter compaixão',
+    'sentir simpatia': 'ter compaixão',
+    'pena': 'ter compaixão',
+  },
+  'G4701': {'parentagem': 'descendência', 'semeadura': 'descendência'},
 };
 
 const _reviewedCompoundGlosses = {
