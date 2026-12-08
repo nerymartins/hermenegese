@@ -34239,6 +34239,37 @@ const _reviewedGlosses = {
         'necessidade',
     'ser necessário': 'necessidade',
   },
+  'A2819': {
+    'necessidade': 'necessidade',
+    'que precisa': 'necessidade',
+    'coisas necessárias': 'necessidade',
+    'requisito': 'necessidade',
+  },
+  'H2851': {'terror': 'terror', 'medo': 'terror', 'pavor': 'terror'},
+  'H2861': {'casamento': 'casamento'},
+  'H2870A': {
+    'Tabeel': 'Tabeel',
+    'nome de um sírio e de um persa': 'Tabeel',
+    'bom para nada': 'Tabeel',
+  },
+  'H2870B': {
+    'Tabeal': 'Tabeal',
+    'nome de um sírio e de um persa': 'Tabeal',
+    'bom para nada': 'Tabeal',
+  },
+  'H2894': {
+    'varrer': 'varrer',
+    'para varrer': 'varrer',
+    'e eu o varrerei com o sinal da destruição': 'varrer',
+  },
+  'H2900A': {
+    'Tobias': 'Tobias',
+    'nome de três israelitas e de um samaritano': 'Tobias',
+  },
+  'H2900B': {
+    'Tobias': 'Tobias',
+    'nome de três israelitas e de um samaritano': 'Tobias',
+  },
 };
 
 const _reviewedCompoundGlosses = {
