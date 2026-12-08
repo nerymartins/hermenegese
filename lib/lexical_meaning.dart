@@ -12075,13 +12075,12 @@ const _reviewedGlosses = {
     'G2283': {'Oath': ''},
     'G2284': {'Oikia': ''},
     'G2285': {'Olethros': ''},
-
     'G2286': {'Odontos': ''},
     'G2287': {'Oikouros': ''},
     'G2288': {'Ore': ''},
     'G2289': {'Orgia': ''},
     'G2290': {'Osteon': ''},
-    'G2291': {'Ousia': ''},
+
     'G2292': {'Pab': ''},
     'G2293': {'Pamm': ''},
     'G2294': {'Pano': ''},
