@@ -24931,6 +24931,14 @@ const _reviewedGlosses = {
     'visitar e obter informações': 'visitar para obter informações',
     'saber': '',
   },
+  'G2479': {'concentração': 'força', 'forma de g2192': '', 'comparar': ''},
+  'G2482': {'italia': '', 'região da europa': ''},
+  'G2483': {'pertencente à itália': '', 'itálico': ''},
+  'G2484': {'ituræa': '', 'jetur': '', 'região da palestina': ''},
+  'G2486': {'criatura marinha': 'peixe', 'peixes': 'peixe'},
+  'G2487': {'fazer como outros fazem': 'imitar', 'faixa': ''},
+  'G2488': {'jotham': 'Jotão', 'israelita': '', 'joatham': 'Jotão'},
+  'G2489': {'joanna': 'Joana', 'cristã': ''},
 };
 
 const _reviewedCompoundGlosses = {
