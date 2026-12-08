@@ -27459,6 +27459,38 @@ const _reviewedGlosses = {
     'dedicar-se a': 'persistência',
     'para dedicar-se a': 'persistência',
   },
+  'G4344': {'almofada': 'travesseiro', 'para a cabeça': 'travesseiro'},
+  'G4345': {
+    'para se tornar uma parte de': 'aderir',
+    'para se juntar a': 'aderir',
+    'juntar-se a': 'aderir',
+    'dar um lote comum': 'aderir',
+    'associar com': 'aderir',
+  },
+  'G4346': {
+    'preconceito': 'parcialidade',
+    'inclinação para': 'parcialidade',
+    'proclividade': 'parcialidade',
+  },
+  'G4347': {
+    'para se tornar uma parte de': 'aderir',
+    'para se juntar a': 'aderir',
+    'juntar-se a': 'aderir',
+    'colar': 'aderir',
+  },
+  'G4351': {
+    'rolar contra': 'rolar até',
+    'rolar em direção': 'rolar até',
+    'bloco contra': 'rolar até',
+  },
+  'G4354': {'endereço': 'falar com', 'conversar': 'falar com'},
+  'G4356': {'admissão': 'aceitação'},
+  'G4358': {
+    'amarrar': 'atracar',
+    'ancorar': 'atracar',
+    'terra em': 'atracar',
+    'atracar para': 'atracar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
