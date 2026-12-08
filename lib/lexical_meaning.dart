@@ -30479,6 +30479,46 @@ const _reviewedGlosses = {
     'ágata, calcedónia': 'calcedônia',
     'ágata': 'calcedônia',
   },
+  'G5473': {'prato de cobre': 'recipiente de bronze'},
+  'G5474': {
+    'latão fino': 'bronze fino',
+    'cobre polido': 'bronze fino',
+    'liga de cobre e prata com um brilho brilhante': 'bronze fino',
+  },
+  'G5476': {'terra': 'no chão', 'prostrado': 'no chão'},
+  'G5477': {
+    'chanaan': 'Canaã',
+    'kenaan': 'Canaã',
+    'nome antigo da palestina': '',
+  },
+  'G5478': {
+    'cananeus': 'cananeu',
+    'chanaanæan': 'cananeu',
+    'kenaanite': 'cananeu',
+    'nativo da palestina gentil': 'cananeu',
+  },
+  'G5481': {
+    'graver': 'representação exata',
+    'gravura': 'representação exata',
+    'figura carimbada': 'representação exata',
+    'cópia exata ou representação': 'representação exata',
+  },
+  'G5482': {
+    'barricada': 'paliçada',
+    'estaca': 'paliçada',
+    'paliçada ou muralha': 'paliçada',
+    'muralha': 'paliçada',
+    'palisade': 'paliçada',
+  },
+  'G5486': {
+    'presente gracioso': 'dom',
+    'presente': 'dom',
+    'gratuidade': 'dom',
+    'libertação': 'dom',
+    'dotação': 'dom',
+    'qualificação religiosa': 'dom',
+    'faculdade milagrosa': 'dom',
+  },
 };
 
 const _reviewedCompoundGlosses = {
