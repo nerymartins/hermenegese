@@ -30149,6 +30149,45 @@ const _reviewedGlosses = {
     'aprendido': 'Filólogo',
     'cristão': '',
   },
+  'G5379': {
+    'querer discutir': 'desejo de discutir',
+    'disponibilidade para argumentar': 'desejo de discutir',
+    'brigas': 'desejo de discutir',
+    'discórdia': 'desejo de discutir',
+    'disputa': 'desejo de discutir',
+  },
+  'G5380': {
+    'brigas': 'dado a discutir',
+    'afeiçoado a conflitos': 'dado a discutir',
+    'disputas': 'dado a discutir',
+    'dado ao argumento': 'dado a discutir',
+  },
+  'G5381': {
+    'receber um estranho como convidado': 'hospitalidade',
+    'hospitableness': 'hospitalidade',
+  },
+  'G5382': {
+    'ser hospitaleiro': 'hospitaleiro',
+    'afeiçoado a convidados': 'hospitaleiro',
+  },
+  'G5383': {
+    'desejar ordenar aos outros': 'desejar ser o primeiro',
+    'estar afeiçoado de ser primeiro': 'desejar ser o primeiro',
+    'afeiçoado de ser primeiro': 'desejar ser o primeiro',
+    'ambicioso de distinção': 'desejar ser o primeiro',
+  },
+  'G5384': {
+    'afeiçoado': 'amigo',
+    'amigável ainda como': 'amigo',
+    'associado': 'amigo',
+    'vizinho': 'amigo',
+  },
+  'G5385': {
+    'compreensão humana': 'filosofia',
+    'sabedoria humana': 'filosofia',
+    'sofismas judeus': 'filosofia',
+  },
+  'G5386': {'estudioso': 'filósofo', 'gosta de coisas sábias': 'filósofo'},
 };
 
 const _reviewedCompoundGlosses = {
