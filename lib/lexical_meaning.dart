@@ -27217,6 +27217,41 @@ const _reviewedGlosses = {
     'cabeça em primeiro lugar': 'prostrado',
   },
   'G4250': {'anterior': 'antes', 'mais cedo': 'antes'},
+  'G4251': {
+    'prisca ou priscilla': 'Priscila',
+    'mulher cristã': '',
+    'antigo': '',
+    'feminino de priscus': '',
+    'priska': 'Priscila',
+  },
+  'G4256': {
+    'anteriormente acusar': 'acusar previamente',
+    'acusar já': 'acusar previamente',
+  },
+  'G4257': {'ouvir já': 'ouvir antes', 'antecipar': 'ouvir antes'},
+  'G4258': {
+    'pecar anteriormente': 'pecar antes',
+    'pecar-se': 'pecar antes',
+    'ter pecado': 'pecar antes',
+    'ao pecado anterior': 'pecar antes',
+  },
+  'G4259': {
+    'tribunal de justiça': 'vestíbulo',
+    'gateway': 'vestíbulo',
+    'tribunal principal': 'vestíbulo',
+  },
+  'G4261': {
+    'brotar folhas': 'brotar',
+    'broto': 'brotar',
+    'empurrar para a frente': 'brotar',
+    'lançar para a frente': 'brotar',
+    'germinar': 'brotar',
+  },
+  'G4262': {
+    'relativo às ovelhas': 'de ovelhas',
+    'através do qual foram conduzidos para jerusalém': 'de ovelhas',
+  },
+  'G4263': {'pessoa que é como uma ovelha': 'ovelha'},
 };
 
 const _reviewedCompoundGlosses = {
