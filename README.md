@@ -233,8 +233,12 @@ no mesmo termo. Infinitivos precedidos de “para” aparecem sem a preposição
 (“para cavar” → “cavar”, sem repetir o verbo já listado), cláusulas
 explicativas (“espírito está agitado”) são omitidas e idiomatismos
 literais com partes do corpo (“abrir ouvidos”) são reduzidos ao núcleo
-(“ouvir”) ou omitidos quando o sentido já consta de outra forma.
-Gerúndios aparecem como infinitivo (“brilhando” → “brilhar”, “continuar
+(“ouvir”) ou omitidos quando o sentido já consta de outra forma. Quando
+todas as glosas de uma palavra são filtradas, o significado revisado do
+verbete é exibido em seu lugar, para que nenhuma palavra fique sem
+significado; verbos aparecem sempre no infinitivo e substantivos,
+adjetivos e artigos no nominativo singular. Gerúndios aparecem como
+infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados
 (“especificamente”) são omitidos, “algo escrito” aparece sem o pronome
 (“escrito”) e idiomatismos literais com olhos, boca e coração (“fechar os

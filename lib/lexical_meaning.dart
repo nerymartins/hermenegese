@@ -245,16 +245,12 @@ const _excludedSummaryGlosses = {
 const _reviewedGlosses = {
   'H329': {'espinho-árvore (especialmente o buckthorn)': 'árvore espinhosa'},
   'H781': {'desposar': 'prometer em casamento'},
-  'H1223': {'fold': 'curral de ovelhas', 'sheep-': 'ovelhas'},
+  'H1223': {'fold': 'curral de ovelhas', 'sheep-': 'ovelha'},
   'H1563': {'fold': 'dobrar', 'fold together': 'dobrar junto'},
   'H3925': {'para goad': 'estimular'},
   'H4356': {'fold': 'curral'},
   'H4451': {'ox-goad': 'aguilhão'},
-  'H4586': {
-    'meunite': 'meunita',
-    "me'unim": 'meunitas',
-    "me'unites": 'meunitas',
-  },
+  'H4586': {'meunite': 'meunita', "me'unim": 'meunita', "me'unites": 'meunita'},
   'H7021': {'frasco-gourde': 'cabaça', 'ricinus': 'mamona'},
   'H7292': {'sobrepujar': 'impressionar profundamente'},
   'H0001': {'pai': ''},
@@ -771,7 +767,7 @@ const _reviewedGlosses = {
     'colocar alto': 'elevar',
     'crescer alto': 'crescer',
     'tomar sobre si': '',
-    'prevalecido': 'prevalecente',
+    'prevalecido': 'prevalecer',
     'apreciar-se': 'orgulhar-se',
     'ficar orgulhoso': 'orgulhar-se',
     'tirar o jugo': 'aliviar',
@@ -794,7 +790,7 @@ const _reviewedGlosses = {
     'colocar alto': 'elevar',
     'crescer alto': 'crescer',
     'tomar sobre si': '',
-    'prevalecido': 'prevalecente',
+    'prevalecido': 'prevalecer',
     'apreciar-se': 'orgulhar-se',
     'ficar orgulhoso': 'orgulhar-se',
     'tirar o jugo': 'aliviar',
@@ -1004,7 +1000,7 @@ const _reviewedGlosses = {
     'pouco de tempo': 'brevemente',
   },
   'H8180': {
-    'povo da cidade': 'concidadãos',
+    'povo da cidade': 'concidadão',
     'gente da cidade': '',
     'meus concidadãos': '',
     'porta da estrumeira': 'Portão do esterco',
@@ -1024,7 +1020,7 @@ const _reviewedGlosses = {
     'medidas': 'medir',
   },
   'H8179A': {
-    'povo da cidade': 'concidadãos',
+    'povo da cidade': 'concidadão',
     'gente da cidade': '',
     'meus concidadãos': '',
     'porta da estrumeira': 'Portão do esterco',
@@ -1107,8 +1103,8 @@ const _reviewedGlosses = {
     'libertar mantidas injustamente em cativeiro': 'libertar',
     'tirar do poder': 'destituir',
     'pôr em liberdade': 'libertar',
-    'olhos abertos': 'atento',
-    'olhos vigilantes': 'atento',
+    'olhos abertos': 'abrir',
+    'olhos vigilantes': 'abrir',
     'abrir a mão': '',
     'abrir ampla': '',
     'pedras gravadas com as gravuras de um selo': '',
@@ -1123,8 +1119,8 @@ const _reviewedGlosses = {
     'libertar mantidas injustamente em cativeiro': 'libertar',
     'tirar do poder': 'destituir',
     'pôr em liberdade': 'libertar',
-    'olhos abertos': 'atento',
-    'olhos vigilantes': 'atento',
+    'olhos abertos': 'abrir',
+    'olhos vigilantes': 'abrir',
     'abrir a mão': '',
     'abrir ampla': '',
     'pedras gravadas com as gravuras de um selo': '',
@@ -1873,7 +1869,7 @@ const _reviewedGlosses = {
     'envolver-se abertamente': 'envolver-se',
     'evitar que': 'evitar',
     'livrar de': 'livrar',
-    'encher as mãos com': 'enche as mãos',
+    'encher as mãos com': 'encher as mãos',
     'estender-se por todo': 'estender-se',
     'para encorpado': '',
     'por consequência': '',
@@ -1982,8 +1978,8 @@ const _reviewedGlosses = {
     'em várias aplicações': '',
   },
   'H1121A': {
-    'habitantes de': 'habitantes',
-    'originais de': 'originais',
+    'habitantes de': 'habitante',
+    'originais de': 'original',
     'com a idade de': 'idade',
     'bene': '',
     'porta dos filhos do povo': 'Portão do Povo',
@@ -1991,8 +1987,8 @@ const _reviewedGlosses = {
     'título de uma canção popular': '',
   },
   'H1121B': {
-    'habitantes de': 'habitantes',
-    'originais de': 'originais',
+    'habitantes de': 'habitante',
+    'originais de': 'original',
     'com a idade de': 'idade',
     'bene': '',
     'porta dos filhos do povo': 'Portão do Povo',
@@ -2000,8 +1996,8 @@ const _reviewedGlosses = {
     'título de uma canção popular': '',
   },
   'A1123': {
-    'habitantes de': 'habitantes',
-    'originais de': 'originais',
+    'habitantes de': 'habitante',
+    'originais de': 'original',
     'com a idade de': 'idade',
     'bene': '',
     'porta dos filhos do povo': 'Portão do Povo',
@@ -2009,8 +2005,8 @@ const _reviewedGlosses = {
     'título de uma canção popular': '',
   },
   'H1122': {
-    'habitantes de': 'habitantes',
-    'originais de': 'originais',
+    'habitantes de': 'habitante',
+    'originais de': 'original',
     'com a idade de': 'idade',
     'bene': '',
     'porta dos filhos do povo': 'Portão do Povo',
@@ -2018,8 +2014,8 @@ const _reviewedGlosses = {
     'título de uma canção popular': '',
   },
   'H4192': {
-    'habitantes de': 'habitantes',
-    'originais de': 'originais',
+    'habitantes de': 'habitante',
+    'originais de': 'original',
     'com a idade de': 'idade',
     'bene': '',
     'porta dos filhos do povo': 'Portão do Povo',
@@ -2241,7 +2237,7 @@ const _reviewedGlosses = {
     'garantir a segurança de': 'garantir a segurança',
     'arriscar-se a': 'arriscar-se',
     'fazer no entardecer': 'ao entardecer',
-    'fazer de tarde': 'de tarde',
+    'fazer de tarde': 'anoitecer',
     'para o tráfego': '',
     'dar em penhor': 'penhorar',
     'ir com certeza para': '',
@@ -2257,7 +2253,7 @@ const _reviewedGlosses = {
     'garantir a segurança de': 'garantir a segurança',
     'arriscar-se a': 'arriscar-se',
     'fazer no entardecer': 'ao entardecer',
-    'fazer de tarde': 'de tarde',
+    'fazer de tarde': 'anoitecer',
     'para o tráfego': '',
     'dar em penhor': 'penhorar',
     'ir com certeza para': '',
@@ -2273,7 +2269,7 @@ const _reviewedGlosses = {
     'garantir a segurança de': 'garantir a segurança',
     'arriscar-se a': 'arriscar-se',
     'fazer no entardecer': 'ao entardecer',
-    'fazer de tarde': 'de tarde',
+    'fazer de tarde': 'anoitecer',
     'para o tráfego': '',
     'dar em penhor': 'penhorar',
     'ir com certeza para': '',
@@ -2289,7 +2285,7 @@ const _reviewedGlosses = {
     'garantir a segurança de': 'garantir a segurança',
     'arriscar-se a': 'arriscar-se',
     'fazer no entardecer': 'ao entardecer',
-    'fazer de tarde': 'de tarde',
+    'fazer de tarde': 'anoitecer',
     'para o tráfego': '',
     'dar em penhor': 'penhorar',
     'ir com certeza para': '',
@@ -2965,7 +2961,7 @@ const _reviewedGlosses = {
   'H4116': {
     'agir logo': 'apressar-se',
     'agir rapidamente': 'apressar-se',
-    'desalentado de coração': 'desalentado',
+    'desalentado de coração': 'desanimar-se',
     'não vingar': '',
     'ser logo': 'acontecer logo',
     'ser líquido ou fluir facilmente': 'fluir facilmente',
@@ -2973,7 +2969,7 @@ const _reviewedGlosses = {
   'H4117': {
     'agir logo': 'apressar-se',
     'agir rapidamente': 'apressar-se',
-    'desalentado de coração': 'desalentado',
+    'desalentado de coração': 'desanimar-se',
     'não vingar': '',
     'ser logo': 'acontecer logo',
     'ser líquido ou fluir facilmente': 'fluir facilmente',
@@ -2981,7 +2977,7 @@ const _reviewedGlosses = {
   'H4118A': {
     'agir logo': 'apressar-se',
     'agir rapidamente': 'apressar-se',
-    'desalentado de coração': 'desalentado',
+    'desalentado de coração': 'desanimar-se',
     'não vingar': '',
     'ser logo': 'acontecer logo',
     'ser líquido ou fluir facilmente': 'fluir facilmente',
@@ -2989,7 +2985,7 @@ const _reviewedGlosses = {
   'H4118B': {
     'agir logo': 'apressar-se',
     'agir rapidamente': 'apressar-se',
-    'desalentado de coração': 'desalentado',
+    'desalentado de coração': 'desanimar-se',
     'não vingar': '',
     'ser logo': 'acontecer logo',
     'ser líquido ou fluir facilmente': 'fluir facilmente',
@@ -3753,27 +3749,27 @@ const _reviewedGlosses = {
   'A1247': {
     'com a idade de': 'idade',
     'por extensão país aberto': '',
-    'grãos de qualquer espécie': 'grãos',
+    'grãos de qualquer espécie': 'grão',
   },
   'H1248': {
     'com a idade de': 'idade',
     'por extensão país aberto': '',
-    'grãos de qualquer espécie': 'grãos',
+    'grãos de qualquer espécie': 'grão',
   },
   'H1249': {
     'com a idade de': 'idade',
     'por extensão país aberto': '',
-    'grãos de qualquer espécie': 'grãos',
+    'grãos de qualquer espécie': 'grão',
   },
   'H1250': {
     'com a idade de': 'idade',
     'por extensão país aberto': '',
-    'grãos de qualquer espécie': 'grãos',
+    'grãos de qualquer espécie': 'grão',
   },
   'A1251': {
     'com a idade de': 'idade',
     'por extensão país aberto': '',
-    'grãos de qualquer espécie': 'grãos',
+    'grãos de qualquer espécie': 'grão',
   },
   'H1396': {
     'dar força': 'fortalecer',
@@ -4200,7 +4196,7 @@ const _reviewedGlosses = {
     'fonte de água': '',
     'sangue pelo': '',
     'escavado': '',
-    'também de lágrimas': 'lágrimas',
+    'também de lágrimas': 'lágrima',
     'sabedoria': '',
   },
   'H4751': {'em amargura': '', 'também amargura': ''},
@@ -4395,7 +4391,7 @@ const _reviewedGlosses = {
     'início': '',
   },
   'H7227': {
-    'mais numerosos do que': 'mais numerosos',
+    'mais numerosos do que': 'mais numeroso',
     'idade': '',
     'tamanho': '',
     'número': '',
@@ -4750,7 +4746,7 @@ const _reviewedGlosses = {
     'viver como aqueles de baixo condição': '',
   },
   'G5043': {
-    'pessoas de': 'habitantes',
+    'pessoas de': 'habitante',
     'meu querido homem': '',
     'meu caro rapaz': '',
     'minha querida': '',
@@ -23988,7 +23984,7 @@ const _reviewedGlosses = {
   'H8591': {'escarnecer': 'zombar'},
   'G173': {'brier': 'espinheiro'},
   'G535': {'completação': 'conclusão'},
-  'G892': {'chaff': 'cascas de grãos'},
+  'G892': {'chaff': 'casca de grão'},
   'G942': {'brier': 'espinheiro', 'arbusto de brier': 'espinheiro'},
   'G943': {'banho': 'bato', 'ou medida para líquidos': 'bato'},
   'G3031': {'censer': 'incensário'},
@@ -32101,7 +32097,7 @@ const _reviewedGlosses = {
     'estar por perto': 'cercar',
     'cercar, ou seja, cercar': 'cercar',
   },
-  'G2950': {'címbalos': 'címbalos', 'um "cimbal" (como vazio)': 'címbalos'},
+  'G2950': {'címbalos': 'címbalo', 'um "cimbal" (como vazio)': 'címbalo'},
   'G2955A': {
     'curvar-se': 'curvar-se',
     'para se curvar': 'curvar-se',
@@ -33581,11 +33577,11 @@ const _reviewedGlosses = {
     'distrito na Palestina': 'Assurim',
   },
   'H805B': {
-    'assuritas': 'assuritas',
-    'Aser': 'assuritas',
-    'aser': 'assuritas',
-    'ashurite ou habitante de ashur': 'assuritas',
-    'distrito na Palestina': 'assuritas',
+    'assuritas': 'assurita',
+    'Aser': 'assurita',
+    'aser': 'assurita',
+    'ashurite ou habitante de ashur': 'assurita',
+    'distrito na Palestina': 'assurita',
   },
   'H810': {'testículo': 'testículo'},
   'H821A': {
@@ -33795,11 +33791,11 @@ const _reviewedGlosses = {
     'grizite ou membro de uma tribo nativa na Palestina': 'gersita',
   },
   'H1511B': {
-    'girzitas': 'girzitas',
-    'gersitas': 'girzitas',
+    'girzitas': 'girzita',
+    'gersitas': 'girzita',
     'grizite (coletivamente) ou membro de uma tribo nativa na Palestina':
         'girzitas',
-    'grizite ou membro de uma tribo nativa na Palestina': 'girzitas',
+    'grizite ou membro de uma tribo nativa na Palestina': 'girzita',
   },
   'H1513A': {
     'brasa': 'brasa',
@@ -33836,24 +33832,24 @@ const _reviewedGlosses = {
   'A1684': {'sacrificar': 'sacrificar', 'sacrifício': 'sacrificar'},
   'A1685': {'sacrifício': 'sacrifício'},
   'H1721A': {
-    'dodanitas': 'dodanitas',
-    'Dodanim': 'dodanitas',
-    'dodanim': 'dodanitas',
-    'ou descendentes de um filho de Javan': 'dodanitas',
-    'ou descendentes de um filho de javan': 'dodanitas',
-    'Rhodians': 'dodanitas',
-    'rhodians': 'dodanitas',
+    'dodanitas': 'dodanita',
+    'Dodanim': 'dodanita',
+    'dodanim': 'dodanita',
+    'ou descendentes de um filho de Javan': 'dodanita',
+    'ou descendentes de um filho de javan': 'dodanita',
+    'Rhodians': 'dodanita',
+    'rhodians': 'dodanita',
   },
   'H1721B': {
-    'dodanitas': 'dodanitas',
-    'Rodanim': 'dodanitas',
-    'rodanim': 'dodanitas',
-    'de Rodes': 'dodanitas',
-    'de rodes': 'dodanitas',
-    'ou descendentes de um filho de Javan': 'dodanitas',
-    'ou descendentes de um filho de javan': 'dodanitas',
-    'Rhodians': 'dodanitas',
-    'rhodians': 'dodanitas',
+    'dodanitas': 'dodanita',
+    'Rodanim': 'dodanita',
+    'rodanim': 'dodanita',
+    'de Rodes': 'dodanita',
+    'de rodes': 'dodanita',
+    'ou descendentes de um filho de Javan': 'dodanita',
+    'ou descendentes de um filho de javan': 'dodanita',
+    'Rhodians': 'dodanita',
+    'rhodians': 'dodanita',
   },
   'A1722': {'ouro': 'ouro'},
   'H1728': {'pescador': 'pescador'},
@@ -34070,12 +34066,12 @@ const _reviewedGlosses = {
   'H2208': {'velhice': 'velhice'},
   'H2209': {'velhice': 'velhice'},
   'H2235B': {
-    'legumes': 'legumes',
-    'vegetais': 'legumes',
-    'vegetal': 'legumes',
-    'algo semeado': 'legumes',
-    'algo semeado (apenas no plural)': 'legumes',
-    'ou seja': 'legumes',
+    'legumes': 'legume',
+    'vegetais': 'legume',
+    'vegetal': 'legume',
+    'algo semeado': 'legume',
+    'algo semeado (apenas no plural)': 'legume',
+    'ou seja': 'legume',
   },
   'H2256C': {
     'união': 'união',
@@ -34152,7 +34148,7 @@ const _reviewedGlosses = {
     'habilidade': 'sabedoria',
   },
   'H2472': {'sonho': 'sonho'},
-  'H2504': {'lombos': 'lombos', 'quadris': 'lombos'},
+  'H2504': {'lombos': 'lombo', 'quadris': 'lombo'},
   'H2537A': {
     'Hamutal': 'Hamutal',
     'chamutal ou chamital': 'Hamutal',
@@ -34595,20 +34591,20 @@ const _reviewedGlosses = {
     'liquidação': 'Manaate',
   },
   'H4506B': {
-    'manaatitas': 'manaatitas',
-    'manacate': 'manaatitas',
-    'nome de um edomita e de um lugar em Moabe': 'manaatitas',
-    'local de repouso': 'manaatitas',
-    'liquidação': 'manaatitas',
+    'manaatitas': 'manaatita',
+    'manacate': 'manaatita',
+    'nome de um edomita e de um lugar em Moabe': 'manaatita',
+    'local de repouso': 'manaatita',
+    'liquidação': 'manaatita',
   },
   'H4524B': {
-    'em círculos': 'em círculos',
-    'girar': 'em círculos',
-    'girando': 'em círculos',
-    'divan': 'em círculos',
-    'abstratamente em torno de': 'em círculos',
-    'o que rodeia': 'em círculos',
-    'é redondo': 'em círculos',
+    'em círculos': 'em círculo',
+    'girar': 'em círculo',
+    'girando': 'em círculo',
+    'divan': 'em círculo',
+    'abstratamente em torno de': 'em círculo',
+    'o que rodeia': 'em círculo',
+    'é redondo': 'em círculo',
   },
   'H4533': {'véu': 'véu'},
   'H4548A': {'prego': 'prego', 'peg': 'prego'},
@@ -34747,12 +34743,12 @@ const _reviewedGlosses = {
   'H5195': {'planta': 'planta'},
   'H5213': {'faísca': 'faísca', 'fagulha': 'faísca'},
   'A5232': {
-    'riquezas': 'riquezas',
-    'tesouro': 'riquezas',
-    'bens': 'riquezas',
-    'posses': 'riquezas',
-    'riqueza': 'riquezas',
-    'propriedade': 'riquezas',
+    'riquezas': 'riqueza',
+    'tesouro': 'riqueza',
+    'bens': 'riqueza',
+    'posses': 'riqueza',
+    'riqueza': 'riqueza',
+    'propriedade': 'riqueza',
   },
   'H5241': {'Nemuel': 'Nemuel', 'nome de dois israelitas': 'Nemuel'},
   'H5271A': {
@@ -34894,25 +34890,25 @@ const _reviewedGlosses = {
   'H5579': {'barbatana': 'barbatana', 'nadadeira': 'barbatana'},
   'H5580': {'traça': 'traça', 'mariposa': 'traça'},
   'H5587A': {
-    'pensamentos': 'pensamentos',
-    'opiniões': 'pensamentos',
-    'dividido': 'pensamentos',
-    'isto é': 'pensamentos',
-    'sentimento': 'pensamentos',
-    'inquietações': 'pensamentos',
-    'inquietação': 'pensamentos',
-    'pensamentos animados': 'pensamentos',
+    'pensamentos': 'pensamento',
+    'opiniões': 'pensamento',
+    'dividido': 'pensamento',
+    'isto é': 'pensamento',
+    'sentimento': 'pensamento',
+    'inquietações': 'pensamento',
+    'inquietação': 'pensamento',
+    'pensamentos animados': 'pensamento',
   },
   'H5587B': {
-    'pensamentos': 'pensamentos',
-    'pensamentos perturbadores': 'pensamentos',
-    'pensamentos inquietantes': 'pensamentos',
-    'dividido': 'pensamentos',
-    'isto é': 'pensamentos',
-    'sentimento': 'pensamentos',
-    'inquietações': 'pensamentos',
-    'inquietação': 'pensamentos',
-    'pensamentos animados': 'pensamentos',
+    'pensamentos': 'pensamento',
+    'pensamentos perturbadores': 'pensamento',
+    'pensamentos inquietantes': 'pensamento',
+    'dividido': 'pensamento',
+    'isto é': 'pensamento',
+    'sentimento': 'pensamento',
+    'inquietações': 'pensamento',
+    'inquietação': 'pensamento',
+    'pensamentos animados': 'pensamento',
   },
   'H5589': {'ramo': 'ramo', 'galho': 'ramo', 'bough': 'ramo', 'branch': 'ramo'},
   'H5591B': {
@@ -35332,13 +35328,13 @@ const _reviewedGlosses = {
     'choque': 'gafanhoto',
   },
   'H6767D': {
-    'címbalos': 'címbalos',
-    'pratos': 'címbalos',
-    'clatter': 'címbalos',
-    'críquete': 'címbalos',
-    'arpão': 'címbalos',
-    'címbalo': 'címbalos',
-    'choque': 'címbalos',
+    'címbalos': 'címbalo',
+    'pratos': 'címbalo',
+    'clatter': 'címbalo',
+    'críquete': 'címbalo',
+    'arpão': 'címbalo',
+    'címbalo': 'címbalo',
+    'choque': 'címbalo',
   },
   'H6785': {'lã': 'lã'},
   'H6797A': {
@@ -35894,6 +35890,53 @@ const _reviewedGlosses = {
   },
   'H8670': {'pagamento': 'pagamento', 'presente': 'pagamento'},
   'H8671': {'nono': 'nono'},
+  'H7823A': {
+    'brotação espontânea': 'brotação espontânea',
+    'o que brota espontaneamente': 'brotação espontânea',
+    'pós-crescimento': 'brotação espontânea',
+  },
+  'G1390': {'dom': 'dom', 'presente': 'dom'},
+  'G1494A': {
+    'sacrificado': 'sacrificado',
+    'o que foi sacrificado': 'sacrificado',
+    'tendo sido sacrificado a uma divindade': 'sacrificado',
+  },
+  'G3964A': {
+    'parricida': 'parricida',
+    'um que mata o pai': 'parricida',
+    'parricídio': 'parricida',
+  },
+  'G848': {
+    'ele': 'ele',
+    'self': 'ele',
+    'self (em algum caso oblíquo ou relação reflexiva)': 'ele',
+  },
+  'G1473': {'eu': 'eu'},
+  'G2277': {
+    'ser': 'ser',
+    'que ele seja': 'ser',
+    'que ele seja (ou seja)': 'ser',
+  },
+  'G2400': {
+    'eis': 'eis',
+    'usado como imperativo lo': 'eis',
+    'usado como imperativo lo!': 'eis',
+    'lo': 'eis',
+  },
+  'G2534': {'até': 'até', 'e pelo menos': 'até', 'ou mesmo': 'até'},
+  'G3391': {'uma': 'uma', 'um': 'uma', 'ou primeiro': 'uma', 'primeiro': 'uma'},
+  'G3603': {'ser': 'ser', 'que é': 'ser'},
+  'G5123': {'a saber': 'a saber', 'ou seja': 'a saber'},
+  'H2004': {
+    'elas': 'elas',
+    '(utilizados apenas quando enfáticos)': 'elas',
+    'utilizados apenas quando enfáticos': 'elas',
+  },
+  'H3926': {
+    'para ele': 'para ele',
+    'a ele': 'para ele',
+    'a ou para': 'para ele',
+  },
 };
 
 const _reviewedCompoundGlosses = {
@@ -36064,8 +36107,30 @@ List<String> _cleanedParts(
   return parts;
 }
 
-String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) =>
-    _cleanedParts(glosses, strongKey(strong), <String>{}).join(', ');
+/// Meaning shown when every source gloss was filtered out (suppression
+/// entries, grammatical labels such as "presente"/"self", or missing
+/// translations): first the reviewed values for the code, then the raw
+/// glosses cleaned without the code-specific suppressions. A reviewed
+/// word must never be left without meaning.
+List<String> _fallbackParts(String code, Iterable<String> rawGlosses) {
+  final reviewed = _reviewedGlosses[code];
+  if (reviewed != null) {
+    final values = <String>[
+      for (final value in reviewed.values)
+        if (value.isNotEmpty) value,
+    ];
+    final parts = _cleanedParts(values, code, <String>{});
+    if (parts.isNotEmpty) return parts;
+  }
+  return _cleanedParts(rawGlosses, '', <String>{});
+}
+
+String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
+  final code = strongKey(strong);
+  final parts = _cleanedParts(glosses, code, <String>{});
+  if (parts.isNotEmpty) return parts.join(', ');
+  return _fallbackParts(code, glosses).join(', ');
+}
 
 /// Groups cleaned glosses by sense: dictionary senses first, in order,
 /// then any remaining glosses as a final group. Words already shown in
@@ -36088,6 +36153,17 @@ List<List<String>> lexicalSenseGroups(
     _withoutContainedParaphrases(_cleanedParts(extraGlosses, code, seen)),
   );
   if (extra.isNotEmpty) groups.add(_byUsability(extra));
+  if (groups.isEmpty) {
+    final fallback = _homogenizeVerbGlosses(
+      _withoutContainedParaphrases(
+        _fallbackParts(code, [
+          for (final senses in senseGlosses) ...senses,
+          ...extraGlosses,
+        ]),
+      ),
+    );
+    if (fallback.isNotEmpty) groups.add(_byUsability(fallback));
+  }
   return groups;
 }
 
