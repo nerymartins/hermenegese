@@ -26409,6 +26409,30 @@ const _reviewedGlosses = {
   },
   'G3701': {'visualidade': 'visão', 'aparição': 'visão'},
   'G3702': {'assados': 'cozidos'},
+  'G3703': {'par-tide da estação': ''},
+  'G3705': {'visto': 'visão', 'olhado': 'visão', 'espetáculo': 'visão'},
+  'G3707': {'capaz de ser visto': 'visível'},
+  'G3710': {
+    'tornar-se exasperado': 'enfurecer-se',
+    'provocar ou enfurecer': 'enfurecer-se',
+  },
+  'G3711': {'temperado rápido': 'irado', 'irascível': 'irado'},
+  'G3712': {
+    'fathom': 'braça',
+    'estiramento dos braços': 'braça',
+    'braçadeira': 'braça',
+  },
+  'G3713': {
+    'para se esforçar para alcançar': 'anhelar',
+    'para ansiosamente anelar por': 'anhelar',
+    'esticar-se': 'anhelar',
+    'alcançar depois': 'anhelar',
+  },
+  'G3714': {
+    'de g5561 as highlands': '',
+    'montanhoso': 'região montanhosa',
+    'feminino por': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
