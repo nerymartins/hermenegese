@@ -25976,6 +25976,19 @@ const _reviewedGlosses = {
   'G3357': {'ligeiramente': 'moderadamente'},
   'G3367': {'coisa': '', 'mulher': '', 'nem sequer uma homem': ''},
   'G3368': {'nem mesmo nunca': 'nunca'},
+  'G3369': {'nem mesmo ainda': 'ainda não'},
+  'G3370': {'mediana ou habitante dos meios de comunicação': ''},
+  'G3371': {'não mais': 'já não mais'},
+  'G3373': {'alongar': 'crescer', 'ampliar': 'crescer'},
+  'G3375': {'de afirmação': '', 'com certeza': ''},
+  'G3377': {
+    'assim': '',
+    'chamar à mente': '',
+    'declarar': 'informar',
+    'relatar': 'informar',
+  },
+  'G3388': {'matriz': 'útero'},
+  'G3393': {'falta devidamente': '', 'efeito': ''},
 };
 
 const _reviewedCompoundGlosses = {
