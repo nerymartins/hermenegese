@@ -27975,6 +27975,17 @@ const _reviewedGlosses = {
   'G4536': {'trompete': 'trombeta'},
   'G4538': {'trombeta': 'trompetista'},
   'G4539': {'israelita': '', 'selomá': 'Salomé'},
+  'G4540': {'cidade e região da palestina': '', 'shomeron': 'Samaria'},
+  'G4541': {'habitante de samaria': 'samaritano'},
+  'G4542': {
+    'mulher de samaria': 'samaritana',
+    'mulher samaritana': 'samaritana',
+  },
+  'G4544': {'samus': 'Samos', 'ilha do mediterrâneo': ''},
+  'G4545': {'israelita': '', 'semuel': 'Samuel'},
+  'G4546': {'israelita': '', 'sampson': 'Sansão', 'shimshon': 'Sansão'},
+  'G4547': {'chinelo ou um bloco único': 'sandália', 'chinelo': 'sandália'},
+  'G4549': {'nome judeu de paulo': '', 'saul': 'Saulo', 'shaul': 'Saulo'},
 };
 
 const _reviewedCompoundGlosses = {
