@@ -35426,6 +35426,33 @@ const _reviewedGlosses = {
     'anterior': 'primeiro',
   },
   'H6959': {'capacete': 'capacete'},
+  'H6967': {'altura': 'altura', 'estatura': 'altura'},
+  'H6976B': {
+    'Hacoz': 'Hacoz',
+    'kots': 'Hacoz',
+    'nome de dois israelitas': 'Hacoz',
+  },
+  'H7025A': {
+    'Quir-Heres': 'Quir-Heres',
+    'kir-cheres ou kir-chareseth': 'Quir-Heres',
+    'lugar em Moab': 'Quir-Heres',
+    'lugar em moab': 'Quir-Heres',
+  },
+  'H7025B': {
+    'Quir-Haresete': 'Quir-Haresete',
+    'kir-cheres ou kir-chareseth': 'Quir-Haresete',
+    'lugar em Moab': 'Quir-Haresete',
+    'lugar em moab': 'Quir-Haresete',
+  },
+  'H7027': {'Quis': 'Quis', 'nome de cinco israelitas': 'Quis'},
+  'A7030': {'lira': 'lira', 'cítara': 'lira', 'harpa': 'lira'},
+  'H7055': {
+    'Quemuel': 'Quemuel',
+    'nome de um parente de Abraão': 'Quemuel',
+    'nome de um parente de abraão': 'Quemuel',
+    'e de dois israelitas': 'Quemuel',
+  },
+  'H7099': {'fim': 'fim', 'limite': 'fim', 'borda': 'fim'},
 };
 
 const _reviewedCompoundGlosses = {
