@@ -25989,6 +25989,21 @@ const _reviewedGlosses = {
   },
   'G3388': {'matriz': 'útero'},
   'G3393': {'falta devidamente': '', 'efeito': ''},
+  'G3394': {
+    'mal': 'impureza',
+    'impuro': 'impureza',
+    'contaminado': 'impureza',
+    'contaminação': 'impureza',
+    'ato': '',
+    'contaminação devidamente': 'impureza',
+  },
+  'G3395': {'composto': 'mistura'},
+  'G3399': {'cidade da ásia menor': ''},
+  'G3400': {'mil passos': 'milha'},
+  'G3404': {'amar menos': 'odiar'},
+  'G3405': {'retribuição': 'recompensa'},
+  'G3406': {'renumerador': 'recompensador'},
+  'G3407': {'trabalhador assalariado': 'trabalhador contratado'},
 };
 
 const _reviewedCompoundGlosses = {
