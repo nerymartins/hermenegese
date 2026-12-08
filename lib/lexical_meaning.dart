@@ -32710,6 +32710,37 @@ const _reviewedGlosses = {
     'pisidiano': 'de Pisídia',
     'Pisídia, uma região da Ásia Menor': 'de Pisídia',
   },
+  'G4110': {
+    'algo moldado': 'algo moldado',
+    'moldado': 'algo moldado',
+    'o que é formado': 'algo moldado',
+  },
+  'G4114': {'largura': 'largura'},
+  'G4178': {
+    'muitas vezes': 'muitas vezes',
+    'frequentemente': 'muitas vezes',
+    'muitas vezes, i.e. frequentemente': 'muitas vezes',
+  },
+  'G4188': {'bebida': 'bebida', 'uma bebida': 'bebida'},
+  'G4217': {
+    'de que tipo': 'de que tipo',
+    'de que tipo possível': 'de que tipo',
+    'seja o que for': 'de que tipo',
+    'Que tipo de': 'de que tipo',
+    'que tipo de': 'de que tipo',
+    'interrogativamente, seja o que for, ou seja, de que tipo possível':
+        'de que tipo',
+  },
+  'G4219': {
+    'quando': 'quando',
+    'advérbio interrogativo, a que horas': 'quando',
+  },
+  'G4236A': {
+    'mansidão': 'mansidão',
+    'brandura': 'mansidão',
+    'mansidão, por implicação, humildade': 'mansidão',
+  },
+  'G4246': {'ancião': 'ancião', 'velho': 'ancião', 'um velho': 'ancião'},
 };
 
 const _reviewedCompoundGlosses = {
