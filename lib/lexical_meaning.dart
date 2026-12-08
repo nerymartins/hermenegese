@@ -34540,6 +34540,33 @@ const _reviewedGlosses = {
   'H4207': {'garfo': 'garfo', 'garfão para carne': 'garfo'},
   'H4224A': {'esconderijo': 'esconderijo', 'refúgio': 'esconderijo'},
   'H4224B': {'esconderijo': 'esconderijo', 'refúgio': 'esconderijo'},
+  'H4252': {'faca': 'faca', 'prato': 'faca'},
+  'H4263': {
+    'objeto de compaixão': 'objeto de compaixão',
+    'coisa penada': 'objeto de compaixão',
+    'simpatia': 'objeto de compaixão',
+  },
+  'H4275': {'metade': 'metade'},
+  'H4285': {
+    'escuridão': 'escuridão',
+    'lugar escuro': 'escuridão',
+    'trevas': 'escuridão',
+    'concretamente': 'escuridão',
+  },
+  'H4316': {'Mica': 'Mica', 'nome de dois israelitas': 'Mica'},
+  'H4400': {'mensagem': 'mensagem'},
+  'H4409A': {
+    'Maluque': 'Maluque',
+    'Malluque': 'Maluque',
+    'malluque': 'Maluque',
+    'nome de cinco israelitas': 'Maluque',
+  },
+  'H4409B': {
+    'Maluqui': 'Maluqui',
+    'Malluque': 'Maluqui',
+    'malluque': 'Maluqui',
+    'nome de cinco israelitas': 'Maluqui',
+  },
 };
 
 const _reviewedCompoundGlosses = {
