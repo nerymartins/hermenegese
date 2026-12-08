@@ -25411,6 +25411,18 @@ const _reviewedGlosses = {
     'mas usada no ato': '',
     'roubar a coisa propriamente roubada': 'roubo',
   },
+  'G2810': {'cristão': ''},
+  'G2811': {'renome': 'fama'},
+  'G2813': {'roubo': 'roubar', 'filch': ''},
+  'G2814': {'membro ou um tiro': ''},
+  'G2815': {'misericordioso': '', 'clemes': '', 'clemens': '', 'cristão': ''},
+  'G2818': {'participante por lote': 'herdeiro', 'possuidor': 'herdeiro'},
+  'G2820': {
+    'escolher de acordo com a vontade de deus': 'escolher',
+    'colocar': 'escolher',
+    'atribuir': 'escolher',
+  },
+  'G2823': {'pote de barro usado para assar em': ''},
 };
 
 const _reviewedCompoundGlosses = {
