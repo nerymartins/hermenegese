@@ -26433,6 +26433,33 @@ const _reviewedGlosses = {
     'montanhoso': 'região montanhosa',
     'feminino por': '',
   },
+  'G3715': {
+    'ser inflamado com paixão': 'desejo intenso',
+    'ser inflamado com luxúria': 'desejo intenso',
+    'ter uma forte luxúria por': 'desejo intenso',
+    'excitação da mente': 'desejo intenso',
+    'saudade após': 'desejo intenso',
+  },
+  'G3716': {
+    'ser de pé reto': 'viver direito',
+    'ir diretamente para a frente': 'viver direito',
+  },
+  'G3719': {'usar o amanhecer': '', 'reparar tempos': ''},
+  'G3721': {'ao amanhecer': 'de manhã cedo'},
+  'G3723': {'de uma maneira direta': 'correto'},
+  'G3725': {'fronteira': 'território', 'linha de fronteira': 'território'},
+  'G3726': {
+    'colocar sob juramento': 'exigir juramento',
+    'insistir que se faça um juramento': 'exigir juramento',
+    'exigir que um jure': 'exigir juramento',
+    'para solenemente ordenar': 'exigir juramento',
+    'fazer juramento': 'exigir juramento',
+  },
+  'G3727': {
+    'jurar': 'juramento',
+    'limite': 'juramento',
+    'restrição': 'juramento',
+  },
 };
 
 const _reviewedCompoundGlosses = {
