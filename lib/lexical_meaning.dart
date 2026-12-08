@@ -32394,6 +32394,44 @@ const _reviewedGlosses = {
     'o que se pensa ser tolo': 'tolice',
     'tolice, ou seja, absurdo': 'tolice',
   },
+  'G3478B': {
+    'Nazaré': 'Nazaré',
+    'nazaré': 'Nazaré',
+    'Nazaré ou Nazaré, um lugar na Palestina': 'Nazaré',
+  },
+  'G3483': {
+    'sim': 'sim',
+    'De fato': 'sim',
+    'de fato': 'sim',
+    'é assim': 'sim',
+    'é verdade que': 'sim',
+    'Claro': 'sim',
+    'claro': 'sim',
+    'claro.': 'sim',
+    'Sim, é verdade que': 'sim',
+    'Sim, é assim.': 'sim',
+    'Claro.': 'sim',
+  },
+  'G3494': {'jovem': 'jovem', 'um jovem (até cerca de quarenta anos)': 'jovem'},
+  'G3495': {'jovem': 'jovem', 'um jovem (menos de quarenta anos)': 'jovem'},
+  'G3497A': {
+    'Naamã': 'Naamã',
+    'naamã': 'Naamã',
+    'Neeman (ou seja, Naamã), um sírio': 'Naamã',
+  },
+  'G3502A': {
+    'filhote': 'filhote',
+    'pássaro jovem': 'filhote',
+    'pinto': 'filhote',
+    'um jovem (nestling)': 'filhote',
+  },
+  'G3507A': {
+    'névoa': 'névoa',
+    'neblina': 'névoa',
+    'nevoeiro': 'névoa',
+    'corretamente, turvação, ou seja (concretamente) uma nuvem': 'névoa',
+  },
+  'G3514': {'fiar': 'fiar', 'girar': 'fiar', 'para girar': 'fiar'},
 };
 
 const _reviewedCompoundGlosses = {
