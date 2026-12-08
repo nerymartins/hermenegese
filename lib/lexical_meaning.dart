@@ -26771,6 +26771,31 @@ const _reviewedGlosses = {
     'estupefação ou tornar insensível': 'não compreender',
   },
   'G3976': {'rangido': 'grilheto', 'grilhão para os pés': 'grilheto'},
+  'G3978': {
+    'viajar por terra': 'ir por terra',
+    'percorrer uma viagem': 'ir por terra',
+  },
+  'G3979': {
+    'pé': 'por terra',
+    'no sentido dos pés': 'por terra',
+    'andar': 'por terra',
+  },
+  'G3980': {
+    'para se conformar com o conselho': 'obedecer',
+    'ser persuadido por um governante': 'obedecer',
+    'submeter-se à autoridade': 'obedecer',
+  },
+  'G3984': {'teste': 'tentar', 'tentativa': 'tentar', 'experiência': 'tentar'},
+  'G3987': {'testar': 'tentar'},
+  'G3988': {
+    'persuadibilidade': 'meios de convencer',
+    'credulidade': 'meios de convencer',
+  },
+  'G3989': {
+    'mar profundo ou mar aberto': 'mar aberto',
+    'principal': 'mar aberto',
+  },
+  'G3990': {'cortar': 'decapitar', 'truncar': 'decapitar'},
 };
 
 const _reviewedCompoundGlosses = {
