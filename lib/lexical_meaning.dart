@@ -32797,6 +32797,40 @@ const _reviewedGlosses = {
     'fogo': 'fogueira',
     'um fogo (concreto)': 'fogueira',
   },
+  'G4450A': {
+    'Pirro': 'Pirro',
+    'Pirros': 'Pirro',
+    'pirros': 'Pirro',
+    'fogo-like, ou seja (especialmente), de cor de chama': 'Pirro',
+  },
+  'G4473': {
+    'aspersão': 'aspersão',
+    'polvilhar': 'aspersão',
+    'aspersão (ceremonialmente ou figurativamente)': 'aspersão',
+  },
+  'G4474': {'bater': 'bater', 'chicotear': 'bater', 'para bater': 'bater'},
+  'G4476': {'agulha': 'agulha', 'uma agulha': 'agulha'},
+  'G4476A': {'agulha': 'agulha', 'uma agulha': 'agulha'},
+  'G4481B': {
+    'Refã': 'Refã',
+    'Rephan': 'Refã',
+    'rephan': 'Refã',
+    'Remphan (i.e. Kijun), um ídolo egípcio': 'Refã',
+  },
+  'G4507': {
+    'impureza moral': 'impureza moral',
+    'sujeira moral': 'impureza moral',
+    'sujidade': 'impureza moral',
+    'sujidade (moral)': 'impureza moral',
+  },
+  'G4510A': {
+    'sujar-se': 'sujar-se',
+    'viver na imundície moral': 'sujar-se',
+    'viver uma vida completamente má': 'sujar-se',
+    'para viver uma vida completamente má': 'sujar-se',
+    'para o solo, ou seja, (intransitivamente) para se tornar sujo (moralmente)':
+        'sujar-se',
+  },
 };
 
 const _reviewedCompoundGlosses = {
