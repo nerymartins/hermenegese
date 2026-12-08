@@ -33740,6 +33740,38 @@ const _reviewedGlosses = {
   },
   'H1271': {'Barzilai': 'Barzilai', 'nome de três israelitas': 'Barzilai'},
   'H1283': {'Berias': 'Berias', 'nome de quatro israelitas': 'Berias'},
+  'H1296A': {'Berequias': 'Berequias', 'nome de seis israelitas': 'Berequias'},
+  'H1296B': {'Berequias': 'Berequias', 'nome de seis israelitas': 'Berequias'},
+  'H1317': {'vergonha': 'vergonha'},
+  'H1328': {
+    'Betuel': 'Betuel',
+    'nome de um sobrinho de abraão': 'Betuel',
+    'e de um lugar na Palestina': 'Betuel',
+  },
+  'H1350B': {
+    'redenção': 'redenção',
+    'resgate': 'redenção',
+    'libertação': 'redenção',
+    'ser o parente mais próximo': 'redenção',
+    'ser o parente mais próximo (e': 'redenção',
+    'como tal': 'redenção',
+    'para comprar de volta a propriedade de um parente': 'redenção',
+    'casar com sua viúva': 'redenção',
+    'etc.)': 'redenção',
+    'etc': 'redenção',
+    'agir como parente': 'redenção',
+    'fazer a parte do parente mais próximo': 'redenção',
+    'redimir': 'redenção',
+  },
+  'H1378': {'cristal': 'cristal'},
+  'A1411': {'tesoureiro': 'tesoureiro'},
+  'H1419B': {
+    'Gedolim': 'Gedolim',
+    'grande': 'Gedolim',
+    'por isso': 'Gedolim',
+    'mais velho': 'Gedolim',
+    'também insolente': 'Gedolim',
+  },
 };
 
 const _reviewedCompoundGlosses = {
