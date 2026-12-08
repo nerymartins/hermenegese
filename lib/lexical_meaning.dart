@@ -24721,6 +24721,34 @@ const _reviewedGlosses = {
   'G2297': {'milagre': ''},
   'G2298': {'admirado': ''},
   'G2299': {'deidade feminina': ''},
+  'G2301': {'para expor como um espetáculo': ''},
+  'G2305': {
+    'ser divino': 'divindade',
+    'natureza divina': 'divindade',
+    'deidade': 'divindade',
+  },
+  'G2306': {'enxofre': ''},
+  'G2308': {
+    'desejar': 'desejo',
+    'querer': 'vontade',
+    'ato': '',
+    'determinação devidamente': 'determinação',
+  },
+  'G2312': {
+    'ensinada por deus': 'ensinado por Deus',
+    'instruídos por deus': 'ensinado por Deus',
+    'divinamente instruídos': 'ensinado por Deus',
+  },
+  'G2314': {
+    'ser contra deus': '',
+    'ser um inimigo de deus': 'inimigo de Deus',
+    'adversário da divindade': 'inimigo de Deus',
+  },
+  'G2315': {
+    'divinamente inspirado': 'inspirado por Deus',
+    'divinamente inalado': '',
+  },
+  'G2317': {'devoção': 'piedade'},
 };
 
 const _reviewedCompoundGlosses = {
