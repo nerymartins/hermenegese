@@ -27897,6 +27897,33 @@ const _reviewedGlosses = {
   },
   'G4502': {'reuben': 'Rúben', 'israelita': '', 'ruben': 'Rúben'},
   'G4503': {'moabita': '', 'ruth': 'Rute'},
+  'G4504': {'rufus': 'Rufo', 'vermelho': '', 'cristão': ''},
+  'G4505': {
+    'faixa': 'rua estreita',
+    'beco': 'rua estreita',
+    'beco ou avenida': 'rua estreita',
+    'avenida': 'rua estreita',
+  },
+  'G4506': {
+    'entregar': 'resgatar',
+    'apressar ou desenhar': 'resgatar',
+    'comparar g4511': 'resgatar',
+    'comparar g4511)': 'resgatar',
+  },
+  'G4509': {
+    'recusar': 'sujeira',
+    'sujidade': 'sujeira',
+    'depravação': 'sujeira',
+  },
+  'G4511': {
+    'fluir': 'fluxo',
+    'fluxo menstrual': 'fluxo de sangue',
+    'perda de sangue': 'fluxo de sangue',
+    'hemorragia': 'fluxo de sangue',
+  },
+  'G4512': {'dobra': 'ruga', 'rugas': 'ruga'},
+  'G4514': {'romæan': 'romano', 'roman': 'romano'},
+  'G4515': {'romaisticamente': 'em latim', 'romanamente': 'em latim'},
 };
 
 const _reviewedCompoundGlosses = {
