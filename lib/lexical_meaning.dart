@@ -29422,6 +29422,27 @@ const _reviewedGlosses = {
   },
   'G5109': {'impostor': 'hipócrita'},
   'G5110': {'juros sobre o dinheiro emprestado': 'juros'},
+  'G5111': {
+    'para se aventurar objetivamente ou em ato': 'ousar',
+    'aventurar objetivamente ou em ato': 'ousar',
+    'ser corajoso': 'ousar',
+    'enquanto g2292 é bastante subjetivo ou em sentimento': 'ousar',
+  },
+  'G5112': {
+    'com maior confiança do que o contrário': 'ousadamente',
+    'mais ousadamente': 'ousadamente',
+  },
+  'G5113': {'homem ousado': 'pessoa ousada'},
+  'G5114': {'corte': 'afiado', 'mais aguçado': 'afiado'},
+  'G5116': {'jóia': 'topázio', 'crisolita': 'topázio'},
+  'G5119': {
+    'momento em que': 'então',
+    'no momento em que': 'então',
+    'também em execução': 'então',
+    'no momento em que do passado ou do futuro': 'então',
+  },
+  'G5131': {'cabra-de-cabra': 'bode'},
+  'G5133': {'corretor de dinheiro ou banqueiro': 'banqueiro'},
 };
 
 const _reviewedCompoundGlosses = {
