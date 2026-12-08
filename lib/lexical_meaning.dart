@@ -28490,6 +28490,54 @@ const _reviewedGlosses = {
     'afligir': 'curvar-se sob dificuldades',
     'dobrar juntos': 'curvar-se sob dificuldades',
   },
+  'G4782': {
+    'ir ou descer junto com': 'acompanhar',
+    'viajar com': 'acompanhar',
+    'descer em companhia com': 'acompanhar',
+  },
+  'G4783': {
+    'acordo mútuo': 'acordo conjunto',
+    'de acordo com': 'acordo conjunto',
+    'deposição em companhia': 'acordo conjunto',
+  },
+  'G4784': {
+    'chegar a acordo sobre': 'chegar a acordo',
+    'acordo conjunto': 'chegar a acordo',
+    'acordo mútuo': 'chegar a acordo',
+    'organizar juntos': 'chegar a acordo',
+    'de acordo com': 'chegar a acordo',
+    'depositar em sociedade com': 'chegar a acordo',
+  },
+  'G4785': {
+    'contar-se': 'ser contado',
+    'contar em companhia com': 'ser contado',
+    'inscrever-se entre': 'ser contado',
+  },
+  'G4786': {
+    'montar': 'compor',
+    'estruturar': 'compor',
+    'misturar-se': 'compor',
+    'combinar ou assimilar': 'compor',
+    'comingle': 'compor',
+  },
+  'G4787': {
+    'para se moverem juntos': 'agitar',
+    'moverem-se juntos': 'agitar',
+    'excitar como uma massa': 'agitar',
+    'incitar a': 'agitar',
+  },
+  'G4789': {
+    'receptor': 'co-herdeiro',
+    'coherdeira': 'co-herdeiro',
+    'aquele que também recebe': 'co-herdeiro',
+    'participante em comum': 'co-herdeiro',
+  },
+  'G4790': {
+    'estar em parceria com': 'participar com',
+    'associar-se com': 'participar com',
+    'co-participar em': 'participar com',
+    'partilhar em empresa com': 'participar com',
+  },
 };
 
 const _reviewedCompoundGlosses = {
