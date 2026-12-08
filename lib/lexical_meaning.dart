@@ -35008,6 +35008,24 @@ const _reviewedGlosses = {
   'H5718B': {'Adaías': 'Adaías'},
   'H5733': {'Adna': 'Adna', 'nome de dois israelitas': 'Adna'},
   'H5734B': {'Adna': 'Adna'},
+  'H5744': {'Obede': 'Obede', 'nome de cinco israelitas': 'Obede'},
+  'H5755A': {
+    'Ava': 'Ava',
+    'ivvah ou avva': 'Ava',
+    'região da Assíria': 'Ava',
+    'região da assíria': 'Ava',
+  },
+  'H5766B': {
+    'maldade': 'maldade',
+    'impiedade': 'maldade',
+    'injustiça': 'maldade',
+    'maléfico': 'maldade',
+  },
+  'H5768A': {'criança': 'criança', 'leitão': 'criança'},
+  'H5768B': {'criança': 'criança', 'leitão': 'criança'},
+  'H5777': {'chumbo': 'chumbo'},
+  'H5788A': {'cegueira': 'cegueira'},
+  'H5788B': {'cegueira': 'cegueira'},
 };
 
 const _reviewedCompoundGlosses = {
