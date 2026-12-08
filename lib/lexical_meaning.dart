@@ -24700,6 +24700,14 @@ const _reviewedGlosses = {
     'falha ou perda': 'perda',
     'deterioração': 'piora',
   },
+  'G2276A': {'em menor grau': 'menos'},
+  'G2280': {'dos apóstolos': '', 'thaddeus': 'Tadeu', 'thaddæus': 'Tadeu'},
+  'G2281': {'mar (caso genitivo ou especialmente)': ''},
+  'G2282': {'cuidar de': 'cuidar', 'ninhada': '', 'fomentar': 'aquecer'},
+  'G2283': {'israelitas': '', 'thamar': 'Tamar'},
+  'G2284': {'estupefação': '', 'assombração': ''},
+  'G2285': {'estopefação': '', 'surpresa': 'espanto'},
+  'G2286': {'venenosa': 'venenoso'},
 };
 
 const _reviewedCompoundGlosses = {
