@@ -2024,15 +2024,22 @@ class _StudyScreenState extends State<StudyScreen>
     inspectedEdition = null;
   }
 
-  void findWord(String query, SearchMode searchMode, String wordEdition) {
+  void findWord(
+    String query,
+    SearchMode searchMode,
+    String wordEdition, {
+    String? displayText,
+  }) {
     setState(() {
       edition = wordEdition;
       search.text = query;
-      commandInput.text = switch (searchMode) {
-        SearchMode.strong => 'strong:$query',
-        SearchMode.lemma => 'lema:$query',
-        _ => query,
-      };
+      commandInput.text =
+          displayText ??
+          switch (searchMode) {
+            SearchMode.strong => 'strong:$query',
+            SearchMode.lemma => 'lema:$query',
+            _ => query,
+          };
       mode = searchMode;
       command = null;
       highlightResults = true;
@@ -4452,7 +4459,8 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Widget lexicalSearchText(String value, VoidCallback search) => Tooltip(
-    message: 'Clique duas vezes para pesquisar na linha de comando',
+    message:
+        'Clique duas vezes para pesquisar todas as formas na linha de comando',
     child: _LexicalSearchLink(value: value, onSearch: search),
   );
 
@@ -4460,27 +4468,44 @@ class _StudyScreenState extends State<StudyScreen>
     final source = selectedWordEdition;
     if (source == null || !editionEnabled(source)) return;
     // Double-clicking a citation line (Infinitivo/Nominativo/Lema for
-    // Greek, Hebrew or Aramaic) or the root line searches the reading
-    // text for '.' followed by that form with only letters and no
-    // diacritics, instead of showing a Strong code.
+    // Greek, Hebrew or Aramaic) or the root line shows '.' followed by
+    // that form with only letters and no diacritics in the command
+    // line, but searches underneath by lemma (every form of the word
+    // in annotated editions) or, for a root, by every Strong code of
+    // the root family.
     final hebrewAramaicWord =
         word.strong.startsWith('H') ||
         word.strong.startsWith('A') ||
         word.morphology.startsWith('A') ||
         library.rightToLeft.contains(source);
-    if (hebrewAramaicWord) {
+    if (root != null || hebrewAramaicWord) {
       final term = hebrewWithFinalForms(hebrewLetters(root ?? word.lemma));
-      if (term.isNotEmpty) {
+      if (term.isEmpty) {
+        findWord(word.lemma, SearchMode.lemma, source);
+        return;
+      }
+      if (root == null) {
+        findWord(word.lemma, SearchMode.lemma, source, displayText: '.$term');
+        return;
+      }
+      final codes = {
+        ...uhal.strongForRoot(root),
+        if (word.strong.isNotEmpty) word.strong,
+      };
+      if (codes.isEmpty) {
         searchReadingText(source, '.$term');
         return;
       }
-    }
-    if (root != null) {
-      final term = hebrewWithFinalForms(hebrewLetters(root));
-      if (term.isNotEmpty) {
-        searchReadingText(source, '.$term');
-        return;
-      }
+      setState(() {
+        edition = source;
+        limits = null;
+        book = null;
+      });
+      runCommand('/${codes.map((code) => 'strong:$code').join(' ')}');
+      setState(() => commandInput.text = '.$term');
+      tabs.animateTo(0);
+      saveSearchPreference();
+      return;
     }
     if (word.lemma.isNotEmpty) {
       final term = greekWithFinalSigma(
@@ -4488,7 +4513,7 @@ class _StudyScreenState extends State<StudyScreen>
             .replaceAll(RegExp(r'[^\p{L}]', unicode: true), ''),
       );
       if (term.isNotEmpty) {
-        searchReadingText(source, '.$term');
+        findWord(word.lemma, SearchMode.lemma, source, displayText: '.$term');
         return;
       }
     }

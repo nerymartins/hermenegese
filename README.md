@@ -267,7 +267,8 @@ preverbo da forma conjugada (synepesen → sympiptō), mantendo os
 sentidos do verbo simples. O duplo clique nessas linhas (Infinitivo,
 Nominativo, Lema ou Raiz) preenche a linha de comando com `.` seguido
 da forma de citação apenas com letras, sem sinais diacríticos, e
-pesquisa essa forma no texto da edição correspondente. Gerúndios
+pesquisa todas as formas da palavra na edição correspondente; na
+raiz, todas as palavras da família. Gerúndios
 aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados
