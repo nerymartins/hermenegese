@@ -25917,6 +25917,45 @@ const _reviewedGlosses = {
     'ter uma parte de': 'participação',
     'receber uma parte no': 'participação',
   },
+  'G3337': {'cessar e começar': 'trocar'},
+  'G3339': {
+    'ser transformada': 'ser transformado em',
+    'alteração da aparência': 'transformação',
+  },
+  'G3340': {
+    'para se arrepender': 'arrepender-se',
+    'mudar o caminho': 'arrepender-se',
+    'arrependimento': 'arrepender-se',
+    'pensar de forma diferente ou depois': '',
+    'sentir contrição': 'arrepender-se',
+    'reconsiderar': 'arrepender-se',
+  },
+  'G3341': {
+    'para se arrepender': 'arrependimento',
+    'mudar o caminho': 'arrependimento',
+    'contrição por culpa': 'arrependimento',
+    'incluir reforma': '',
+    'reversão': '',
+  },
+  'G3343': {
+    'enviar para': 'convocar',
+    'enviar de outro lugar': 'convocar',
+    'convocar ou convidar': 'convocar',
+  },
+  'G3344': {
+    'causar ser diferente de': 'transformar',
+    'mudar para': 'transformar',
+    'virar': 'transformar',
+    'transmutar ou corromper': 'transformar',
+  },
+  'G3349': {
+    'para se preocupar com': 'preocupar-se',
+    'estar ansioso sobre': 'preocupar-se',
+    'elevar no ar': '',
+    'suspender': '',
+    'flutuar ou ficar ansioso': 'preocupar-se',
+  },
+  'G3350': {'mudança de morada': 'deportação', 'expatriação': 'deportação'},
 };
 
 const _reviewedCompoundGlosses = {
