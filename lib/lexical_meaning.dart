@@ -27644,6 +27644,46 @@ const _reviewedGlosses = {
   'G4402': {'procorus': 'Prócoro', 'antes da dança': '', 'cristão': ''},
   'G4403': {'popa de um navio': 'popa'},
   'G4404': {'ao amanhecer': 'manhã cedo', 'relógio de dia': 'manhã cedo'},
+  'G4405': {'dia- aurora': 'manhã cedo', 'dia-aurora': 'manhã cedo'},
+  'G4408': {'arco': 'proa', 'parte dianteira de um navio': 'proa'},
+  'G4410': {
+    'local de honra': 'assento de honra',
+    'melhor lugar': 'assento de honra',
+    'sede de honra': 'assento de honra',
+    'assento de melhor': 'assento de honra',
+    'sessão em primeiro lugar': 'assento de honra',
+    'preeminência no conselho': 'assento de honra',
+  },
+  'G4411': {
+    'local de honra': 'assento de honra',
+    'melhor lugar': 'assento de honra',
+    'sede de honra': 'assento de honra',
+    'assento de melhor': 'assento de honra',
+    'primeiro recolhimento no leito de jantar': 'assento de honra',
+    'preeminência nas refeições': 'assento de honra',
+  },
+  'G4414': {
+    'em primeiro lugar nas fileiras': 'líder',
+    'capitão': 'líder',
+    'líder de grupo': 'líder',
+  },
+  'G4415': {
+    'direito de primogenitura': 'primogenitura',
+    'direitos de ser o primogênito': 'primogenitura',
+  },
+  'G4417': {
+    'err': 'errar',
+    'ao pecado': 'errar',
+    'pecado': 'errar',
+    'falha': 'errar',
+  },
+  'G4419': {
+    'pinnacle': 'pináculo',
+    'summit': 'pináculo',
+    'winglet': 'pináculo',
+    'extremidade': 'pináculo',
+    'canto superior': 'pináculo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
