@@ -30770,6 +30770,30 @@ const _reviewedGlosses = {
     'pretensioso ou impostor religioso': 'falso profeta',
     'profeta espúrio': 'falso profeta',
   },
+  'G5580': {
+    'falso messias': 'falso Cristo',
+    'cristo falso': 'falso Cristo',
+    'messias ilegítimo': 'falso Cristo',
+    'messias espúrio': 'falso Cristo',
+  },
+  'G5581': {
+    'falsamente nomeado': 'falsamente chamado',
+    'inverdadeiramente nomeado': 'falsamente chamado',
+  },
+  'G5582': {'fabricação': 'mentira', 'falsidade': 'mentira'},
+  'G5583': {'falsificador': 'mentiroso'},
+  'G5586': {
+    'pedra pequena': 'seixo',
+    'de uso como contador ou cédula um veredito ou bilhete': 'seixo',
+    'votação': 'seixo',
+  },
+  'G5587': {
+    'sussurrar': 'fofoca',
+    'sussurro': 'fofoca',
+    'detração secreta': 'fofoca',
+  },
+  'G5588': {'calúnia secreta': 'tagarela'},
+  'G5589': {'sucata': 'migalha', 'pouco ou um bocado': 'migalha'},
 };
 
 const _reviewedCompoundGlosses = {
