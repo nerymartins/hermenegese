@@ -25547,6 +25547,21 @@ const _reviewedGlosses = {
   },
   'G2938': {'formação original': 'criação', 'produto': 'criação'},
   'G2939': {'deus': '', 'fundador': 'criador'},
+  'G2940': {'jogos de azar': 'truque', 'artifício ou fraude': 'truque'},
+  'G2941': {'pilotagem': 'liderança', 'diretoria': 'liderança'},
+  'G2942': {
+    'timoneiro': 'capitão de um navio',
+    'capitão': 'capitão de um navio',
+  },
+  'G2944': {'estar por perto': 'cercar'},
+  'G2945': {'de g1722': '', 'em um círculo por': '', 'ao redor': 'em torno de'},
+  'G2946': {'chafurda': 'rolar sobre', 'sujeira': ''},
+  'G2947': {'rolar ao redor': 'rolar sobre'},
+  'G2948': {
+    'em pés ou mãos': '',
+    'balançar': '',
+    'aleijado mutilado': 'aleijado',
+  },
 };
 
 const _reviewedCompoundGlosses = {
