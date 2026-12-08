@@ -32452,6 +32452,39 @@ const _reviewedGlosses = {
     'para barbear ou "esfarrar" o cabelo': 'barbear',
   },
   'G3590': {'oitavo': 'oitavo', 'o oitavo': 'oitavo'},
+  'G3593': {
+    'viajar': 'viajar',
+    'viagem': 'viajar',
+    'estar numa viagem': 'viajar',
+    'para viajar': 'viajar',
+  },
+  'G3597': {
+    'viagem': 'viagem',
+    'estar a caminho': 'viagem',
+    'viajar': 'viagem',
+  },
+  'G3599': {'dente': 'dente', 'um "dente"': 'dente'},
+  'G3609A': {
+    'criados domésticos': 'criados domésticos',
+    'os criados domésticos': 'criados domésticos',
+    'doméstico, i.e. (como substantivo), parente, aderente':
+        'criados domésticos',
+  },
+  'G3618A': {
+    'construtor': 'construtor',
+    'para ser um construtor de casas, ou seja, construir ou (figurativamente) confirmar':
+        'construtor',
+  },
+  'G3629': {'misericordioso': 'misericordioso', 'compassivo': 'misericordioso'},
+  'G3638': {'oito': 'oito', '"oito"': 'oito'},
+  'G3664': {
+    'semelhante': 'semelhante',
+    'da mesma forma': 'semelhante',
+    'como': 'semelhante',
+    'similar': 'semelhante',
+    'tais como': 'semelhante',
+    'similar (na aparência ou no carácter)': 'semelhante',
+  },
 };
 
 const _reviewedCompoundGlosses = {
