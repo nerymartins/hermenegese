@@ -247,7 +247,9 @@ normal logo em seguida; sentidos sem tronco identificado aparecem por
 sempre no infinitivo e substantivos, adjetivos e artigos no nominativo
 singular, inclusive em palavras gregas sem número de Strong nas edições
 importadas (frequentes na Septuaginta), cujo lema provável é derivado da
-forma e da etiqueta morfológica — verbos assim trazem abaixo do termo a
+forma e da etiqueta morfológica (inclusive aoristos segundos e perfeitos
+reduplicados, como συνέπεσεν, “caiu junto”, de συμπίπτω) — verbos assim
+trazem abaixo do termo a
 linha “Infinitivo: …”, como a linha “Lema …” das palavras com lema, e o
 significado sem repetir o núcleo já presente num sentido anterior (por
 exemplo κατέκαμψαν, aoristo de κάμπτω, exibe “Infinitivo: curvar-se

@@ -16,7 +16,15 @@ class GreekFormLemmatizer {
       final normalized = normalize(raw);
       final code = 'G${int.parse(number)}';
       if (_verbLike(normalized)) {
-        _verbs.add((_fold(_lemmaStem(normalized)), code));
+        final stem = _fold(_lemmaStem(normalized));
+        _verbs.add((stem, code));
+        // Irregular aorist/perfect stems whose lemma stem is not a
+        // simple reduction (πίπτω -> πεσ-, ἔχω -> σχ-, βαίνω -> βη-/βα-).
+        // Adding the alternate stem lets those conjugations match
+        // directly, instead of guessing by consonant skeletons.
+        for (final alternate in _alternateStems[stem] ?? const <String>[]) {
+          _verbs.add((alternate, code));
+        }
       } else {
         // Proper-name lemmas (capitalized in the source) and adverbs in
         // -ως are not used as derivation targets.
@@ -29,6 +37,59 @@ class GreekFormLemmatizer {
 
   final List<(String, String)> _verbs = [];
   final List<(String, String)> _nouns = [];
+  final Map<String, List<(String, String)>> _verbsByPrefix = {};
+  final Map<String, List<(String, String)>> _nounsByPrefix = {};
+  bool _indexed = false;
+
+  void _indexPools() {
+    if (_indexed) return;
+    _indexed = true;
+    for (final entry in _verbs) {
+      final stem = entry.$1;
+      _verbsByPrefix
+          .putIfAbsent(
+            stem.substring(0, stem.length < 2 ? stem.length : 2),
+            () => [],
+          )
+          .add(entry);
+      if (stem.length >= 4) {
+        _verbsByPrefix.putIfAbsent(stem.substring(0, 4), () => []).add(entry);
+      }
+    }
+    for (final entry in _nouns) {
+      final stem = entry.$1;
+      _nounsByPrefix
+          .putIfAbsent(
+            stem.substring(0, stem.length < 2 ? stem.length : 2),
+            () => [],
+          )
+          .add(entry);
+      if (stem.length >= 4) {
+        _nounsByPrefix.putIfAbsent(stem.substring(0, 4), () => []).add(entry);
+      }
+    }
+  }
+
+  List<(String, String)> _candidates(
+    List<(String, String)> variants,
+    Map<String, List<(String, String)>> index,
+    List<(String, String)> pool,
+  ) {
+    final seen = <(String, String)>{};
+    final out = <(String, String)>[];
+    for (final (stem, _) in variants) {
+      for (final key in [
+        if (stem.length >= 2) stem.substring(0, 2),
+        if (stem.length >= 4) stem.substring(0, 4),
+      ]) {
+        for (final entry in index[key] ?? const []) {
+          if (seen.add(entry)) out.add(entry);
+        }
+      }
+    }
+    return out.isEmpty ? pool : out;
+  }
+
   final Map<String, String> _cache = {};
 
   /// Strong code (e.g. `G2578`) derived from [form] and its morphology
@@ -80,11 +141,17 @@ class GreekFormLemmatizer {
     List<(String, String)> pool,
     bool isVerb,
   ) {
+    _indexPools();
+    final candidates = _candidates(
+      variants,
+      isVerb ? _verbsByPrefix : _nounsByPrefix,
+      pool,
+    );
     var bestScore = -1;
     final best = <String>{};
     for (final (stem, preverb) in variants) {
-      if (stem.length < 3) continue;
-      for (final (lemmaStem, code) in pool) {
+      if (stem.length < 2) continue;
+      for (final (lemmaStem, code) in candidates) {
         final score = _relationScore(stem, lemmaStem, preverb, isVerb);
         if (score == null) continue;
         if (score > bestScore) {
@@ -106,8 +173,9 @@ class GreekFormLemmatizer {
     String preverb,
     bool isVerb,
   ) {
-    if (stem.length < 3 || lemmaStem.length < 3) return null;
+    if (stem.length < 2 || lemmaStem.length < 2) return null;
     if (stem == lemmaStem) return 100 + lemmaStem.length;
+    if (stem.length < 3 || lemmaStem.length < 3) return null;
     if (lemmaStem.startsWith(stem) &&
         lemmaStem.length - stem.length == 1 &&
         (preverb.isNotEmpty || lemmaStem.length >= 5)) {
@@ -172,13 +240,66 @@ class GreekFormLemmatizer {
     };
     final out = <(String, String)>[];
     final seen = <(String, String)>{};
+    void emit(String stem, String preverb) {
+      if (seen.add((stem, preverb))) out.add((stem, preverb));
+    }
+
     for (final (base, preverb) in bases) {
       for (final variant in _augmentVariants(base, tense, mood)) {
-        final stem = _fold(stripSuffix(variant, suffixes));
-        if (seen.add((stem, preverb))) out.add((stem, preverb));
+        final stem = stripSuffix(variant, suffixes);
+        emit(_fold(stem), preverb);
+        // -κεν aorists of athematic verbs (ἔθηκεν, ἔδωκεν): the stem
+        // before the ending keeps the -κ-; also try without it.
+        if ((tense == 'A' || tense == '2') && variant.endsWith('κεν')) {
+          final short = variant.substring(0, variant.length - 3);
+          emit(_fold(stripSuffix(short, suffixes)), preverb);
+        }
+        // Second-aorist stems often drop the present stem's final
+        // consonant (ἔπεσεν -> πεσ- beside πίπτω; alternates above
+        // cover suppletive stems such as σχ- for ἔχω).
+        if (stem.length >= 3) {
+          emit(_fold(stem.substring(0, stem.length - 1)), preverb);
+        }
+        emit(_fold(_undouble(stem)), preverb);
+        emit(_fold(stripTrailingVowel(stem)), preverb);
+        // Reduplicated perfect stems (γεγον-, γεγενημεν-): emit the
+        // stem without the reduplication syllable.
+        if (stem.length >= 4 && stem[0] == stem[2]) {
+          emit(_fold(stem.substring(2)), preverb);
+        }
+        // Past-tense stems that lost their initial vowel with the
+        // augment (ἦλθεν -> λθ-): also try with ε restored (ελθ-).
+        if ((tense == 'A' || tense == '2' || tense == 'I') &&
+            stem.isNotEmpty &&
+            !_vowels.contains(stem[0])) {
+          emit(_fold('ε$stem'), preverb);
+        }
+        if (mood == 'P' || mood == 'N') {
+          if (stem.length >= 5) {
+            emit(_fold(stem.substring(0, stem.length - 2)), preverb);
+          }
+        }
       }
     }
     return out;
+  }
+
+  static String _undouble(String s) {
+    final out = StringBuffer();
+    String? previous;
+    for (var i = 0; i < s.length; i++) {
+      final ch = s[i];
+      if (ch != previous) out.write(ch);
+      previous = ch;
+    }
+    return out.toString();
+  }
+
+  static String stripTrailingVowel(String s) {
+    if (s.length >= 3 && 'αεηιουω'.contains(s[s.length - 1])) {
+      return s.substring(0, s.length - 1);
+    }
+    return s;
   }
 
   List<String> _augmentVariants(String s, String tense, String mood) {
@@ -232,6 +353,28 @@ class GreekFormLemmatizer {
     return normalized;
   }
 
+  /// Lemma stem -> irregular aorist/perfect stem (folded, normalized).
+  static const _alternateStems = <String, List<String>>{
+    'πιπτ': ['πεσ'],
+    'εχ': ['σχ'],
+    'σχ': ['εχ'],
+    'βαιν': ['βη', 'βα'],
+    'ερχ': ['ελθ'],
+    'γιν': ['γεν', 'γεγον'],
+    'γιγν': ['γεν', 'γεγον'],
+    'εσθι': ['φαγ'],
+    'λαμβαν': ['λαβ'],
+    'τιθη': ['θη'],
+    'διδω': ['δω'],
+    'ιστη': ['στη'],
+    'φερ': ['ενεγ'],
+    'αναβαιν': ['αναβη'],
+    'εισερχ': ['εισελθ'],
+    'εξερχ': ['εξελθ'],
+    'προσερχ': ['προσελθ'],
+    'ανερχ': ['ανελθ'],
+  };
+
   static String _nounLemmaStem(String normalized) {
     for (final suffix in _longestFirst(_nomEndings)) {
       if (normalized.endsWith(suffix) &&
@@ -241,6 +384,8 @@ class GreekFormLemmatizer {
     }
     return normalized;
   }
+
+  static const _vowels = 'αεηιουω';
 
   static const _preverbs = [
     'κατα',
@@ -338,6 +483,7 @@ class GreekFormLemmatizer {
     'ες',
     'ας',
     'α',
+    'ν',
   ];
   static const _suffixesInfinitive = [
     'εσθαι',
@@ -354,6 +500,16 @@ class GreekFormLemmatizer {
     'αι',
   ];
   static const _suffixesParticiple = [
+    'υιασ',
+    'υιου',
+    'υιαι',
+    'υια',
+    'οτα',
+    'οτεσ',
+    'οτων',
+    'οτοσ',
+    'οντα',
+    'ουσα',
     'ομενησ',
     'ομενοσ',
     'ομενοι',
