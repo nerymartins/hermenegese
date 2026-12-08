@@ -26319,6 +26319,33 @@ const _reviewedGlosses = {
     'não assim': 'que tipo de',
   },
   'G3635': {'ser lento': 'atrasar', 'repulsivo': 'atrasar'},
+  'G3637': {'pessoa idosa de oito dias ou ato': ''},
+  'G3640': {'falta de confiança': 'de pouca fé', 'incrédulo': 'de pouca fé'},
+  'G3642': {
+    'de coração fraco': 'desencorajado',
+    'pouco-espírito': 'desencorajado',
+  },
+  'G3643': {
+    'fazer luz de': 'desprezar',
+    'ter desprezo por': 'desprezar',
+    'olhar para baixo': 'desprezar',
+    'ter pouca consideração': 'desprezar',
+    'desestimar': 'desprezar',
+  },
+  'G3644': {'serpente venenosa': ''},
+  'G3645': {
+    'destruição': 'destruir',
+    'matar': 'destruir',
+    'estragar': 'destruir',
+  },
+  'G3646': {
+    'ofereço inteiro': 'holocausto',
+    'sacrifício totalmente consumido': 'holocausto',
+  },
+  'G3647': {
+    'integridade': 'saúde completa',
+    'integridade física': 'saúde completa',
+  },
 };
 
 const _reviewedCompoundGlosses = {
