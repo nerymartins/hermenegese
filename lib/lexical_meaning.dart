@@ -26086,6 +26086,23 @@ const _reviewedGlosses = {
     'semelhante à base de g3433 e o rosto': '',
     'toupeira ou uma marca de sopro': '',
   },
+  'G3469': {
+    'encontrar falha com': 'criticar',
+    'à censura': 'criticar',
+    'carpa': '',
+    'censura': 'criticar',
+  },
+  'G3470': {
+    'local': 'defeito',
+    'pessoa vergonhosa': '',
+    'falha ou mancha': 'defeito',
+  },
+  'G3473': {'bufão': 'conversa tola'},
+  'G3476': {'nahshon': 'Naassom', 'israelita': '', 'naasson': ''},
+  'G3477': {'israelita': '', 'talvez nogach': '', 'nangæ': ''},
+  'G3479': {'habitante de nazaré': 'Nazareno'},
+  'G3480': {'habitante de nazaré': 'Nazareno', 'nazoræan': '', 'cristão': ''},
+  'G3481': {'nathan': 'Natã', 'israelita': ''},
 };
 
 const _reviewedCompoundGlosses = {
