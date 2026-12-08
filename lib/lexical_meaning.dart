@@ -24808,6 +24808,14 @@ const _reviewedGlosses = {
   },
   'G2373': {'colocar em uma paixão': ''},
   'G2375': {'escudo grande': 'escudo'},
+  'G2376': {'abertura': ''},
+  'G2377': {'guarda-portas': 'porteiro'},
+  'G2378': {'sacrifício o ato ou a vítima': ''},
+  'G2379': {'local de sacrifício': '', 'altar caso especial ou genitivo': ''},
+  'G2381': {'thomas': 'Tomé', 'gémeo': '', 'cristão': ''},
+  'G2383': {'israelita': '', 'jair': 'Jairo'},
+  'G2384': {'jacob': 'Jacó', 'progenitor dos israelitas': ''},
+  'G2385': {'james': 'Tiago', 'jacó': ''},
 };
 
 const _reviewedCompoundGlosses = {
