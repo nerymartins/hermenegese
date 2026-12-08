@@ -25241,6 +25241,26 @@ const _reviewedGlosses = {
     'overshade': 'sombrear',
     'cobertura': 'sombrear',
   },
+  'G2684': {
+    'ser um sentinela': 'espiar',
+    'inspecionar insidiosamente': 'espiar',
+  },
+  'G2685': {'reconhecimento': 'espião'},
+  'G2686': {
+    'tirar proveito de uma maneira astuta': 'explorar com astúcia',
+    'ser astuto contra': 'explorar com astúcia',
+    'contornar': 'explorar com astúcia',
+  },
+  'G2687': {'sujeitos a': 'controlar', 'abater': 'reprimir'},
+  'G2688': {'para se comportar': 'comportamento', 'posição ou condição': ''},
+  'G2689': {'depósito': '', 'fantasia': ''},
+  'G2690': {
+    'desanimar': 'derrubar',
+    'a chateado': 'derrubar',
+    'chateado': 'derrubar',
+    'virar de cabeça para baixo': 'derrubar',
+  },
+  'G2691': {'tornar-se voluptuosa contra': ''},
 };
 
 const _reviewedCompoundGlosses = {
