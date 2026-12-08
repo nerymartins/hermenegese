@@ -26233,6 +26233,18 @@ const _reviewedGlosses = {
     'de um apetite doente para desejar intensamente depois': '',
     'estar doente': 'ter um desejo mórbido',
   },
+  'G3554': {'de deficiência moral': '', 'doença raramente': ''},
+  'G3556': {'pássaro': 'pássaro jovem'},
+  'G3557': {
+    'para se apropriar mal dos fundos para si mesmo': 'desviar',
+    'sequestrar para si mesmo': 'desviar',
+    'desfalque': 'desviar',
+  },
+  'G3562': {'de uma forma mental': 'sabiamente', 'prudentemente': 'sabiamente'},
+  'G3564': {'ninfa-dada': '', 'nymphas': '', 'cristão': ''},
+  'G3567': {'quarto nupcial': 'salão de casamento'},
+  'G3572': {'picada': 'picar'},
+  'G3573': {'acenar': '', 'adormecer': 'ficar sonolento', 'atrasar': ''},
 };
 
 const _reviewedCompoundGlosses = {
