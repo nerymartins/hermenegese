@@ -24913,6 +24913,24 @@ const _reviewedGlosses = {
   'G2460': {'membro de um corpo de cavalaria': '', 'equestre': ''},
   'G2461': {'cavaleiro': 'de cavalaria', 'força de cavalaria': ''},
   'G2463': {'arco-íris ou halo': 'arco-íris'},
+  'G2464': {'isaac': 'Isaque', 'filho de abraão': '', 'jitschak': ''},
+  'G2470': {'similar': 'igual'},
+  'G2471': {'semelhança': '', 'capital próprio': ''},
+  'G2472': {
+    'do tipo equivalente como': '',
+    'de igual valor ou honra': 'igual a',
+  },
+  'G2473': {'de espírito similar': 'da mesma atitude'},
+  'G2474': {
+    'nome adotado de jacó': '',
+    'jisrael': '',
+    'incluir seus descendentes': '',
+  },
+  'G2475': {'descendente de israel': ''},
+  'G2477': {
+    'visitar e obter informações': 'visitar para obter informações',
+    'saber': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
