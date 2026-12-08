@@ -258,7 +258,10 @@ genérico “Lema” pela forma de citação da classe da palavra, em grego:
 “Nominativo: …” para substantivos, adjetivos, preposições, advérbios e
 demais classes indeclináveis ou nominais, e “Infinitivo: …” para verbos
 — por exemplo, συνέπεσεν exibe “Infinitivo: συμπίπτω”; a tradução no
-infinitivo fica na seção Significado. Gerúndios
+infinitivo fica na seção Significado. Na **Bíblia Grega Transliterada**,
+a mesma linha segue o padrão com os dois alfabetos:
+“Infinitivo: συμπίπτω · sympiptō” (e “Nominativo: … · …” para as demais
+classes). Gerúndios
 aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados
