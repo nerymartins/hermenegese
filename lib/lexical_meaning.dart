@@ -25562,6 +25562,14 @@ const _reviewedGlosses = {
     'balançar': '',
     'aleijado mutilado': 'aleijado',
   },
+  'G2949': {'loow': '', 'pico': 'onda', 'borrifo': 'onda'},
+  'G2951': {'endro ou funcho': ''},
+  'G2952': {'cachorrinho': 'cãozinho'},
+  'G2953': {'habitante de chipre': 'cipriano'},
+  'G2954': {'ilha no mediterrâneo': ''},
+  'G2955': {'para se curvar': 'curvar-se', 'curvar para a frente': 'curvar-se'},
+  'G2956': {'habitante de cyrene': '', 'cyrenæan': ''},
+  'G2957': {'cirene': 'Cireno', 'região de áfrica': ''},
 };
 
 const _reviewedCompoundGlosses = {
