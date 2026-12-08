@@ -30017,6 +30017,34 @@ const _reviewedGlosses = {
     'magia': 'feitiçaria',
     'medicamentos': 'feitiçaria',
   },
+  'G5334': {
+    'palavra': 'relatório',
+    'notícias': 'relatório',
+    'informações': 'relatório',
+    'ditado': 'relatório',
+  },
+  'G5336': {
+    'caixa de alimentação': 'manjedoura',
+    'berço': 'manjedoura',
+    'manger': 'manjedoura',
+    'empatar': 'manjedoura',
+  },
+  'G5337': {'mal': 'mau', 'média': 'mau', 'maus': 'mau'},
+  'G5338': {'brilho': 'luz', 'brilhosidade': 'luz'},
+  'G5340': {
+    'de forma limitada': 'com moderação',
+    'abstemivelmente': 'com moderação',
+    'mesquinhamente': 'com moderação',
+  },
+  'G5344': {'felix': 'Félix', 'phelix': 'Félix', 'feliz': '', 'romano': ''},
+  'G5345': {
+    'palavra': 'relatório',
+    'notícias': 'relatório',
+    'informações': 'relatório',
+    'ditado': 'relatório',
+    'rumor': 'relatório',
+  },
+  'G5347': {'romano': '', 'festivo': ''},
 };
 
 const _reviewedCompoundGlosses = {
