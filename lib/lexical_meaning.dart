@@ -12038,9 +12038,6 @@ const _reviewedGlosses = {
     'prazo de vencimento': '',
   },
   'G2270': {
-    'G2274a': {'Hessao': ''},
-    'G2276a': {'Pior': ''},
-
     'para não dizer nada': '',
     'manter-se parado': '',
     'abster-se de trabalho': '',
@@ -16313,7 +16310,7 @@ const _reviewedGlosses = {
   'G2208': {'partidário para a independência política judaica': ''},
   'G2210': {'em prejuízo': '', 'ferir': ''},
   'G2213': {'Litígio': ''},
-  'G2214a': {'Especulação': ''},
+  'G2214A': {'imaginações': '', 'litígio inativo': ''},
   'G2238': {'Hortelã': ''},
   'G2239': {'Ethos': ''},
   'G2242': {'Heli': ''},
@@ -24681,6 +24678,28 @@ const _reviewedGlosses = {
     'planície do deserto': '',
   },
   'H7272': {'seguir': ''},
+  'G2266': {'mulher da família heodiana': ''},
+  'G2267': {'cristão': '', 'herodion': 'Herodião'},
+  'G2268': {'israelita': '', 'hesaías': '', 'jesaías': ''},
+  'G2269': {'edomita': ''},
+  'G2272': {
+    'silêncio': 'tranquilo',
+    'manter-se o assento': '',
+    'não perturbado': 'sereno',
+    'ainda não perturbado': '',
+  },
+  'G2274A': {
+    'ser tratado pior': 'ficar em desvantagem',
+    'ser conquistada': 'ser derrotado',
+    'ser controlada por': 'ser subjugado',
+    'derrotar-se': 'perder',
+  },
+  'G2275': {
+    'falhar': '',
+    'falta': 'falha',
+    'falha ou perda': 'perda',
+    'deterioração': 'piora',
+  },
 };
 
 const _reviewedCompoundGlosses = {
