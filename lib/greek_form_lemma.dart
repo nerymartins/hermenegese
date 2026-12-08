@@ -60,7 +60,13 @@ class GreekFormLemmatizer {
       if (preverb == 'συν') 'συμπ$stem',
       if (preverb == 'συν') 'συλ$stem',
       if (preverb == 'συν') 'συρ$stem',
+      if (preverb == 'συν') 'συσ$stem',
+      if (preverb == 'συν') 'συγ$stem',
       if (preverb == 'συμ') 'συμπ$stem',
+      if (preverb == 'συ') 'συλ$stem',
+      if (preverb == 'συ') 'συρ$stem',
+      if (preverb == 'συ') 'συσ$stem',
+      if (preverb == 'συ') 'συγ$stem',
     };
     return variants.toList();
   }
@@ -408,7 +414,7 @@ class GreekFormLemmatizer {
     'γιν': ['γεν', 'γεγον'],
     'γιγν': ['γεν', 'γεγον'],
     'εσθι': ['φαγ'],
-    'λαμβαν': ['λαβ'],
+    'λαμβαν': ['λαβ', 'λημφ'],
     'τιθη': ['θη'],
     'διδω': ['δω'],
     'ιστη': ['στη'],
