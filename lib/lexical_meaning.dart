@@ -24708,6 +24708,19 @@ const _reviewedGlosses = {
   'G2284': {'estupefação': '', 'assombração': ''},
   'G2285': {'estopefação': '', 'surpresa': 'espanto'},
   'G2286': {'venenosa': 'venenoso'},
+  'G2287': {'mortífero': 'mortal', 'fatal': 'mortal'},
+  'G2289': {'parar completamente': 'parar', 'cessar completamente': 'cessar'},
+  'G2291': {
+    'pai de abraão': '',
+    'terah': 'Terá',
+    'thara': 'Terá',
+    'terach': 'Terá',
+  },
+  'G2292': {'ousar-se': 'ousar', 'exercer coragem': 'ter coragem'},
+  'G2294': {'para se tornar confiante': '', 'negrito': ''},
+  'G2297': {'milagre': ''},
+  'G2298': {'admirado': ''},
+  'G2299': {'deidade feminina': ''},
 };
 
 const _reviewedCompoundGlosses = {
