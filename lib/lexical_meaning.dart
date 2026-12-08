@@ -33794,6 +33794,41 @@ const _reviewedGlosses = {
         'gersita',
     'grizite ou membro de uma tribo nativa na Palestina': 'gersita',
   },
+  'H1511B': {
+    'girzitas': 'girzitas',
+    'gersitas': 'girzitas',
+    'grizite (coletivamente) ou membro de uma tribo nativa na Palestina':
+        'girzitas',
+    'grizite ou membro de uma tribo nativa na Palestina': 'girzitas',
+  },
+  'H1513A': {
+    'brasa': 'brasa',
+    'brasas': 'brasa',
+    'carvão incandescente': 'brasa',
+    'carvão': 'brasa',
+  },
+  'H1513B': {'brasa': 'brasa', 'carvão aceso': 'brasa', 'carvão': 'brasa'},
+  'H1518B': {
+    'tirar': 'tirar',
+    'remover': 'tirar',
+    'para jorrar (como água)': 'tirar',
+    'para jorrar': 'tirar',
+    'jorrar': 'tirar',
+    'geralmente para emitir': 'tirar',
+    'irromper': 'tirar',
+  },
+  'H1538': {'crânio': 'crânio', 'cabeça': 'crânio', 'por implicação': 'crânio'},
+  'H1539': {'pele': 'pele'},
+  'H1597': {
+    'tesouraria': 'tesouraria',
+    'tesouro': 'tesouraria',
+    'depósito': 'tesouraria',
+  },
+  'H1606': {
+    'repreensão': 'repreensão',
+    'censura': 'repreensão',
+    'chiding': 'repreensão',
+  },
 };
 
 const _reviewedCompoundGlosses = {
