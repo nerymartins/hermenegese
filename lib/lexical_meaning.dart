@@ -30114,6 +30114,41 @@ const _reviewedGlosses = {
     'afeiçoado ao prazer': 'amante do prazer',
     'voluptuosa': 'amante do prazer',
   },
+  'G5370': {'beijar': 'beijo'},
+  'G5371': {
+    'filemon': 'Filemom',
+    'filêmon': 'Filemom',
+    'amigável': '',
+    'cristão': '',
+  },
+  'G5372': {'filétus': 'Fileto', 'amáveis': '', 'opositor do cristianismo': ''},
+  'G5373': {
+    'amar': 'amizade',
+    'gostar de': 'amizade',
+    'ter afeição por': 'amizade',
+    'afeição por': 'amizade',
+    'afecção': 'amizade',
+  },
+  'G5374': {
+    'filipiano': 'de Filipos',
+    'a filipiano': 'de Filipos',
+    'nativo de filipos': 'de Filipos',
+    'philippesiano': 'de Filipos',
+  },
+  'G5375': {'philippi': 'Filipos', 'lugar na macedônia': ''},
+  'G5377': {
+    'deus amoroso': 'amante de Deus',
+    'ter afeição por deus': 'amante de Deus',
+    'afeiçoado a deus': 'amante de Deus',
+    'piedoso': 'amante de Deus',
+  },
+  'G5378': {
+    'afeiçoado às palavras': 'Filólogo',
+    'falativo argumentativo': 'Filólogo',
+    'falativo': 'Filólogo',
+    'aprendido': 'Filólogo',
+    'cristão': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
