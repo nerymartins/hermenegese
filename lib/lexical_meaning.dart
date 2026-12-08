@@ -28922,6 +28922,42 @@ const _reviewedGlosses = {
     'ser um colega de trabalho': 'trabalhar junto com',
     'cooperar': 'trabalhar junto com',
   },
+  'G4904': {'outro trabalhador': 'colaborador', 'coadjutor': 'colaborador'},
+  'G4906': {'levar alimentos em companhia com': 'comer juntos'},
+  'G4908': {
+    'compreensão': 'perspicaz',
+    'colocar juntos': 'perspicaz',
+    'colocar (ou montar) mentalmente juntos': 'perspicaz',
+    'sagazes': 'perspicaz',
+  },
+  'G4909': {
+    'de concordar com': 'concordar com',
+    'pensar bem de em comum': 'concordar com',
+    'sentir-se satisfeito com': 'concordar com',
+    'assentimento a': 'concordar com',
+  },
+  'G4910': {
+    'para se divertirem juntos': 'festejar juntos',
+    'se divertirem juntos': 'festejar juntos',
+    'entreter suntuosamente em companhia com': 'festejar juntos',
+  },
+  'G4911': {
+    'para se juntar a um ataque': 'juntar-se a um ataque',
+    'para se levantarem juntos': 'juntar-se a um ataque',
+    'levantarem-se juntos': 'juntar-se a um ataque',
+    'resistir em conjunto': 'juntar-se a um ataque',
+  },
+  'G4913': {
+    'para se deleitar em': 'alegrar-se em',
+    'para se alegrar consigo mesmo': 'alegrar-se em',
+    'alegrar-se consigo mesmo': 'alegrar-se em',
+    'sentir satisfação a respeito': 'alegrar-se em',
+  },
+  'G4914': {
+    'personalizado': 'hábito',
+    'habitação mútua': 'hábito',
+    'utilização': 'hábito',
+  },
 };
 
 const _reviewedCompoundGlosses = {
