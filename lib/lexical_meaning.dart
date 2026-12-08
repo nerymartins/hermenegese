@@ -26277,6 +26277,24 @@ const _reviewedGlosses = {
   'G3605': {'perfumar': ''},
   'G3607': {'pano de linho': 'folha', 'vela': 'folha'},
   'G3608': {'ligadura de linho': 'tecido de linho'},
+  'G3609': {
+    'parente': 'relativo',
+    'doméstico': 'relativo',
+    'aderente': 'relativo',
+  },
+  'G3610': {
+    'colega residente': 'servo doméstico',
+    'doméstico': 'servo doméstico',
+  },
+  'G3612': {'cortiço': 'quarto'},
+  'G3613': {'residência': 'local de habitação'},
+  'G3615': {'familiar': 'relativo', 'parentes': 'relativo'},
+  'G3616': {
+    'ser o chefe de': 'dirigir um agregado familiar',
+    'regra uma família': '',
+  },
+  'G3617': {'chefe de uma família': 'capitão do agregado familiar'},
+  'G3621': {'propriedade': 'gerir uma casa'},
 };
 
 const _reviewedCompoundGlosses = {
