@@ -28729,6 +28729,34 @@ const _reviewedGlosses = {
     'nativo da mesma cidade': 'concidadão',
     'co-religionista': 'concidadão',
   },
+  'G4849': {
+    'quarto de hóspedes': 'grupo comendo juntos',
+    'festa de bebida': 'grupo comendo juntos',
+  },
+  'G4850': {'companheiro de idade': 'co-presbítero'},
+  'G4852': {
+    'de acordo com': 'concordar com',
+    'dizer em conjunto': 'concordar com',
+    'parecer favorável à': 'concordar com',
+    'de parecer favorável à': 'concordar com',
+  },
+  'G4853': {
+    'nativo do mesmo país': 'compatriota',
+    'co-membro da tribo': 'compatriota',
+    'co-tribesman': 'compatriota',
+  },
+  'G4854': {
+    'ser um com': 'unido a',
+    'ser como': 'unido a',
+    'cultivada juntamente com': 'unido a',
+    'estreitamente unida a': 'unido a',
+  },
+  'G4855': {
+    'crescer em conjunto': 'crescer junto com',
+    'passiva': 'crescer junto com',
+  },
+  'G4857': {'de acordo': 'acordo'},
+  'G4858': {'uníssono de som': 'música', 'concerto de instrumentos': 'música'},
 };
 
 const _reviewedCompoundGlosses = {
