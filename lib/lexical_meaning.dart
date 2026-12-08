@@ -25386,6 +25386,19 @@ const _reviewedGlosses = {
   },
   'G2775': {'golpear a cabeça': 'bater na cabeça'},
   'G2777': {'botão': '', 'rolo': 'rolagem'},
+  'G2778': {'inscrição': '', 'imposto sobre o valor acrescentado': ''},
+  'G2782': {'proclamação': 'pregação', 'próprio evangelho': 'pregação'},
+  'G2783': {'da verdade divina': '', 'arauto': 'pregador'},
+  'G2786': {
+    'cefas significa rocha': 'Cefas',
+    'rocha': '',
+    'kepha': '',
+    'sobrenome de pedro': '',
+  },
+  'G2789': {'jogar numa lira': 'tocar uma lira'},
+  'G2790': {'cantor de liras': 'harpista'},
+  'G2791': {'região da ásia menor': ''},
+  'G2797': {'israelita': '', 'cis': 'Quis'},
 };
 
 const _reviewedCompoundGlosses = {
