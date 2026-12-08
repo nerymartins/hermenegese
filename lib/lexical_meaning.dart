@@ -32303,6 +32303,57 @@ const _reviewedGlosses = {
   },
   'G3380': {'ainda não': 'ainda não'},
   'G3382': {'coxa': 'coxa', 'uma coxa': 'coxa'},
+  'G3383': {
+    'nem...nem': 'nem...nem',
+    'nem': 'nem...nem',
+    'nem ... nem': 'nem...nem',
+    'não demasiado': 'nem...nem',
+    'também': 'nem...nem',
+    'não demasiado, ou seja (em negação contínua) nem': 'nem...nem',
+    'também, nem mesmo': 'nem...nem',
+  },
+  'G3389': {
+    'matricida': 'matricida',
+    'mãe-amante': 'matricida',
+    'matricídio': 'matricida',
+    'um que mata a mãe': 'matricida',
+    'uma mãe-amante, ou seja, matricide': 'matricida',
+  },
+  'G3396': {'misturar': 'misturar'},
+  'G3401': {
+    'imitar': 'imitar',
+    'fazer como outros fazem': 'imitar',
+    'para fazer como outros fazem': 'imitar',
+  },
+  'G3402': {
+    'imitador': 'imitador',
+    'um que faz o que os outros fazem': 'imitador',
+    'um imitador': 'imitador',
+  },
+  'G3420': {
+    'memória': 'memória',
+    'pensar novamente': 'memória',
+    'chamar': 'memória',
+    'lembrar': 'memória',
+    'lembrança': 'memória',
+    'para chamar': 'memória',
+    'para pensar novamente': 'memória',
+  },
+  'G3425': {
+    'com dificuldade': 'com dificuldade',
+    'Apenas': 'com dificuldade',
+    'apenas': 'com dificuldade',
+    'apenas...': 'com dificuldade',
+    'Apenas...': 'com dificuldade',
+    'mal': 'com dificuldade',
+    'pouco': 'com dificuldade',
+    'dificilmente': 'com dificuldade',
+  },
+  'G3429': {
+    'cometer adultério': 'cometer adultério',
+    'adultério': 'cometer adultério',
+    '(voz média) para cometer adultério': 'cometer adultério',
+  },
 };
 
 const _reviewedCompoundGlosses = {
