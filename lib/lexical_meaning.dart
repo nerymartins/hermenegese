@@ -26245,6 +26245,30 @@ const _reviewedGlosses = {
   'G3567': {'quarto nupcial': 'salão de casamento'},
   'G3572': {'picada': 'picar'},
   'G3573': {'acenar': '', 'adormecer': 'ficar sonolento', 'atrasar': ''},
+  'G3574': {
+    'dia e noite': 'noite e um dia',
+    'dia inteiro de vinte e quatro horas': 'noite e um dia',
+  },
+  'G3575': {'noë': '', 'noäch': '', 'patriarca': ''},
+  'G3577': {'voltar': 'parte de trás'},
+  'G3580': {
+    'hospitalidade': 'receber um estranho como convidado',
+    'ser hospitaleiro': 'receber um estranho como convidado',
+  },
+  'G3582': {
+    'sobre uma bebida forte': '',
+    'medida para líquidos ou sólidos': '',
+    'recipiente ou talvez por corrupção do sextarius latino': '',
+    'ferver ou calor': '',
+    'sexto de um modius': '',
+  },
+  'G3588': {
+    'em outros omitidos': '',
+    'em língua inglesa': '',
+    'às vezes para ser fornecido': '',
+  },
+  'G3589': {'dez vezes oito': 'oitenta'},
+  'G3591': {'carga': 'impedimento', 'massa': 'impedimento'},
 };
 
 const _reviewedCompoundGlosses = {
