@@ -25009,6 +25009,25 @@ const _reviewedGlosses = {
   },
   'G2557': {'erroneamente': 'malfeitor', 'criminoso': 'malfeitor'},
   'G2561': {'maus-tratos': 'tratamento indevido'},
+  'G2562': {'tatch': 'palha', 'talo de grãos': 'palha', 'barbato': ''},
+  'G2565': {'oliveira domesticada ou melhorada': 'oliveira cultivada'},
+  'G2567': {
+    'mestre do que é certo': 'mestre do que é bom',
+    'mestre da direita': '',
+  },
+  'G2568': {
+    'portos justos': 'Bons Portos',
+    'good harbors': '',
+    'fairhaven': '',
+    'baía de creta': '',
+  },
+  'G2569': {'fazer bem': 'fazer o bem', 'viver virtuosamente': 'fazer o bem'},
+  'G2571': {'capa': 'véu'},
+  'G2576': {'fechar': '', 'para fechar': '', 'fechar os olhos': ''},
+  'G2578': {
+    'para se curvar diante de': 'curvar-se diante de',
+    'dobrar': 'curvar-se',
+  },
 };
 
 const _reviewedCompoundGlosses = {
