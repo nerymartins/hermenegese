@@ -28958,6 +28958,44 @@ const _reviewedGlosses = {
     'habitação mútua': 'hábito',
     'utilização': 'hábito',
   },
+  'G4915': {
+    'pessoa de co-idade': 'contemporâneo',
+    'semelhante em anos': 'contemporâneo',
+  },
+  'G4916': {
+    'inter em companhia com': 'enterrar junto com',
+    'assimilar espiritualmente': 'enterrar junto com',
+  },
+  'G4917': {
+    'quebrar': 'partir em pedaços',
+    'correr juntos': 'partir em pedaços',
+    'quebrando': 'partir em pedaços',
+  },
+  'G4918': {
+    'pressionar': 'comprimir',
+    'para se aglomerar': 'comprimir',
+    'se aglomerar': 'comprimir',
+    'aglomerar': 'comprimir',
+    'multidão em todos os lados': 'comprimir',
+  },
+  'G4919': {
+    'fazer luto': 'causar tristeza',
+    'partir o coração': 'causar tristeza',
+    'ao dispírito': 'causar tristeza',
+    'esmagar juntos': 'causar tristeza',
+  },
+  'G4922': {'viajar em companhia com': 'viajar com'},
+  'G4923': {
+    'companheirismo numa viagem': 'grupo de viajantes',
+    'caravana': 'grupo de viajantes',
+    'grupo de pessoas que viajam com': 'grupo de viajantes',
+  },
+  'G4924': {
+    'para se comportar com': 'viver com',
+    'se comportar com': 'viver com',
+    'para residirem juntos': 'viver com',
+    'residirem juntos': 'viver com',
+  },
 };
 
 const _reviewedCompoundGlosses = {
