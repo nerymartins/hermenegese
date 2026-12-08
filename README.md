@@ -252,12 +252,13 @@ reduplicados, como συνέπεσεν, “caiu junto”, de συμπίπτω) �
 trazem abaixo do termo a
 linha “Infinitivo: …”, como a linha “Lema …” das palavras com lema, e o
 significado sem repetir o núcleo já presente num sentido anterior (por
-exemplo κατέκαμψαν, aoristo de κάμπτω, exibe “Infinitivo: curvar-se
-diante de”); nomes próprios capitalizados não são derivados. Em grego,
-a linha abaixo do termo substitui o rótulo genérico “Lema” pela forma de
-citação da classe da palavra: “Nominativo: …” para substantivos,
-adjetivos, preposições, advérbios e demais classes indeclináveis ou
-nominais, e “Infinitivo: …” para verbos. Gerúndios
+exemplo κατέκαμψαν, aoristo de κάμπτω); nomes próprios capitalizados
+não são derivados. Em grego, a linha abaixo do termo substitui o rótulo
+genérico “Lema” pela forma de citação da classe da palavra, em grego:
+“Nominativo: …” para substantivos, adjetivos, preposições, advérbios e
+demais classes indeclináveis ou nominais, e “Infinitivo: …” para verbos
+— por exemplo, συνέπεσεν exibe “Infinitivo: συμπίπτω”; a tradução no
+infinitivo fica na seção Significado. Gerúndios
 aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados

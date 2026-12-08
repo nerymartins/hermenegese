@@ -4624,9 +4624,9 @@ class _StudyScreenState extends State<StudyScreen>
     );
     // Greek citation line below the term, replacing the generic
     // "Lema" label: nouns/adjectives/prepositions/adverbs show the
-    // nominative (lemma) form, verbs the infinitive (the first meaning
-    // in Portuguese, e.g. "Infinitivo curvar-se diante de" for the
-    // conjugated κατέκαμψαν).
+    // nominative (lemma) form, verbs the Greek infinitive (Strong
+    // lemma, e.g. "Infinitivo συμπίπτω" for the conjugated
+    // συνέπεσεν). The Portuguese infinitive stays in Significado.
     bool isGreekVerbLemma(String lemma) {
       final normalized = normalize(lemma);
       return normalized.endsWith('ω') ||
@@ -4643,17 +4643,13 @@ class _StudyScreenState extends State<StudyScreen>
           : transliterateHebrewConsonants(original);
     }
 
-    final firstMeaning = meaningSections
-        .expand((section) => section.groups)
-        .expand((group) => group)
-        .toList();
     final greekCitation =
         !isHebrew &&
             !isAramaic &&
             lexicalWord != null &&
             lexicalWord.lemma.isNotEmpty
         ? isGreekVerbLemma(lexicalWord.lemma)
-              ? (firstMeaning.isEmpty ? '' : 'Infinitivo ${firstMeaning.first}')
+              ? 'Infinitivo ${lexicalSpelling(lexicalWord.lemma, vocalized: lexicalWord.transliteration)}'
               : 'Nominativo ${lexicalSpelling(lexicalWord.lemma)}'
         : '';
 
@@ -4780,8 +4776,7 @@ class _StudyScreenState extends State<StudyScreen>
                         [
                           greekCitation,
                           if (!selectedTransliteration &&
-                              lexicalWord!.transliteration.isNotEmpty &&
-                              !isGreekVerbLemma(lexicalWord.lemma))
+                              lexicalWord!.transliteration.isNotEmpty)
                             lexicalWord.transliteration,
                         ].join(' · '),
                         () => searchLexicalForm(lexicalWord!),
