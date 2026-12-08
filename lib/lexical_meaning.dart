@@ -28798,6 +28798,50 @@ const _reviewedGlosses = {
     'calcular': 'acertar contas',
   },
   'G4869': {'co-captiva': 'companheiro prisioneiro'},
+  'G4872': {
+    'ir ou vir junto com': 'acompanhar',
+    'viajar com': 'acompanhar',
+    'subir em companhia com': 'acompanhar',
+  },
+  'G4873': {
+    'comer juntos': 'reclinar-se em companhia de',
+    'associar-se numa refeição': 'reclinar-se em companhia de',
+  },
+  'G4874': {
+    'estar envolvido com': 'associar-se',
+    'companhia': 'associar-se',
+    'associar': 'associar-se',
+    'associação': 'associar-se',
+    'associar com': 'associar-se',
+    'misturar-se': 'associar-se',
+  },
+  'G4875': {
+    'descansar junto com outra pessoa': 'descansar junto com',
+    'descansar com': 'descansar junto com',
+    'recrutar-se em companhia com': 'descansar junto com',
+  },
+  'G4876': {
+    'acontecer a': 'encontrar com',
+    'sobrevir': 'encontrar com',
+    'para se encontrar com': 'encontrar com',
+    'se encontrar com': 'encontrar com',
+    'ocorrer': 'encontrar com',
+  },
+  'G4878': {
+    'participar em ajudar': 'ajudar',
+    'tomar conta do oposto em conjunto': 'ajudar',
+    'cooperar': 'ajudar',
+    'assistir': 'ajudar',
+  },
+  'G4880': {
+    'falecimento em companhia com': 'morrer junto com',
+    'similar a': 'morrer junto com',
+    'decease': 'morrer junto com',
+  },
+  'G4881': {
+    'ser destruído com': 'perecer junto com',
+    'ser morto em companhia de': 'perecer junto com',
+  },
 };
 
 const _reviewedCompoundGlosses = {
