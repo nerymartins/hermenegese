@@ -34790,6 +34790,36 @@ const _reviewedGlosses = {
     'netanel': 'Natanael',
     'nome de dez israelitas': 'Natanael',
   },
+  'H5418A': {
+    'Netanias': 'Netanias',
+    'netania': 'Netanias',
+    'nome de quatro israelitas': 'Netanias',
+  },
+  'H5418B': {
+    'Netanias': 'Netanias',
+    'netania': 'Netanias',
+    'nome de quatro israelitas': 'Netanias',
+  },
+  'A5443': {'lira': 'lira', 'alaúde': 'lira', 'trigon': 'lira'},
+  'H5456': {'prostrar-se': 'prostrar-se', 'inclinar-se': 'prostrar-se'},
+  'A5457': {
+    'prostrar-se': 'prostrar-se',
+    'inclinar-se': 'prostrar-se',
+    'fazer homenagem': 'prostrar-se',
+  },
+  'A5481': {
+    'gaita de foles': 'gaita de foles',
+    'tambor': 'gaita de foles',
+    'música': 'gaita de foles',
+    'tubo de foles': 'gaita de foles',
+    'tubo duplo': 'gaita de foles',
+    'tubulação da panela': 'gaita de foles',
+  },
+  'H5484': {'égua': 'égua'},
+  'H5516': {
+    'Sísera': 'Sísera',
+    'nome de um rei cananeu e de um dos netinins': 'Sísera',
+  },
 };
 
 const _reviewedCompoundGlosses = {
