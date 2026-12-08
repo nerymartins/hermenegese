@@ -25684,6 +25684,26 @@ const _reviewedGlosses = {
   'G3060': {'abusivo': 'caluniador', 'negro': ''},
   'G3065': {'luke': 'Lucas', 'cristão': ''},
   'G3066': {'lucius': 'Lúcio', 'iluminante': '', 'cristão': ''},
+  'G3067': {'batizados': 'batismo', 'banho': 'lavagem'},
+  'G3068': {
+    'tomar banho toda a pessoa': '',
+    'considerar que g3538 significa apenas molhar uma parte': '',
+    'limpar exclusivamente roupas': '',
+  },
+  'G3069': {'lugar na palestina': '', 'lode': ''},
+  'G3070': {'lydia': 'Lídia', 'mulher cristã': ''},
+  'G3071': {'lycaonia': '', 'região da ásia menor': ''},
+  'G3072': {
+    'em licaonian': 'na língua licaônica',
+    'na língua dos licaonianos': 'na língua licaônica',
+    'licaonisticamente': 'na língua licaônica',
+  },
+  'G3073': {'província da ásia menor': ''},
+  'G3074': {
+    'pessoa viciosa': 'pessoa perigosa',
+    'pessoa feroz': 'pessoa perigosa',
+    'lobo feroz': 'pessoa perigosa',
+  },
 };
 
 const _reviewedCompoundGlosses = {
