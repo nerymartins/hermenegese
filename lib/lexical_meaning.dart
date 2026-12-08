@@ -34091,6 +34091,50 @@ const _reviewedGlosses = {
     'também ruína': 'união',
     'aglutinantes': 'união',
   },
+  'H2258B': {'penhor': 'penhor', 'garantia': 'penhor', 'peão': 'penhor'},
+  'H2290B': {
+    'cinto': 'cinto',
+    'cinta': 'cinto',
+    'tanga': 'cinto',
+    'cobertura de lombos': 'cinto',
+  },
+  'A2417B': {'vida': 'vida', 'vivo': 'vida', 'também vida': 'vida'},
+  'A2423': {
+    'animal': 'animal',
+    'animais selvagens': 'animal',
+    'criatura viva': 'animal',
+  },
+  'H2427B': {
+    'angústia': 'angústia',
+    'tremores': 'angústia',
+    'aflição': 'angústia',
+    'torpor': 'angústia',
+  },
+  'H2428B': {
+    'Heleque': 'Heleque',
+    'provavelmente uma força': 'Heleque',
+    'seja de homens': 'Heleque',
+    'meios ou outros recursos': 'Heleque',
+    'exército': 'Heleque',
+    'riqueza': 'Heleque',
+    'virtude': 'Heleque',
+    'valor': 'Heleque',
+    'força': 'Heleque',
+    'Dosagem': 'Heleque',
+    'dosagem': 'Heleque',
+  },
+  'H2432A': {
+    'Hilém': 'Hilém',
+    'Chileno': 'Hilém',
+    'chileno': 'Hilém',
+    'lugar na Palestina': 'Hilém',
+  },
+  'H2432B': {
+    'Hilém': 'Hilém',
+    'Chileno': 'Hilém',
+    'chileno': 'Hilém',
+    'lugar na Palestina': 'Hilém',
+  },
 };
 
 const _reviewedCompoundGlosses = {
