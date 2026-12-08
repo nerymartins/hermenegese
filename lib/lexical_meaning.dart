@@ -5020,6 +5020,31 @@ const _reviewedGlosses = {
     'criança do sexo feminino': '',
   },
   'G2398': {
+    'G2336': {
+      'Pyrrho'
+              's commentaries':
+          '',
+    },
+    'G2337': {
+      'Pyrrho'
+              's replies':
+          '',
+    },
+    'G2338': {
+      'Pyrrho'
+              's answers':
+          '',
+    },
+    'G2339': {
+      'Pyrrho'
+              's sayings':
+          '',
+    },
+    'G2340': {
+      'Pyrrho'
+              's maxims':
+          '',
+    },
     'propriedade de um': 'próprio',
     'seu próprio': '',
     'pertencer a si mesmo': '',
