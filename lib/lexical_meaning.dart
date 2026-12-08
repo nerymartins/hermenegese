@@ -33480,6 +33480,36 @@ const _reviewedGlosses = {
     'calar a boca': 'render-se',
     'figurativamente': 'render-se',
   },
+  'H464': {
+    'Elifaz': 'Elifaz',
+    'nome de um dos amigos de jó': 'Elifaz',
+    'e de um filho de esaú': 'Elifaz',
+  },
+  'H467A': {
+    'Elifelete': 'Elifelete',
+    'elifelet ou elpelet': 'Elifelete',
+    'nome de seis israelitas': 'Elifelete',
+  },
+  'H467B': {
+    'Elifelete': 'Elifelete',
+    'elpelete': 'Elifelete',
+    'elifelet ou elpelet': 'Elifelete',
+    'nome de seis israelitas': 'Elifelete',
+  },
+  'H469A': {
+    'Elisafã': 'Elisafã',
+    'elitsafã ou eltsafã': 'Elisafã',
+    'israelita': 'Elisafã',
+  },
+  'H469B': {
+    'Elisafã': 'Elisafã',
+    'elsafã': 'Elisafã',
+    'elitsafã ou eltsafã': 'Elisafã',
+    'israelita': 'Elisafã',
+  },
+  'H476': {'Elisama': 'Elisama', 'nome de sete israelitas': 'Elisama'},
+  'H480': {'ai': 'ai', 'ai de mim': 'ai'},
+  'H494': {'Elnatã': 'Elnatã', 'nome de quatro israelitas': 'Elnatã'},
 };
 
 const _reviewedCompoundGlosses = {
