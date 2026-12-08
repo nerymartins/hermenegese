@@ -34681,6 +34681,43 @@ const _reviewedGlosses = {
     'homem robusto': 'comida boa',
   },
   'A4961': {'banquete': 'banquete', 'festa': 'banquete'},
+  'H4983A': {
+    'Matanias': 'Matanias',
+    'matanjas': 'Matanias',
+    'nome de dez israelitas': 'Matanias',
+  },
+  'H4983B': {
+    'Matanias': 'Matanias',
+    'matanjas': 'Matanias',
+    'nome de dez israelitas': 'Matanias',
+  },
+  'H4991': {
+    'dom': 'dom',
+    'presente': 'dom',
+    'privilégio': 'dom',
+    'o que se quer dar': 'dom',
+  },
+  'H4993A': {
+    'Matitias': 'Matitias',
+    'matithjah': 'Matitias',
+    'nome de quatro israelitas': 'Matitias',
+  },
+  'H4993B': {
+    'Matitias': 'Matitias',
+    'matithjah': 'Matitias',
+    'nome de quatro israelitas': 'Matitias',
+  },
+  'H5004': {'adultério': 'adultério'},
+  'H5005': {'adultério': 'adultério'},
+  'H5007A': {
+    'humilhação': 'humilhação',
+    'desrespeito': 'humilhação',
+    'desonra': 'humilhação',
+    'opróbrio': 'humilhação',
+    'desdém': 'humilhação',
+    'desacato': 'humilhação',
+    'blasfêmia': 'humilhação',
+  },
 };
 
 const _reviewedCompoundGlosses = {
