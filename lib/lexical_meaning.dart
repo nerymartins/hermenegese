@@ -25209,6 +25209,38 @@ const _reviewedGlosses = {
   },
   'G2670': {'mergulhar': 'afundar', 'submergir': 'afundar'},
   'G2672': {'maldição': 'amaldiçoar', 'execrar': 'amaldiçoar', 'condenar': ''},
+  'G2674': {
+    'contar como parte': 'ser contado como membro',
+    'contar entre eles': 'ser contado como membro',
+  },
+  'G2676': {
+    'fazer com que seja plenamente qualificado': 'equipamento completo',
+    'tornar adequado': 'equipamento completo',
+    'fornecer completamente': 'equipamento completo',
+    'adequação': 'equipamento completo',
+  },
+  'G2677': {
+    'fazer com que seja plenamente qualificado': 'equipamento completo',
+    'tornar adequado': 'equipamento completo',
+    'fornecer completamente': 'equipamento completo',
+    'adequação': 'equipamento completo',
+    'mobiliário completo': '',
+  },
+  'G2678': {'balançar para baixo': ''},
+  'G2679': {'minar': ''},
+  'G2681': {
+    'para ninho': 'aninhar-se',
+    'permanecer': 'aninhar-se',
+    'acampar': 'aninhar-se',
+    'assombrar': '',
+  },
+  'G2682': {'acampamento': 'ninho', 'poleiro': 'ninho'},
+  'G2683': {
+    'lançar uma sombra sobre': 'sombrear',
+    'para overshade': 'sombrear',
+    'overshade': 'sombrear',
+    'cobertura': 'sombrear',
+  },
 };
 
 const _reviewedCompoundGlosses = {
