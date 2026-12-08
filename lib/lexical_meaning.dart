@@ -29389,6 +29389,39 @@ const _reviewedGlosses = {
     'proteger a honra da pessoa': 'punir',
     'vingar': 'punir',
   },
+  'G5098': {'punir': 'punição', 'vindicação': 'punição', 'sanção': 'punição'},
+  'G5099': {
+    'sofrer': 'pagar penalidade',
+    'experiência de retribuição': 'pagar penalidade',
+    'pagar um preço': 'pagar penalidade',
+    'penalidade': 'pagar penalidade',
+  },
+  'G5103': {'titus': 'Tito', 'cristão': ''},
+  'G5105': {
+    'de fato': 'portanto',
+    'por esta mesma razão': 'portanto',
+    'daí em diante': 'portanto',
+    'então': 'portanto',
+    'realmente para então': 'portanto',
+    'consequentemente': 'portanto',
+  },
+  'G5106': {
+    'de fato': 'portanto',
+    'por esta mesma razão': 'portanto',
+    'daí em diante': 'portanto',
+    'então': 'portanto',
+    'de acordo': 'portanto',
+    'realmente agora': 'portanto',
+    'consequentemente': 'portanto',
+  },
+  'G5107': {
+    'especial': 'de tal tipo',
+    'distintivo': 'de tal tipo',
+    'tal-como então': 'de tal tipo',
+    'tão grande': 'de tal tipo',
+  },
+  'G5109': {'impostor': 'hipócrita'},
+  'G5110': {'juros sobre o dinheiro emprestado': 'juros'},
 };
 
 const _reviewedCompoundGlosses = {
