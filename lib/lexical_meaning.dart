@@ -24947,6 +24947,23 @@ const _reviewedGlosses = {
   'G2497': {'israelita': ''},
   'G2498': {'israelita': '', 'jeosafá': 'Josafá'},
   'G2500': {'josés': 'José'},
+  'G2502': {'josiah': 'Josias', 'israelita': ''},
+  'G2503': {
+    'marca pequena': 'iota',
+    'letra menor': '',
+    'nome da oitava letra do alfabeto grego': '',
+    'colocar para uma parte muito pequena de qualquer coisa': '',
+  },
+  'G2504': {'eu realmente': 'eu também', 'mesmo': '', 'etc. i': '', 'mim': ''},
+  'G2505': {'de acordo com o qual as coisas': '', 'da mesma forma que': ''},
+  'G2512': {
+    'lavagem': 'purificação',
+    'abluição': 'purificação',
+    'expiação': '',
+  },
+  'G2513': {'limpo (literalmente ou figurativamente)': ''},
+  'G2515': {'fezes': '', 'banco': 'assento'},
+  'G2516': {'sentar': 'sentar-se', 'sessão': 'sentar-se'},
 };
 
 const _reviewedCompoundGlosses = {
