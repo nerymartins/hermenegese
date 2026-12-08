@@ -26515,6 +26515,22 @@ const _reviewedGlosses = {
     'apanhar numa armadilha': 'apanhar desprevenidos',
   },
   'G3805': {'responsável': '', 'condenado pela experiência de dor': ''},
+  'G3806': {'sofrimento': 'paixão'},
+  'G3807': {
+    'servo cujo escritório era para levar as crianças para a escola':
+        'guardião',
+    'menino-líder': 'guardião',
+    'tutor': 'guardião',
+  },
+  'G3808': {'menino': 'criança'},
+  'G3814': {'menina': 'escrava', 'escrava ou serva': 'escrava'},
+  'G3815': {'para o esporte': 'jogar'},
+  'G3823': {'luta livre': 'lutar'},
+  'G3826': {
+    'em plena multidão': 'todos juntos',
+    'concertada ou simultaneamente': 'todos juntos',
+  },
+  'G3828': {'cada-tribal': '', 'heterogêneo': '', 'região da ásia menor': ''},
 };
 
 const _reviewedCompoundGlosses = {
