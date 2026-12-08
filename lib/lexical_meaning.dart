@@ -33354,6 +33354,30 @@ const _reviewedGlosses = {
     'O meu pai é jesse': 'Abisai',
     'o meu pai é jesse': 'Abisai',
   },
+  'H53A': {
+    'Absalão': 'Absalão',
+    'filho de davi': 'Absalão',
+    'também (a forma mais completa) um israelita posterior': 'Absalão',
+  },
+  'H53B': {
+    'Absalão': 'Absalão',
+    'Abisalão': 'Absalão',
+    'abisalão': 'Absalão',
+    'filho de davi': 'Absalão',
+    'também (a forma mais completa) um israelita posterior': 'Absalão',
+  },
+  'H84': {'asa': 'asa', 'pinhão': 'asa'},
+  'H138A': {'Adonias': 'Adonias', 'o nome de três israelitas': 'Adonias'},
+  'H138B': {'Adonias': 'Adonias', 'o nome de três israelitas': 'Adonias'},
+  'A153': {
+    'braço': 'braço',
+    'poder': 'braço',
+    'força': 'braço',
+    'ou seja': 'braço',
+    'poder (figurativamente)': 'braço',
+  },
+  'H154': {'Edrei': 'Edrei', 'o nome de dois lugares na Palestina': 'Edrei'},
+  'H208': {'Onã': 'Onã', 'o nome de um edomita e de um israelita': 'Onã'},
 };
 
 const _reviewedCompoundGlosses = {
