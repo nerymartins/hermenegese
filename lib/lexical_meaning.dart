@@ -28757,6 +28757,47 @@ const _reviewedGlosses = {
   },
   'G4857': {'de acordo': 'acordo'},
   'G4858': {'uníssono de som': 'música', 'concerto de instrumentos': 'música'},
+  'G4859': {
+    'acordo': 'concordante',
+    'acordo usado como': '',
+    'soar juntos': 'concordante',
+    'soando juntos': 'concordante',
+  },
+  'G4860': {
+    'descobrir': 'calcular',
+    'adicionar': 'calcular',
+    'computar conjuntamente': 'calcular',
+  },
+  'G4861': {
+    'ser um em espírito': 'unânime',
+    'unidos em espírito': 'unânime',
+    'harmonioso': 'unânime',
+    'semelhante em sentimento': 'unânime',
+    'co-espírito': 'unânime',
+  },
+  'G4865': {
+    'para se juntar fervorosamente em': 'lutar junto com',
+    'para se unir vigorosamente em': 'lutar junto com',
+    'ser um parceiro': 'lutar junto com',
+    'um parceiro': 'lutar junto com',
+    'lutar em companhia de': 'lutar junto com',
+  },
+  'G4866': {
+    'procurar em conjunto': 'trabalhar com',
+    'lutar em companhia com': 'trabalhar com',
+  },
+  'G4867': {
+    'fazer com que nos unamos': 'reunir',
+    'chamar juntos': 'reunir',
+    'convocar': 'reunir',
+  },
+  'G4868': {
+    'verificar as contas': 'acertar contas',
+    'liquidar contas': 'acertar contas',
+    'para compor em conjunto': 'acertar contas',
+    'calcular': 'acertar contas',
+  },
+  'G4869': {'co-captiva': 'companheiro prisioneiro'},
 };
 
 const _reviewedCompoundGlosses = {
