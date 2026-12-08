@@ -27396,6 +27396,7 @@ const _reviewedGlosses = {
     'vir até': 'subir para',
     'subir mais longe': 'subir para',
     'promover-se': 'subir para',
+    'promovir-se': 'subir para',
   },
   'G4321': {'gastar mais': 'gastar muito'},
   'G4322': {
@@ -27416,6 +27417,47 @@ const _reviewedGlosses = {
     'querer mais': 'precisar de algo mais',
     'exigir': 'precisar de algo mais',
     'exigir adicionalmente': 'precisar de algo mais',
+  },
+  'G4329': {
+    'esperar': 'expectativa',
+    'antecipar': 'expectativa',
+    'apreensão': 'expectativa',
+    'infligição antecipada': 'expectativa',
+  },
+  'G4330': {'permitir novos progressos': 'permitir ir mais longe'},
+  'G4333': {
+    'ganhar em adição': 'fazer mais',
+    'trabalhar': 'fazer mais',
+    'adquirir além': 'fazer mais',
+  },
+  'G4336': {
+    'falar com deus': 'orar',
+    'pedir a deus': 'orar',
+    'rezar': 'orar',
+    'oração': 'orar',
+    'adorar': 'orar',
+    'orar a deus': 'orar',
+    'suplicar': 'orar',
+  },
+  'G4338': {'para peg': 'pregar', 'peg': 'pregar', 'spike rápido': 'pregar'},
+  'G4339': {
+    'judaico converter': 'prosélito',
+    'proselito': 'prosélito',
+    'chegada de uma região estrangeira': 'prosélito',
+    'aderente ao judaísmo': 'prosélito',
+  },
+  'G4340': {
+    'por um pouco': 'temporário',
+    'durante algum tempo': 'temporário',
+    'não muito': 'temporário',
+    'apenas para a ocasião': 'temporário',
+    'temporária': 'temporário',
+  },
+  'G4343': {
+    'continuar': 'persistência',
+    'persistir em': 'persistência',
+    'dedicar-se a': 'persistência',
+    'para dedicar-se a': 'persistência',
   },
 };
 
