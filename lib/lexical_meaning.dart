@@ -35658,6 +35658,44 @@ const _reviewedGlosses = {
   'A7859': {'lado': 'lado'},
   'H7862': {'oferta': 'oferta', 'presente': 'oferta'},
   'H7891': {'cantar': 'cantar', 'para cantar': 'cantar'},
+  'H7892A': {
+    'canção': 'canção',
+    'cântico': 'canção',
+    'abstratamente': 'canção',
+    'cantando': 'canção',
+  },
+  'H7892B': {
+    'canção': 'canção',
+    'cântico': 'canção',
+    'abstratamente': 'canção',
+    'cantando': 'canção',
+  },
+  'H7915': {'faca': 'faca'},
+  'H7934B': {
+    'vizinha': 'vizinha',
+    'residente': 'vizinha',
+    'por extensão': 'vizinha',
+    'concidadão': 'vizinha',
+    'habitante': 'vizinha',
+    'vizinho': 'vizinha',
+  },
+  'H7935A': {
+    'Secanias': 'Secanias',
+    'shekanjah': 'Secanias',
+    'nome de nove israelitas': 'Secanias',
+  },
+  'H7935B': {
+    'Secanias': 'Secanias',
+    'shekanjah': 'Secanias',
+    'nome de nove israelitas': 'Secanias',
+  },
+  'H7957A': {'chama': 'chama', 'chama de fogo': 'chama'},
+  'H7957B': {
+    'chama de YHWH': 'chama de YHWH',
+    'chama poderosa': 'chama de YHWH',
+    'chama de fogo': 'chama de YHWH',
+    'chama': 'chama de YHWH',
+  },
 };
 
 const _reviewedCompoundGlosses = {
