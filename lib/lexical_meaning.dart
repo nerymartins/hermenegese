@@ -28186,6 +28186,43 @@ const _reviewedGlosses = {
     'hard-heartness': 'dureza de coração',
     'miséria de percepção': 'dureza de coração',
   },
+  'G4643': {'insensibilidade': 'teimosia'},
+  'G4644': {
+    'completamente inflexível': 'obstinado',
+    'teimoso': 'obstinado',
+    'hardnaped': 'obstinado',
+  },
+  'G4649': {
+    'talvez semelhante ao g4626 através da ideia de dissimulação': 'objetivo',
+    'comparar g4629': 'objetivo',
+    'comparar g4629)': 'objetivo',
+    'relógio': 'objetivo',
+    'objectivo': 'objetivo',
+  },
+  'G4652': {
+    'na escuridão': 'escuro',
+    'ignorante': 'escuro',
+    'opaco': 'escuro',
+    'benighted': 'escuro',
+  },
+  'G4657': {'ninhada': 'lixo', 'recusar': 'lixo'},
+  'G4658': {
+    'citano': 'cita',
+    'citeno ou citiano': 'cita',
+    'citiano': 'cita',
+    'citeno': 'cita',
+    'selvagem': 'cita',
+  },
+  'G4659': {
+    'sombrio': 'triste',
+    'irritado-visitado': 'triste',
+    'sombrio ou afetando uma aparência triste': 'triste',
+  },
+  'G4661': {
+    'espólios': 'espólio',
+    'pilhagem': 'espólio',
+    'despojado': 'espólio',
+  },
 };
 
 const _reviewedCompoundGlosses = {
