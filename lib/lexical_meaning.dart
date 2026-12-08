@@ -31507,6 +31507,51 @@ const _reviewedGlosses = {
         'exorcista',
   },
   'G1848': {'desprezar': 'desprezar'},
+  'G1852': {
+    'acordar': 'acordar',
+    'despertar alguém': 'acordar',
+    'para fazer acordar': 'acordar',
+    'para despertar alguém': 'acordar',
+    'para acordar alguém': 'acordar',
+    'para acordar': 'acordar',
+  },
+  'G1859': {
+    'festa': 'festa',
+    'celebração': 'festa',
+    'festival': 'festa',
+    'um festival': 'festa',
+  },
+  'G1864': {'lutar por': 'lutar por', 'para lutar por': 'lutar por'},
+  'G1873': {
+    'ouvir': 'ouvir',
+    'atenção': 'ouvir',
+    'a atenção': 'ouvir',
+    'para ouvir': 'ouvir',
+    'para prestar atenção ao que é dito': 'ouvir',
+    'para ouvir (favoravelmente)': 'ouvir',
+  },
+  'G1874': {
+    'escutar': 'escutar',
+    'ouvir': 'escutar',
+    'para ouvir': 'escutar',
+    'para ouvir (intensivamente)': 'escutar',
+  },
+  'G1888A': {
+    'em flagrante': 'em flagrante',
+    'em ato': 'em flagrante',
+    'na própria atividade': 'em flagrante',
+    'no próprio roubo, ou seja (por analogia) no crime real': 'em flagrante',
+  },
+  'G1899': {'depois': 'depois', 'então': 'depois'},
+  'G1904A': {
+    'sobrevir': 'sobrevir',
+    'acontecer a': 'sobrevir',
+    'para vir sobre': 'sobrevir',
+    'para ultrapassar': 'sobrevir',
+    'ultrapassar': 'sobrevir',
+    'para supervenar, ou seja, chegar, ocorrer, impendir, atacar, (figurativamente) influenciar':
+        'sobrevir',
+  },
 };
 
 const _reviewedCompoundGlosses = {
