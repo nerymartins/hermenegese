@@ -32354,6 +32354,46 @@ const _reviewedGlosses = {
     'adultério': 'cometer adultério',
     '(voz média) para cometer adultério': 'cometer adultério',
   },
+  'G3430': {'adultério': 'adultério', 'cometer adultério': 'adultério'},
+  'G3431': {
+    'cometer adultério': 'cometer adultério',
+    'adultério': 'cometer adultério',
+    'para cometer adultério': 'cometer adultério',
+  },
+  'G3433': {
+    'mal': 'mal',
+    'com dificuldade': 'com dificuldade',
+    'Apenas': 'mal',
+    'apenas': 'mal',
+    'Apenas...': 'mal',
+    'apenas...': 'mal',
+    'pouco': 'mal',
+    'dificilmente': 'mal',
+  },
+  'G3442': {
+    'caolho': 'caolho',
+    'um-olho': 'caolho',
+    'cego de um olho': 'caolho',
+  },
+  'G3452': {'medula': 'medula', 'a medula': 'medula'},
+  'G3458A': {
+    'de moinho': 'de moinho',
+    'de um moinho': 'de moinho',
+    'um "moinho", ou seja, (por implicação), um moedor (millstone)':
+        'de moinho',
+  },
+  'G3466': {
+    'mistério': 'mistério',
+    'secreto': 'mistério',
+    'um segredo ou "mistério" (através da ideia de silêncio imposto pela iniciação em ritos religiosos)':
+        'mistério',
+  },
+  'G3472': {
+    'tolice': 'tolice',
+    'absurdo': 'tolice',
+    'o que se pensa ser tolo': 'tolice',
+    'tolice, ou seja, absurdo': 'tolice',
+  },
 };
 
 const _reviewedCompoundGlosses = {
