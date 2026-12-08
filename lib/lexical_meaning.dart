@@ -33436,6 +33436,36 @@ const _reviewedGlosses = {
     's': 'Elate',
   },
   'A363': {'árvore': 'árvore'},
+  'H380B': {
+    'tempo': 'tempo',
+    'homenzinho do olho': 'tempo',
+    'pupila ou bola': 'tempo',
+    'por isso': 'tempo',
+    'no meio da noite': 'tempo',
+    'pupilo': 'tempo',
+  },
+  'H410+H1285': {'El Berite': 'El Berite', 'el berite': 'El Berite'},
+  'H446': {'Eliabe': 'Eliabe', 'nome de seis israelitas': 'Eliabe'},
+  'H447': {'Eliel': 'Eliel', 'nome de nove israelitas': 'Eliel'},
+  'H453': {
+    'Eliú': 'Eliú',
+    'nome de um dos amigos de jó': 'Eliú',
+    'e de três israelitas': 'Eliú',
+  },
+  'H454A': {
+    'Elioenai': 'Elioenai',
+    'eljehoenai ou eljoenai': 'Elioenai',
+    'nome de sete israelitas': 'Elioenai',
+  },
+  'H454B': {
+    'Elioenai': 'Elioenai',
+    'eljehoenai ou eljoenai': 'Elioenai',
+    'nome de sete israelitas': 'Elioenai',
+  },
+  'H461': {
+    'Eliézer': 'Eliézer',
+    'nome de um damasceno e de dez israelitas': 'Eliézer',
+  },
 };
 
 const _reviewedCompoundGlosses = {
