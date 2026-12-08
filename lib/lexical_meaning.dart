@@ -31303,6 +31303,19 @@ const _reviewedGlosses = {
     'aprovar': 'prova',
   },
   'G1397': {'subserviência': 'escravidão'},
+  'G1399': {'escrava': 'escrava'},
+  'G1412': {
+    'tornar alguém capaz': 'capacitar',
+    'dar capacidade a': 'capacitar',
+    'ativar': 'capacitar',
+    'reforçar': 'capacitar',
+  },
+  'G1416': {'descer': 'pôr-se', 'afundar': 'pôr-se', 'definir': 'pôr-se'},
+  'G1417': {'dois': 'dois'},
+  'G1420': {'disenteria': 'disenteria'},
+  'G1421': {'difícil de interpretar': 'difícil de explicar'},
+  'G1424A': {'pôr-do-sol': 'oeste', 'região ocidental': 'oeste'},
+  'G1426': {'calúnia': 'difamação'},
 };
 
 const _reviewedCompoundGlosses = {
