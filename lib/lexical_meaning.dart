@@ -34513,6 +34513,21 @@ const _reviewedGlosses = {
     'espantar': 'louco',
     'surte': 'louco',
   },
+  'A3904': {'concubina': 'concubina'},
+  'H3970': {'desejo': 'desejo', 'pretensão': 'desejo'},
+  'H4003': {
+    'devastação': 'devastação',
+    'vazio': 'devastação',
+    'destruição': 'devastação',
+  },
+  'H4017': {
+    'Mibsão': 'Mibsão',
+    'nome de um ismaelita e de um israelita': 'Mibsão',
+  },
+  'H4038': {'foice': 'foice'},
+  'H4039': {'rolo': 'rolo'},
+  'A4040': {'rolo': 'rolo'},
+  'H4064': {'doença': 'doença'},
 };
 
 const _reviewedCompoundGlosses = {
