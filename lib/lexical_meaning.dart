@@ -24939,6 +24939,14 @@ const _reviewedGlosses = {
   'G2487': {'fazer como outros fazem': 'imitar', 'faixa': ''},
   'G2488': {'jotham': 'Jotão', 'israelita': '', 'joatham': 'Jotão'},
   'G2489': {'joanna': 'Joana', 'cristã': ''},
+  'G2491': {'john': 'João', 'joannes': ''},
+  'G2492': {'trabalho': 'Jó', 'patriarca': '', 'job': '', 'ijob': ''},
+  'G2493': {'israelita': ''},
+  'G2494': {'jonam': 'Jonã', 'israelita': '', 'jonan': ''},
+  'G2496': {'joram': 'Jorão', 'israelita': ''},
+  'G2497': {'israelita': ''},
+  'G2498': {'israelita': '', 'jeosafá': 'Josafá'},
+  'G2500': {'josés': 'José'},
 };
 
 const _reviewedCompoundGlosses = {
