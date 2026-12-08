@@ -29174,6 +29174,42 @@ const _reviewedGlosses = {
     'corporal': 'físico',
     'realmente': 'na realidade',
   },
+  'G4986': {
+    'sopater': 'Sópatro',
+    'sopatrus': 'Sópatro',
+    'de um pai seguro': '',
+    'cristão': '',
+  },
+  'G4988': {'sostenos': 'Sóstenes', 'de resistência segura': '', 'cristão': ''},
+  'G4989': {'sosipater': 'Sosípatro', 'sosipatrus': 'Sosípatro', 'cristão': ''},
+  'G4990': {
+    'libertador': 'salvador',
+    'resgater': 'salvador',
+    'deus ou cristo': 'salvador',
+  },
+  'G4994': {
+    'treinar': 'ensinar',
+    'fazer de mente sã': 'ensinar',
+    'disciplinar ou corrigir': 'ensinar',
+  },
+  'G4996': {
+    'sensato': 'sensato',
+    'de forma sensata': 'sensato',
+    'moderado': 'sensato',
+    'moderadamente': 'sensato',
+    'com mente sã': 'sensato',
+  },
+  'G4998': {
+    'de forma sensata': 'sensato',
+    'moderadamente': 'sensato',
+    'seguro em mente': 'sensato',
+    'autocontrolado': 'sensato',
+  },
+  'G4999': {
+    'cabanas ou edifícios de paredes de madeira': 'estalagem',
+    'tabernæ': 'estalagem',
+    'inn': 'estalagem',
+  },
 };
 
 const _reviewedCompoundGlosses = {
