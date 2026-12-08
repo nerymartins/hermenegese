@@ -32972,6 +32972,44 @@ const _reviewedGlosses = {
     'um parente (por sangue)': 'parenta',
     'por extensão, um compatriota': 'parenta',
   },
+  'G4808': {'figueira': 'figueira', 'uma figueira': 'figueira'},
+  'G4809': {
+    'sicômoro': 'sicômoro',
+    'árvore de sicômoro-fig': 'sicômoro',
+    'a árvore "sycamore"-fig': 'sicômoro',
+  },
+  'G4810': {'figo': 'figo', 'um figo': 'figo'},
+  'G4826': {
+    'Simeão': 'Simeão',
+    'Simeão (i.e. Shimon), o nome de cinco israelitas': 'Simeão',
+  },
+  'G4833A': {
+    'tornar-se como': 'tornar-se como',
+    'para se tornar como': 'tornar-se como',
+    'assumir a mesma forma que': 'tornar-se como',
+    'participar em ter a semelhança de': 'tornar-se como',
+    'para renderizar como, i.e. (figurativamente) para assimilar':
+        'tornar-se como',
+  },
+  'G4851A': {
+    'vantagem': 'vantagem',
+    'benefício': 'vantagem',
+    'suportar juntos (contribuir), ou seja, (literalmente) recolher, ou (figurativamente)':
+        'vantagem',
+    'especialmente (particípio neutro como substantivo) vantagem': 'vantagem',
+  },
+  'G4867A': {
+    'reunir': 'reunir',
+    'para se juntarem': 'reunir',
+    'para reunir': 'reunir',
+    'para convocar': 'reunir',
+  },
+  'G4870': {
+    'acompanhar': 'acompanhar',
+    'seguir': 'acompanhar',
+    'a seguir': 'acompanhar',
+    'para acompanhar': 'acompanhar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
