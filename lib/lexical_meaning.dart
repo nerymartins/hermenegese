@@ -26815,6 +26815,29 @@ const _reviewedGlosses = {
   'G4017': {'olhar ao redor': 'olhar em volta'},
   'G4019': {'ligar em torno de um': 'envolver', 'invólucro': 'envolver'},
   'G4020': {'trabalhar por todo o lado': '', 'agitação sobre': ''},
+  'G4025': {'colocação ao redor': 'colocar', 'decorar-se com': 'colocar'},
+  'G4027': {'offscourings': 'lixo', 'recusar': '', 'limpo em todo o redor': ''},
+  'G4028': {
+    'cobrir ao redor': 'cobrir',
+    'inteiramente a face': 'cobrir',
+    'superfície': 'cobrir',
+  },
+  'G4030': {'cerco da cabeça': 'capacete'},
+  'G4031': {
+    'estar no controle da': 'controlar',
+    'ter sob controle': 'controlar',
+    'forte ao redor': 'controlar',
+    'mestre': 'controlar',
+  },
+  'G4032': {'esconder tudo ao redor': 'esconder', 'inteiramente': 'esconder'},
+  'G4033': {
+    'cercar por todo o lado': 'cercar',
+    'bloquear completamente': 'cercar',
+  },
+  'G4034': {
+    'iluminar ao redor': 'brilhar ao redor',
+    'investir com uma auréola': 'brilhar ao redor',
+  },
 };
 
 const _reviewedCompoundGlosses = {
