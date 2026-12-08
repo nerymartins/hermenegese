@@ -31025,6 +31025,23 @@ const _reviewedGlosses = {
     'organizar (um relatório)': 'organizar',
   },
   'G409': {'assassino': 'assassino'},
+  'G412': {
+    'não falado': 'indescritível',
+    'o que não pode ser expresso em palavras': 'indescritível',
+    'inexplicável': 'indescritível',
+  },
+  'G415': {'impiedoso': 'impiedoso'},
+  'G424': {'ascender': 'subir', 'para ascender': 'subir'},
+  'G427': {
+    'para além de': 'sem',
+    'não': 'sem',
+    'independente de': 'sem',
+    'sem relação com': 'sem',
+  },
+  'G432': {'endro': 'endro'},
+  'G438': {'flor': 'flor'},
+  'G448A': {'inexorável': 'impiedoso'},
+  'G450A': {'levantar-se': 'saltar para cima'},
 };
 
 const _reviewedCompoundGlosses = {
