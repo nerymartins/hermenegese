@@ -25337,6 +25337,35 @@ const _reviewedGlosses = {
   'G2751': {'ao tosquia': 'tosquia'},
   'G2752': {'grito de incitação': 'comando'},
   'G2753': {'incitar por palavra': 'comando', 'hail': ''},
+  'G2754': {
+    'orgulho': 'orgulho vazio',
+    'auto-conceito': 'orgulho vazio',
+    'glória vazia': 'orgulho vazio',
+  },
+  'G2755': {
+    'glorificar vaidosamente': 'falsamente orgulhoso',
+    'autoconcebir': 'falsamente orgulhoso',
+    'autoconcebido': 'falsamente orgulhoso',
+  },
+  'G2757': {
+    'som vazio': 'conversa vazia',
+    'discussão infrutífera': 'conversa vazia',
+  },
+  'G2760': {'capitão': 'centurião', 'capitão de cem soldados': 'centurião'},
+  'G2761': {'sem qualquer finalidade': 'sem finalidade'},
+  'G2762': {
+    'curso': '',
+    'linha curta de uma letra': 'parte de uma carta',
+    'semelhante ao chifre': '',
+    'menor': '',
+    'ápice de uma letra hebraica': 'parte de uma carta',
+  },
+  'G2764': {
+    'argila': 'de argila',
+    'de barro': 'de argila',
+    'feito de argila': 'de argila',
+  },
+  'G2765': {'navio': 'jarro', 'recipiente de barro': 'jarro'},
 };
 
 const _reviewedCompoundGlosses = {
