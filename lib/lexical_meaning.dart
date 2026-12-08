@@ -30358,6 +30358,47 @@ const _reviewedGlosses = {
     'estar ansioso': 'dar atenção a',
     'exercitar o pensamento': 'dar atenção a',
   },
+  'G5432': {
+    'manter sob vigilância': 'montar guarda',
+    'proteger contra': 'montar guarda',
+    'vigiar': 'montar guarda',
+    'ser um vigia com antecedência': 'montar guarda',
+    'montar guarda como um sentinela': 'montar guarda',
+    'bainhar': 'montar guarda',
+    'proteger': 'montar guarda',
+  },
+  'G5433': {
+    'rave': 'raivar',
+    'para rave': 'raivar',
+    'irritar-se': 'raivar',
+    'fazer um tumulto': 'raivar',
+    'cheirar': 'raivar',
+  },
+  'G5434': {
+    'madeira seca': 'gravetos',
+    'lenha': 'gravetos',
+    'paus': 'gravetos',
+    'galho seco': 'gravetos',
+    'dessecado': 'gravetos',
+  },
+  'G5435': {'região da ásia menor': ''},
+  'G5436': {
+    'phygelus': 'Fígelo',
+    'phygellus': 'Fígelo',
+    'fugitivo': '',
+    'cristão apóstata': '',
+  },
+  'G5437': {'fugir': 'fuga', 'voo': 'fuga'},
+  'G5439': {
+    'colocar na cadeia': 'aprisionar',
+    'encarceramento': 'aprisionar',
+    'encarcerar': 'aprisionar',
+  },
+  'G5440': {
+    'filacteria': 'filactério',
+    'estojo de guarda': 'filactério',
+    'filactery': 'filactério',
+  },
 };
 
 const _reviewedCompoundGlosses = {
