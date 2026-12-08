@@ -27252,6 +27252,36 @@ const _reviewedGlosses = {
     'através do qual foram conduzidos para jerusalém': 'de ovelhas',
   },
   'G4263': {'pessoa que é como uma ovelha': 'ovelha'},
+  'G4264': {
+    'trazer para a frente': 'instar',
+    'forçar para a frente': 'instar',
+    'instigar': 'instar',
+  },
+  'G4266': {
+    'acontecer anteriormente': 'acontecer antes',
+    'ocorrer anteriormente': 'acontecer antes',
+    'já estar': 'acontecer antes',
+    'transpirar-se': 'acontecer antes',
+  },
+  'G4269': {'ancestral': 'antepassado', 'pai': 'antepassado'},
+  'G4271': {
+    'muito facilmente conhecido': 'muito claro',
+    'muito evidente': 'muito claro',
+    'claro diante de todos os homens': 'muito claro',
+    'evidente': 'muito claro',
+  },
+  'G4272': {
+    'dar de antemão': 'dar antes',
+    'dar antecipadamente': 'dar antes',
+    'dar primeiro': 'dar antes',
+    'dar antes que a outra parte tenha dado': 'dar antes',
+  },
+  'G4273': {'rendição': 'traidor', 'um que trai': 'traidor'},
+  'G4274': {'corredor à frente': 'precursor', 'espião': 'precursor'},
+  'G4276': {
+    'ser o primeiro a esperar': 'esperar de antemão',
+    'esperar com antecedência de outra confirmação': 'esperar de antemão',
+  },
 };
 
 const _reviewedCompoundGlosses = {
