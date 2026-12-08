@@ -31155,6 +31155,17 @@ const _reviewedGlosses = {
   'G875': {'espumar na boca': 'espumar'},
   'G884': {'ingrata': 'ingrato'},
   'G895': {'inanimado': 'sem vida'},
+  'G905': {
+    'bolsa': 'bolsa de dinheiro',
+    'saco de dinheiro': 'bolsa de dinheiro',
+  },
+  'G928': {'torturar': 'atormentar'},
+  'G930': {'guarda de prisão': 'torturador'},
+  'G944': {'rã': 'rã'},
+  'G969': {'berilo': 'berilo'},
+  'G970': {'violência': 'força'},
+  'G972': {'forte': 'violento', 'forcível': 'violento'},
+  'G977': {'comer': 'comer'},
 };
 
 const _reviewedCompoundGlosses = {
