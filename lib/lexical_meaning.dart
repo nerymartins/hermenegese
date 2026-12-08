@@ -31821,6 +31821,45 @@ const _reviewedGlosses = {
     'Isachar (i.e. Jissaskar), um filho de Jacó (figurativamente, seu descendente)':
         'Issacar',
   },
+  'G2469A': {
+    'Iscariotes': 'Iscariotes',
+    'habitante de Kerioth': 'Iscariotes',
+    'Iscariotes, um epíteto de Judas, o traidor': 'Iscariotes',
+  },
+  'G2481': {
+    'talvez': 'talvez',
+    'provavelmente': 'talvez',
+    'provavelmente, isto é, talvez': 'talvez',
+  },
+  'G2485': {
+    'peixinho': 'peixinho',
+    'peixe pequeno': 'peixinho',
+    'um peixe pequeno': 'peixinho',
+  },
+  'G2490A': {
+    'Joanã': 'Joanã',
+    'Joanan': 'Joanã',
+    'joanan': 'Joanã',
+    'Joannas, uma israelita': 'Joanã',
+  },
+  'G2495': {
+    'Jonas': 'Jonas',
+    'Jonas (i.e. Jonas), o nome de dois israelitas': 'Jonas',
+  },
+  'G2501': {'José': 'José', 'José, o nome de sete israelitas': 'José'},
+  'G2501A': {
+    'José': 'José',
+    'Josech': 'José',
+    'josech': 'José',
+    'José, o nome de sete israelitas': 'José',
+  },
+  'G2509': {
+    'assim como': 'assim como',
+    'Assim como': 'assim como',
+    'como': 'assim como',
+    'precisamente como': 'assim como',
+    'exactamente como': 'assim como',
+  },
 };
 
 const _reviewedCompoundGlosses = {
