@@ -26026,6 +26026,23 @@ const _reviewedGlosses = {
     'recompensar ou punir': '',
   },
   'G3416': {'cristão': ''},
+  'G3418': {'memorial': 'sepultura', 'monumento sepulcral': 'sepultura'},
+  'G3422': {
+    'em memória de': 'memorial',
+    'fazer as pessoas lembrar': 'memorial',
+    'lembrete': 'memorial',
+    'registro': 'memorial',
+  },
+  'G3423': {
+    'contratar-se': 'ser prometido no casamento',
+    'dar uma lembrança': 'ser prometido no casamento',
+    'noivado': 'ser prometido no casamento',
+  },
+  'G3424': {'mal se fala': 'dificilmente capaz de falar', 'é burro': ''},
+  'G3426': {'modius': 'caixa', 'certa medida para as coisas secas': 'caixa'},
+  'G3428': {'adúltero': 'infiel'},
+  'G3432': {'adúltera': 'adúltero', 'amante': 'adúltero', 'apóstata': ''},
+  'G3434': {'moloch': 'Moloque', 'molek': '', 'ídolo': ''},
 };
 
 const _reviewedCompoundGlosses = {
