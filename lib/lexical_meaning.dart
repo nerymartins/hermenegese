@@ -25595,6 +25595,22 @@ const _reviewedGlosses = {
   'G2982': {'lama': ''},
   'G2984': {'lamech': 'Lameque', 'patriarca': ''},
   'G2985': {'luz': 'lâmpada'},
+  'G2988': {'brilhante': 'luxuosamente'},
+  'G2989': {'para feixe': '', 'irradiar brilho': 'brilhar'},
+  'G2991': {'talhado fora da rocha': 'talhado da rocha', 'rochedo-quarted': ''},
+  'G2993': {
+    'laodicéia': 'Laodiceia',
+    'lugar na ásia menor': '',
+    'laodicia': '',
+  },
+  'G2994': {
+    'laodicéia': 'laodicense',
+    'habitante de laodicia': 'laodicense',
+    'habitante de laodicía': 'laodicense',
+  },
+  'G2996': {'lasea': 'Laseia', 'lugar em creta': '', 'lasæa': ''},
+  'G2998': {'à pedreira': 'cortar pedra'},
+  'G2999': {'ministração de deus': 'adoração'},
 };
 
 const _reviewedCompoundGlosses = {
