@@ -26856,6 +26856,38 @@ const _reviewedGlosses = {
     'penetrar inteiramente': 'experimentar',
     'transfixo': 'experimentar',
   },
+  'G4048': {'completamente longe': '', 'rasgar ao redor': 'arrancar'},
+  'G4049': {
+    'arrastar por todo o lado': 'estar distraído e ansioso',
+    'distrair': 'estar distraído e ansioso',
+  },
+  'G4051': {'excedente': 'abundância'},
+  'G4056': {
+    'muito grande': 'muito mais',
+    'muito maior': 'muito mais',
+    'extremamente': 'muito mais',
+    'tanto mais': 'muito mais',
+    'excessivo': 'muito mais',
+    'superar': 'muito mais',
+    'mais superabundante': 'muito mais',
+  },
+  'G4057': {
+    'muito grande': 'muito mais',
+    'muito maior': 'muito mais',
+    'extremamente': 'muito mais',
+    'tanto mais': 'muito mais',
+    'excessivo': 'muito mais',
+    'superar': 'muito mais',
+    'superabundantemente': 'muito mais',
+  },
+  'G4059': {'circuncisão': 'circuncidar', 'cortar': 'circuncidar'},
+  'G4062': {
+    'causar ser diferente de': 'transformar',
+    'mudar para': 'transformar',
+    'dar a volta': '',
+    'enlouquecer': 'transformar',
+  },
+  'G4063': {'correr': 'correr ao redor', 'atravessar': 'correr ao redor'},
 };
 
 const _reviewedCompoundGlosses = {
