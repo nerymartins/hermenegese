@@ -35206,6 +35206,57 @@ const _reviewedGlosses = {
     'pelajah': 'Pelaías',
     'nome de três israelitas': 'Pelaías',
   },
+  'H6412A': {
+    'fugitivo': 'fugitivo',
+    'sobrevivente': 'fugitivo',
+    'que escapou': 'fugitivo',
+    'refugiado': 'fugitivo',
+  },
+  'H6412B': {
+    'fugitivo': 'fugitivo',
+    'sobrevivente': 'fugitivo',
+    'que escapou': 'fugitivo',
+    'refugiado': 'fugitivo',
+  },
+  'H6439A': {
+    'Penuel': 'Penuel',
+    'penuel ou peniel': 'Penuel',
+    'peniel': 'Penuel',
+    'lugar a leste da Jordânia': 'Penuel',
+    'também o nome de dois israelitas': 'Penuel',
+  },
+  'H6439B': {
+    'Peniel': 'Peniel',
+    'penuel ou peniel': 'Peniel',
+    'penuel': 'Peniel',
+    'lugar a leste da Jordânia': 'Peniel',
+    'também o nome de dois israelitas': 'Peniel',
+  },
+  'H6442': {
+    'interior': 'interior',
+    'dentro de': 'interior',
+    'interno': 'interior',
+    'de dentro': 'interior',
+  },
+  'H6464A': {
+    'Paú': 'Paú',
+    'Paí': 'Paú',
+    'paí': 'Paú',
+    'pau ou pai': 'Paú',
+    'lugar em Edom': 'Paú',
+  },
+  'H6464B': {
+    'Paú': 'Paú',
+    'Paí': 'Paú',
+    'paí': 'Paú',
+    'pau ou pai': 'Paú',
+    'lugar em Edom': 'Paú',
+  },
+  'H6501': {
+    'jumento selvagem': 'jumento selvagem',
+    'asno montês': 'jumento selvagem',
+    'onager': 'jumento selvagem',
+  },
 };
 
 const _reviewedCompoundGlosses = {
