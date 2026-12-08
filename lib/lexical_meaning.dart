@@ -29507,6 +29507,40 @@ const _reviewedGlosses = {
     'enfermeira no britânico, não americano, sentido': 'ama',
     'nutridor': 'ama',
   },
+  'G5163': {
+    'para se comportar': 'viver',
+    'se comportar': 'viver',
+    'curso de conduta': 'viver',
+    'via': 'viver',
+  },
+  'G5166': {
+    'reunir': 'colher',
+    'escolher': 'colher',
+    'recolher o vintage': 'colher',
+  },
+  'G5167': {'pombo': 'pomba', 'rolinha': 'pomba'},
+  'G5168': {'olho da agulha': 'buraco', 'abertura': 'buraco'},
+  'G5169': {'olho de agulha': 'buraco', 'abertura': 'buraco'},
+  'G5170': {
+    'trifaena': 'Trifena',
+    'tryphæna': 'Trifena',
+    'mulher cristã': '',
+    'luxuoso': '',
+  },
+  'G5171': {
+    'divertir': 'viver uma vida de luxo',
+    'banquetear': 'viver uma vida de luxo',
+    'para se entregar ao luxo': 'viver uma vida de luxo',
+    'carrouse': 'viver uma vida de luxo',
+  },
+  'G5172': {
+    'viver uma vida de luxo': 'luxo',
+    'divertir': 'luxo',
+    'banquetear': 'luxo',
+    'efeminação': 'luxo',
+    'luxo ou devassidão': 'luxo',
+    'devassidão': 'luxo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
