@@ -26055,6 +26055,25 @@ const _reviewedGlosses = {
   'G3443': {'isolar': 'estar sem família', 'berave': ''},
   'G3445': {'formar a natureza de': 'formar', 'à moda': 'formar'},
   'G3446': {'formação': 'encarnação', 'aparência fórmula': 'encarnação'},
+  'G3447': {
+    'fazer um bezerro-idol': 'moldar um ídolo em forma de bezerro',
+    'fabricar a imagem de um boi': 'moldar um ídolo em forma de bezerro',
+  },
+  'G3448': {'novilho jovem': 'vitelo'},
+  'G3449': {
+    'labial': '',
+    'tristeza': 'trabalho duro',
+    'labuta': 'trabalho duro',
+  },
+  'G3451': {'música': 'músico', 'menestrel': 'músico'},
+  'G3453': {'ensinar': 'aprender um segredo', 'iniciar': 'aprender um segredo'},
+  'G3454': {'ficção': 'mito'},
+  'G3455': {'fole': 'rugir', 'para fole': 'rugir'},
+  'G3456': {
+    'ao ridículo': 'zombar',
+    'fazer bocas': 'zombar',
+    'ridicularizar': 'zombar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
