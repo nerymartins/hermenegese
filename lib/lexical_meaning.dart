@@ -35696,6 +35696,49 @@ const _reviewedGlosses = {
     'chama de fogo': 'chama de YHWH',
     'chama': 'chama de YHWH',
   },
+  'H8007': {
+    'Salma': 'Salma',
+    'Salmá': 'Salma',
+    'salmá': 'Salma',
+    'Salmom': 'Salma',
+    'salmom': 'Salma',
+    'nome de dois israelitas': 'Salma',
+  },
+  'H8018A': {
+    'Selemias': 'Selemias',
+    'selemia': 'Selemias',
+    'nome de nove israelitas': 'Selemias',
+  },
+  'H8018B': {
+    'Selemias': 'Selemias',
+    'selemia': 'Selemias',
+    'nome de nove israelitas': 'Selemias',
+  },
+  'H8057': {
+    'alegria': 'alegria',
+    'alegria ou alegria': 'alegria',
+    'mirth': 'alegria',
+  },
+  'H8098A': {
+    'Semaías': 'Semaías',
+    'semajah': 'Semaías',
+    'nome de vinte e cinco israelitas': 'Semaías',
+  },
+  'H8098B': {
+    'Semaías': 'Semaías',
+    'semajah': 'Semaías',
+    'nome de vinte e cinco israelitas': 'Semaías',
+  },
+  'H8114A': {
+    'Semarias': 'Semarias',
+    'shemarjah': 'Semarias',
+    'nome de quatro israelitas': 'Semarias',
+  },
+  'H8114B': {
+    'Semarias': 'Semarias',
+    'shemarjah': 'Semarias',
+    'nome de quatro israelitas': 'Semarias',
+  },
 };
 
 const _reviewedCompoundGlosses = {
