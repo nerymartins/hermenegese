@@ -26753,6 +26753,24 @@ const _reviewedGlosses = {
   'G3959': {'lugar na ásia menor': ''},
   'G3963': {'patmus': '', 'ilhota no mediterrâneo': ''},
   'G3966': {'progenitor': 'patriarca'},
+  'G3967': {'paterno': 'dos antepassados', 'ancestral': 'dos antepassados'},
+  'G3968': {
+    'cidade nativa': 'pátria',
+    'pai-terra': 'pátria',
+    'lar celestial': 'pátria',
+  },
+  'G3969': {'vida do pai': '', 'cristão': ''},
+  'G3970': {'tradicional': 'tradições'},
+  'G3971': {'paterno': 'dos antepassados', 'hereditário': 'dos antepassados'},
+  'G3974': {'paphos': 'Pafos', 'lugar em chipre': '', 'paphus': ''},
+  'G3975': {
+    'para não ser capaz de entender': 'não compreender',
+    'ser cansativo': 'não compreender',
+    'engrossar': 'não compreender',
+    'engordar': 'não compreender',
+    'estupefação ou tornar insensível': 'não compreender',
+  },
+  'G3976': {'rangido': 'grilheto', 'grilhão para os pés': 'grilheto'},
 };
 
 const _reviewedCompoundGlosses = {
