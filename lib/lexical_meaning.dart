@@ -27758,6 +27758,48 @@ const _reviewedGlosses = {
     'febril': 'febre',
   },
   'G4447': {'flamejante': 'vermelho ardente'},
+  'G4449': {
+    'vermelho': 'ser vermelho ardente',
+    'a vermelho': 'ser vermelho ardente',
+  },
+  'G4450': {
+    'de cor de chama': 'vermelho ardente',
+    'fogo-like': 'vermelho ardente',
+  },
+  'G4453': {'trocar': 'vender'},
+  'G4454': {'colt': 'potro', 'jovem asno': 'potro'},
+  'G4455': {
+    'em qualquer momento': 'alguma vez',
+    'em algum momento': 'alguma vez',
+    'nunca': 'alguma vez',
+    'em nenhum momento': 'alguma vez',
+  },
+  'G4456': {
+    'fazer a mente fechar': 'endurecer',
+    'causar a não querer aprender completamente': 'endurecer',
+    'para endurecê-lo': 'endurecer',
+    'endurecê-lo': 'endurecer',
+    'para indurá-lo': 'endurecer',
+    'indurá-lo': 'endurecer',
+    'para endurece-lo': 'endurecer',
+    'endurece-lo': 'endurecer',
+    'petrificar': 'endurecer',
+  },
+  'G4457': {
+    'mente fechada': 'endurecimento',
+    'indisposição para aprender': 'endurecimento',
+    'teimosia mental': 'endurecimento',
+    'estupidez ou insensibilidade': 'endurecimento',
+  },
+  'G4458': {
+    'para que não seja': 'para que não',
+    'para que ... não': 'para que não',
+    'para que... não': 'para que não',
+    'de alguma forma ou de qualquer maneira': 'para que não',
+    'eclistica de forma indeterminada': '',
+    'partícula eclistica de forma indeterminada': '',
+    'utilizado apenas na composição': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
