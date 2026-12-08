@@ -25611,6 +25611,22 @@ const _reviewedGlosses = {
   'G2996': {'lasea': 'Laseia', 'lugar em creta': '', 'lasæa': ''},
   'G2998': {'à pedreira': 'cortar pedra'},
   'G2999': {'ministração de deus': 'adoração'},
+  'G3000': {'adoração': 'adorar', 'prestar homenagem religiosa': 'ministrar'},
+  'G3001': {'vegetal': 'planta de jardim'},
+  'G3003': {'regimento romano': 'legião'},
+  'G3005': {'resto': 'remanescente'},
+  'G3010': {
+    'servida': 'servir',
+    'funcional publicamente': '',
+    'beneficente': 'servir',
+  },
+  'G3011': {
+    'servidor público': 'servo',
+    'funcionário no templo ou evangelho': '',
+    'adorador ou benfeitor': '',
+  },
+  'G3012': {'avental': 'toalha'},
+  'G3014': {'doença do pavor': 'lepra', 'magreza': ''},
 };
 
 const _reviewedCompoundGlosses = {
