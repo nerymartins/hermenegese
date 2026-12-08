@@ -260,8 +260,10 @@ demais classes indeclináveis ou nominais, e “Infinitivo: …” para verbos
 — por exemplo, συνέπεσεν exibe “Infinitivo: συμπίπτω”; a tradução no
 infinitivo fica na seção Significado. Na **Bíblia Grega Transliterada**,
 a mesma linha segue o padrão apenas em alfabeto latino:
-“Infinitivo: sympiptō” (e “Nominativo: prosōpon” para as demais
-classes), sem incluir a letra grega. Gerúndios
+“Infinitivo: sympiptō” para synepesen (e “Nominativo: prosōpon” para as
+demais classes), sem incluir a letra grega. Quando a derivação remove
+um preverbo, a linha exibe o infinitivo composto correspondente
+(synepesen → sympiptō), mantendo os sentidos do verbo simples. Gerúndios
 aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados

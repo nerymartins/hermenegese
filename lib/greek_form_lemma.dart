@@ -18,6 +18,9 @@ class GreekFormLemmatizer {
       if (_verbLike(normalized)) {
         final stem = _fold(_lemmaStem(normalized));
         _verbs.add((stem, code));
+        _stemsByNumber[code.substring(1)] = stem;
+        _byLemmaStem[stem] = code;
+        _lemmaByStem[stem] = raw;
         // Irregular aorist/perfect stems whose lemma stem is not a
         // simple reduction (πίπτω -> πεσ-, ἔχω -> σχ-, βαίνω -> βη-/βα-).
         // Adding the alternate stem lets those conjugations match
@@ -37,6 +40,48 @@ class GreekFormLemmatizer {
 
   final List<(String, String)> _verbs = [];
   final List<(String, String)> _nouns = [];
+  final Map<String, String> _stemsByNumber = {};
+  final Map<String, String> _byLemmaStem = {};
+  final Map<String, String> _lemmaByStem = {};
+
+  /// Display lemma of the compound `preverb + baseNormalizedLemma`
+  /// (e.g. συμπίπτω for base πίπτω with preverb συν-), if such a verb
+  /// lemma exists in the Strong index, else null. Used only to show
+  /// the full infinitive under a derived form; the derived code (and
+  /// therefore the displayed meaning) is unchanged.
+  List<String> _compoundCandidates(String baseNormalizedLemma, String preverb) {
+    final stem = _fold(_lemmaStem(baseNormalizedLemma));
+    final bare = 'αεηιουω'.contains(preverb[preverb.length - 1])
+        ? preverb.substring(0, preverb.length - 1)
+        : preverb;
+    final variants = <String>{
+      '$preverb$stem',
+      '$bare$stem',
+      if (preverb == 'συν') 'συμπ$stem',
+      if (preverb == 'συν') 'συλ$stem',
+      if (preverb == 'συν') 'συρ$stem',
+      if (preverb == 'συμ') 'συμπ$stem',
+    };
+    return variants.toList();
+  }
+
+  String? compoundLemma(String baseNormalizedLemma, String preverb) {
+    for (final candidate in _compoundCandidates(baseNormalizedLemma, preverb)) {
+      final lemma = _lemmaByStem[candidate];
+      if (lemma != null) return lemma;
+    }
+    return null;
+  }
+
+  /// Code of the compound lemma, if any (see [compoundLemma]).
+  String? compoundCode(String baseNormalizedLemma, String preverb) {
+    for (final candidate in _compoundCandidates(baseNormalizedLemma, preverb)) {
+      final code = _byLemmaStem[candidate];
+      if (code != null) return code;
+    }
+    return null;
+  }
+
   final Map<String, List<(String, String)>> _verbsByPrefix = {};
   final Map<String, List<(String, String)>> _nounsByPrefix = {};
   bool _indexed = false;

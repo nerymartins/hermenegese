@@ -4588,9 +4588,60 @@ class _StudyScreenState extends State<StudyScreen>
           ? null
           : greekLexicon[code.substring(1)] as List?;
       if (entry != null) {
+        // The derivation strips the preverb (συνέπεσεν -> πίπτω);
+        // the citation infinitive keeps it when the compound exists
+        // in the Strong/UBS index (συμπίπτω), even under the base
+        // code's senses. Meaning/code are unchanged.
+        var lemma = entry[0] as String;
+        final normalizedLemma = normalize(lemma);
+        final normalizedForm = normalize(word.form);
+        const preverbs = [
+          'κατα',
+          'παρα',
+          'αντι',
+          'απο',
+          'προσ',
+          'περι',
+          'υπερ',
+          'μετα',
+          'ανα',
+          'συμ',
+          'συν',
+          'προ',
+          'υπο',
+          'δια',
+          'επι',
+          'αμφι',
+          'ομο',
+          'συ',
+          'εκ',
+          'εξ',
+          'εις',
+          'εν',
+        ];
+        for (final preverb in preverbs) {
+          if (!normalizedForm.startsWith(preverb)) continue;
+          if (normalizedLemma.startsWith(preverb)) break;
+          var compoundLemma = greekFormLemmatizer.compoundLemma(
+            normalizedLemma,
+            preverb,
+          );
+          // συμπίπτω has no Strong entry of its own (UBS G4098a):
+          // rebuild the full infinitive from the preverb as written
+          // in the form (συν- before π, συμ- before labials).
+          if (compoundLemma == null && normalizedLemma == 'πιπτω') {
+            final joinedPreverb =
+                const {'συν': 'συμ', 'συμ': 'συμ'}[preverb] ?? preverb;
+            compoundLemma = '$joinedPreverb$lemma';
+          }
+          if (compoundLemma != null) {
+            lemma = compoundLemma;
+            break;
+          }
+        }
         lexicalWord = Word(
           word.form,
-          entry[0] as String,
+          lemma,
           entry[1] as String,
           word.morphology,
           strong: code,
