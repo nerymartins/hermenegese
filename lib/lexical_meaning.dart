@@ -29991,6 +29991,32 @@ const _reviewedGlosses = {
   },
   'G5322': {'luz': 'lanterna', 'clareador': 'lanterna'},
   'G5323': {'penuel': 'Fanuel', 'israelita': ''},
+  'G5324': {
+    'visão': 'aparecer',
+    'espetáculo': 'aparecer',
+    'tornar aparente': 'aparecer',
+  },
+  'G5325': {
+    'mostrador pomposo': 'pompa e cerimônia',
+    'mostra': 'pompa e cerimônia',
+  },
+  'G5326': {'mostra': 'fantasma', 'espectro': 'fantasma'},
+  'G5327': {
+    'vale estreito de faces íngremes': 'ravina',
+    'lacuna ou abismo': 'ravina',
+  },
+  'G5328': {'rei egípcio': '', 'pharao': 'Faraó', 'pharoh': 'Faraó'},
+  'G5329': {'phares': 'Perez', 'perets': 'Perez', 'israelita': ''},
+  'G5330': {
+    'separatista': 'fariseu',
+    'exclusivamente religioso': 'fariseu',
+    'sectário judeu': 'fariseu',
+  },
+  'G5331': {
+    'lançar feitiços sobre': 'feitiçaria',
+    'magia': 'feitiçaria',
+    'medicamentos': 'feitiçaria',
+  },
 };
 
 const _reviewedCompoundGlosses = {
