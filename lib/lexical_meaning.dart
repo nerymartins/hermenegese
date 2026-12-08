@@ -25670,6 +25670,20 @@ const _reviewedGlosses = {
   'G3046': {'pirt': '', 'libra de peso': 'libra'},
   'G3047': {'sul': 'sudoeste', 'vento sul como chuva': ''},
   'G3048': {'contribuição': 'coleção'},
+  'G3051': {'declaração': 'mensagem'},
+  'G3054': {'disputas': 'discutir sobre palavras'},
+  'G3055': {'disputa sobre banalidades': 'brigas sobre palavras'},
+  'G3058': {
+    'calúnia': 'insultar fortemente',
+    'para calúnia': 'insultar fortemente',
+    'insulto': 'insultar fortemente',
+    'repreender': 'insultar fortemente',
+    'difamar': 'insultar fortemente',
+  },
+  'G3059': {'calúnia ou vituperação': 'calúnia'},
+  'G3060': {'abusivo': 'caluniador', 'negro': ''},
+  'G3065': {'luke': 'Lucas', 'cristão': ''},
+  'G3066': {'lucius': 'Lúcio', 'iluminante': '', 'cristão': ''},
 };
 
 const _reviewedCompoundGlosses = {
