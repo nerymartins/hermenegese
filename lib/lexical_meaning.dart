@@ -33466,6 +33466,20 @@ const _reviewedGlosses = {
     'Eliézer': 'Eliézer',
     'nome de um damasceno e de dez israelitas': 'Eliézer',
   },
+  'A5463': {
+    'fechar': 'fechar',
+    'trancar': 'fechar',
+    'cobrir': 'fechar',
+    'prender': 'prender',
+    'fechar dentro': 'prender',
+    'encerrar': 'prender',
+    'isolar': 'prender',
+    'entregar': 'entregar',
+    'render-se': 'render-se',
+    'para calar a boca': 'render-se',
+    'calar a boca': 'render-se',
+    'figurativamente': 'render-se',
+  },
 };
 
 const _reviewedCompoundGlosses = {
