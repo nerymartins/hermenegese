@@ -31147,6 +31147,14 @@ const _reviewedGlosses = {
     'saudar': 'despedir-se',
     'acolher': 'despedir-se',
   },
+  'G814': {'ocioso': 'ociosamente', 'preguiçoso': 'ociosamente'},
+  'G815': {'não ter filhos': 'sem filhos'},
+  'G836': {'flauta': 'flauta'},
+  'G838': {'crescer': 'crescimento'},
+  'G860': {'ligamento': 'articulação', 'o que se liga': 'articulação'},
+  'G875': {'espumar na boca': 'espumar'},
+  'G884': {'ingrata': 'ingrato'},
+  'G895': {'inanimado': 'sem vida'},
 };
 
 const _reviewedCompoundGlosses = {
