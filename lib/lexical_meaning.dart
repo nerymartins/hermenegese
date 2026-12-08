@@ -25719,6 +25719,18 @@ const _reviewedGlosses = {
     'expiação': 'resgate',
   },
   'G3084': {'libertação': 'libertar', 'para resgate': 'libertar'},
+  'G3085': {
+    'entregar': 'libertação',
+    'libertar': 'libertação',
+    'resgate': 'libertação',
+  },
+  'G3086': {'redentor': 'libertador'},
+  'G3087': {'candeeiro': 'candelabro'},
+  'G3088': {'luz portátil ou outro iluminador': 'luz'},
+  'G3090': {'lois': 'Lóide', 'mulher cristã': ''},
+  'G3091': {'lote': 'Ló', 'patriarca': '', 'lot': ''},
+  'G3092': {'maath': 'Maate', 'israelita': ''},
+  'G3094': {'habitante de magdala': 'Madalena'},
 };
 
 const _reviewedCompoundGlosses = {
