@@ -31899,6 +31899,50 @@ const _reviewedGlosses = {
   },
   'G2574': {'camelo': 'camelo', 'um "camelo"': 'camelo'},
   'G2575': {'forno': 'forno', 'um forno': 'forno'},
+  'G2581A': {
+    'zelote': 'zelote',
+    'nacionalista': 'zelote',
+    'zealot': 'zelote',
+    'zeloso': 'zelote',
+    'Cananitas, um epíteto': 'zelote',
+  },
+  'G2584A': {
+    'Cafarnaum': 'Cafarnaum',
+    'cafarnachum': 'Cafarnaum',
+    'Cafarnaum (ou seja, Cafarnachum), um lugar na Palestina': 'Cafarnaum',
+  },
+  'G2586': {'fumo': 'fumaça'},
+  'G2589': {
+    'conhecedor dos corações': 'conhecedor dos corações',
+    'conhecedor do coração': 'conhecedor dos corações',
+    'aquele que conhece os corações de': 'conhecedor dos corações',
+    'um que sabe o que as pessoas pensam': 'conhecedor dos corações',
+    'um conhecedor do coração': 'conhecedor dos corações',
+  },
+  'G2597': {
+    'descer': 'descer',
+    'para descer': 'descer',
+    'Para descer': 'descer',
+    'para descer (literalmente ou figurativamente)': 'descer',
+  },
+  'G2599A': {
+    'ficar com sono': 'ficar com sono',
+    'estar muito sonolento': 'ficar com sono',
+    'ter ficado muito sonolento': 'ficar com sono',
+    'para estar muito sonolento': 'ficar com sono',
+    'a impor sobre': 'ficar com sono',
+  },
+  'G2604': {
+    'proclamador': 'proclamador',
+    'arauto': 'proclamador',
+    'locutor': 'proclamador',
+    'um proclamador': 'proclamador',
+  },
+  'G2627': {
+    'dilúvio': 'dilúvio',
+    'inundação': 'dilúvio',
+    'uma inundação': 'dilúvio',
+  },
 };
 
 const _reviewedCompoundGlosses = {
