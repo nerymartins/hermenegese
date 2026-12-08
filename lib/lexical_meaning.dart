@@ -26804,6 +26804,17 @@ const _reviewedGlosses = {
   'G4000': {'cinco vezes mil': 'cinco mil'},
   'G4003': {'15a': 'décimo quinto', 'cinco e décimo': 'décimo quinto'},
   'G4005': {'cinquenta da páscoa': 'Pentecostes'},
+  'G4006': {'confiance': ''},
+  'G4008': {'através': 'oposto', 'através de': 'oposto'},
+  'G4010': {'lugar na ásia menor': '', 'fortificado': '', 'pergamus': ''},
+  'G4011': {'lugar na ásia menor': '', 'torre': ''},
+  'G4015': {
+    'piscar ao redor': 'brilhar brilhantemente ao redor',
+    'envolver em luz': 'brilhar brilhantemente ao redor',
+  },
+  'G4017': {'olhar ao redor': 'olhar em volta'},
+  'G4019': {'ligar em torno de um': 'envolver', 'invólucro': 'envolver'},
+  'G4020': {'trabalhar por todo o lado': '', 'agitação sobre': ''},
 };
 
 const _reviewedCompoundGlosses = {
