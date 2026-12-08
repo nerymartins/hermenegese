@@ -26796,6 +26796,14 @@ const _reviewedGlosses = {
     'principal': 'mar aberto',
   },
   'G3990': {'cortar': 'decapitar', 'truncar': 'decapitar'},
+  'G3991': {'quinta- feira': 'quinto'},
+  'G3993': {'fome': '', 'indigente': 'pobre'},
+  'G3994': {'mãe de uma esposa': 'sogra'},
+  'G3995': {'pai de uma esposa': 'sogro'},
+  'G3998': {'necessário': 'pobre'},
+  'G4000': {'cinco vezes mil': 'cinco mil'},
+  'G4003': {'15a': 'décimo quinto', 'cinco e décimo': 'décimo quinto'},
+  'G4005': {'cinquenta da páscoa': 'Pentecostes'},
 };
 
 const _reviewedCompoundGlosses = {
