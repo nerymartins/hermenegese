@@ -35535,6 +35535,39 @@ const _reviewedGlosses = {
     'neto de jafé e seus descendentes': 'Rifate',
   },
   'H7389': {'pobreza': 'pobreza'},
+  'H7397A': {
+    'recabita': 'recabita',
+    'rekah': 'recabita',
+    'lugar na Palestina': 'recabita',
+  },
+  'H7397B': {'Reca': 'Reca', 'rekah': 'Reca', 'lugar na Palestina': 'Reca'},
+  'H7461B': {'tremor': 'tremor'},
+  'H7488A': {
+    'reverdecer': 'reverdecer',
+    'florescer': 'reverdecer',
+    'verdant': 'reverdecer',
+    'por analogia': 'reverdecer',
+    'novo': 'reverdecer',
+    'figurativamente': 'reverdecer',
+    'próspero': 'reverdecer',
+    'luxuriante': 'reverdecer',
+    'fresco': 'reverdecer',
+  },
+  'H7491': {
+    'gotejar': 'gotejar',
+    'transbordar': 'gotejar',
+    'destilar': 'gotejar',
+    'gotejamento': 'gotejar',
+  },
+  'H7500': {'cura': 'cura'},
+  'H7601': {'saquear': 'saquear', 'pilhar': 'saquear', 'despojar': 'saquear'},
+  'H7619A': {
+    'Sebuel': 'Sebuel',
+    'Subael': 'Sebuel',
+    'subael': 'Sebuel',
+    'shebuel ou shubael': 'Sebuel',
+    'nome de dois israelitas': 'Sebuel',
+  },
 };
 
 const _reviewedCompoundGlosses = {
