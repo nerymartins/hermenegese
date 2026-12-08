@@ -30399,6 +30399,50 @@ const _reviewedGlosses = {
     'estojo de guarda': 'filactério',
     'filactery': 'filactério',
   },
+  'G5441': {
+    'sentinel': 'guarda',
+    'vigia ou sentinela': 'guarda',
+    'vigia': 'guarda',
+  },
+  'G5444': {'broto': 'folha'},
+  'G5446': {
+    'por natureza': 'natural',
+    'por instinto': 'natural',
+    'naturalmente': 'natural',
+    'físico': 'natural',
+    'instintivo': 'natural',
+  },
+  'G5447': {
+    'natural': 'naturalmente',
+    'por natureza': 'naturalmente',
+    'por instinto': 'naturalmente',
+    'instintivamente': 'naturalmente',
+  },
+  'G5450': {
+    'orgulho': 'arrogância',
+    'sensação de auto-importância': 'arrogância',
+    'inflação': 'arrogância',
+  },
+  'G5451': {
+    'transplantação': 'planta',
+    'arbusto ou um vegetal': 'planta',
+    'vegetal': 'planta',
+    'arbusto': 'planta',
+  },
+  'G5452': {
+    'partir da terra': 'plantar',
+    'implante': 'plantar',
+    'implantar': 'plantar',
+    'instituir a doutrina': 'plantar',
+  },
+  'G5453': {
+    'mas usado apenas no sentido implícito': 'crescer',
+    'produzir': 'crescer',
+    'originalmente': 'crescer',
+    'inchar': 'crescer',
+    'germinar ou crescer sprout': 'crescer',
+    'germinar': 'crescer',
+  },
 };
 
 const _reviewedCompoundGlosses = {
