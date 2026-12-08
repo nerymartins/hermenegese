@@ -31860,6 +31860,45 @@ const _reviewedGlosses = {
     'precisamente como': 'assim como',
     'exactamente como': 'assim como',
   },
+  'G2509A': {
+    'assim como': 'assim como',
+    'Assim como': 'assim como',
+    'como': 'assim como',
+    'precisamente como': 'assim como',
+    'exactamente como': 'assim como',
+  },
+  'G2510': {
+    'agarrar': 'agarrar',
+    'fixar': 'agarrar',
+    'apoderar-se': 'agarrar',
+    'para apoderar-se': 'agarrar',
+    'para fixar': 'agarrar',
+  },
+  'G2514': {
+    'purificação': 'purificação',
+    'limpeza': 'purificação',
+    'limpeza (ceremonialmente)': 'purificação',
+  },
+  'G2524': {
+    'baixar': 'baixar',
+    'para baixar': 'baixar',
+    'e (a enviar)': 'baixar',
+  },
+  'G2551': {
+    'insultar': 'insultar',
+    'reviver': 'insultar',
+    'denunciar': 'insultar',
+    'para reviver': 'insultar',
+    'para denunciar': 'insultar',
+  },
+  'G2558': {
+    'maltratar': 'maltratar',
+    'causar sofrimento': 'maltratar',
+    'a maltratar': 'maltratar',
+    'para maltratar': 'maltratar',
+  },
+  'G2574': {'camelo': 'camelo', 'um "camelo"': 'camelo'},
+  'G2575': {'forno': 'forno', 'um forno': 'forno'},
 };
 
 const _reviewedCompoundGlosses = {
