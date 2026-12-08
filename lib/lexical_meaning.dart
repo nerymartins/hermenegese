@@ -35257,6 +35257,41 @@ const _reviewedGlosses = {
     'asno montês': 'jumento selvagem',
     'onager': 'jumento selvagem',
   },
+  'H6514A': {
+    'Peruda': 'Peruda',
+    'Perida': 'Peruda',
+    'perida': 'Peruda',
+    'peruda ou perida': 'Peruda',
+    'dos servos de Solomon': 'Peruda',
+  },
+  'H6514B': {
+    'Peruda': 'Peruda',
+    'Perida': 'Peruda',
+    'perida': 'Peruda',
+    'peruda ou perida': 'Peruda',
+    'dos servos de Solomon': 'Peruda',
+  },
+  'A6523': {'ferro': 'ferro'},
+  'H6572B': {
+    'cópia': 'cópia',
+    'cópia (de uma carta)': 'cópia',
+    'transcrição': 'cópia',
+  },
+  'H6595B': {'pedaço': 'pedaço', 'bocado': 'pedaço', 'pouco': 'pedaço'},
+  'H6623': {'interpretação': 'interpretação'},
+  'H6643C': {
+    'gazela': 'gazela',
+    'esplendor': 'gazela',
+    'também gazela': 'gazela',
+  },
+  'H6672C': {
+    'meio-dia': 'meio-dia',
+    'luz': 'meio-dia',
+    'dupla luz dupla': 'meio-dia',
+    'ou seja': 'meio-dia',
+    'ao meio-dia': 'meio-dia',
+    'telhado': 'meio-dia',
+  },
 };
 
 const _reviewedCompoundGlosses = {
