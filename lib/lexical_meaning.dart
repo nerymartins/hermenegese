@@ -26043,6 +26043,18 @@ const _reviewedGlosses = {
   'G3428': {'adúltero': 'infiel'},
   'G3432': {'adúltera': 'adúltero', 'amante': 'adúltero', 'apóstata': ''},
   'G3434': {'moloch': 'Moloque', 'molek': '', 'ídolo': ''},
+  'G3435': {'para o solo': 'sujar'},
+  'G3436': {
+    'contaminar-se': 'contaminação',
+    'mancha': 'contaminação',
+    'imoralidade': 'contaminação',
+  },
+  'G3437': {'culpa': 'queixa', 'falha': 'queixa'},
+  'G3438': {'estadia': 'local', 'residência': 'local'},
+  'G3439': {'nascido apenas': 'único', 'só': 'único'},
+  'G3443': {'isolar': 'estar sem família', 'berave': ''},
+  'G3445': {'formar a natureza de': 'formar', 'à moda': 'formar'},
+  'G3446': {'formação': 'encarnação', 'aparência fórmula': 'encarnação'},
 };
 
 const _reviewedCompoundGlosses = {
