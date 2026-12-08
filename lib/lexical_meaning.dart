@@ -26476,6 +26476,14 @@ const _reviewedGlosses = {
   'G3739': {'relativamente': ''},
   'G3740': {'como ou seja com g302': '', 'assim muitas vezes como': ''},
   'G3743': {'piedosamente': 'santo'},
+  'G3744': {'fragrância': 'odor'},
+  'G3748': {'qualquer que': 'qualquer um', 'também qual mesmo': 'qualquer um'},
+  'G3749': {'artigos de barro': 'argila', 'frágil': 'argila'},
+  'G3750': {'olfato': 'sensação de olfato'},
+  'G3758': {'ah': 'aha'},
+  'G3759': {'ai': 'desastre'},
+  'G3762': {'mulher ou coisa': '', 'nem mesmo um homem': ''},
+  'G3763': {'nem mesmo em qualquer momento': 'nunca', 'nunca em tudo': 'nunca'},
 };
 
 const _reviewedCompoundGlosses = {
