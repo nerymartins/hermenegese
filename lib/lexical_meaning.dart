@@ -26531,6 +26531,22 @@ const _reviewedGlosses = {
     'concertada ou simultaneamente': 'todos juntos',
   },
   'G3828': {'cada-tribal': '', 'heterogêneo': '', 'região da ásia menor': ''},
+  'G3829': {
+    'local de alojamento público': 'estalagem',
+    'todos os recetores': 'estalagem',
+  },
+  'G3831': {
+    'companhia universal': 'celebração',
+    'reunião em massa': 'celebração',
+  },
+  'G3832': {
+    'com toda a família': 'juntamente com um agregado familiar inteiro',
+  },
+  'G3833': {'armadura completa': 'armas e armaduras'},
+  'G3834': {'habilidade': 'astúcia', 'truque ou sofismas': 'astúcia'},
+  'G3837': {'universalmente': 'em todo o lado'},
+  'G3839': {'totalmente': 'em todo o lado'},
+  'G3842': {'quando': ''},
 };
 
 const _reviewedCompoundGlosses = {
