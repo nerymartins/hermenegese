@@ -28329,6 +28329,55 @@ const _reviewedGlosses = {
     'pena': 'ter compaixão',
   },
   'G4701': {'parentagem': 'descendência', 'semeadura': 'descendência'},
+  'G4702': {
+    'grãos permanentes': 'cultivado',
+    'grãos de trigo': 'cultivado',
+    'campo plantado': 'cultivado',
+    'semeado': 'cultivado',
+  },
+  'G4703': {
+    'sementes': 'semente',
+    'espalhar': 'semente',
+    'espalhamento': 'semente',
+  },
+  'G4707': {
+    'com fervor': 'diligente',
+    'ansioso': 'diligente',
+    'ansiosamente': 'diligente',
+    'sério': 'diligente',
+    'mais rápido': 'diligente',
+    'mais sério': 'diligente',
+  },
+  'G4711': {
+    'cesto ou almoço-receptáculo': 'cesta grande',
+    'cesto': 'cesta grande',
+  },
+  'G4712': {
+    'arena': 'estádio',
+    'estandarte ou uma certa medida de distância': 'estádio',
+    'corrida-curso': 'estádio',
+    'curso de corrida': 'estádio',
+  },
+  'G4713': {
+    'jar': 'jarro',
+    'jarro ou tanque de barro': 'jarro',
+    'tanque': 'jarro',
+  },
+  'G4715': {
+    'stater': 'estáter',
+    'moeda': 'estáter',
+    'suporte': 'estáter',
+    'estado': 'estáter',
+    'determinada moeda': 'estáter',
+  },
+  'G4716': {
+    'estaca ou posto': 'cruz',
+    'poste ou cruz': 'cruz',
+    'poste': 'cruz',
+    'exposição à morte': 'cruz',
+    'abnegação': 'cruz',
+    'expiação de cristo': 'cruz',
+  },
 };
 
 const _reviewedCompoundGlosses = {
