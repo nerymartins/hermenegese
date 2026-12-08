@@ -28122,6 +28122,31 @@ const _reviewedGlosses = {
     'cobertura estreita': 'avental',
     'semicíncicio ou semi-girda': 'avental',
   },
+  'G4613': {'simon': 'Simão', 'shimon': 'Simão', 'israelitas': ''},
+  'G4614': {'montanha na arábia': '', 'sina': 'Sinai'},
+  'G4616': {
+    'linho descolorado': 'tecido de linho',
+    'b byssos': 'tecido de linho',
+  },
+  'G4617': {'ao enigma': 'peneirar'},
+  'G4619': {
+    'grãos': 'gordo',
+    'gordos': 'gordo',
+    'gordura': 'gordo',
+    'gordura de grãos': 'gordo',
+  },
+  'G4620': {
+    'quantidade devida de rações alimentares': 'ração',
+    'medida de grãos': 'ração',
+    'rações alimentares': 'ração',
+  },
+  'G4622': {
+    'monte de jerusalém': 'Sião',
+    'sion': 'Sião',
+    'tsijon': 'Sião',
+    'igreja': 'Sião',
+  },
+  'G4626': {'atear o chão': 'cavar', 'escavar': 'cavar'},
 };
 
 const _reviewedCompoundGlosses = {
