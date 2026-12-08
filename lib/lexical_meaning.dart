@@ -25108,6 +25108,40 @@ const _reviewedGlosses = {
   'G2626': {'para o dilúvio': '', 'empurrar para baixo': ''},
   'G2628': {'acompanhar de perto': 'seguir'},
   'G2629': {'mutilar': 'cortar'},
+  'G2630': {
+    'atirar um penhasco': 'precipitar de um penhasco',
+    'precipitar para baixo': 'precipitar de um penhasco',
+  },
+  'G2631': {
+    'dar um veredicto de culpa': 'condenação',
+    'condenar': 'condenação',
+    'sentença adversa': 'condenação',
+  },
+  'G2632': {
+    'dar um veredicto de culpa': 'condenar',
+    'condenação': 'condenar',
+    'julgar contra': '',
+    'sentença': 'condenar',
+  },
+  'G2633': {
+    'dar um veredicto de culpa': 'condenação',
+    'condenar': 'condenação',
+    'sentença adversa': 'condenação',
+  },
+  'G2635': {
+    'calúnia': 'falar mal de',
+    'para calúnia': 'falar mal de',
+    'ser um tradutor': '',
+    'caluniar': 'falar mal de',
+  },
+  'G2636': {'falar mal de': 'calúnia', 'difamação': 'calúnia'},
+  'G2637': {'contra': ''},
+  'G2639': {
+    'colocar o nome de alguém numa lista': 'inscrever',
+    'inserir alguém em uma lista': 'inscrever',
+    'estabelecer': '',
+    'inscrever-se': 'inscrever',
+  },
 };
 
 const _reviewedCompoundGlosses = {
