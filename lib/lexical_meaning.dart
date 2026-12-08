@@ -29363,6 +29363,32 @@ const _reviewedGlosses = {
   },
   'G5079': {'fundador': 'artesão'},
   'G5080': {'ficar líquido': 'derreter', 'liquefação': 'derreter'},
+  'G5081': {
+    'claramente': 'com clareza',
+    'distintamente': 'com clareza',
+    'de uma forma muito brilhante': 'com clareza',
+  },
+  'G5086': {'pertencente ao rio tiberis ou tiber': '', 'imperador romano': ''},
+  'G5089': {'escolher': 'arrancar', 'puxar': 'arrancar'},
+  'G5090': {
+    'timaeus': 'Timeu',
+    'timæus': 'Timeu',
+    'timay': 'Timeu',
+    'israelita': '',
+  },
+  'G5094': {'custos': 'riqueza', 'magnificência': 'riqueza'},
+  'G5095': {
+    'timothy': 'Timóteo',
+    'timoteu': 'Timóteo',
+    'querido a deus': '',
+    'cristão': '',
+  },
+  'G5096': {'valioso': '', 'cristão': ''},
+  'G5097': {
+    'punição': 'punir',
+    'proteger a honra da pessoa': 'punir',
+    'vingar': 'punir',
+  },
 };
 
 const _reviewedCompoundGlosses = {
