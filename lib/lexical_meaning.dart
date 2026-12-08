@@ -27733,6 +27733,31 @@ const _reviewedGlosses = {
     'mendigo': 'pobreza',
     'indigência': 'pobreza',
   },
+  'G4433': {
+    'para se tornar pobre': 'tornar-se pobre',
+    'ser um mendigo': 'tornar-se pobre',
+    'tornar-se indigente': 'tornar-se pobre',
+  },
+  'G4435': {'com o punho': 'punho', 'mão fechada': 'punho'},
+  'G4436': {
+    'com o suposto adivinho lá inspiração': 'espírito de adivinhação',
+    'python': 'espírito de adivinhação',
+  },
+  'G4438': {
+    'para caixa': 'boxear',
+    'caixa': 'boxear',
+    'para boxe': 'boxear',
+    'contendente nos jogos': 'boxear',
+  },
+  'G4444': {'torre ou castelo': 'torre', 'torre de observação': 'torre'},
+  'G4445': {'febre': 'ter febre', 'estar em chamas': 'ter febre'},
+  'G4446': {
+    'ter febre': 'febre',
+    'inflamado': 'febre',
+    'febril como': 'febre',
+    'febril': 'febre',
+  },
+  'G4447': {'flamejante': 'vermelho ardente'},
 };
 
 const _reviewedCompoundGlosses = {
