@@ -16457,6 +16457,8 @@ const _reviewedGlosses = {
   'G2345': {'ferir': '', 'tem a ver com': '', 'manipular': ''},
   'G2350': {'estar em tumulto': '', 'perturbação': '', 'clamor': ''},
   'G2351': {'perturbação': ''},
+  'G2352': {'preterito': ''},
+  'G2353': {'mais-que-perfeito': ''},
   'G2358': {
     'fazer uma procissão aclamatória': '',
     'cantado em honra de baco': '',
