@@ -30903,6 +30903,30 @@ const _reviewedGlosses = {
   'G103': {'cantar': 'cantar'},
   'G105': {'abutre': 'águia'},
   'G121': {'sem culpa': 'inocente'},
+  'G123': {'costa': 'praia'},
+  'G127A': {
+    'pavor': 'reverência',
+    'bashfulness': 'reverência',
+    'modéstia': 'reverência',
+  },
+  'G128': {
+    'um etíope': 'etíope',
+    'æthiopian': 'etíope',
+    'blackamoor': 'etíope',
+  },
+  'G134': {'louvor': 'louvar'},
+  'G157A': {
+    'carga': 'acusação',
+    'queixa': 'acusação',
+    'coisa carregada': 'acusação',
+  },
+  'G161': {'cativeiro': 'cativeiro'},
+  'G163': {
+    'fazer cativo': 'levar cativo',
+    'capturar alguém na guerra': 'levar cativo',
+    'obter o controlo da': 'levar cativo',
+  },
+  'G178': {'sem julgamento (jurídico)': 'sem julgamento'},
 };
 
 const _reviewedCompoundGlosses = {
