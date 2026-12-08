@@ -33714,6 +33714,32 @@ const _reviewedGlosses = {
     'israelita': 'Baslute',
     'striping': 'Baslute',
   },
+  'H1213B': {
+    'Baslute': 'Baslute',
+    'Bazlite': 'Baslute',
+    'bazlite': 'Baslute',
+    'batsluth ou batslith': 'Baslute',
+    'israelita': 'Baslute',
+    'striping': 'Baslute',
+  },
+  'H1225': {'fortaleza': 'fortaleza', 'cidadela': 'fortaleza'},
+  'H1237+H0205A': {
+    'Biqueate-Áven': 'Biqueate-Áven',
+    'biqueate-áven': 'Biqueate-Áven',
+  },
+  'H1263': {'Baruque': 'Baruque', 'nome de três israelitas': 'Baruque'},
+  'H1268A': {
+    'Berota': 'Berota',
+    'berotah ou berothai': 'Berota',
+    'lugar ao norte da Palestina': 'Berota',
+  },
+  'H1268B': {
+    'Berotai': 'Berotai',
+    'berotah ou berothai': 'Berotai',
+    'lugar ao norte da Palestina': 'Berotai',
+  },
+  'H1271': {'Barzilai': 'Barzilai', 'nome de três israelitas': 'Barzilai'},
+  'H1283': {'Berias': 'Berias', 'nome de quatro israelitas': 'Berias'},
 };
 
 const _reviewedCompoundGlosses = {
