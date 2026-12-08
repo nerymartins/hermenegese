@@ -32432,6 +32432,26 @@ const _reviewedGlosses = {
     'corretamente, turvação, ou seja (concretamente) uma nuvem': 'névoa',
   },
   'G3514': {'fiar': 'fiar', 'girar': 'fiar', 'para girar': 'fiar'},
+  'G3520': {'ilha': 'ilha', 'uma ilha': 'ilha'},
+  'G3550': {'legislador': 'legislador', 'um legislador': 'legislador'},
+  'G3555': {'ninhada': 'ninhada', 'uma ninhada (de frangos)': 'ninhada'},
+  'G3561A': {
+    'lua nova': 'lua nova',
+    'festa da lua nova': 'lua nova',
+    'festival da lua nova': 'lua nova',
+    'o festival da lua nova': 'lua nova',
+  },
+  'G3566': {
+    'noivo': 'noivo',
+    'um noivo (literalmente ou figurativamente)': 'noivo',
+  },
+  'G3585': {'de madeira': 'de madeira', 'madeira': 'de madeira'},
+  'G3587': {
+    'barbear': 'barbear',
+    'para barbear': 'barbear',
+    'para barbear ou "esfarrar" o cabelo': 'barbear',
+  },
+  'G3590': {'oitavo': 'oitavo', 'o oitavo': 'oitavo'},
 };
 
 const _reviewedCompoundGlosses = {
