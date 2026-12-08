@@ -30835,6 +30835,40 @@ const _reviewedGlosses = {
     'hoshia-na': 'hosana',
     'exclamação de adoração': 'hosana',
   },
+  'G5615': {
+    'da mesma forma': 'de modo semelhante',
+    'assim como': 'de modo semelhante',
+    'como assim': 'de modo semelhante',
+  },
+  'G5617': {
+    'hosee': 'Oséias',
+    'hoshea': 'Oséias',
+    'oseias': 'Oséias',
+    'israelita': '',
+  },
+  'G5619': {'como se': 'como', 'assim como': 'como', 'como se fosse': 'como'},
+  'G5620': {
+    'para que isso': 'portanto',
+    'em conformidade': 'portanto',
+    'como resultado': 'portanto',
+    'então': 'portanto',
+    'como segue': 'portanto',
+    'assim também': 'portanto',
+    'para': 'portanto',
+    'consequentemente': 'portanto',
+  },
+  'G5621': {
+    'das orelhas': 'orelha',
+    'talvez o lobo da orelha': 'orelha',
+    'lobo da orelha': 'orelha',
+  },
+  'G5622': {'utilidade': 'benefício', 'vantagem': 'benefício'},
+  'G5624': {
+    'vantagem': 'benéfico',
+    'benefício': 'benéfico',
+    'útil ou útil': 'benéfico',
+    'vantajoso': 'benéfico',
+  },
 };
 
 const _reviewedCompoundGlosses = {
