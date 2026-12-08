@@ -25366,6 +25366,26 @@ const _reviewedGlosses = {
     'feito de argila': 'de argila',
   },
   'G2765': {'navio': 'jarro', 'recipiente de barro': 'jarro'},
+  'G2766': {
+    'azulejo': 'telha',
+    'telha do telhado': 'telha',
+    'barro': '',
+    'telha por': '',
+    'telhado fino ou toldo': '',
+  },
+  'G2767': {'derramar (para beber)': ''},
+  'G2769': {'chifreu': '', 'casulo da alfarroba': ''},
+  'G2770': {
+    'fazer um lucro': 'ganhar',
+    'para não causar a ocorrência': 'evitar',
+  },
+  'G2772': {'alteração': 'moeda', 'recorte': ''},
+  'G2773': {
+    'manipulador de moedas': 'cambista de moeda',
+    'corretor de dinheiro': 'cambista de moeda',
+  },
+  'G2775': {'golpear a cabeça': 'bater na cabeça'},
+  'G2777': {'botão': '', 'rolo': 'rolagem'},
 };
 
 const _reviewedCompoundGlosses = {
