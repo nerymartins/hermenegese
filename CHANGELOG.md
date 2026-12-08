@@ -1,5 +1,12 @@
 # Atualizações do hermenegese
 
+## 0.9.26
+
+- Painel contínuo da análise lexical, com o Significado reunido das fontes habilitadas, sentidos numerados e fontes indicadas no título da análise.
+- Glosas em português do Strong e do UHAL incluídas no aplicativo, consultadas offline.
+- Revisão editorial das glosas em hebraico, aramaico e grego: remoção de arcaísmos, anglicismos, paráfrases, explicações, duplicatas e locuções incomuns, com nomes próprios aportuguesados.
+- Pesquisa pelo lema e pela raiz por consoantes no hebraico e no aramaico e sem diacríticos no grego, com formas finais de letra no termo da linha de comando.
+
 ## 0.9.25
 
 - Fonte Tinos para os caracteres em hebraico e grego.
