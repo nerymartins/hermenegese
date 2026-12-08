@@ -25180,6 +25180,35 @@ const _reviewedGlosses = {
     'para fazer sinais para': '',
     'fazer sinais para': '',
   },
+  'G2659': {
+    'não ser capaz de pensar': 'estupor',
+    'desnorteamento': 'estupor',
+    'picada sensação': '',
+    'partir dos membros adormecidos': '',
+  },
+  'G2660': {
+    'agitar violentamente': 'ser agudamente angustiado',
+    'perfurar completamente': '',
+  },
+  'G2661': {
+    'considerar como digno de': 'considerar digno',
+    'considerar como merecedor': 'considerar digno',
+    'considerar como sendo valioso para': 'considerar digno',
+    'considerar inteiramente merecedor': 'considerar digno',
+  },
+  'G2663': {'morada': '', 'reposicionar-se': ''},
+  'G2665': {
+    'pano': 'cortina',
+    'se espalhou completamente': '',
+    'tela da porta no templo judaico': '',
+  },
+  'G2668': {
+    'para se aproximar de uma costa': 'navegar em direção à costa',
+    'navegar para baixo em cima de um lugar': '',
+    'pousar em': '',
+  },
+  'G2670': {'mergulhar': 'afundar', 'submergir': 'afundar'},
+  'G2672': {'maldição': 'amaldiçoar', 'execrar': 'amaldiçoar', 'condenar': ''},
 };
 
 const _reviewedCompoundGlosses = {
