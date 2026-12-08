@@ -26205,6 +26205,34 @@ const _reviewedGlosses = {
     'nínive': 'ninivita',
     'habitante de nínive': 'ninivita',
   },
+  'G3537': {'jarro': 'lavabasina'},
+  'G3541': {'filho ilegítimo': 'ilegítimo'},
+  'G3545': {
+    'de acordo com as regras das listas': 'de acordo com as regras',
+    'legitimamente': 'de acordo com as regras',
+  },
+  'G3546': {'moeda atual': 'moeda'},
+  'G3547': {
+    'peritos em direito': 'mestre de Direito',
+    'exponder da lei': 'mestre de Direito',
+    'rabino': 'mestre de Direito',
+  },
+  'G3548': {
+    'dar uma lei': 'legislação',
+    'promulgar uma lei': 'legislação',
+    'instituição do código mosaico': '',
+  },
+  'G3549': {
+    'dar uma lei': 'promulgar uma lei',
+    'ter promulgadas': '',
+    'legislar': 'promulgar uma lei',
+    'sancionar-se': '',
+  },
+  'G3552': {
+    'para harpa sobre': '',
+    'de um apetite doente para desejar intensamente depois': '',
+    'estar doente': 'ter um desejo mórbido',
+  },
 };
 
 const _reviewedCompoundGlosses = {
