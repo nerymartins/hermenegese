@@ -35402,6 +35402,30 @@ const _reviewedGlosses = {
     'gravação': 'cicatriz',
     'abrasão': 'cicatriz',
   },
+  'H6878': {'necessidade': 'necessidade', 'que for preciso': 'necessidade'},
+  'H6882A': {
+    'zoratita': 'zoratita',
+    'tsorite ou tsorathite': 'zoratita',
+    'ou seja': 'zoratita',
+    'habitantes de Tsorah': 'zoratita',
+    'habitantes de tsorah': 'zoratita',
+  },
+  'H6882B': {
+    'zoreu': 'zoreu',
+    'tsorite ou tsorathite': 'zoreu',
+    'ou seja': 'zoreu',
+    'habitantes de Tsorah': 'zoreu',
+    'habitantes de tsorah': 'zoreu',
+  },
+  'H6892A': {'vômito': 'vômito', 'vómito': 'vômito'},
+  'H6907': {'taça': 'taça', 'cálice': 'taça', 'xícara': 'taça'},
+  'H6930': {'oriental': 'oriental', 'ao leste': 'oriental'},
+  'A6933': {
+    'primeiro': 'primeiro',
+    'mais antigo': 'primeiro',
+    'anterior': 'primeiro',
+  },
+  'H6959': {'capacete': 'capacete'},
 };
 
 const _reviewedCompoundGlosses = {
