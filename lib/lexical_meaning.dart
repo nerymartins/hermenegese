@@ -34820,6 +34820,59 @@ const _reviewedGlosses = {
     'Sísera': 'Sísera',
     'nome de um rei cananeu e de um dos netinins': 'Sísera',
   },
+  'H5517A': {
+    'Sia': 'Sia',
+    'sia ou siaha': 'Sia',
+    'dos Nethinim': 'Sia',
+    'dos nethinim': 'Sia',
+  },
+  'H5517B': {
+    'Sia': 'Sia',
+    'Siáa': 'Sia',
+    'siáa': 'Sia',
+    'sia ou siaha': 'Sia',
+    'dos Nethinim': 'Sia',
+    'dos nethinim': 'Sia',
+  },
+  'H5518A': {
+    'panela': 'panela',
+    'bacia': 'panela',
+    'pote': 'panela',
+    'também espinho': 'panela',
+    'por implicação': 'panela',
+    'gancho': 'panela',
+  },
+  'H5526D': {
+    'cobertura': 'cobertura',
+    'escudo protetor': 'cobertura',
+    'corretamente': 'cobertura',
+    'para entrelaçar como uma tela': 'cobertura',
+    'por implicação': 'cobertura',
+    'para cercar': 'cobertura',
+    'cobrir': 'cobertura',
+    'proteger': 'cobertura',
+    'colocar sobre': 'cobertura',
+  },
+  'H5543A': {
+    'Salai': 'Salai',
+    'sallu ou sallai': 'Salai',
+    'nome de dois israelitas': 'Salai',
+  },
+  'H5543B': {
+    'Salu': 'Salu',
+    'sallu ou sallai': 'Salu',
+    'nome de dois israelitas': 'Salu',
+  },
+  'H5543C': {
+    'Salu': 'Salu',
+    'sallu ou sallai': 'Salu',
+    'nome de dois israelitas': 'Salu',
+  },
+  'H5543D': {
+    'Salu': 'Salu',
+    'sallu ou sallai': 'Salu',
+    'nome de dois israelitas': 'Salu',
+  },
 };
 
 const _reviewedCompoundGlosses = {
