@@ -28538,6 +28538,50 @@ const _reviewedGlosses = {
     'co-participar em': 'participar com',
     'partilhar em empresa com': 'participar com',
   },
+  'G4792': {
+    'recolher ou suportar em companhia de outros': 'enterrar',
+    'transmitir em conjunto': 'enterrar',
+  },
+  'G4794': {
+    'duplicar-se': 'curvar-se',
+    'ser completamente superado por': 'curvar-se',
+    'descer completamente': 'curvar-se',
+  },
+  'G4795': {
+    'aconteceu tão': 'por coincidência',
+    'concorrência': 'por coincidência',
+    'acidente': 'por coincidência',
+  },
+  'G4796': {
+    'desfrutar com': 'alegrar com',
+    'simpatizar na alegria': 'alegrar com',
+    'parabéns': 'alegrar com',
+  },
+  'G4797': {
+    'causar consternação': 'confundir',
+    'para se juntar promiscuamente': 'confundir',
+    'para perplexo': 'confundir',
+    'perplexo': 'confundir',
+    'lançar em desordem': 'confundir',
+  },
+  'G4798': {
+    'associar': 'associar-se',
+    'estar envolvido com': 'associar-se',
+    'companhia': 'associar-se',
+    'associação': 'associar-se',
+    'manter relações em comum': 'associar-se',
+    'utilizar em conjunto': 'associar-se',
+  },
+  'G4799': {
+    'alvoroço': 'confusão',
+    'revolta': 'confusão',
+    'mistura': 'confusão',
+    'perturbação monótona': 'confusão',
+  },
+  'G4800': {
+    'continuar a viver em comum com': 'viver com',
+    'co-sobreviver': 'viver com',
+  },
 };
 
 const _reviewedCompoundGlosses = {
