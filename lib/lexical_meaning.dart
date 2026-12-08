@@ -31226,6 +31226,14 @@ const _reviewedGlosses = {
   'G1151': {'novilha': 'novilha'},
   'G1157A': {'adivinho': 'credor'},
   'G1160': {'despesas': 'custo', 'consumidor': 'custo'},
+  'G1161': {'por outro lado': 'mas', 'e': 'mas'},
+  'G1167': {'timidez': 'covardia'},
+  'G1174A': {'mais religioso do que outros': 'religioso'},
+  'G1175': {'religião': 'religião'},
+  'G1176': {'dez': 'dez'},
+  'G1186': {'arbusto': 'árvore'},
+  'G1197': {'pacote': 'feixe'},
+  'G1200': {'guarda de prisão': 'carcereiro'},
 };
 
 const _reviewedCompoundGlosses = {
