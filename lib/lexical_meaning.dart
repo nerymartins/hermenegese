@@ -31256,6 +31256,32 @@ const _reviewedGlosses = {
     'limpar': 'limpar completamente',
   },
   'G1250': {'duzentos': 'duzentos'},
+  'G1267': {
+    'ser contra': 'divisão',
+    'oposição': 'divisão',
+    'hostilidade': 'divisão',
+    'desunião': 'divisão',
+  },
+  'G1277': {
+    'para navegar através': 'navegar através',
+    'navegar através': 'navegar através',
+  },
+  'G1292': {'intervalo': 'intervalo'},
+  'G1312': {
+    'queda': 'decadência',
+    'apodrecer': 'decadência',
+    'decaimento': 'decadência',
+  },
+  'G1320': {'professor': 'mestre', 'instrutor': 'mestre'},
+  'G1321': {'ensinar': 'ensinar', 'ensino': 'ensinar'},
+  'G1348': {'juiz': 'juiz'},
+  'G1349A': {
+    'dar um veredicto de culpa': 'condenação',
+    'veredicto de culpa': 'condenação',
+    'condenar': 'condenação',
+    'direito (como auto-evidente), ou seja, justiça (o princípio, uma decisão, ou sua execução)':
+        'condenação',
+  },
 };
 
 const _reviewedCompoundGlosses = {
