@@ -29644,6 +29644,40 @@ const _reviewedGlosses = {
     'comparar h5667)': 'hino',
     'ode religioso': 'hino',
   },
+  'G5218': {
+    'obedecer': 'obediência',
+    'escuta atenta': 'obediência',
+    'conformidade ou submissão': 'obediência',
+  },
+  'G5220': {'em sujeição sob um homem': 'casado', 'mulher casada': 'casado'},
+  'G5222': {
+    'aproximar': 'encontro',
+    'encontrar-se com': 'encontro',
+    'encontrar': 'encontro',
+    'fim de cair com': 'encontro',
+    'encontro ou concordância com g1519 para infinitivo': 'encontro',
+  },
+  'G5223': {'propriedade': 'bens', 'existência ou propriedade': 'bens'},
+  'G5226': {
+    'obedecer': 'submeter-se',
+    'apresentar à comissão': 'submeter-se',
+    'obediência': 'submeter-se',
+    'apresentação': 'submeter-se',
+    'render-se': 'submeter-se',
+  },
+  'G5227': {
+    'sob ao contrário': 'hostil',
+    'oposto ou um oponente': 'hostil',
+    'um oponente': 'hostil',
+    'um que é hostil': 'hostil',
+  },
+  'G5230': {
+    'idade matrimonial passada': 'passada da idade de casar',
+    'passados o primeiro': 'passada da idade de casar',
+    'passado da flor da juventude': 'passada da idade de casar',
+    'além do ¿acme¿': 'passada da idade de casar',
+  },
+  'G5232': {'aumentar acima do grau normal': 'aumentar muito'},
 };
 
 const _reviewedCompoundGlosses = {
