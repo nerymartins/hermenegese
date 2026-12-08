@@ -25142,6 +25142,44 @@ const _reviewedGlosses = {
     'estabelecer': '',
     'inscrever-se': 'inscrever',
   },
+  'G2642': {'apedrejar até a morte': 'apedrejar', 'até à morte': ''},
+  'G2643': {
+    'conciliar': 'reconciliação',
+    'acertar as coisas uns com os outros': 'reconciliação',
+    'troca': '',
+    'ajuste': '',
+    'restauração ao favor': 'reconciliação',
+  },
+  'G2644': {
+    'acertar as coisas uns com os outros': 'conciliar',
+    'reconciliação': 'conciliar',
+    'para compor uma diferença': 'conciliar',
+    'mudar mutuamente': '',
+  },
+  'G2645': {
+    'descanso': 'restante',
+    'esquerda para baixo': '',
+    'restar': 'restante',
+  },
+  'G2648': {
+    'pensar em': 'observar',
+    'aprender completamente': 'observar',
+    'notar cuidadosamente': 'observar',
+  },
+  'G2650': {'permanecer plenamente': 'permanecer', 'residir': 'permanecer'},
+  'G2655': {
+    'ser um encargo financeiro para': 'ser um encargo financeiro',
+    'sobrecarga': 'ser um encargo financeiro',
+    'crescer totalmente torpídeo': '',
+    'preguiçoso': '',
+    'caro': '',
+  },
+  'G2656': {
+    'para movimento': 'acenar',
+    'ao gesto': 'acenar',
+    'para fazer sinais para': '',
+    'fazer sinais para': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
