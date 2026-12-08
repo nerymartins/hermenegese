@@ -24816,6 +24816,21 @@ const _reviewedGlosses = {
     'G2371': {'estar em uma luta furiosa': '', 'exasperar-se': ''},
     'G2372': {'paixão': ''},
     'G2373': {
+      'G2374': {
+        'Pyrrho'
+                's ethics':
+            '',
+      },
+      'G2375': {
+        'Pyrrho'
+                's method':
+            '',
+      },
+      'G2376': {
+        'Pyrrho'
+                's doctrine':
+            '',
+      },
       'Pyrrho'
               's view 3':
           '',
