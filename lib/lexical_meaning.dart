@@ -25057,6 +25057,38 @@ const _reviewedGlosses = {
   },
   'G2607': {'encontrar falha com': '', 'notar contra': ''},
   'G2608': {'partir-se': '', 'render-se em pedaços': ''},
+  'G2610': {
+    'ser vitorioso sobre': 'conquistar',
+    'lutar contra': '',
+    'superar': 'conquistar',
+  },
+  'G2611': {
+    'para invólucro': 'enfaixar',
+    'bandagem': 'enfaixar',
+    'amarrar': 'enfaixar',
+  },
+  'G2612': {'muito claro': 'muito evidente', 'manifesto': 'muito evidente'},
+  'G2613': {
+    'dar um veredicto de culpa': 'condenar',
+    'condenação': 'condenar',
+    'julgar contra': '',
+    'declarar-se culpado': '',
+  },
+  'G2614': {
+    'ir à procura diligentemente': 'procurar',
+    'procurar por': 'procurar',
+  },
+  'G2615': {
+    'fazer um escravo de': 'escravizar',
+    'ganhar o controle sobre': 'escravizar',
+    'escravizar totalmente': 'escravizar',
+  },
+  'G2616': {
+    'causar graves dificuldades': 'oprimir',
+    'sobrecarregar': '',
+    'exercer domínio contra': '',
+  },
+  'G2617': {'desgraçar': 'envergonhar', 'desgraça ou colocar ao rubor': ''},
 };
 
 const _reviewedCompoundGlosses = {
