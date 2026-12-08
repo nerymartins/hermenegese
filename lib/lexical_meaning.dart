@@ -31197,6 +31197,23 @@ const _reviewedGlosses = {
   'G1028': {'chuva': 'chuva'},
   'G1034': {'comestível': 'comestível'},
   'G1051': {'leite': 'leite'},
+  'G1060': {'casamento': 'casar'},
+  'G1065': {'de fato': 'pois', 'então': 'pois'},
+  'G1070': {'rir': 'rir', 'para rir': 'rir'},
+  'G1071': {'riso': 'riso'},
+  'G1079': {'nascer': 'nascimento'},
+  'G1081A': {
+    'rendimento': 'produto',
+    'o que é produzido por': 'produto',
+    'descendência': 'produto',
+    'produzir': 'produto',
+  },
+  'G1084': {
+    'pessoa': 'nascido',
+    'um nascido': 'nascido',
+    'um que nasceu': 'nascido',
+  },
+  'G1111': {'resmungar': 'reclamar', 'queixa': 'reclamar'},
 };
 
 const _reviewedCompoundGlosses = {
