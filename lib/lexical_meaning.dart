@@ -30268,6 +30268,41 @@ const _reviewedGlosses = {
     'ao assassinato': 'cometer assassinato',
     'ser um assassino': 'cometer assassinato',
   },
+  'G5408': {'assassinato': 'homicídio'},
+  'G5411': {
+    'imposto sobre o tributo': 'tributo',
+    'considerar que o g5056 é geralmente um pedágio geral sobre mercadorias ou viagens':
+        'tributo',
+    'carga': 'tributo',
+    'imposto': 'tributo',
+    'avaliação individual de pessoas ou bens': 'tributo',
+  },
+  'G5412': {
+    'causar a transportar': 'carregar',
+    'causar a carga': 'carregar',
+    'como recipiente ou animal': 'carregar',
+    'carregar de forma adequada': 'carregar',
+    'sobrecarregar com cerimônia': 'carregar',
+  },
+  'G5413': {
+    'tarefa ou serviço': 'carga',
+    'factura': 'carga',
+    'carga (a partir de um navio)': 'carga',
+  },
+  'G5415': {'fortunatus': 'Fortunato', 'feliz': '', 'cristão': ''},
+  'G5416': {'açoite romano como punição pública': 'chicote'},
+  'G5417': {
+    'bater com um chicote': 'chicotear',
+    'açoite': 'chicotear',
+    'flagelação': 'chicotear',
+    'chicotear como punição pública': 'chicotear',
+  },
+  'G5419': {
+    'significado': 'explicar',
+    'explicação': 'explicar',
+    'expor': 'explicar',
+    'indicar': 'explicar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
