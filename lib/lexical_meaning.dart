@@ -25517,6 +25517,23 @@ const _reviewedGlosses = {
   'G2903': {'mais forte': 'excelente', 'muito honrado': 'excelente'},
   'G2905': {'clamar': 'gritar'},
   'G2911': {'inclinação íngremes': 'precipício', 'pender': 'precipício'},
+  'G2912': {'creta': 'cretão', 'habitante de creta': 'cretão'},
+  'G2913': {
+    'crescens': 'Crescente',
+    'crescimento': '',
+    'cresces': '',
+    'cristão': '',
+  },
+  'G2914': {'ilha no mediterrâneo': ''},
+  'G2916': {'constituído por cevada': 'de cevada'},
+  'G2918': {'flor selvagem': 'lírio'},
+  'G2921': {'coríntio': '', 'crisp': ''},
+  'G2924': {
+    'ter a capacidade de julgar': 'capaz de julgar',
+    'decisivo': 'capaz de julgar',
+    'discriminativo': 'capaz de julgar',
+  },
+  'G2925': {'rap': ''},
 };
 
 const _reviewedCompoundGlosses = {
