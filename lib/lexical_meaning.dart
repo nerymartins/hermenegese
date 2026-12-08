@@ -31590,6 +31590,48 @@ const _reviewedGlosses = {
     'Supervening, isto é (G2250 ou G3571 expresso ou implícito) o dia ou noite que se segue':
         'no dia seguinte',
   },
+  'G1990': {
+    'perspicaz': 'perspicaz',
+    'inteligente': 'perspicaz',
+    'compreensão': 'perspicaz',
+  },
+  'G2017': {
+    'iluminar': 'iluminar',
+    'brilhar sobre': 'iluminar',
+    'para iluminar': 'iluminar',
+    'para brilhar sobre': 'iluminar',
+    'para iluminar (figurativamente)': 'iluminar',
+  },
+  'G2022': {
+    'derramar sobre': 'derramar sobre',
+    'para derramar sobre': 'derramar sobre',
+  },
+  'G2027A': {
+    'encalhar': 'encalhar',
+    'para encalhar': 'encalhar',
+    'para dirigir sobre a costa, ou seja, para praia um navio': 'encalhar',
+  },
+  'G2033': {'sete': 'sete'},
+  'G2034': {'sete vezes': 'sete vezes'},
+  'G2045A': {
+    'pesquisar': 'pesquisar',
+    'tentar aprender': 'pesquisar',
+    'tentar descobrir': 'pesquisar',
+    'buscar informações': 'pesquisar',
+    'para tentar aprender': 'pesquisar',
+    'para pesquisar': 'pesquisar',
+    'para tentar descobrir': 'pesquisar',
+    'para buscar informações': 'pesquisar',
+    'procurar, ou seja (figurativamente) investigar': 'pesquisar',
+  },
+  'G2051': {
+    'discutir': 'discutir',
+    'briga': 'discutir',
+    'Litígio': 'discutir',
+    'litígio': 'discutir',
+    'para discutir': 'discutir',
+    'para wrangle': 'discutir',
+  },
 };
 
 const _reviewedCompoundGlosses = {
