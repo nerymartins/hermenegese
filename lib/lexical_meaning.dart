@@ -33829,6 +33829,32 @@ const _reviewedGlosses = {
     'censura': 'repreensão',
     'chiding': 'repreensão',
   },
+  'H1617': {'Gera': 'Gera', 'nome de seis israelitas': 'Gera'},
+  'H1627': {'garganta': 'garganta', 'pescoço': 'garganta'},
+  'H1677': {'urso': 'urso', 'ursa': 'urso'},
+  'A1678': {'urso': 'urso', 'ursa': 'urso'},
+  'A1684': {'sacrificar': 'sacrificar', 'sacrifício': 'sacrificar'},
+  'A1685': {'sacrifício': 'sacrifício'},
+  'H1721A': {
+    'dodanitas': 'dodanitas',
+    'Dodanim': 'dodanitas',
+    'dodanim': 'dodanitas',
+    'ou descendentes de um filho de Javan': 'dodanitas',
+    'ou descendentes de um filho de javan': 'dodanitas',
+    'Rhodians': 'dodanitas',
+    'rhodians': 'dodanitas',
+  },
+  'H1721B': {
+    'dodanitas': 'dodanitas',
+    'Rodanim': 'dodanitas',
+    'rodanim': 'dodanitas',
+    'de Rodes': 'dodanitas',
+    'de rodes': 'dodanitas',
+    'ou descendentes de um filho de Javan': 'dodanitas',
+    'ou descendentes de um filho de javan': 'dodanitas',
+    'Rhodians': 'dodanitas',
+    'rhodians': 'dodanitas',
+  },
 };
 
 const _reviewedCompoundGlosses = {
