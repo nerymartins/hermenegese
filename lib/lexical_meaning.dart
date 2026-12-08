@@ -32163,6 +32163,37 @@ const _reviewedGlosses = {
     'para fazer branco': 'branquear',
     'para clarear': 'branquear',
   },
+  'G3023': {'leão': 'leão', 'um "leão"': 'leão'},
+  'G3028A': {
+    'recebimento': 'recebimento',
+    'receber': 'recebimento',
+    'aceitar': 'recebimento',
+    'a receber': 'recebimento',
+    'recebendo': 'recebimento',
+    'Recibo (o acto)': 'recebimento',
+  },
+  'G3029': {'muito': 'muito', 'muito (adverbialmente)': 'muito'},
+  'G3040': {'porto': 'porto', 'um porto': 'porto'},
+  'G3050': {
+    'racional': 'racional',
+    'verdadeiro': 'racional',
+    'genuíno': 'racional',
+    'racional ("lógica")': 'racional',
+  },
+  'G3057': {'lança': 'lança', 'uma "lança"': 'lança'},
+  'G3093A': {
+    'Magadã': 'Magadã',
+    'Magadan': 'Magadã',
+    'magadan': 'Magadã',
+    'a torre': 'Magadã',
+    'Magdala (ou seja, Migdala), um lugar na Palestina': 'Magadã',
+  },
+  'G3096': {
+    'praticar magia': 'praticar magia',
+    'empregar bruxaria': 'praticar magia',
+    'magia': 'praticar magia',
+    'para praticar magia': 'praticar magia',
+  },
 };
 
 const _reviewedCompoundGlosses = {
