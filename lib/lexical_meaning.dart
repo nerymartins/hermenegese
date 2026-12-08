@@ -26103,6 +26103,14 @@ const _reviewedGlosses = {
   'G3479': {'habitante de nazaré': 'Nazareno'},
   'G3480': {'habitante de nazaré': 'Nazareno', 'nazoræan': '', 'cristão': ''},
   'G3481': {'nathan': 'Natã', 'israelita': ''},
+  'G3482': {'israelita e cristão': '', 'natanaël': ''},
+  'G3484': {'nain': 'Naim', 'lugar na palestina': ''},
+  'G3486': {'nahum': 'Naum', 'israelita': '', 'nachum': ''},
+  'G3487': {'norte': ''},
+  'G3488': {'romano': ''},
+  'G3489': {'ser naufragado enrolado': ''},
+  'G3490': {'capitão': 'proprietário do navio'},
+  'G3491': {'barco': 'navio'},
 };
 
 const _reviewedCompoundGlosses = {
