@@ -29731,6 +29731,53 @@ const _reviewedGlosses = {
     'despreocupado': 'arrogante',
     'soberbos': 'arrogante',
   },
+  'G5245': {
+    'ser completamente vitorioso': 'vencer completamente',
+    'ter vitória completa sobre': 'vencer completamente',
+    'ganhar uma vitória decisiva': 'vencer completamente',
+    'vencer além': 'vencer completamente',
+  },
+  'G5246': {
+    'arrogância': 'jactante',
+    'abaulamento': 'jactante',
+    'insolente': 'jactante',
+  },
+  'G5247': {
+    'condição elevado': 'superioridade',
+    'sondagem elevada': 'superioridade',
+    'pomposo': 'superioridade',
+    'proeminência': 'superioridade',
+  },
+  'G5249': {
+    'em muito grande grau': 'excessivamente',
+    'extremamente': 'excessivamente',
+    'extremo': 'excessivamente',
+    'superabundante': 'excessivamente',
+  },
+  'G5250': {
+    'ser mais do que': 'ser mais abundante',
+    'para ser mais abundante': 'ser mais abundante',
+    'superabundar': 'ser mais abundante',
+    'superabound': 'ser mais abundante',
+  },
+  'G5251': {
+    'dar honra excepcional': 'exaltar grandemente',
+    'elevar acima dos outros': 'exaltar grandemente',
+    'elevar para a posição mais elevada': 'exaltar grandemente',
+  },
+  'G5252': {
+    'estar orgulhoso': 'ser arrogante',
+    'pensar muito em si mesmo': 'ser arrogante',
+    'convencer': 'ser arrogante',
+    'ser convencido': 'ser arrogante',
+    'a ser convencido': 'ser arrogante',
+    'ser vaidoso ou arrogante': 'ser arrogante',
+    'estimar-se demasiado': 'ser arrogante',
+  },
+  'G5253': {
+    'parte superior da casa': 'quarto superior',
+    'apartamento no terceiro andar': 'quarto superior',
+  },
 };
 
 const _reviewedCompoundGlosses = {
