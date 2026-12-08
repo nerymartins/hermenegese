@@ -26574,6 +26574,29 @@ const _reviewedGlosses = {
   },
   'G3856': {'mostrar ao lado': '', 'expor à infâmia': 'envergonhar'},
   'G3857': {'parque': '', 'éden lugar de felicidade futura': ''},
+  'G3862': {
+    'lei tradicional judaica': 'tradição',
+    'transmissão': 'tradição',
+    'preceito': 'tradição',
+  },
+  'G3863': {
+    'fazer com que tenha inveja': 'fazer ciúmes',
+    'estimular ao lado': 'fazer ciúmes',
+    'excitar-se à rivalidade': 'fazer ciúmes',
+  },
+  'G3864': {'ao longo do mar': 'à beira-mar', 'marítimo': 'à beira-mar'},
+  'G3865': {'ignorar ou desconsiderar': 'negligenciar'},
+  'G3866': {
+    'qual é a responsabilidade de alguém cuidar': 'depósito confiado',
+    'depósito': 'depósito confiado',
+    'confiança': 'depósito confiado',
+  },
+  'G3867': {
+    'elogiar mal': '',
+    'recomendar ou aconselhar': 'aconselhar fortemente',
+  },
+  'G3871': {'cobrir ao lado': 'esconder', 'véu': 'esconder'},
+  'G3873': {'ser rápido ou fácil': '', 'ficar perto': 'estar presente'},
 };
 
 const _reviewedCompoundGlosses = {
