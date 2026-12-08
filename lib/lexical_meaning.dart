@@ -29074,6 +29074,35 @@ const _reviewedGlosses = {
     'juramento em conjunto': 'conspiração',
     'enredo': 'conspiração',
   },
+  'G4946': {'capital da sicília': ''},
+  'G4947': {'tsyria ou tiro': '', 'região da ásia': ''},
+  'G4948': {'nativo da síria': 'sírio', 'syran': 'sírio'},
+  'G4949': {
+    'mulher sirophoenícia': 'mulher siro-fenícia',
+    'mulher sirofônica': 'mulher siro-fenícia',
+    'mulher nativa de phœnicia na síria': 'mulher siro-fenícia',
+  },
+  'G4950': {
+    'syrtis': 'Sirte',
+    'cardume': 'Sirte',
+    'syrtis major ou grande baía na costa norte da áfrica': 'Sirte',
+  },
+  'G4952': {
+    'lançar num ajuste': 'lançar em convulsões',
+    'entregar completamente': 'lançar em convulsões',
+    'convulsionar violentamente': 'lançar em convulsões',
+  },
+  'G4953': {
+    'sinal': 'sinal combinado',
+    'sinal em comum': 'sinal combinado',
+    'sinal pré-concertado': 'sinal combinado',
+  },
+  'G4954': {
+    'co- membro': 'membro do mesmo corpo',
+    'co-membro': 'membro do mesmo corpo',
+    'de um corpo conjunto': 'membro do mesmo corpo',
+    'companheiro-membro da comunidade cristã': 'membro do mesmo corpo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
