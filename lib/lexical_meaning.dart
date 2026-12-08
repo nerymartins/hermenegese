@@ -35823,6 +35823,45 @@ const _reviewedGlosses = {
     'timnath-cheres': 'Timnate-Serah',
     'lugar na Palestina': 'Timnate-Serah',
   },
+  'H8556B': {
+    'Timnate-Heres': 'Timnate-Heres',
+    'timnath-cheres': 'Timnate-Heres',
+    'lugar na Palestina': 'Timnate-Heres',
+  },
+  'H8572': {
+    'sono': 'sono',
+    'sonolência': 'sono',
+    'cochilo': 'sono',
+    'ou seja': 'sono',
+  },
+  'A8579': {'novamente': 'novamente', 'segunda vez': 'novamente'},
+  'H8583A': {
+    'Toú': 'Toú',
+    'Toí': 'Toú',
+    'toí': 'Toú',
+    'tou ou toi': 'Toú',
+    'rei sírio': 'Toú',
+  },
+  'H8583B': {
+    'Toú': 'Toú',
+    'Toí': 'Toú',
+    'toí': 'Toú',
+    'tou ou toi': 'Toú',
+    'rei sírio': 'Toú',
+  },
+  'H8597A': {
+    'glória': 'glória',
+    'grandeza': 'glória',
+    'beleza': 'glória',
+    'ornamento': 'glória',
+  },
+  'H8597B': {
+    'glória': 'glória',
+    'grandeza': 'glória',
+    'beleza': 'glória',
+    'ornamento': 'glória',
+  },
+  'H8623': {'forte': 'forte', 'poderoso': 'forte'},
 };
 
 const _reviewedCompoundGlosses = {
