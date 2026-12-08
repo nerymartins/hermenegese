@@ -26368,6 +26368,21 @@ const _reviewedGlosses = {
   'G3668': {'de forma semelhante': 'da mesma forma'},
   'G3669': {'ser semelhante': 'semelhança', 'assimilação': 'semelhança'},
   'G3671': {'reconhecimento': 'confissão'},
+  'G3672': {'confesso': 'admitir-se'},
+  'G3673': {
+    'da mesma embarcação': 'do mesmo comércio',
+    'companheiro-artífice': 'do mesmo comércio',
+  },
+  'G3674': {'no mesmo local ou hora': '', 'semelhante a g260 como': ''},
+  'G3675': {
+    'mente- semelhante': 'com pensamentos semelhantes',
+    'mente semelhante': 'com pensamentos semelhantes',
+    'harmonioso': 'com pensamentos semelhantes',
+  },
+  'G3678': {'colt': '', 'pequeno cuzinho': ''},
+  'G3681': {'notoriedade': 'desgraça', 'provocação': 'desgraça'},
+  'G3682': {'onesimus': 'Onésimo', 'rentável': '', 'cristão': ''},
+  'G3683': {'portador de lucros': '', 'cristão': ''},
 };
 
 const _reviewedCompoundGlosses = {
