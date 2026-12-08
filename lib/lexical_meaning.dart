@@ -24853,6 +24853,26 @@ const _reviewedGlosses = {
     'desempenhar as suas funções': '',
   },
   'G2408': {'israelita': '', 'hieremias': 'Jeremias'},
+  'G2410': {'lugar na palestina': ''},
+  'G2412': {'devotos': 'devoto', 'reverente': 'devoto'},
+  'G2414': {'hierosolyma': '', 'capitólio da palestina': ''},
+  'G2415': {
+    'pessoa de jerusalém': 'habitante de Jerusalém',
+    'habitante de hierosolyma': '',
+    'hierosolymite': '',
+  },
+  'G2418': {
+    'ser um sacerdote': 'servir como sacerdote',
+    'ser um trabalhador do templo': '',
+    'oficial como um sacerdote': '',
+  },
+  'G2420': {
+    'ser um sacerdote': '',
+    'sacralidade': '',
+    'ofício sacerdotal': 'sacerdócio',
+  },
+  'G2421': {'jesse': 'Jessé', 'israelita': '', 'jessæ': ''},
+  'G2422': {'israelita': '', 'jephthaë': ''},
 };
 
 const _reviewedCompoundGlosses = {
