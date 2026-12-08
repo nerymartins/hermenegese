@@ -16476,6 +16476,19 @@ const _reviewedGlosses = {
   'G2371': {'estar em uma luta furiosa': '', 'exasperar-se': ''},
   'G2372': {'paixão': ''},
   'G2380': {
+    'G2381': {'visita': ''},
+    'G2382': {'corslet': ''},
+    'G2383': {'sagrado': ''},
+    'G2384': {'ser um ladrão de templos': ''},
+    'G2385': {'destruidor de templos': ''},
+    'G2386': {'algo pendurado': ''},
+    'G2387': {'algo pendurado, especialmente a vela superior': ''},
+    'G2388': {
+      'algo pendurado, ou seja, (especialmente) a vela superior (ou foresail ou jib) de um navio':
+          '',
+    },
+    'G2389': {'alegria': ''},
+    'G2390': {'alegria ou exultação': ''},
     'por extensão à imolação': '',
     'correr respirar forte': '',
     'pelo fogo': '',
