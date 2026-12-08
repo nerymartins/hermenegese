@@ -33572,6 +33572,36 @@ const _reviewedGlosses = {
   'H738A': {'leão': 'leão'},
   'A755': {'joelho': 'joelho', 'joelho(s)': 'joelho'},
   'H768': {'lebre': 'lebre'},
+  'A773': {'fundo': 'fundo'},
+  'A785': {'fogo': 'fogo'},
+  'H805A': {
+    'Assurim': 'Assurim',
+    'assuritas': 'Assurim',
+    'ashurite ou habitante de ashur': 'Assurim',
+    'distrito na Palestina': 'Assurim',
+  },
+  'H805B': {
+    'assuritas': 'assuritas',
+    'Aser': 'assuritas',
+    'aser': 'assuritas',
+    'ashurite ou habitante de ashur': 'assuritas',
+    'distrito na Palestina': 'assuritas',
+  },
+  'H810': {'testículo': 'testículo'},
+  'H821A': {
+    'vigília': 'vigília',
+    'vigília (da noite)': 'vigília',
+    'vigília noturna': 'vigília',
+    'observar': 'vigília',
+  },
+  'H821B': {
+    'vigília': 'vigília',
+    'vigília (noturna)': 'vigília',
+    'turno': 'vigília',
+    'vigília noturna': 'vigília',
+    'observar': 'vigília',
+  },
+  'H844': {'Asriel': 'Asriel', 'nome de dois israelitas': 'Asriel'},
 };
 
 const _reviewedCompoundGlosses = {
