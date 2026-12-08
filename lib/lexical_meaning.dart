@@ -26460,6 +26460,22 @@ const _reviewedGlosses = {
     'limite': 'juramento',
     'restrição': 'juramento',
   },
+  'G3728': {'jurar': 'juramento', 'afirmação sob juramento': 'juramento'},
+  'G3729': {
+    'executar': 'apressar',
+    'correr ou a mergulhar': '',
+    'iniciar': 'apressar',
+    'estimular ou incitar': 'apressar',
+  },
+  'G3731': {
+    'ataque': 'violência súbita',
+    'precipitabilidade': 'violência súbita',
+  },
+  'G3733': {'ave': 'pássaro', 'galinha': 'pássaro'},
+  'G3734': {'de fronteira': 'limites', 'linha limite': 'limites'},
+  'G3739': {'relativamente': ''},
+  'G3740': {'como ou seja com g302': '', 'assim muitas vezes como': ''},
+  'G3743': {'piedosamente': 'santo'},
 };
 
 const _reviewedCompoundGlosses = {
