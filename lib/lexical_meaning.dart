@@ -34195,6 +34195,50 @@ const _reviewedGlosses = {
   },
   'H2689': {'trombeta': 'trombeta'},
   'H2695A': {'Hezro': 'Hezro', 'chetsro': 'Hezro', 'israelita': 'Hezro'},
+  'H2695B': {
+    'Hezro': 'Hezro',
+    'Hezrai': 'Hezro',
+    'hezrai': 'Hezro',
+    'chetsro': 'Hezro',
+    'israelita': 'Hezro',
+  },
+  'H2741A': {
+    'harufita': 'harufita',
+    'charuphite ou habitante de charuph (ou chariph)': 'harufita',
+    'charuphite ou habitante de charuph': 'harufita',
+  },
+  'H2770': {'foice': 'foice'},
+  'H2793B': {
+    'Horesa': 'Horesa',
+    'floresta': 'Horesa',
+    'madeira': 'Horesa',
+    'altura arborizada': 'Horesa',
+  },
+  'H2811A': {
+    'Hasabias': 'Hasabias',
+    'chasabias': 'Hasabias',
+    'nome de nove israelitas': 'Hasabias',
+  },
+  'H2811B': {
+    'Hasabias': 'Hasabias',
+    'chasabias': 'Hasabias',
+    'nome de nove israelitas': 'Hasabias',
+  },
+  'A2818A': {
+    'precisar': 'precisar',
+    'necessitar': 'precisar',
+    'para ser necessário (a partir da idéia de conveniência) ou (transitivamente) para precisar':
+        'precisar',
+    'ser necessário': 'precisar',
+    'necessidade': 'precisar',
+  },
+  'A2818B': {
+    'necessidade': 'necessidade',
+    'precisão': 'necessidade',
+    'para ser necessário (a partir da idéia de conveniência) ou (transitivamente) para precisar':
+        'necessidade',
+    'ser necessário': 'necessidade',
+  },
 };
 
 const _reviewedCompoundGlosses = {
