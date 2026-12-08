@@ -29443,6 +29443,31 @@ const _reviewedGlosses = {
   },
   'G5131': {'cabra-de-cabra': 'bode'},
   'G5133': {'corretor de dinheiro ou banqueiro': 'banqueiro'},
+  'G5135': {'ferida': 'ferir', 'infligir uma ferida': 'ferir'},
+  'G5136': {
+    'para expor': 'expor',
+    'ser facilmente conhecido': 'expor',
+    'ser exposto': 'expor',
+    'agarrar pela garganta ou pescoço': 'expor',
+  },
+  'G5138': {'irregular': 'áspero', 'rochoso': 'áspero'},
+  'G5139': {
+    'trachonite': 'Traconítide',
+    'trachonitis': 'Traconítide',
+    'distrito áspero': '',
+    'região da síria': '',
+  },
+  'G5147': {'via de rut ou desgastada': 'caminho', 'caminho batido': 'caminho'},
+  'G5149': {
+    'raspar os dentes': 'ranger os dentes',
+    'ranger': 'ranger os dentes',
+  },
+  'G5150': {'espaço de três meses': 'durante três meses'},
+  'G5152': {
+    'terceiro artigo': 'terceiro andar',
+    'segunda história': 'terceiro andar',
+    'terceiro telhado': 'terceiro andar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
