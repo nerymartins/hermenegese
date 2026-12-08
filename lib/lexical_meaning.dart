@@ -33510,6 +33510,29 @@ const _reviewedGlosses = {
   'H476': {'Elisama': 'Elisama', 'nome de sete israelitas': 'Elisama'},
   'H480': {'ai': 'ai', 'ai de mim': 'ai'},
   'H494': {'Elnatã': 'Elnatã', 'nome de quatro israelitas': 'Elnatã'},
+  'H511': {'Elcana': 'Elcana', 'nome de vários israelitas': 'Elcana'},
+  'H568A': {
+    'Amarias': 'Amarias',
+    'amarjah': 'Amarias',
+    'nome de nove israelitas': 'Amarias',
+  },
+  'H568B': {
+    'Amarias': 'Amarias',
+    'amarjah': 'Amarias',
+    'nome de nove israelitas': 'Amarias',
+  },
+  'H580': {'nós': 'nós'},
+  'A581': {
+    'eles': 'eles',
+    'os': 'eles',
+    'aqueles': 'eles',
+    'esses': 'eles',
+    'estas': 'eles',
+    'essas': 'eles',
+  },
+  'H584': {'suspirar': 'suspirar', 'gemer': 'suspirar'},
+  'A586': {'nós': 'nós'},
+  'H587': {'nós': 'nós'},
 };
 
 const _reviewedCompoundGlosses = {
