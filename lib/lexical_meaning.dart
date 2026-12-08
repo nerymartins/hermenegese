@@ -25272,6 +25272,21 @@ const _reviewedGlosses = {
     'apressar de uma torre': '',
   },
   'G2703': {'para se refugiar': 'fugir para a segurança'},
+  'G2704': {
+    'causar a ruína moral de': 'depravar',
+    'estragar inteiramente': 'destruir',
+  },
+  'G2705': {'beijar seriamente': 'beijar com afeto'},
+  'G2706': {
+    'olhar para baixo': 'desprezar',
+    'pensar contra': '',
+    'desestimar': 'desprezar',
+  },
+  'G2707': {'contador': ''},
+  'G2708': {'derramar sobre': 'derramar', 'deitar abaixo': ''},
+  'G2709': {'mundo abaixo': 'debaixo da terra', 'infernal': ''},
+  'G2711': {'esmorecer': 'esfriar', 'refrescar': 'esfriar'},
+  'G2712': {'absolutamente idólatra': 'cheio de ídolos'},
 };
 
 const _reviewedCompoundGlosses = {
