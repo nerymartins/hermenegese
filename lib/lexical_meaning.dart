@@ -33062,6 +33062,38 @@ const _reviewedGlosses = {
     'quer propriedade': 'e',
     'quer (propriedade, como correlação de G2532)': 'e',
   },
+  'G5063A': {
+    'quarenta anos': 'quarenta anos',
+    '40 anos': 'quarenta anos',
+    'de quarenta anos de idade': 'quarenta anos',
+  },
+  'G5064': {'quatro': 'quatro'},
+  'G5065': {'décima quarta': 'décimo quarto'},
+  'G5074': {
+    'quadrúpede': 'quadrúpede',
+    'animal': 'quadrúpede',
+    'um quadrúpede': 'quadrúpede',
+  },
+  'G5075A': {
+    'ser tetrarca': 'ser tetrarca',
+    'ser um tetrarca': 'ser tetrarca',
+    'ser o governador de uma região': 'ser tetrarca',
+  },
+  'G5076A': {
+    'tetrarca': 'tetrarca',
+    'Governador de uma região': 'tetrarca',
+    'governador de uma região': 'tetrarca',
+    'o governante de uma quarta parte de um país ("tetrarca")': 'tetrarca',
+  },
+  'G5085': {
+    'Tiberíades': 'Tiberíades',
+    'Tiberíades, o nome de uma cidade e um lago na Palestina': 'Tiberíades',
+  },
+  'G5102': {
+    'inscrição': 'inscrição',
+    'escrita': 'inscrição',
+    'um titulo ou "título" (placard)': 'inscrição',
+  },
 };
 
 const _reviewedCompoundGlosses = {
