@@ -12038,6 +12038,14 @@ const _reviewedGlosses = {
     'prazo de vencimento': '',
   },
   'G2270': {
+    'G2274a': {'Hessao': ''},
+    'G2275': {'Metriotes': ''},
+    'G2276': {'Mikros': ''},
+    'G2277': {'Momentos': ''},
+    'G2278': {'Morphe': ''},
+    'G2279': {'Murus': ''},
+    'G2280': {'Myia': ''},
+
     'para não dizer nada': '',
     'manter-se parado': '',
     'abster-se de trabalho': '',
