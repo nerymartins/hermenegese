@@ -33980,6 +33980,34 @@ const _reviewedGlosses = {
     'por vezes': 'ela',
   },
   'H1955': {'Hosaías': 'Hosaías', 'nome de dois israelitas': 'Hosaías'},
+  'H1963': {'como': 'como'},
+  'A1994A': {'eles': 'eles', 'a eles': 'eles'},
+  'H1998': {'som': 'som', 'música': 'som', 'ressoar': 'som'},
+  'H2032A': {'concepção': 'concepção', 'gravidez': 'concepção'},
+  'H2032B': {'gravidez': 'gravidez', 'concepção': 'gravidez'},
+  'H2046': {
+    'derretimento': 'derretimento',
+    'fundição': 'derretimento',
+    'fusão': 'derretimento',
+  },
+  'H2048A': {
+    'zombar': 'zombar',
+    'caçoar': 'zombar',
+    'ridicularizar': 'zombar',
+    'para ridicularizar': 'zombar',
+    'por implicação': 'zombar',
+    'para enganar': 'zombar',
+    'enganar': 'zombar',
+    'simular': 'zombar',
+  },
+  'H2048B': {
+    'enganar': 'enganar',
+    'agir enganosamente': 'enganar',
+    'iludir': 'enganar',
+    'para ridicularizar': 'enganar',
+    'por implicação': 'enganar',
+    'simular': 'enganar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
