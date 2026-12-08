@@ -32771,6 +32771,32 @@ const _reviewedGlosses = {
   },
   'G4353': {'adorador': 'adorador', 'um adorador': 'adorador'},
   'G4373': {'recentemente': 'recentemente'},
+  'G4406A': {
+    'chuva precoce': 'chuva precoce',
+    'chuva de outono': 'chuva precoce',
+    'amanhecer, ou seja (por analogia) outonal (showering, o primeiro da estação chuvosa)':
+        'chuva precoce',
+  },
+  'G4409': {
+    'ser o primeiro': 'ser o primeiro',
+    'ter condição superior': 'ser o primeiro',
+    'ter status superior': 'ser o primeiro',
+    'ser o primeiro (em posição ou influência)': 'ser o primeiro',
+  },
+  'G4412A': {
+    'pela primeira vez': 'pela primeira vez',
+    'em primeiro lugar (no tempo, lugar, ordem ou importância)':
+        'pela primeira vez',
+  },
+  'G4420': {'asa': 'asa', 'uma asa': 'asa'},
+  'G4421': {'pássaro': 'pássaro', 'um pássaro': 'pássaro'},
+  'G4427': {'cuspe': 'cuspe', 'saliva': 'cuspe'},
+  'G4429': {'cuspir': 'cuspir', 'para cuspir': 'cuspir'},
+  'G4443': {
+    'fogueira': 'fogueira',
+    'fogo': 'fogueira',
+    'um fogo (concreto)': 'fogueira',
+  },
 };
 
 const _reviewedCompoundGlosses = {
