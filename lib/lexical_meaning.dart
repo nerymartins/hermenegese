@@ -27052,6 +27052,33 @@ const _reviewedGlosses = {
     'estado': 'Comunidade',
     'cidadania': 'Comunidade',
   },
+  'G4176': {
+    'conduzir a vida da pessoa': 'viver',
+    'para se comportar como cidadão': 'viver',
+  },
+  'G4177': {'citadino': 'cidadão'},
+  'G4179': {
+    'muitas vezes maior que': 'muitas vezes mais',
+    'muito mais': 'muitas vezes mais',
+    'variedade': 'muitas vezes mais',
+  },
+  'G4180': {
+    'de longa duração': 'muitas palavras',
+    'loquacity': 'muitas palavras',
+    'prolixidade': 'muitas palavras',
+  },
+  'G4182': {
+    'de muitos lados': 'variado',
+    'muitos e diversos': 'variado',
+    'colector': 'variado',
+    'muito variado': 'variado',
+  },
+  'G4184': {
+    'com muito carinho': 'muito compassivo',
+    'extremamente compassivo': 'muito compassivo',
+  },
+  'G4185': {'caro': 'valioso', 'extremamente caro': 'valioso'},
+  'G4186': {'caro': 'valioso', 'extremamente valioso': 'valioso'},
 };
 
 const _reviewedCompoundGlosses = {
