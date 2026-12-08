@@ -27185,6 +27185,38 @@ const _reviewedGlosses = {
     'praticante': 'oficial de justiça',
     'coleccionador oficial': 'oficial de justiça',
   },
+  'G4237': {
+    'de camas regulares uma fileira repetida no por': 'grupo',
+    'indicar um arranjo': 'grupo',
+    'parcela de jardim': 'grupo',
+  },
+  'G4239': {'leve': 'suave', 'humilde': 'manso', 'brar': 'manso'},
+  'G4240': {'humildade': 'mansidão'},
+  'G4241': {
+    'adequar-se': 'ser adequado',
+    'estar certo': 'ser adequado',
+    'é adequado ou direito': 'ser adequado',
+    'subir': 'ser adequado',
+  },
+  'G4242': {
+    'representante': 'embaixador',
+    'antiguidade': 'embaixador',
+    'embaixada': 'embaixador',
+    'embaixadores': 'embaixador',
+  },
+  'G4243': {
+    'ser um embaixador de': 'ser um representante de',
+    'ser um sênior': 'ser um representante de',
+    'agir como um representante': 'ser um representante de',
+    'pregador': 'ser um representante de',
+  },
+  'G4248': {
+    'prostrato': 'prostrado',
+    'cabeça': 'prostrado',
+    'inclinação para a frente': 'prostrado',
+    'cabeça em primeiro lugar': 'prostrado',
+  },
+  'G4250': {'anterior': 'antes', 'mais cedo': 'antes'},
 };
 
 const _reviewedCompoundGlosses = {
