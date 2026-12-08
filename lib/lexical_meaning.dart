@@ -31080,6 +31080,34 @@ const _reviewedGlosses = {
   'G610': {'decisão judicial': 'decisão'},
   'G612': {'resposta': 'resposta'},
   'G621A': {'lamber limpo': 'lamber'},
+  'G634': {'cair de': 'cair', 'para cair': 'cair'},
+  'G643A': {
+    'ficar pronto': 'preparar-se',
+    'estar pronto': 'preparar-se',
+    'preparar': 'preparar-se',
+    'empacotar (uma) bagagem': 'preparar-se',
+    'empacotar bagagem': 'preparar-se',
+  },
+  'G668': {'evitar': 'escapar'},
+  'G670': {'descarregar carga': 'descarregar'},
+  'G672': {
+    'de sair': 'partir',
+    'ir embora': 'partir',
+    'para ir embora': 'partir',
+  },
+  'G681A': {
+    'colocar fogo': 'inflamar',
+    'iniciar um incêndio': 'inflamar',
+    'acender uma lâmpada': 'inflamar',
+    'acender': 'inflamar',
+    'fixar': 'inflamar',
+  },
+  'G687': {
+    'de fato': 'porventura não',
+    'então': 'porventura não',
+    'nunca': 'porventura não',
+  },
+  'G689': {'aram': 'Aram', 'ram': 'Aram', 'israelita': ''},
 };
 
 const _reviewedCompoundGlosses = {
