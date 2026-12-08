@@ -27079,6 +27079,27 @@ const _reviewedGlosses = {
   },
   'G4185': {'caro': 'valioso', 'extremamente caro': 'valioso'},
   'G4186': {'caro': 'valioso', 'extremamente valioso': 'valioso'},
+  'G4187': {
+    'de muitas formas': 'de muitas maneiras',
+    'de várias maneiras quanto ao método ou forma': 'de muitas maneiras',
+  },
+  'G4193': {'nativo de ponto': 'Pontiano', 'pontican': 'Pontiano'},
+  'G4194': {'pontius': 'Pôncio', 'romano': '', 'aparentemente ponte': ''},
+  'G4195': {'mar': 'Ponto', 'região da ásia menor': 'Ponto'},
+  'G4196': {
+    'romano': '',
+    'poplius': 'Públio',
+    'publius': 'Públio',
+    'aparentemente "popular"': '',
+  },
+  'G4199': {'destruição': 'destruir'},
+  'G4200': {
+    'ganho': 'lucro',
+    'riqueza': 'lucro',
+    'mobiliário': 'lucro',
+    'obtenção de dinheiro': 'lucro',
+  },
+  'G4201': {'porcius': 'Pórcio', 'romano': '', 'aparentemente suíno': ''},
 };
 
 const _reviewedCompoundGlosses = {
