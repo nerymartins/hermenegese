@@ -24873,6 +24873,18 @@ const _reviewedGlosses = {
   },
   'G2421': {'jesse': 'Jessé', 'israelita': '', 'jessæ': ''},
   'G2422': {'israelita': '', 'jephthaë': ''},
+  'G2423': {'jechonias': 'Jeconias', 'israelita': ''},
+  'G2424': {'joshua': 'Josué'},
+  'G2426': {'capacidade': 'qualificação'},
+  'G2427': {
+    'fazer com que seja qualificado': 'qualificar',
+    'tornar suficiente': 'qualificar',
+    'tornar adequado': 'qualificar',
+    'habilitar': 'qualificar',
+  },
+  'G2428': {'fundamento': '', 'tramitação': ''},
+  'G2430': {'lugar na ásia menor': '', 'tipo imagem': ''},
+  'G2434': {'meios de perdão': 'expiação', 'expiador': ''},
 };
 
 const _reviewedCompoundGlosses = {
@@ -24886,8 +24898,7 @@ const _reviewedCompoundGlosses = {
         'tornar-se ou vir a existir',
   },
   'G2431': {
-    'propícia ou alegre ("hilarious"), ou seja, pronta ou disposta':
-        'alegre ou disposto',
+    'propícia ou alegre ("hilarious"), ou seja, pronta ou disposta': 'alegre',
   },
   'G2897': {
     'corretamente, uma dor de cabeça (como uma convulsão de dor) da embriaguez, isto é (por implicação) um debauch (por analogia, um glut)':
