@@ -34406,6 +34406,32 @@ const _reviewedGlosses = {
     'jishshijah': 'Issias',
     'nome de cinco israelitas': 'Issias',
   },
+  'H3449B': {
+    'Issias': 'Issias',
+    'jishshijah': 'Issias',
+    'nome de cinco israelitas': 'Issias',
+  },
+  'H3460A': {
+    'Ismaías': 'Ismaías',
+    'jishmajah': 'Ismaías',
+    'nome de dois israelitas': 'Ismaías',
+  },
+  'H3460B': {
+    'Ismaías': 'Ismaías',
+    'jishmajah': 'Ismaías',
+    'nome de dois israelitas': 'Ismaías',
+  },
+  'H3470A': {'Jesaías': 'Jesaías', 'nome de sete israelitas': 'Jesaías'},
+  'H3483': {
+    'retidão': 'retidão',
+    'integridade': 'retidão',
+    'honestidade': 'retidão',
+    'rectidão': 'retidão',
+    'erectidão': 'retidão',
+  },
+  'H3521': {'Cabul': 'Cabul', 'nome de dois lugares na Palestina': 'Cabul'},
+  'A3546': {'poder': 'poder', 'ser capaz de': 'poder', 'ser capaz': 'poder'},
+  'H3550': {'sacerdócio': 'sacerdócio'},
 };
 
 const _reviewedCompoundGlosses = {
