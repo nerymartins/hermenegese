@@ -25640,6 +25640,28 @@ const _reviewedGlosses = {
     'ignorar': 'esquecimento',
   },
   'G3025': {'vinho-vat': '', 'cocho': ''},
+  'G3026': {
+    'humbug': '',
+    'conversa sem sentido': 'absurdo',
+    'história incrível': 'absurdo',
+  },
+  'G3030': {
+    'orquincense': 'incenso',
+    'incenso-árvore': 'incenso',
+    'incenso em si': 'incenso',
+  },
+  'G3032': {'liberto romano': 'homem livre'},
+  'G3033': {'libye': '', 'região da áfrica': ''},
+  'G3034': {'lapidar': 'apedrejar até a morte'},
+  'G3035': {'pedra': 'de pedra', 'feita de pedra': 'de pedra'},
+  'G3036': {
+    'atirar pedras': 'apedrejar até a morte',
+    'lapidar': 'apedrejar até a morte',
+  },
+  'G3038': {
+    'estirado em pedra': 'Pavimento de Pedra',
+    'mosaico tesselado sobre o qual o tribunal romano foi colocado': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
