@@ -31486,6 +31486,27 @@ const _reviewedGlosses = {
     'portanto (literalmente ou figurativamente)': 'daí',
     '(repetido) em ambos os lados': 'daí',
   },
+  'G1796': {'insultar': 'insultar', 'para insultar': 'insultar'},
+  'G1797': {'sonhar': 'sonhar', 'para sonhar': 'sonhar'},
+  'G1803': {'seis': 'seis'},
+  'G1812': {'seiscentos': 'seiscentos'},
+  'G1831A': {
+    'sair': 'sair',
+    'sair de': 'sair',
+    'partir de': 'sair',
+    'para partir de': 'sair',
+    'para sair de dentro': 'sair',
+    'para emitir (literalmente ou figurativamente)': 'sair',
+  },
+  'G1835': {'sessenta': 'sessenta'},
+  'G1845': {
+    'exorcista': 'exorcista',
+    'expulsar espíritos maus': 'exorcista',
+    'um expulsando espíritos maus': 'exorcista',
+    'aquele que se liga por um juramento (ou feitiço), ou seja (por implicação) um "exorcista" (conjurador)':
+        'exorcista',
+  },
+  'G1848': {'desprezar': 'desprezar'},
 };
 
 const _reviewedCompoundGlosses = {
