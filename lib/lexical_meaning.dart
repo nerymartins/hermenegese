@@ -27963,6 +27963,18 @@ const _reviewedGlosses = {
     '"sack"-telha': 'pano de saco',
   },
   'G4528': {'salathiel': 'Salatiel', 'sealtiel': 'Salatiel', 'israelita': ''},
+  'G4529': {'lugar em chipre': '', 'salamis': 'Salamina'},
+  'G4530': {'lugar na palestina': ''},
+  'G4533': {'israelita': ''},
+  'G4534': {'lugar em creta': ''},
+  'G4535': {
+    'ondas de crescimento': 'ondulação',
+    'ondas': 'ondulação',
+    'vibração': 'ondulação',
+  },
+  'G4536': {'trompete': 'trombeta'},
+  'G4538': {'trombeta': 'trompetista'},
+  'G4539': {'israelita': '', 'selomá': 'Salomé'},
 };
 
 const _reviewedCompoundGlosses = {
