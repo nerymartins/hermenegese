@@ -30734,6 +30734,42 @@ const _reviewedGlosses = {
     'irmão ilegítimo': 'falso irmão',
     'associado fingido': 'falso irmão',
   },
+  'G5570': {
+    'apóstolo ilegítimo': 'falso apóstolo',
+    'pretenso pracher': 'falso apóstolo',
+    'apóstolo espúrio': 'falso apóstolo',
+  },
+  'G5571': {
+    'falso': 'mentiroso',
+    'perverso': 'mentiroso',
+    'errado': 'mentiroso',
+    'enganoso': 'mentiroso',
+  },
+  'G5572': {
+    'mestre do que é uma mentira': 'mestre falso',
+    'mestre ilegítimo': 'mestre falso',
+    'propagador de doutrina cristã errada': 'mestre falso',
+  },
+  'G5573': {
+    'promulgar doutrina cristã errada': 'mentiroso',
+    'mendacious': 'mentiroso',
+  },
+  'G5574': {
+    'dizer falsidades': 'mentir',
+    'proferir uma mentira ou tentar enganar pela falsidade': 'mentir',
+  },
+  'G5576': {
+    'testemunhar falsamente': 'dar falso testemunho',
+    'ser um testador falso': 'dar falso testemunho',
+    'testador falso': 'dar falso testemunho',
+    'oferecer falsidade em evidência': 'dar falso testemunho',
+  },
+  'G5577': {'testemunho falso': 'falso testemunho'},
+  'G5578': {
+    'profeta ilegítimo': 'falso profeta',
+    'pretensioso ou impostor religioso': 'falso profeta',
+    'profeta espúrio': 'falso profeta',
+  },
 };
 
 const _reviewedCompoundGlosses = {
