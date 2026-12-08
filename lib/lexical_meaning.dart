@@ -35642,6 +35642,22 @@ const _reviewedGlosses = {
     'desviar-se': 'desviados',
     'extraviar-se': 'desviados',
   },
+  'H7762': {'alho': 'alho'},
+  'H7816': {'cova': 'cova', 'buraco': 'cova', 'poço': 'cova', 'pit': 'cova'},
+  'H7819B': {
+    'abate': 'abate',
+    'ao abate': 'abate',
+    'os revoltantes foram fundo na matança': 'abate',
+  },
+  'H7821': {'abate': 'abate'},
+  'H7823B': {
+    'grão que brota sozinho': 'grão que brota sozinho',
+    'cereal que nasceu por si mesmo': 'grão que brota sozinho',
+    'pós-crescimento': 'grão que brota sozinho',
+  },
+  'A7859': {'lado': 'lado'},
+  'H7862': {'oferta': 'oferta', 'presente': 'oferta'},
+  'H7891': {'cantar': 'cantar', 'para cantar': 'cantar'},
 };
 
 const _reviewedCompoundGlosses = {
