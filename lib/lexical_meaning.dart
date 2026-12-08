@@ -25731,6 +25731,27 @@ const _reviewedGlosses = {
   'G3091': {'lote': 'Ló', 'patriarca': '', 'lot': ''},
   'G3092': {'maath': 'Maate', 'israelita': ''},
   'G3094': {'habitante de magdala': 'Madalena'},
+  'G3095': {'empregar bruxaria': 'magia', 'mágico': ''},
+  'G3098': {'nação estrangeira': '', 'partido anticristão': ''},
+  'G3099': {
+    'madian': 'Midiano',
+    'midian': 'Midiano',
+    'região da arábia': 'Midiano',
+  },
+  'G3102': {'pupila feminina': 'discípula mulher'},
+  'G3103': {'mathusala': 'Metusalém', 'antediluviana': ''},
+  'G3105': {
+    'para ficares louco': 'ser louco',
+    'insanidade': 'ser louco',
+    'loucura': 'ser louco',
+    'através da idéia de desejo insensato': '',
+  },
+  'G3106': {
+    'considerar como afortunado': 'considerar como feliz',
+    'beatificar': 'considerar como feliz',
+    'pronunciar afortunado': 'considerar como feliz',
+  },
+  'G3107': {'bem longe': '', 'sangramento supremo': '', 'afortunado': 'feliz'},
 };
 
 const _reviewedCompoundGlosses = {
