@@ -28582,6 +28582,45 @@ const _reviewedGlosses = {
     'continuar a viver em comum com': 'viver com',
     'co-sobreviver': 'viver com',
   },
+  'G4801': {
+    'fazer com que se case': 'unir em casamento',
+    'para se juntar ao casamento': 'unir em casamento',
+    'juntar ao casamento': 'unir em casamento',
+    'para o jugo juntos': 'unir em casamento',
+    'unir': 'unir em casamento',
+    'conjoin': 'unir em casamento',
+  },
+  'G4804': {
+    'disputador': 'debatedor',
+    'disputante': 'debatedor',
+    'sofista': 'debatedor',
+  },
+  'G4805': {
+    'outro trabalhador': 'companheiro',
+    'co-iocado': 'companheiro',
+    'colega': 'companheiro',
+    'como': 'companheiro',
+    'syzygus': 'companheiro',
+    'cristão': '',
+  },
+  'G4806': {
+    'elevar à vida juntamente com': 'dar vida juntamente com',
+    'reanimar conjuntamente com': 'dar vida juntamente com',
+  },
+  'G4807': {'árvore de sicômoro-fig': 'amoreira', 'sicômoro': 'amoreira'},
+  'G4811': {
+    'ser um fig-informer': 'fazer falsas acusações',
+    'bajulador': 'fazer falsas acusações',
+    'defraudar': 'fazer falsas acusações',
+  },
+  'G4812': {
+    'tomar o controle da': 'fazer um cativo de',
+    'tomar o controlo da': 'fazer um cativo de',
+    'controlar completamente': 'fazer um cativo de',
+    'levar para longe como espólio': 'fazer um cativo de',
+    'seduzir': 'fazer um cativo de',
+  },
+  'G4813': {'despojar': 'roubar'},
 };
 
 const _reviewedCompoundGlosses = {
