@@ -27684,6 +27684,55 @@ const _reviewedGlosses = {
     'extremidade': 'pináculo',
     'canto superior': 'pináculo',
   },
+  'G4422': {
+    'ter muito medo': 'aterrorizar-se',
+    'alarmar-se': 'aterrorizar-se',
+    'estar aterrorizado': 'aterrorizar-se',
+    'ficar alarmado': 'aterrorizar-se',
+    'assustar': 'aterrorizar-se',
+  },
+  'G4423': {
+    'temeroso': 'alarme',
+    'alarmante': 'alarme',
+    'algo temeroso': 'alarme',
+    'algo alarmante': 'alarme',
+    'algo que faz com que alguém tenha medo': 'alarme',
+  },
+  'G4424': {
+    'ptolomeus': 'Ptolemaida',
+    'lugar na palestina': '',
+    'ptolemais': 'Ptolemaida',
+  },
+  'G4425': {
+    'pá de raquete': 'pá',
+    'uma pá de raquete': 'pá',
+    'forquilha de neve': 'pá',
+  },
+  'G4426': {
+    'temer': 'intimidar-se',
+    'ter medo': 'intimidar-se',
+    'ser intimidado': 'intimidar-se',
+    'assustar': 'intimidar-se',
+  },
+  'G4428': {
+    'transformar em um rolo': 'enrolar',
+    'rolar': 'enrolar',
+    'comparar g3961': 'enrolar',
+    'comparar g3961)': 'enrolar',
+    'dobrar': 'enrolar',
+    'furar um pergaminho': 'enrolar',
+  },
+  'G4430': {
+    'corpo morto': 'cadáver',
+    'corpo sem vida corpo': 'cadáver',
+    'ruína': 'cadáver',
+    'carniça': 'cadáver',
+  },
+  'G4432': {
+    'destituição': 'pobreza',
+    'mendigo': 'pobreza',
+    'indigência': 'pobreza',
+  },
 };
 
 const _reviewedCompoundGlosses = {
