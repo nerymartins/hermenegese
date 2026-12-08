@@ -31234,6 +31234,28 @@ const _reviewedGlosses = {
   'G1186': {'arbusto': 'árvore'},
   'G1197': {'pacote': 'feixe'},
   'G1200': {'guarda de prisão': 'carcereiro'},
+  'G1205': {'aqui': 'vinde', 'vem cá': 'vinde'},
+  'G1212': {
+    'conhecido': 'evidente',
+    'limpo': 'evidente',
+    'simples': 'evidente',
+    'claramente conhecido': 'evidente',
+    'facilmente conhecido': 'evidente',
+  },
+  'G1216': {'nome de um efésio': '', 'efésio': '', 'cristão': ''},
+  'G1220': {'denarius': 'denário', 'dez jumentos': 'denário'},
+  'G1225': {
+    'de apresentar acusações contra': 'acusar',
+    'apresentar acusações contra': 'acusar',
+  },
+  'G1238': {'coroa diadema': 'diadema', 'coroa': 'diadema'},
+  'G1245A': {
+    'limpar cuidadosamente': 'limpar completamente',
+    'limpar perfeitamente': 'limpar completamente',
+    'winnow': 'limpar completamente',
+    'limpar': 'limpar completamente',
+  },
+  'G1250': {'duzentos': 'duzentos'},
 };
 
 const _reviewedCompoundGlosses = {
