@@ -35802,6 +35802,27 @@ const _reviewedGlosses = {
     'ser fraco': 'ser frágil',
     'pausa': 'ser frágil',
   },
+  'H8418': {'procissão': 'procissão'},
+  'H8433A': {
+    'castigo': 'castigo',
+    'punição': 'castigo',
+    'corrimento': 'castigo',
+    'correção': 'castigo',
+    'refutação': 'castigo',
+    'prova': 'castigo',
+    'argumento': 'castigo',
+    'impeachment': 'castigo',
+  },
+  'H8466': {'acampamento': 'acampamento'},
+  'A8517': {'neve': 'neve'},
+  'A8523': {'terceiro': 'terceiro'},
+  'H8526': {'Talmai': 'Talmai', 'nome de um cananeu e um sírio': 'Talmai'},
+  'H8555': {'Timna': 'Timna', 'nome de dois edomitas': 'Timna'},
+  'H8556A': {
+    'Timnate-Serah': 'Timnate-Serah',
+    'timnath-cheres': 'Timnate-Serah',
+    'lugar na Palestina': 'Timnate-Serah',
+  },
 };
 
 const _reviewedCompoundGlosses = {
