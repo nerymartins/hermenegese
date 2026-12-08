@@ -29956,6 +29956,41 @@ const _reviewedGlosses = {
     'aposentar-se silenciosamente': 'retirar-se',
   },
   'G5300': {'porcas': 'porco'},
+  'G5303': {
+    'ausência': 'falta',
+    'não estar presente': 'falta',
+    'o que falta': 'falta',
+    'o que é necessário': 'falta',
+    'défice': 'falta',
+    'pobreza': 'falta',
+  },
+  'G5304': {
+    'estar em necessidade de': 'falta',
+    'a falta': 'falta',
+    'encurtamento': 'falta',
+    'penúria': 'falta',
+  },
+  'G5307': {'de malha': 'tecido', 'tecidos': 'tecido'},
+  'G5309': {
+    'ser elevado em mente': 'ser arrogante',
+    'elevado em mente': 'ser arrogante',
+    'arrogante': 'ser arrogante',
+  },
+  'G5317': {'phalek': 'Pelegue', 'peleg': 'Pelegue', 'patriarca': ''},
+  'G5321': {
+    'de dar a conhecer': 'revelação',
+    'trazer à luz': 'revelação',
+    'revelar': 'revelação',
+    'esclarecer': 'revelação',
+    'divulgar': 'revelação',
+    'exposição': 'revelação',
+    'expressão': 'revelação',
+    'doação': 'revelação',
+    'para tornar claro': 'revelação',
+    'tornar claro': 'revelação',
+  },
+  'G5322': {'luz': 'lanterna', 'clareador': 'lanterna'},
+  'G5323': {'penuel': 'Fanuel', 'israelita': ''},
 };
 
 const _reviewedCompoundGlosses = {
