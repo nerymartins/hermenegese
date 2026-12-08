@@ -26625,6 +26625,24 @@ const _reviewedGlosses = {
   'G3895': {'deixar de lado': 'abandonar', 'apostasar': 'abandonar'},
   'G3896': {'navegar perto': 'navegar por'},
   'G3897': {'perto': 'muito semelhante', 'quase': 'muito semelhante'},
+  'G3898': {'de uma maneira próxima': 'muito semelhante'},
+  'G3899': {'viajar perto': 'passar'},
+  'G3900': {
+    'erro ou transgressão': 'transgressão',
+    'deslize lateral': 'transgressão',
+  },
+  'G3901': {'passar despreocupadamente': 'desistir de uma crença'},
+  'G3904': {'prontidão': 'dia de preparação'},
+  'G3905': {'continuar': 'prolongar', 'esticar': 'prolongar'},
+  'G3907': {
+    'inspecção': 'observar de perto',
+    'provas oculares': 'observar de perto',
+  },
+  'G3909': {
+    'por acaso ser': 'estar presente por acaso',
+    'ao acaso perto': 'estar presente por acaso',
+    'cair com': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
