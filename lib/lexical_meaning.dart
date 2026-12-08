@@ -32089,6 +32089,41 @@ const _reviewedGlosses = {
     'privado': 'oculto',
     'oculto, ou seja, privado': 'oculto',
   },
+  'G2931': {
+    'em segredo': 'em segredo',
+    'privado': 'em segredo',
+    'secretamente': 'em segredo',
+    'em privado': 'em segredo',
+  },
+  'G2935': {'proprietário': 'proprietário', 'um proprietário': 'proprietário'},
+  'G2944A': {
+    'cercar': 'cercar',
+    'estar por perto': 'cercar',
+    'cercar, ou seja, cercar': 'cercar',
+  },
+  'G2950': {'címbalos': 'címbalos', 'um "cimbal" (como vazio)': 'címbalos'},
+  'G2955A': {
+    'curvar-se': 'curvar-se',
+    'para se curvar': 'curvar-se',
+    'descer': 'curvar-se',
+    'curvar para a frente': 'curvar-se',
+  },
+  'G2960': {
+    'do Senhor': 'do Senhor',
+    'Do Senhor': 'do Senhor',
+    'pertencente ao Senhor': 'do Senhor',
+    'pertencente ao Senhor (Jeová ou Jesus)': 'do Senhor',
+  },
+  'G2961': {
+    'governar': 'governar',
+    'reinar sobre': 'governar',
+    'para governar': 'governar',
+    'para reinar sobre': 'governar',
+  },
+  'G2971': {
+    'mosquito': 'mosquito',
+    'um mosquito (do seu proboscis ardor)': 'mosquito',
+  },
 };
 
 const _reviewedCompoundGlosses = {
