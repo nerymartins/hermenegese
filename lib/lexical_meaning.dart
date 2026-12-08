@@ -32831,6 +32831,41 @@ const _reviewedGlosses = {
     'para o solo, ou seja, (intransitivamente) para se tornar sujo (moralmente)':
         'sujar-se',
   },
+  'G4522': {
+    'rede de arrasto': 'rede de arrasto',
+    'Rede de cerco com retenida': 'rede de arrasto',
+    'rede de cerco com retenida': 'rede de arrasto',
+    'um "seino" para a pesca': 'rede de arrasto',
+  },
+  'G4533A': {
+    'Salá': 'Salá',
+    'Shelah': 'Salá',
+    'shelah': 'Salá',
+    'Salmão, israelita': 'Salá',
+  },
+  'G4543': {
+    'Samotrácia': 'Samotrácia',
+    'samotrácia': 'Samotrácia',
+    'Samo-thrace (Samos da Trácia), uma ilha no Mediterrâneo': 'Samotrácia',
+  },
+  'G4548': {'prancha': 'prancha', 'uma prancha': 'prancha'},
+  'G4552': {
+    'safira': 'safira',
+    'uma "sapphire" ou uma gema de lapis-lazuli': 'safira',
+  },
+  'G4563': {
+    'varrer': 'varrer',
+    'para varrer': 'varrer',
+    'significando uma vassoura': 'varrer',
+  },
+  'G4573': {
+    'adorar': 'adorar',
+    'venerar': 'adorar',
+    'para adorar': 'adorar',
+    'para venerar': 'adorar',
+    'para venerar, ou seja, adorar': 'adorar',
+  },
+  'G4582': {'lua': 'lua', 'a lua': 'lua'},
 };
 
 const _reviewedCompoundGlosses = {
