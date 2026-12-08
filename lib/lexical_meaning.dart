@@ -25287,6 +25287,26 @@ const _reviewedGlosses = {
   'G2709': {'mundo abaixo': 'debaixo da terra', 'infernal': ''},
   'G2711': {'esmorecer': 'esfriar', 'refrescar': 'esfriar'},
   'G2712': {'absolutamente idólatra': 'cheio de ídolos'},
+  'G2715': {'ter pleno privilégio sobre': 'governar'},
+  'G2718': {'colocar em': ''},
+  'G2721': {'agressão': 'atacar', 'ficar contra': '', 'apressar-se': ''},
+  'G2723': {'ser queixoso': 'acusar', 'acusar de alguma infração': 'acusar'},
+  'G2724': {
+    'carga': 'acusação',
+    'queixa': 'acusação',
+    'acusação penal': 'acusação',
+  },
+  'G2725': {
+    'contra um na assembleia': '',
+    'queixoso em direito': '',
+    'satanás': '',
+  },
+  'G2726': {'demureza': ''},
+  'G2728': {
+    'enferrujar-se': 'enferrujar',
+    'manchar-se': 'enferrujar',
+    'corroer': 'enferrujar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
