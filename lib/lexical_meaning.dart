@@ -24989,6 +24989,14 @@ const _reviewedGlosses = {
     'distintamente apreender': 'perceber',
   },
   'G2532': {'mesmo': 'também', 'além disso': 'também'},
+  'G2533': {'israelita': '', 'dell': ''},
+  'G2535': {'filho de adão': '', 'cajin': ''},
+  'G2536': {'cainan': '', 'kenan': ''},
+  'G2538': {'renovação': 'novidade'},
+  'G2539': {'na verdade': ''},
+  'G2541': {'título do imperador romano': ''},
+  'G2543': {'no entanto': 'embora'},
+  'G2544': {'embora realmente': 'embora'},
 };
 
 const _reviewedCompoundGlosses = {
