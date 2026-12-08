@@ -28036,6 +28036,30 @@ const _reviewedGlosses = {
     'semelhante a g138)': 'cadeia',
   },
   'G4580': {'secundus': 'Segundo', 'segunda': 'Segundo', 'cristão': ''},
+  'G4581': {'lugar na síria': '', 'seleuceia': 'Seleucia'},
+  'G4583': {
+    'ser epiléptico': 'sofrer convulsões epilépticas',
+    'ser envolto na lua': 'sofrer convulsões epilépticas',
+    'louco': 'sofrer convulsões epilépticas',
+  },
+  'G4584': {'semein': 'Semei', 'shimi': 'Semei', 'israelita': ''},
+  'G4585': {
+    'farinha de caroço': 'farinha de trigo fino',
+    'semolina': 'farinha de trigo fino',
+  },
+  'G4586': {
+    'de bom caráter': 'digno de respeito',
+    'honroso': 'digno de respeito',
+    'venerável': 'digno de respeito',
+  },
+  'G4587': {
+    'propriedade': 'dignidade',
+    'comportamento adequado': 'dignidade',
+    'venerabilidade': 'dignidade',
+    'probidade': 'dignidade',
+  },
+  'G4588': {'sergius': 'Sérgio', 'romano': ''},
+  'G4589': {'seth': 'Sete', 'patriarca': ''},
 };
 
 const _reviewedCompoundGlosses = {
