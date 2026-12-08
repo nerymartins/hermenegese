@@ -34528,6 +34528,18 @@ const _reviewedGlosses = {
   'H4039': {'rolo': 'rolo'},
   'A4040': {'rolo': 'rolo'},
   'H4064': {'doença': 'doença'},
+  'H4126': {'entrada': 'entrada', 'entrar': 'entrada'},
+  'H4139': {'circuncisão': 'circuncisão'},
+  'H4149B': {
+    'Moserote': 'Moserote',
+    'moserah ou moseroth': 'Moserote',
+    'lugar no deserto': 'Moserote',
+  },
+  'H4196': {'altar': 'altar'},
+  'H4206B': {'cinto': 'cinto', 'cinta': 'cinto'},
+  'H4207': {'garfo': 'garfo', 'garfão para carne': 'garfo'},
+  'H4224A': {'esconderijo': 'esconderijo', 'refúgio': 'esconderijo'},
+  'H4224B': {'esconderijo': 'esconderijo', 'refúgio': 'esconderijo'},
 };
 
 const _reviewedCompoundGlosses = {
