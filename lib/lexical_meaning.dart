@@ -16459,6 +16459,10 @@ const _reviewedGlosses = {
   'G2351': {'perturbação': ''},
   'G2352': {'preterito': ''},
   'G2353': {'mais-que-perfeito': ''},
+  'G2354': {'futuro simples': ''},
+  'G2355': {'futuro do futuro': ''},
+  'G2356': {'condicional': ''},
+  'G2357': {'mais-que-perfeito composto': ''},
   'G2358': {
     'fazer uma procissão aclamatória': '',
     'cantado em honra de baco': '',
