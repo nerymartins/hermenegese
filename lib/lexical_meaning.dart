@@ -25089,6 +25089,25 @@ const _reviewedGlosses = {
     'exercer domínio contra': '',
   },
   'G2617': {'desgraçar': 'envergonhar', 'desgraça ou colocar ao rubor': ''},
+  'G2618': {
+    'queimar alguma coisa': 'queimar',
+    'consumir totalmente': 'reduzir a cinzas',
+  },
+  'G2619': {
+    'ter a cabeça coberta': 'cobrir a cabeça',
+    'cobrir inteiramente': 'cobrir',
+    'véu': '',
+  },
+  'G2622': {'quebrar': 'partir em pedaços', 'dividir': 'partir em pedaços'},
+  'G2623': {'causar a prisão': 'colocar na prisão', 'fechar': 'encarcerar'},
+  'G2624': {
+    'fazer alguém o destinatário de um presente valioso': 'conceder herança',
+    'ser um doador de lotes para cada': '',
+    'repartir uma propriedade': '',
+  },
+  'G2626': {'para o dilúvio': '', 'empurrar para baixo': ''},
+  'G2628': {'acompanhar de perto': 'seguir'},
+  'G2629': {'mutilar': 'cortar'},
 };
 
 const _reviewedCompoundGlosses = {
