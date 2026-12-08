@@ -25461,6 +25461,19 @@ const _reviewedGlosses = {
   'G2849': {'reduzir': '', 'castigar': 'punir'},
   'G2851': {'infligições penais': 'punição'},
   'G2854': {'cataplasma': 'pomada', 'gesso': 'pomada'},
+  'G2855': {'negociador de moedas': 'cambista de moeda'},
+  'G2856': {'atracar': '', 'ponte': ''},
+  'G2857': {'lugar na ásia menor': '', 'colossæ': ''},
+  'G2860': {'mergulhar na água': 'nadar'},
+  'G2861': {'local de mergulho': 'piscina', 'lago para banho': 'piscina'},
+  'G2863': {'usar tranças de cabelo': ''},
+  'G2864': {
+    'como ornamentais': '',
+    'portanto': '',
+    'cabelo da cabeça cachoeiras': '',
+    'diferir do g2359': '',
+  },
+  'G2866': {'convalescente': 'estar em melhor saúde'},
 };
 
 const _reviewedCompoundGlosses = {
