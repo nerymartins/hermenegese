@@ -28842,6 +28842,43 @@ const _reviewedGlosses = {
     'ser destruído com': 'perecer junto com',
     'ser morto em companhia de': 'perecer junto com',
   },
+  'G4882': {
+    'enviar em companhia com': 'enviar com',
+    'enviar juntos': 'enviar com',
+  },
+  'G4883': {
+    'organizar compactamente': 'unir-se',
+    'renderizar juntos': 'unir-se',
+  },
+  'G4885': {
+    'para crescerem juntos': 'crescer junto com',
+    'crescerem juntos': 'crescer junto com',
+    'aumentar em conjunto': 'crescer junto com',
+  },
+  'G4887': {
+    'encarceramento com': 'estar na prisão com',
+    'para se ligar': 'estar na prisão com',
+    'ligar': 'estar na prisão com',
+    'ser um companheiro de prisão': 'estar na prisão com',
+  },
+  'G4888': {
+    'ser exaltado juntamente com': 'ser honrado junto com',
+    'exaltar à dignidade em companhia': 'ser honrado junto com',
+    'similar com': 'ser honrado junto com',
+  },
+  'G4889': {'servo ou ministro do mesmo mestre': 'co-escravo'},
+  'G4890': {
+    'para correrem juntos': 'multidão',
+    'correrem juntos': 'multidão',
+    'montar rapidamente': 'multidão',
+    'corrida em conjunto': 'multidão',
+    'concurso': 'multidão',
+  },
+  'G4891': {
+    'elevar à vida juntamente com': 'ressuscitar junto com',
+    'despertar em companhia de': 'ressuscitar junto com',
+    'reviver em semelhança com': 'ressuscitar junto com',
+  },
 };
 
 const _reviewedCompoundGlosses = {
