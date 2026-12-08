@@ -25662,6 +25662,14 @@ const _reviewedGlosses = {
     'estirado em pedra': 'Pavimento de Pedra',
     'mosaico tesselado sobre o qual o tribunal romano foi colocado': '',
   },
+  'G3039': {'separar os grãos da palha': 'esmagar', 'triturar': 'esmagar'},
+  'G3041': {'inferno': 'lago de fogo'},
+  'G3043': {'linhado': ''},
+  'G3044': {'linus': 'Lino', 'cristão': ''},
+  'G3045': {'gordura': 'luxuoso', 'sumptuosa': 'luxuoso'},
+  'G3046': {'pirt': '', 'libra de peso': 'libra'},
+  'G3047': {'sul': 'sudoeste', 'vento sul como chuva': ''},
+  'G3048': {'contribuição': 'coleção'},
 };
 
 const _reviewedCompoundGlosses = {
