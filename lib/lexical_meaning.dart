@@ -33634,6 +33634,29 @@ const _reviewedGlosses = {
   },
   'H901': {'traiçoeiro': 'traiçoeiro'},
   'H908': {'inventar': 'inventar', 'escolher': 'inventar', 'criar': 'inventar'},
+  'A921': {
+    'espalhar': 'espalhar',
+    'jogar fora': 'espalhar',
+    'espalhamento': 'espalhar',
+  },
+  'H950': {
+    'desolação': 'desolação',
+    'deserto': 'desolação',
+    'vazio': 'desolação',
+  },
+  'H955': {'vergonha': 'vergonha'},
+  'H979': {'juventude': 'juventude', 'mocidade': 'juventude'},
+  'H982B': {
+    'confiança': 'confiança',
+    'que confia': 'confiança',
+    'figurativamente': 'confiança',
+    'para confiar': 'confiança',
+    'estar confiante ou seguro': 'confiança',
+    'ter confiança': 'confiança',
+  },
+  'H986': {'confiança': 'confiança', 'esperança': 'confiança'},
+  'H987': {'segurança': 'segurança', 'confiança': 'segurança'},
+  'H1000': {'ovo': 'ovo'},
 };
 
 const _reviewedCompoundGlosses = {
