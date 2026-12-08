@@ -25893,6 +25893,30 @@ const _reviewedGlosses = {
     'formar o meio': 'estar no meio',
   },
   'G3323': {'mashiach': ''},
+  'G3325': {
+    'causar protuberância': 'encher',
+    'preencher': 'encher',
+    'reabastecer': 'encher',
+    'intoxicar': 'encher',
+  },
+  'G3328': {
+    'mudar de idéia': 'mudar de opinião',
+    'alterar um parecer': 'mudar de opinião',
+    'virar em opinião': 'mudar de opinião',
+    'jogar': '',
+  },
+  'G3329': {'liderar': 'dirigir', 'transferência': ''},
+  'G3330': {'ceder': 'dar', 'partilhar': 'compartilhar'},
+  'G3332': {'de sair': 'partir', 'tomar a si mesmo': '', 'remover': 'partir'},
+  'G3333': {'chamar em outro lugar': 'convocar'},
+  'G3334': {
+    'ser sacudido de': 'remover',
+    'agitar para um lugar em outro lugar': 'remover',
+  },
+  'G3336': {
+    'ter uma parte de': 'participação',
+    'receber uma parte no': 'participação',
+  },
 };
 
 const _reviewedCompoundGlosses = {
