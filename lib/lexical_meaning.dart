@@ -34960,6 +34960,43 @@ const _reviewedGlosses = {
   },
   'H5634': {'ramo': 'ramo', 'galho': 'ramo', 'bough': 'ramo'},
   'H5636': {'urtiga': 'urtiga', 'mato espinhoso': 'urtiga'},
+  'H5638': {'inverno': 'inverno', 'estação das chuvas': 'inverno'},
+  'H5640B': {
+    'fechar-se a': 'fechar-se a',
+    'parar': 'fechar-se a',
+    'por implicação': 'fechar-se a',
+    'para reparar': 'fechar-se a',
+    'figurativamente': 'fechar-se a',
+    'para manter em segredo': 'fechar-se a',
+    'desligados': 'fechar-se a',
+  },
+  'H5643B': {
+    'abrigo': 'abrigo',
+    'proteção': 'abrigo',
+    'refúgio': 'abrigo',
+    'esconderijo': 'abrigo',
+    'capa': 'abrigo',
+    'protecção': 'abrigo',
+  },
+  'H5659': {'escravidão': 'escravidão', 'servidão': 'escravidão'},
+  'H5660': {'Abdi': 'Abdi', 'nome de dois israelitas': 'Abdi'},
+  'H5662A': {
+    'Obadias': 'Obadias',
+    'obadjah': 'Obadias',
+    'nome de treze israelitas': 'Obadias',
+  },
+  'H5662B': {
+    'Obadias': 'Obadias',
+    'obadjah': 'Obadias',
+    'nome de treze israelitas': 'Obadias',
+  },
+  'H5693': {
+    'andorinha': 'andorinha',
+    'grou': 'andorinha',
+    'grua': 'andorinha',
+    'provavelmente a andorinha': 'andorinha',
+    'provavelmente andorinha': 'andorinha',
+  },
 };
 
 const _reviewedCompoundGlosses = {
