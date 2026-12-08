@@ -12060,6 +12060,11 @@ const _reviewedGlosses = {
     'G2293': {'Pamm': ''},
     'G2294': {'Pano': ''},
     'G2295': {'Par': ''},
+    'G2296': {'Para': ''},
+    'G2297': {'Parem': ''},
+    'G2298': {'Paroikos': ''},
+    'G2299': {'Parent': ''},
+    'G2300': {'Pasch': ''},
 
     'para não dizer nada': '',
     'manter-se parado': '',
