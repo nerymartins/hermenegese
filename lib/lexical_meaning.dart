@@ -16318,6 +16318,13 @@ const _reviewedGlosses = {
   'G2246': {'Helios': ''},
   'G2247': {'Helos': ''},
   'G2253': {'Hyster': ''},
+  'G2259': {'Em que momento': ''},
+  'G2260': {'Do que de tudo (ou talvez)': ''},
+  'G2261': {'Adequado, afável, ou seja, leve ou gentil': ''},
+  'G2262': {'Er, um israelita': ''},
+  'G2263': {'Tranqüila': ''},
+  'G2264': {'Heróico, Herododes, ou seja, partidários de Herodes': ''},
+  'G2265': {'Herodianos, ou seja, partidários de Herodes': ''},
 
   'G2214': {'ato': '', 'busca': '', 'disputa ou seu tema': ''},
   'G2215': {'Erva-da-índia': ''},
