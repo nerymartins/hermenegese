@@ -31720,6 +31720,35 @@ const _reviewedGlosses = {
   'G2251': {'nosso': 'nosso', 'de nós': 'nosso', 'nossa': 'nosso'},
   'G2255': {'metade': 'metade', '(como substantivo) metade': 'metade'},
   'G2256': {'meia hora': 'meia hora'},
+  'G2273': {
+    'alternativamente': 'alternativamente',
+    'de fato': 'alternativamente',
+    'quer ... quer': 'alternativamente',
+    'ou de fato': 'alternativamente',
+  },
+  'G2293': {
+    'ter coragem': 'ter coragem',
+    'ser corajoso': 'ter coragem',
+    'para ser corajoso': 'ter coragem',
+    'para ser ousado': 'ter coragem',
+    'ousar-se': 'ter coragem',
+  },
+  'G2296A': {
+    'espantar-se': 'espantar-se',
+    'ficar muito espantado': 'espantar-se',
+    'para ficar muito espantado': 'espantar-se',
+    'para se perguntar': 'espantar-se',
+    'por implicação, admirar': 'espantar-se',
+  },
+  'G2303': {'enxofre': 'enxofre', 'brimstone': 'enxofre'},
+  'G2324': {'servo': 'servo', 'um servo (como se acariciasse)': 'servo'},
+  'G2329': {'calor': 'calor'},
+  'G2335': {
+    'espetáculo': 'espetáculo',
+    'visão invulgar': 'espetáculo',
+    'Espetáculo, ou seja (concretamente) um espetáculo': 'espetáculo',
+  },
+  'G2338': {'fêmea': 'fêmea', 'mulher': 'fêmea'},
 };
 
 const _reviewedCompoundGlosses = {
