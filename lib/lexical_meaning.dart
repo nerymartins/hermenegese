@@ -27030,6 +27030,28 @@ const _reviewedGlosses = {
     'vestido atingindo os tornozelos': 'manto que chega aos pés',
   },
   'G4161': {'o que é feito': 'produto', 'tecido': 'produto'},
+  'G4162': {'fazer': 'desempenho', 'ação': 'desempenho'},
+  'G4164': {
+    'diversificada': 'de vários tipos',
+    'motley': 'de vários tipos',
+    'vários em caráter': 'de vários tipos',
+  },
+  'G4166': {'ministro': 'pastor'},
+  'G4168': {'pessoas que são como um rebanho': 'rebanho', 'grupo': 'rebanho'},
+  'G4169': {
+    'qual deles': 'que',
+    'individualizar interrogativo que tipo de': 'que tipo de',
+  },
+  'G4171': {'luta': 'guerra', 'único encontro ou uma série': 'guerra'},
+  'G4173': {
+    'funcionário da cidade': 'oficial da cidade',
+    'magistrado': 'oficial da cidade',
+  },
+  'G4175': {
+    'local de cidadania': 'Comunidade',
+    'estado': 'Comunidade',
+    'cidadania': 'Comunidade',
+  },
 };
 
 const _reviewedCompoundGlosses = {
