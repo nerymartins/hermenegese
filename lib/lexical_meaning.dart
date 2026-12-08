@@ -30999,6 +30999,32 @@ const _reviewedGlosses = {
   'G361': {'sem culpa': 'sem pecado'},
   'G362': {'esperar': 'esperar'},
   'G367': {'nome de três israelitas': '', 'israelitas': ''},
+  'G368': {
+    'não pode ser negado': 'indiscutível',
+    'sem oposição': 'indiscutível',
+    'sem objeção': 'indiscutível',
+  },
+  'G374': {'incitar': 'persuadir'},
+  'G376': {'aleijado': 'mutilado'},
+  'G381': {
+    'colocar fogo': 'inflamar',
+    'iniciar um incêndio': 'inflamar',
+    'acender uma lâmpada': 'inflamar',
+    'acender': 'inflamar',
+  },
+  'G389': {'suspirar profundamente': 'gemer profundamente'},
+  'G391': {
+    'viver': 'conduta',
+    'para se comportar': 'conduta',
+    'se comportar': 'conduta',
+    'comportamento': 'conduta',
+  },
+  'G392': {
+    'montar': 'organizar',
+    'compilar': 'organizar',
+    'organizar (um relatório)': 'organizar',
+  },
+  'G409': {'assassino': 'assassino'},
 };
 
 const _reviewedCompoundGlosses = {
