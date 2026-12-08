@@ -30569,6 +30569,30 @@ const _reviewedGlosses = {
     'fabricado': 'feito por mãos humanas',
     'de construção humana': 'feito por mãos humanas',
   },
+  'G5501': {
+    'muito ruim': 'pior',
+    'mais mal ou agravado física': 'pior',
+    'partir de um equivalente obsoleto': 'pior',
+  },
+  'G5504A': {'sempre': 'ontem', 'eternamente': 'ontem'},
+  'G5505': {'grupo de mil': 'mil', 'chiliad': 'mil'},
+  'G5506': {
+    'comandante': 'comandante de mil',
+    'geral': 'comandante de mil',
+    'chiliarch': 'comandante de mil',
+    'coronel': 'comandante de mil',
+  },
+  'G5508': {'chios': 'Quio', 'ilha no mediterrâneo': ''},
+  'G5511': {'camuflagem': 'manto militar'},
+  'G5512': {
+    'zombaria': 'zombar',
+    'brincar com': 'zombar',
+    'jogar fora o lábio': 'zombar',
+    'jeer in': 'zombar',
+    'jeer': 'zombar',
+    'zombaria em': 'zombar',
+  },
+  'G5514': {'chloe': 'Cloé', 'chloë': 'Cloé', 'mulher cristã': '', 'verde': ''},
 };
 
 const _reviewedCompoundGlosses = {
