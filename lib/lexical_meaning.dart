@@ -33266,6 +33266,41 @@ const _reviewedGlosses = {
     'um montão (como derramado), ou seja, lixo': 'pó',
     'sujidade solta': 'pó',
   },
+  'G5531A': {
+    'emprestar': 'emprestar',
+    'Empréstimo': 'emprestar',
+    'empréstimo': 'emprestar',
+  },
+  'G5552A': {
+    'de ouro': 'de ouro',
+    'feito de ouro': 'de ouro',
+    'dourado': 'de ouro',
+  },
+  'G5575A': {
+    'falsa testemunha': 'falsa testemunha',
+    'uma testemunha espúria, ou seja, portadora de testemunho falso':
+        'falsa testemunha',
+  },
+  'G5579': {
+    'mentira': 'mentira',
+    'falsidade': 'mentira',
+    'uma falsidade': 'mentira',
+  },
+  'G5593': {'frio': 'frio', 'frio (literalmente ou figurativamente)': 'frio'},
+  'G5601A': {
+    'Obede': 'Obede',
+    'Obedecer': 'Obede',
+    'obedecer': 'Obede',
+    'Obede, um israelita': 'Obede',
+  },
+  'G5606': {
+    'ombro': 'ombro',
+    'o ombro (como aquele sobre o qual os encargos são suportados)': 'ombro',
+  },
+  'G5608': {
+    'comprar': 'comprar',
+    'comprar (sinónimos com o G4092 anterior)': 'comprar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
