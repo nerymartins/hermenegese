@@ -31632,6 +31632,28 @@ const _reviewedGlosses = {
     'para discutir': 'discutir',
     'para wrangle': 'discutir',
   },
+  'G2053': {'lã': 'lã'},
+  'G2058': {'interpretação': 'interpretação', 'tradução': 'interpretação'},
+  'G2059': {
+    'traduzir': 'traduzir',
+    'interpretar': 'traduzir',
+    'para traduzir': 'traduzir',
+    'para interpretar': 'traduzir',
+  },
+  'G2072': {'espelho': 'espelho', 'um espelho (para olhar)': 'espelho'},
+  'G2073': {'noite': 'noite', 'noite (compare {D:67.197})': 'noite'},
+  'G2082': {'interior': 'interior', 'muito dentro': 'interior'},
+  'G2087A': {
+    'além disso': 'além disso',
+    'Além disso': 'além disso',
+    'adicional': 'além disso',
+    '(um-, o) outro ou diferente': 'além disso',
+  },
+  'G2088': {
+    'de outro modo': 'de outro modo',
+    'diferente': 'de outro modo',
+    'com exclusão da': 'de outro modo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
