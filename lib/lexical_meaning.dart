@@ -28357,6 +28357,7 @@ const _reviewedGlosses = {
     'estandarte ou uma certa medida de distância': 'estádio',
     'corrida-curso': 'estádio',
     'curso de corrida': 'estádio',
+    'estádio ou corrida-curso': 'estádio',
   },
   'G4713': {
     'jar': 'jarro',
@@ -28369,6 +28370,7 @@ const _reviewedGlosses = {
     'suporte': 'estáter',
     'estado': 'estáter',
     'determinada moeda': 'estáter',
+    'estado ou uma determinada moeda': 'estáter',
   },
   'G4716': {
     'estaca ou posto': 'cruz',
@@ -28378,6 +28380,25 @@ const _reviewedGlosses = {
     'abnegação': 'cruz',
     'expiação de cristo': 'cruz',
   },
+  'G4717': {
+    'empalar na cruz': 'crucificar',
+    'extinguir paixão ou egoísmo': 'crucificar',
+  },
+  'G4719': {
+    'cabeça de trigo': 'espiga de trigo',
+    'cabeça de grão': 'espiga de trigo',
+  },
+  'G4720': {'estaquietas': 'Estaquis', 'stachys': 'Estaquis', 'cristão': ''},
+  'G4721': {'housetop': 'telhado', 'terraço': 'telhado'},
+  'G4722': {
+    'perseverar': 'suportar',
+    'para cobertura': 'suportar',
+    'cobertura': 'suportar',
+    'cobrir com silêncio': 'suportar',
+  },
+  'G4725': {'grinalda': 'coroa', 'coroa de flores para mostrar': 'coroa'},
+  'G4726': {'geme': 'gemido', 'suspirar': 'gemido', 'suspiro': 'gemido'},
+  'G4730': {'calamidade': 'dificuldade', 'estreiteza de espaço': 'dificuldade'},
 };
 
 const _reviewedCompoundGlosses = {
