@@ -30927,6 +30927,29 @@ const _reviewedGlosses = {
     'obter o controlo da': 'levar cativo',
   },
   'G178': {'sem julgamento (jurídico)': 'sem julgamento'},
+  'G194': {'com força máxima': 'puro'},
+  'G199': {
+    'exatamente': 'com precisão',
+    'exato': 'com precisão',
+    'rígido': 'com precisão',
+    'estritamente': 'com precisão',
+  },
+  'G213': {'braggart': 'fanfarrão', 'arrogante': 'fanfarrão'},
+  'G215': {
+    'o que não pode ser expresso em palavras': 'indescritível',
+    'inexprimível': 'indescritível',
+  },
+  'G216': {'burro': 'mudo', 'incapaz de falar': 'mudo'},
+  'G220': {'galos': 'galo'},
+  'G230': {
+    'real': 'verdadeiramente',
+    'realmente': 'verdadeiramente',
+    'verdadeiro': 'verdadeiramente',
+  },
+  'G237': {
+    'de outros lugares': 'de outro lugar',
+    'de alguma outra forma': 'de outro lugar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
