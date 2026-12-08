@@ -26496,6 +26496,25 @@ const _reviewedGlosses = {
     'serviço de visão': 'servir só quando observado',
     'visão-trabalho': 'servir só quando observado',
   },
+  'G3790': {
+    'testa de uma colina': 'precipício',
+    'à beira de um precipício': 'precipício',
+  },
+  'G3791': {'mob': 'afligir', 'assediar': 'afligir'},
+  'G3792': {
+    'reunir uma multidão ou para fazer uma multidão formar':
+        'reunir uma multidão',
+    'fazer uma multidão': 'reunir uma multidão',
+    'levantar uma perturbação pública': 'reunir uma multidão',
+  },
+  'G3794': {'castelo': 'fortaleza', 'argumento': 'fortaleza'},
+  'G3795': {'sabor a outros alimentos': ''},
+  'G3797': {'mais tarde': 'chuva tardia', 'vernal': 'chuva tardia'},
+  'G3802': {
+    'armadilha': 'apanhar desprevenidos',
+    'apanhar numa armadilha': 'apanhar desprevenidos',
+  },
+  'G3805': {'responsável': '', 'condenado pela experiência de dor': ''},
 };
 
 const _reviewedCompoundGlosses = {
