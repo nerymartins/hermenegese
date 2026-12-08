@@ -25583,6 +25583,18 @@ const _reviewedGlosses = {
   'G2969': {'cidade sem muralhas': 'cidade'},
   'G2970': {'revelleting': 'orgia', 'carrossel': ''},
   'G2972': {'porque': 'Cós', 'ilha no mediterrâneo': ''},
+  'G2973': {'kosam um israelita': 'Cosam'},
+  'G2976': {'elazar': ''},
+  'G2978': {'turbilhão': 'tempestade de vento'},
+  'G2979': {
+    'para se ferir por reagir contra uma pessoa ou comando':
+        'resistir à autoridade',
+    'recalcitratar': 'resistir à autoridade',
+  },
+  'G2981': {'maneira como se fala': 'acento'},
+  'G2982': {'lama': ''},
+  'G2984': {'lamech': 'Lameque', 'patriarca': ''},
+  'G2985': {'luz': 'lâmpada'},
 };
 
 const _reviewedCompoundGlosses = {
