@@ -31381,6 +31381,41 @@ const _reviewedGlosses = {
     'para puxar para fora pelas raízes': 'arrancar pela raiz',
   },
   'G1623': {'sexta': 'sexto'},
+  'G1633': {
+    'partir': 'partir',
+    'para partir': 'partir',
+    'de sair': 'partir',
+    'sair de': 'partir',
+  },
+  'G1637': {'azeite de oliva': 'azeite', 'óleo de oliveira': 'azeite'},
+  'G1650A': {
+    'repreensão': 'repreensão',
+    'para repreender': 'repreensão',
+    'a censura': 'repreensão',
+    'censura': 'repreensão',
+    'prova, condenação': 'repreensão',
+  },
+  'G1668': {
+    'úlcera': 'úlcera',
+    'dolorido': 'úlcera',
+    'uma úlcera (como se estivesse unida)': 'úlcera',
+  },
+  'G1682': {'Meu Deus!': 'meu Deus', 'Meu Deus': 'meu Deus'},
+  'G1683': {
+    'Eu próprio': 'mim mesmo',
+    'eu próprio': 'mim mesmo',
+    'me': 'mim mesmo',
+    'de mim mesmo assim o caso dativo, e caso acusativo': 'mim mesmo',
+  },
+  'G1687': {
+    'equivalente a G1684': 'intrometer-se',
+    'equivalente a g1684': 'intrometer-se',
+    'intrometer-se (figurativamente)': 'intrometer-se',
+    'intrometer-se': 'intrometer-se',
+    '[Glossos - en]': 'intrometer-se',
+    'pôr os pés': 'intrometer-se',
+  },
+  'G1692': {'vomitar': 'vomitar'},
 };
 
 const _reviewedCompoundGlosses = {
