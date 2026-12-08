@@ -28223,6 +28223,31 @@ const _reviewedGlosses = {
     'pilhagem': 'espólio',
     'despojado': 'espólio',
   },
+  'G4662': {
+    'doente com larvas': 'comido por vermes',
+    'larvas': 'comido por vermes',
+  },
+  'G4663': {'larva': 'verme', 'minhoca': 'verme', 'larva ou minhoca': 'verme'},
+  'G4664': {
+    'tipo esmeralda': 'de esmeralda',
+    'constituído por esmeralda': 'de esmeralda',
+  },
+  'G4665': {
+    'esmeralda ou pedra verde assim chamada': 'esmeralda',
+    'pedra verde assim chamada': 'esmeralda',
+    'pedra': 'esmeralda',
+    'gema': 'esmeralda',
+  },
+  'G4667': {'lugar na ásia menor': ''},
+  'G4669': {
+    'vinho mirrado': 'misturar mirra',
+    'amargura': 'misturar mirra',
+    'tinturar com mirra': 'misturar mirra',
+    'vinho drogado com mirra': 'misturar mirra',
+    'narcótico': 'misturar mirra',
+  },
+  'G4670': {'lugar na palestina': '', 'sedom': 'Sodoma'},
+  'G4672': {'filho de davi': '', 'selomo': 'Salomão'},
 };
 
 const _reviewedCompoundGlosses = {
