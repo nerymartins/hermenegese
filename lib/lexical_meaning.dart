@@ -25870,6 +25870,29 @@ const _reviewedGlosses = {
   },
   'G3305': {'realmente embora': 'no entanto'},
   'G3312': {'separador': 'divisor'},
+  'G3314': {'meio- dia': 'meio-dia'},
+  'G3315': {
+    'para a realização de um acordo': 'mediar',
+    'causar um acordo': 'mediar',
+    'interpor-se': 'mediar',
+    'ratificar': '',
+  },
+  'G3316': {
+    'irentre': 'mediador',
+    'intermediário': 'mediador',
+    'internante': 'mediador',
+    'reconciliador': 'mediador',
+  },
+  'G3318': {'comparar h763': '', 'região da ásia': ''},
+  'G3320': {'partição': 'parede divisória'},
+  'G3321': {'acima diretamente': 'alto no céu', 'meio- céu': 'alto no céu'},
+  'G3322': {
+    'estar no meio de': 'estar no meio',
+    'ter algo a meio': 'estar no meio',
+    'estar a meio caminho': 'estar no meio',
+    'formar o meio': 'estar no meio',
+  },
+  'G3323': {'mashiach': ''},
 };
 
 const _reviewedCompoundGlosses = {
