@@ -26162,6 +26162,49 @@ const _reviewedGlosses = {
   'G3524': {'circunspecto': 'contido'},
   'G3526': {'preto': '', 'cristão': ''},
   'G3527': {'vitorioso': '', 'cristão': ''},
+  'G3528': {
+    'ser vitorioso sobre': 'vencer',
+    'ser um vencedor': 'vencer',
+    'conquistar': 'vencer',
+    'vitória': 'vencer',
+    'subjugar': 'vencer',
+  },
+  'G3529': {
+    'ser vitorioso sobre': 'vitória',
+    'ser um vencedor': 'vitória',
+    'conquistar': 'vitória',
+    'meios de sucesso': 'vitória',
+    'conquista': 'vitória',
+  },
+  'G3530': {'israelita': '', 'vitorioso entre o seu povo': ''},
+  'G3531': {
+    'nicolaitan': 'nicolaíta',
+    'nicolaïte': 'nicolaíta',
+    'aderente de nicolaüs': 'nicolaíta',
+  },
+  'G3532': {
+    'nicolaus': 'Nicolau',
+    'vitorioso sobre o povo': '',
+    'nicolaüs': '',
+    'herege': '',
+  },
+  'G3533': {
+    'nicopolis': 'Nicópolis',
+    'lugar na macedônia': '',
+    'cidade vitoriosa': '',
+  },
+  'G3534': {
+    'ser vitorioso sobre': 'vitória',
+    'ser um vencedor': 'vitória',
+    'conquistar': 'vitória',
+    'conquista': 'vitória',
+    'triunfo': 'vitória',
+  },
+  'G3536': {
+    'ninevite': 'ninivita',
+    'nínive': 'ninivita',
+    'habitante de nínive': 'ninivita',
+  },
 };
 
 const _reviewedCompoundGlosses = {
