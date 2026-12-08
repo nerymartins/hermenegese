@@ -24801,6 +24801,16 @@ const _reviewedGlosses = {
             's logos':
         '',
   },
+  'G2369': {
+    'Pyrrho'
+            's view 2':
+        '',
+  },
+  'G2370': {
+    'Pyrrho'
+            's method':
+        '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
