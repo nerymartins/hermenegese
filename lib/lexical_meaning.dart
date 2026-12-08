@@ -27390,6 +27390,33 @@ const _reviewedGlosses = {
     'endereço': 'chamar',
     'saudação pelo nome': 'chamar',
   },
+  'G4318': {'volta': 'acesso', 'abordagem': 'acesso', 'admissão': 'acesso'},
+  'G4319': {'perguntar repetidamente': 'implorar', 'solicitar': 'implorar'},
+  'G4320': {
+    'vir até': 'subir para',
+    'subir mais longe': 'subir para',
+    'promover-se': 'subir para',
+  },
+  'G4321': {'gastar mais': 'gastar muito'},
+  'G4322': {
+    'encher ainda mais': 'fornecer plenamente',
+    'mobiliário completamente': 'fornecer plenamente',
+  },
+  'G4324': {
+    'à ameaça': 'ameaçar ainda mais',
+    'à ameaça adicionalmente': 'ameaçar ainda mais',
+  },
+  'G4325': {
+    'gastar adicionalmente': 'gastar em adição',
+    'gastar': 'gastar em adição',
+  },
+  'G4326': {
+    'estar precisando de algo mais': 'precisar de algo mais',
+    'para não ter algo adicional': 'precisar de algo mais',
+    'querer mais': 'precisar de algo mais',
+    'exigir': 'precisar de algo mais',
+    'exigir adicionalmente': 'precisar de algo mais',
+  },
 };
 
 const _reviewedCompoundGlosses = {
