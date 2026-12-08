@@ -30661,6 +30661,43 @@ const _reviewedGlosses = {
     'discurso justo': 'discurso atraente',
     'plausibilidade': 'discurso atraente',
   },
+  'G5545': {
+    'nomear': 'unção',
+    'atribuir': 'unção',
+    'ungir': 'unção',
+    'untar': 'unção',
+    'atribuição': 'unção',
+    'nomeação': 'unção',
+    'unguente ou mancha': 'unção',
+    'dom especial do espírito santo': 'unção',
+  },
+  'G5546': {'christian': 'cristão', 'seguidor de cristo': 'cristão'},
+  'G5547': {'messias': 'Cristo', 'ungido': 'Cristo'},
+  'G5548': {
+    'nomear': 'ungir',
+    'atribuir': 'ungir',
+    'atribuição': 'ungir',
+    'nomeação': 'ungir',
+    'untar': 'ungir',
+    'consagrar a um ofício ou serviço religioso': 'ungir',
+    'esfregar com óleo': 'ungir',
+  },
+  'G5551': {
+    'passar tempo': 'demorar',
+    'ser um usuário do tempo': 'demorar',
+    'procrastinar': 'demorar',
+  },
+  'G5554': {
+    'usar um anel de ouro': 'de anel de ouro',
+    'usando um anel de ouro': 'de anel de ouro',
+    'anel de ouro': 'de anel de ouro',
+    'jóias semelhantes': 'de anel de ouro',
+  },
+  'G5555': {'pedra de ouro': 'crisólito', 'joia amarela': 'crisólito'},
+  'G5556': {
+    'crisoprase': 'crisópraso',
+    'joia amarela-esverdeada': 'crisópraso',
+  },
 };
 
 const _reviewedCompoundGlosses = {
