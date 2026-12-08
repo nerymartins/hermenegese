@@ -30979,6 +30979,18 @@ const _reviewedGlosses = {
     ' rede (como jogado sobre o peixe)': 'lançar rede de pesca',
     'rede (como jogado sobre o peixe)': 'lançar rede de pesca',
   },
+  'G298A': {'especiaria': 'amomo', 'unblamable': 'amomo', 'amomum': 'amomo'},
+  'G310': {'halloo': 'gritar'},
+  'G312': {'dizer': 'anunciar', 'informar': 'anunciar'},
+  'G320': {'ler': 'leitura'},
+  'G325': {'entregar': 'entregar'},
+  'G327': {'tentar descobrir': 'procurar', 'pesquisar': 'procurar'},
+  'G336': {
+    'matar': 'execução',
+    'executar': 'execução',
+    'acto de matar': 'execução',
+  },
+  'G338': {'sem culpa': 'inocente'},
 };
 
 const _reviewedCompoundGlosses = {
