@@ -34055,6 +34055,42 @@ const _reviewedGlosses = {
     'ligado': 'cronista',
     'menção de': 'cronista',
   },
+  'H2147': {'Zicri': 'Zicri', 'nome de doze israelitas': 'Zicri'},
+  'H2148A': {
+    'Zacarias': 'Zacarias',
+    'zecarjah': 'Zacarias',
+    'nome de vinte e nove israelitas': 'Zacarias',
+  },
+  'H2148B': {
+    'Zacarias': 'Zacarias',
+    'zecarjah': 'Zacarias',
+    'nome de vinte e nove israelitas': 'Zacarias',
+  },
+  'H2188': {'suor': 'suor', 'transpiração': 'suor'},
+  'H2208': {'velhice': 'velhice'},
+  'H2209': {'velhice': 'velhice'},
+  'H2235B': {
+    'legumes': 'legumes',
+    'vegetais': 'legumes',
+    'vegetal': 'legumes',
+    'algo semeado': 'legumes',
+    'algo semeado (apenas no plural)': 'legumes',
+    'ou seja': 'legumes',
+  },
+  'H2256C': {
+    'união': 'união',
+    'unidade': 'união',
+    'corda': 'união',
+    'especialmente uma linha de medição': 'união',
+    'por implicação': 'união',
+    'distrito ou herança': 'união',
+    'ou um laço': 'união',
+    'figurativamente': 'união',
+    'empresa': 'união',
+    'também uma torção': 'união',
+    'também ruína': 'união',
+    'aglutinantes': 'união',
+  },
 };
 
 const _reviewedCompoundGlosses = {
