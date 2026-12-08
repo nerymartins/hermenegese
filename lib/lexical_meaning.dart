@@ -29241,6 +29241,27 @@ const _reviewedGlosses = {
     'pesando um talento': 'pesar um talento',
   },
   'G5007': {'saldo': 'talento'},
+  'G5008': {'menina': 'Talita', 'fresco': 'Talita', 'o fresco': 'Talita'},
+  'G5012': {
+    'sem arrogância': 'humildade',
+    'atitude humilde': 'humildade',
+    'humilhação da mente': 'humildade',
+    'modéstia': 'humildade',
+  },
+  'G5018': {
+    'pessoa de tarsus': 'de Tarso',
+    'nativo de tarso': 'de Tarso',
+    'tarsean': 'de Tarso',
+  },
+  'G5019': {'lugar na ásia menor': ''},
+  'G5020': {
+    'manter em tártaro': 'lançar no tártaro',
+    'lançar no inferno': 'lançar no tártaro',
+    'encarcerar em tormento eterno': 'lançar no tártaro',
+  },
+  'G5022': {'boi': 'touro'},
+  'G5023': {'estas coisas': 'este', 'ou seja': 'este'},
+  'G5027': {'local de enterro': 'sepultamento', 'sepultamento': 'sepultamento'},
 };
 
 const _reviewedCompoundGlosses = {
