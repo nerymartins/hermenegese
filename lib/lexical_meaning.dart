@@ -30698,6 +30698,42 @@ const _reviewedGlosses = {
     'crisoprase': 'crisópraso',
     'joia amarela-esverdeada': 'crisópraso',
   },
+  'G5558': {
+    'para ser adornado com ouro': 'ser adornado com ouro',
+    'ser coberto com adornos de ouro': 'ser adornado com ouro',
+    'estar vestido com ouro': 'ser adornado com ouro',
+    'para dourado': 'ser adornado com ouro',
+    'dourado': 'ser adornado com ouro',
+    'bespangle com ornamentos dourados': 'ser adornado com ouro',
+  },
+  'G5559': {
+    'superfície do corpo': 'pele',
+    'sua superfície ou pele': 'pele',
+    'corpo de forma adequada': 'pele',
+  },
+  'G5560': {'um que é coxo': 'coxo', 'halt': 'coxo', 'mancar': 'coxo'},
+  'G5564': {'terras': 'campo', 'ponto ou parcela de terreno': 'campo'},
+  'G5566': {'vento noroeste': 'noroeste'},
+  'G5567': {
+    'cantar uma canção de louvor': 'cantar salmos',
+    'cantar louvores': 'cantar salmos',
+    'para cantar um salmo': 'cantar salmos',
+    'cantar um salmo': 'cantar salmos',
+    'para twitch ou vibrar': 'cantar salmos',
+    'tocar em um instrumento de cordas': 'cantar salmos',
+  },
+  'G5568': {
+    'canção de louvor': 'salmo',
+    'conjunto de música': 'salmo',
+    'livro dos salmos': 'salmo',
+    'ode sagrada acompanhada da voz': 'salmo',
+    'harpa ou outro instrumento': 'salmo',
+  },
+  'G5569': {
+    'aquele que só finge ser um concrente em cristo': 'falso irmão',
+    'irmão ilegítimo': 'falso irmão',
+    'associado fingido': 'falso irmão',
+  },
 };
 
 const _reviewedCompoundGlosses = {
