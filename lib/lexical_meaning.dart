@@ -27986,6 +27986,33 @@ const _reviewedGlosses = {
   'G4546': {'israelita': '', 'sampson': 'Sansão', 'shimshon': 'Sansão'},
   'G4547': {'chinelo ou um bloco único': 'sandália', 'chinelo': 'sandália'},
   'G4549': {'nome judeu de paulo': '', 'saul': 'Saulo', 'shaul': 'Saulo'},
+  'G4551': {'sapphira': 'Safira', 'israelitas': ''},
+  'G4553': {'cesta': 'cesta grande'},
+  'G4554': {'sardis': 'Sardes', 'lugar na ásia menor': ''},
+  'G4555': {
+    'carneliano': 'sárdio',
+    'cornelian': 'sárdio',
+    'pedra': 'sárdio',
+    'sardinha': 'sárdio',
+    'chamada': 'sárdio',
+  },
+  'G4557': {
+    'ônix': 'sardônica',
+    'jóia chamada': 'sardônica',
+    'sardonyx': 'sardônica',
+  },
+  'G4558': {
+    'zarefath': 'Sarepta',
+    'tsarephath': 'Sarepta',
+    'lugar na palestina': '',
+  },
+  'G4562': {'serug': 'Serugue', 'saruch': 'Serugue', 'patriarca': ''},
+  'G4564': {
+    'sarah': 'Sara',
+    'sarah.': 'Sara',
+    'sarra': 'Sara',
+    'esposa de abraão': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
