@@ -30962,6 +30962,23 @@ const _reviewedGlosses = {
     'não educado': 'ignorante',
   },
   'G265': {'erro': 'pecado'},
+  'G269': {'não contenciosa': 'pacífico'},
+  'G271': {'ametista': 'ametista'},
+  'G276': {'não alterar': 'imutável', 'nunca mudar': 'imutável'},
+  'G279': {
+    'não-repentante': 'impenitente',
+    'não se voltar para deus': 'impenitente',
+    'recusar-se a recorrer a deus': 'impenitente',
+    'recusando-se a recorrer a deus': 'impenitente',
+  },
+  'G286': {'cordeiro': 'cordeiro'},
+  'G288': {'videira': 'videira'},
+  'G290': {'pomar de videiras': 'vinha'},
+  'G293A': {
+    'lançar uma rede de pesca': 'lançar rede de pesca',
+    ' rede (como jogado sobre o peixe)': 'lançar rede de pesca',
+    'rede (como jogado sobre o peixe)': 'lançar rede de pesca',
+  },
 };
 
 const _reviewedCompoundGlosses = {
