@@ -29778,6 +29778,49 @@ const _reviewedGlosses = {
     'parte superior da casa': 'quarto superior',
     'apartamento no terceiro andar': 'quarto superior',
   },
+  'G5254': {
+    'experimentar': 'sofrer',
+    'submeter': 'sofrer',
+    'a submeter-se a': 'sofrer',
+    'submeter-se a': 'sofrer',
+    'manter-se debaixo': 'sofrer',
+    'perseverar com paciência': 'sofrer',
+  },
+  'G5255': {'escuta atenta': 'obediente', 'submissa': 'obediente'},
+  'G5257': {
+    'sub-rebocador': 'servo',
+    'subordinado assistente': 'servo',
+    'subordinado': 'servo',
+    'sextão': 'servo',
+    'policial': 'servo',
+    'assistente': 'servo',
+  },
+  'G5258': {
+    'dormir': 'sono',
+    'estar a dormir': 'sono',
+    'torpor espiritual': 'sono',
+  },
+  'G5260': {
+    'contratar': 'subornar',
+    'induzir': 'subornar',
+    'lançar furtivamente': 'subornar',
+    'introduzir por conluio': 'subornar',
+  },
+  'G5261': {'subscrição': 'modelo', 'cópia para imitação': 'modelo'},
+  'G5262': {
+    'exposição para imitação ou advertência': 'modelo',
+    'espécime': 'modelo',
+    'dumbração': 'modelo',
+  },
+  'G5264': {
+    'de boas-vindas': 'receber bem',
+    'a receber': 'receber bem',
+    'receber': 'receber bem',
+    'aceitar': 'receber bem',
+    'ter como convidado': 'receber bem',
+    'admitir sob o seu teto': 'receber bem',
+    'entreter hospitaleiramente': 'receber bem',
+  },
 };
 
 const _reviewedCompoundGlosses = {
