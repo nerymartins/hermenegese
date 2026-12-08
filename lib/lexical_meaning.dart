@@ -26131,6 +26131,26 @@ const _reviewedGlosses = {
     'nod': '',
   },
   'G3507': {'turvação': 'nuvem'},
+  'G3508': {'tribo na palestina': '', 'neftaleim': ''},
+  'G3509': {'nuvem': 'grande multidão'},
+  'G3510': {'interior da mente': 'coração', 'rim': 'coração'},
+  'G3511': {
+    'temple-keeper': 'guardião do templo',
+    'servo do templo': 'guardião do templo',
+    'votário': 'guardião do templo',
+  },
+  'G3512': {'aperfeiçoamento dos jovens': 'jovem', 'juvenis': 'jovem'},
+  'G3513': {'de atestado': '', 'tão certo como': 'em virtude de'},
+  'G3515': {
+    'agir como um bebê': 'ser como uma criança',
+    'inocentemente': 'ser como uma criança',
+  },
+  'G3516': {
+    'pessoa de mente simples': 'imaturo',
+    'não fala': '',
+    'criança': 'imaturo',
+    'cristão imaturo': 'imaturo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
