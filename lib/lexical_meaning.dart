@@ -30519,6 +30519,56 @@ const _reviewedGlosses = {
     'qualificação religiosa': 'dom',
     'faculdade milagrosa': 'dom',
   },
+  'G5487': {
+    'manifestar graça para com': 'mostrar graça',
+    'bondade': 'mostrar graça',
+    'mostrar bondade': 'mostrar graça',
+    'graciosidade': 'mostrar graça',
+    'grace': 'mostrar graça',
+    'deve com honra especial': 'mostrar graça',
+    'à graça': 'mostrar graça',
+  },
+  'G5488': {
+    'haran': 'Harã',
+    'charrhan': 'Harã',
+    'charan': 'Harã',
+    'lugar na mesopotâmia': '',
+  },
+  'G5489': {
+    'folha de material de escrita': 'folha de papel',
+    'grama': 'folha de papel',
+  },
+  'G5492': {
+    'estar numa tempestade': 'passar por mau tempo',
+    'para tempestade': 'passar por mau tempo',
+    'trabalhar sob uma tempestade': 'passar por mau tempo',
+    'para o trabalho sob uma tempestade': 'passar por mau tempo',
+  },
+  'G5496': {
+    'tomar pela mão': 'guiar pela mão',
+    'ser um líder manual': 'guiar pela mão',
+    'líder manual': 'guiar pela mão',
+    'orientar': 'guiar pela mão',
+  },
+  'G5497': {
+    'líder de mão': 'guia',
+    'condutor pessoal': 'guia',
+    'um que conduz pela mão': 'guia',
+  },
+  'G5498': {
+    'conta': 'documento de dívida',
+    'registo das dívidas': 'documento de dívida',
+    'registro das dívidas': 'documento de dívida',
+    'escrito à mão': 'documento de dívida',
+    'manuscrito': 'documento de dívida',
+    'documento legal ou uma obrigação': 'documento de dívida',
+    'quirógrafo': 'documento de dívida',
+  },
+  'G5499': {
+    'feitos pelo homem': 'feito por mãos humanas',
+    'fabricado': 'feito por mãos humanas',
+    'de construção humana': 'feito por mãos humanas',
+  },
 };
 
 const _reviewedCompoundGlosses = {
