@@ -26346,6 +26346,20 @@ const _reviewedGlosses = {
     'integridade': 'saúde completa',
     'integridade física': 'saúde completa',
   },
+  'G3648': {
+    'completo em cada parte': 'inteiro',
+    'perfeitamente som': 'inteiro',
+  },
+  'G3649': {'grito agudo': 'chorar em voz alta'},
+  'G3651': {
+    'completo até o fim': 'completamente',
+    'absolutamente perfeito': 'completamente',
+  },
+  'G3652': {'olympas': 'Olimpas', 'cristão': ''},
+  'G3653': {'figo não maduro': 'figo tardio'},
+  'G3655': {'tempestade de trovão': 'tempestade'},
+  'G3656': {'estar em companhia com': 'falar', 'conversar': 'falar'},
+  'G3657': {'companheirismo': 'companhia', 'relações sexuais': 'companhia'},
 };
 
 const _reviewedCompoundGlosses = {
