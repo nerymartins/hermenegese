@@ -30235,6 +30235,39 @@ const _reviewedGlosses = {
     'pessoa garrulosa': 'tagarela',
     'prater': 'tagarela',
   },
+  'G5398': {
+    'medo': 'assustador',
+    'causando medo': 'assustador',
+    'formidável': 'assustador',
+  },
+  'G5400': {
+    'coisa terrível': 'coisa assustadora',
+    'visão terrível': 'coisa assustadora',
+    'acontecimento aterrorizante': 'coisa assustadora',
+    'sinal fantástico': 'coisa assustadora',
+  },
+  'G5402': {
+    'phoebe': 'Febe',
+    'phobe': 'Febe',
+    'mulher cristã': '',
+    'semelhante à base de g5457': '',
+  },
+  'G5403': {
+    'palmeira-país': '',
+    'phœnice': 'Fenícia',
+    'phoenicia': 'Fenícia',
+    'região da palestina': '',
+  },
+  'G5404': {'palmeira': 'palmeira'},
+  'G5405': {'phoenix': 'Fenice', 'phœnix': 'Fenice', 'lugar em creta': ''},
+  'G5406': {
+    'enquanto g4607 é um termo especial para um bandido público': 'assassino',
+    'bandido público': 'assassino',
+  },
+  'G5407': {
+    'ao assassinato': 'cometer assassinato',
+    'ser um assassino': 'cometer assassinato',
+  },
 };
 
 const _reviewedCompoundGlosses = {
