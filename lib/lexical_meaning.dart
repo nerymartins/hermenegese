@@ -26484,6 +26484,18 @@ const _reviewedGlosses = {
   'G3759': {'ai': 'desastre'},
   'G3762': {'mulher ou coisa': '', 'nem mesmo um homem': ''},
   'G3763': {'nem mesmo em qualquer momento': 'nunca', 'nunca em tudo': 'nunca'},
+  'G3764': {'nem mesmo ainda': 'ainda não'},
+  'G3765': {'ainda não': 'já não mais', 'já não': 'já não mais'},
+  'G3773': {'urbanus': 'Urbano', 'urbanus da cidade': '', 'cristão': ''},
+  'G3774': {'uriah': 'Urias', 'hitita': ''},
+  'G3776': {'substância': 'propriedade'},
+  'G3785': {'se isso fosse': 'oxalá', 'eu deveria': '', 'oh isso': ''},
+  'G3786': {'ganho': 'vantagem'},
+  'G3787': {
+    'servir para chamar a atenção para si mesmo': 'servir só quando observado',
+    'serviço de visão': 'servir só quando observado',
+    'visão-trabalho': 'servir só quando observado',
+  },
 };
 
 const _reviewedCompoundGlosses = {
