@@ -29103,6 +29103,33 @@ const _reviewedGlosses = {
     'de um corpo conjunto': 'membro do mesmo corpo',
     'companheiro-membro da comunidade cristã': 'membro do mesmo corpo',
   },
+  'G4956': {'introdução': 'recomendação', 'de recomendação': 'recomendação'},
+  'G4957': {'empalar em companhia com': 'crucificar junto com'},
+  'G4959': {
+    'suspirar juntos': 'gemer juntos',
+    'experimentar uma calamidade comum': 'gemer juntos',
+    'gemer em conjunto': 'gemer juntos',
+  },
+  'G4960': {
+    'ser uma figura de': 'corresponder a',
+    'representar': 'corresponder a',
+    'arquivar juntos': 'corresponder a',
+  },
+  'G4961': {
+    'compadre de luta': 'companheiro de luta',
+    'cocampaigner': 'companheiro de luta',
+    'associado no trabalho cristão': 'companheiro de luta',
+    'um que luta junto com': 'companheiro de luta',
+    'aquele que trabalha com afinco com': 'companheiro de luta',
+  },
+  'G4964': {
+    'moldar o comportamento da pessoa': 'conformar-se',
+    'conformar a vida': 'conformar-se',
+    'para a forma semelhante': 'conformar-se',
+    'conformar-se com o mesmo padrão': 'conformar-se',
+  },
+  'G4965': {'sychar': 'Sicar', 'shekar': 'Sicar', 'lugar na palestina': ''},
+  'G4968': {'vítima': 'sacrifício'},
 };
 
 const _reviewedCompoundGlosses = {
