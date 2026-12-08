@@ -25793,6 +25793,33 @@ const _reviewedGlosses = {
   'G3137': {'maria ou mariam': '', 'mirjam': ''},
   'G3138': {'marcar': 'Marcos', 'marcus': '', 'cristão': ''},
   'G3144': {'por analogia': ''},
+  'G3145': {'mastigar': 'morder'},
+  'G3149': {'propriedade': '', 'fêmea peito': ''},
+  'G3150': {
+    'conversa aleatória': 'conversa sem sentido',
+    'balbuciar': 'conversa sem sentido',
+  },
+  'G3151': {
+    'falante ocioso': 'falante vazio',
+    'insensato ou travesso': 'falante vazio',
+    'engarrafador': 'falante vazio',
+  },
+  'G3152': {'futilidade': 'inútil', 'sem lucro': 'inútil', 'ídolo': ''},
+  'G3153': {
+    'vazio': 'futilidade',
+    'inútil': 'futilidade',
+    'fútil': 'futilidade',
+    'inutilidade': 'futilidade',
+    'transiente': '',
+    'depravação': '',
+  },
+  'G3154': {
+    'para se tornar fútil': 'ficar inútil',
+    'para se tornar um absurdo': 'ficar inútil',
+    'tornar': '',
+    'idólatra': '',
+  },
+  'G3155': {'sem qualquer finalidade': 'em vão', 'insensatez': 'em vão'},
 };
 
 const _reviewedCompoundGlosses = {
