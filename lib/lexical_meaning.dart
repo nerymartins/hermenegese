@@ -35073,6 +35073,25 @@ const _reviewedGlosses = {
   'H5909': {'rato': 'rato', 'camundongo': 'rato'},
   'H5923': {'jugo': 'jugo', 'canga': 'jugo', 'opressão': 'jugo'},
   'H5935A': {'Alvã': 'Alvã', 'alvan ou aljan': 'Alvã', 'idumaeano': 'Alvã'},
+  'H5935B': {
+    'Alvã': 'Alvã',
+    'Aliã': 'Alvã',
+    'aliã': 'Alvã',
+    'alvan ou aljan': 'Alvã',
+    'idumaeano': 'Alvã',
+  },
+  'H5936': {'sanguessuga': 'sanguessuga'},
+  'H5988': {'Amiel': 'Amiel', 'nome de três ou quatro israelitas': 'Amiel'},
+  'H5989': {'Amiúde': 'Amiúde', 'nome de três israelitas': 'Amiúde'},
+  'H5992': {'Aminadabe': 'Aminadabe', 'nome de quatro israelitas': 'Aminadabe'},
+  'A5994': {
+    'profundo': 'profundo',
+    'inescrutável': 'profundo',
+    'mistério': 'profundo',
+    'ou seja': 'profundo',
+  },
+  'H6021': {'Amasa': 'Amasa', 'nome de dois israelitas': 'Amasa'},
+  'H6022': {'Amasai': 'Amasai', 'nome de três israelitas': 'Amasai'},
 };
 
 const _reviewedCompoundGlosses = {
