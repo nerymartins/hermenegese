@@ -35568,6 +35568,44 @@ const _reviewedGlosses = {
     'shebuel ou shubael': 'Sebuel',
     'nome de dois israelitas': 'Sebuel',
   },
+  'H7619B': {
+    'Sebuel': 'Sebuel',
+    'Subael': 'Sebuel',
+    'subael': 'Sebuel',
+    'shebuel ou shubael': 'Sebuel',
+    'nome de dois israelitas': 'Sebuel',
+  },
+  'H7622B': {
+    'restaurar a sorte': 'restaurar a sorte',
+    'restaurar a sorte (de alguém)': 'restaurar a sorte',
+    'restabelecer a sorte': 'restaurar a sorte',
+    'exílio': 'restaurar a sorte',
+    'prisioneiros': 'restaurar a sorte',
+    'figurativamente': 'restaurar a sorte',
+    'um antigo estado de prosperidade': 'restaurar a sorte',
+    'antigo estado de prosperidade': 'restaurar a sorte',
+    'dar suas filhas em cativeiro': 'restaurar a sorte',
+  },
+  'A7631': {'chama': 'chama'},
+  'H7632': {'chama': 'chama'},
+  'H7637': {'sétimo': 'sétimo'},
+  'H7643A': {
+    'Sebã': 'Sebã',
+    'sebam ou sibma': 'Sebã',
+    'lugar em Moab': 'Sebã',
+    'lugar em moab': 'Sebã',
+  },
+  'H7643B': {
+    'Sibma': 'Sibma',
+    'sebam ou sibma': 'Sibma',
+    'lugar em Moab': 'Sibma',
+    'lugar em moab': 'Sibma',
+  },
+  'H7645A': {
+    'Sebanias': 'Sebanias',
+    'sebanjah': 'Sebanias',
+    'nome de três ou quatro israelitas': 'Sebanias',
+  },
 };
 
 const _reviewedCompoundGlosses = {
