@@ -34354,6 +34354,32 @@ const _reviewedGlosses = {
     'mar dos juncos': 'mar dos Juncos',
   },
   'H3257': {'pá': 'pá', 'espátula': 'pá'},
+  'H3262': {'Jeuel': 'Jeuel', 'nome de quatro israelitas': 'Jeuel'},
+  'H3266': {
+    'Jeús': 'Jeús',
+    'nome de um edomita e de quatro israelitas': 'Jeús',
+  },
+  'H3273': {'Jeiel': 'Jeiel', 'nome de seis israelitas': 'Jeiel'},
+  'H3308': {'beleza': 'beleza', 'formosura': 'beleza'},
+  'H3312': {'Jefoné': 'Jefoné', 'nome de dois israelitas': 'Jefoné'},
+  'H3326B': {
+    'anexo': 'anexo',
+    'estrutura': 'anexo',
+    'extensão': 'anexo',
+    'espalhe': 'anexo',
+    'ou seja': 'anexo',
+    'cama': 'anexo',
+    'ala ou lean-to': 'anexo',
+    'superfície plana': 'anexo',
+  },
+  'H3344B': {
+    'lareira': 'lareira',
+    'braseiro': 'lareira',
+    'para queimar': 'lareira',
+    'ser aceso': 'lareira',
+    'queimar': 'lareira',
+  },
+  'H3349': {'obediência': 'obediência', 'respeito': 'obediência'},
 };
 
 const _reviewedCompoundGlosses = {
