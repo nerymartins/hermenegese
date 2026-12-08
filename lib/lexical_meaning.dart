@@ -33010,6 +33010,58 @@ const _reviewedGlosses = {
     'a seguir': 'acompanhar',
     'para acompanhar': 'acompanhar',
   },
+  'G4899': {
+    'co-eleito': 'co-eleito',
+    'escolhido em companhia com': 'co-eleito',
+    'aquele que também é escolhido': 'co-eleito',
+    'o que é escolhido juntamente com': 'co-eleito',
+    'escolhido em companhia com, ou seja, co-eleito (companheiro cristão)':
+        'co-eleito',
+  },
+  'G4900A': {
+    'reconciliar': 'reconciliar',
+    'conciliar': 'reconciliar',
+    'acertar as coisas uns com os outros': 'reconciliar',
+    'reconciliação': 'reconciliar',
+    'para conciliar': 'reconciliar',
+    'para acertar as coisas uns com os outros': 'reconciliar',
+    'para conduzir juntos, ou seja (figurativamente) exortar (a reconciliação)':
+        'reconciliar',
+  },
+  'G4934A': {
+    'juntar-se ao ataque': 'juntar-se ao ataque',
+    'para se juntar a um ataque': 'juntar-se ao ataque',
+    'para colocar em conjunto, ou seja, (figurativamente) para consentir (negociação, estipulação),':
+        'juntar-se ao ataque',
+  },
+  'G4955A': {
+    'insurgente': 'insurgente',
+    'rebelde': 'insurgente',
+    'insurrectionist': 'insurgente',
+    'um companheiro-insurgente': 'insurgente',
+  },
+  'G4966': {
+    'Siquém': 'Siquém',
+    'Siquém (ou seja, Siquém), o nome de um cananeu e de um lugar na Palestina':
+        'Siquém',
+  },
+  'G4974': {'tornozelo': 'tornozelo', 'tornozelo (como globular)': 'tornozelo'},
+  'G5028': {
+    'túmulo': 'túmulo',
+    'sepultura': 'túmulo',
+    'Uma sepultura (o lugar do enterro)': 'túmulo',
+  },
+  'G5037': {
+    'e': 'e',
+    'e depois...': 'e depois...',
+    'tanto ... como': 'tanto...como',
+    'como ... assim': 'como...assim',
+    'não só ... mas também': 'não só... mas também',
+    'como correlação de G2532': 'e',
+    'como correlação de g2532': 'e',
+    'quer propriedade': 'e',
+    'quer (propriedade, como correlação de G2532)': 'e',
+  },
 };
 
 const _reviewedCompoundGlosses = {
