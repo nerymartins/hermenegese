@@ -32528,6 +32528,39 @@ const _reviewedGlosses = {
     'para fazer juramento, ou seja, fazer juramento': 'jurar',
     'por analogia, para solenemente enjoin': 'jurar',
   },
+  'G3732': {'pássaro': 'pássaro', 'um pássaro': 'pássaro'},
+  'G3735': {
+    'montanha': 'montanha',
+    'uma montanha (como se elevando acima da planície)': 'montanha',
+  },
+  'G3736': {
+    'cavar': 'cavar',
+    'escavar': 'cavar',
+    'para cavar': 'cavar',
+    'para "barrar" no chão, ou seja, cavar': 'cavar',
+  },
+  'G3738': {
+    'dançar': 'dançar',
+    'dança': 'dançar',
+    'para dançar': 'dançar',
+    'para dançar (a partir do ranklike ou movimento regular)': 'dançar',
+  },
+  'G3747': {'osso': 'osso', 'um osso': 'osso'},
+  'G3760': {
+    'de modo algum': 'de modo algum',
+    'de fato': 'de modo algum',
+    'Não': 'de modo algum',
+    'não': 'de modo algum',
+    'Não, de fato, não.': 'de modo algum',
+    'certamente que não': 'de modo algum',
+  },
+  'G3766': {
+    'portanto': 'portanto',
+    'não é': 'portanto',
+    '[Glossos - en]': 'portanto',
+    'não é, portanto, isto é, (afirmativamente) portanto ou assim': 'portanto',
+  },
+  'G3768': {'ainda não': 'ainda não'},
 };
 
 const _reviewedCompoundGlosses = {
