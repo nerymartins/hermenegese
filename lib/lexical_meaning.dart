@@ -29297,6 +29297,43 @@ const _reviewedGlosses = {
     'ser uma criança': 'criar filhos',
     'cumprir as funções de uma mãe': 'criar filhos',
   },
+  'G5045': {
+    'construtor': 'carpinteiro',
+    'artesão': 'carpinteiro',
+    'artesão em madeira': 'carpinteiro',
+  },
+  'G5049': {
+    'totalmente': 'completamente',
+    'inteiramente': 'completamente',
+    'sem vacilar': 'completamente',
+  },
+  'G5051': {
+    'perfeito': 'consumador',
+    'completo': 'consumador',
+    'um que completa': 'consumador',
+  },
+  'G5052': {
+    'dar frutos maduros': 'produzir frutos maduros',
+    'ser um portador da conclusão': 'produzir frutos maduros',
+    'amadurecer os frutos': 'produzir frutos maduros',
+  },
+  'G5053': {
+    'de g979': 'morrer',
+    'terminar a vida por': 'morrer',
+    'expirar': 'morrer',
+  },
+  'G5054': {'falecimento': 'morte', 'decease': 'morte'},
+  'G5057': {
+    'administração': 'cobrador de impostos',
+    'administração fiscal': 'cobrador de impostos',
+    'produtor': 'cobrador de impostos',
+    'coleccionador de receitas públicas': 'cobrador de impostos',
+    'coletor de receitas públicas': 'cobrador de impostos',
+  },
+  'G5058': {
+    'serviço de receitas': 'local de trabalho de um cobrador de impostos',
+    'serviço de impostos': 'local de trabalho de um cobrador de impostos',
+  },
 };
 
 const _reviewedCompoundGlosses = {
