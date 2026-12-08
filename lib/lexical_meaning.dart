@@ -30593,6 +30593,38 @@ const _reviewedGlosses = {
     'zombaria em': 'zombar',
   },
   'G5514': {'chloe': 'Cloé', 'chloë': 'Cloé', 'mulher cristã': '', 'verde': ''},
+  'G5518': {
+    'quarto': 'medida seca',
+    'chœnix': 'medida seca',
+    'certa medida seca': 'medida seca',
+    'chœnix ou uma certa medida seca': 'medida seca',
+  },
+  'G5519': {'suínos': 'porco'},
+  'G5520': {
+    'estar cheio de raiva': 'irritar-se',
+    'ser biliosa': 'irritar-se',
+    'biliosa': 'irritar-se',
+    'irritável enraivecida': 'irritar-se',
+    'coleric': 'irritar-se',
+  },
+  'G5523': {
+    'corazina': 'Corazim',
+    'corazin': 'Corazim',
+    'lugar na palestina': '',
+  },
+  'G5524': {
+    'prever a': 'prover',
+    'apoiar': 'prover',
+    'disposição': 'prover',
+    'apoio': 'prover',
+    'suprir as necessidades de': 'prover',
+    'ser um líder de dança': 'prover',
+    'líder de dança': 'prover',
+    'fornecer': 'prover',
+  },
+  'G5525': {'anel': 'dança', 'choir': 'dança'},
+  'G5527': {'comida': 'alimentos', 'forragem': 'alimentos'},
+  'G5529': {'chuzas': 'Chuza', 'oficial de herodes': ''},
 };
 
 const _reviewedCompoundGlosses = {
