@@ -35785,6 +35785,23 @@ const _reviewedGlosses = {
   },
   'H8203A': {'Sefatias': 'Sefatias', 'nome de dez israelitas': 'Sefatias'},
   'H8203B': {'Sefatias': 'Sefatias', 'nome de dez israelitas': 'Sefatias'},
+  'A8238': {
+    'amanhecer': 'amanhecer',
+    'alvorecer': 'amanhecer',
+    'romper do dia': 'amanhecer',
+    'amanhecer (como brilhante com aurora)': 'amanhecer',
+  },
+  'H8296B': {'fazer incisões': 'fazer incisões', 'incisão': 'fazer incisões'},
+  'H8302A': {'dardo': 'dardo', 'corslet': 'dardo', 'corpo-armour': 'dardo'},
+  'H8304A': {'Seraías': 'Seraías', 'nome de nove israelitas': 'Seraías'},
+  'H8304B': {'Seraías': 'Seraías', 'nome de nove israelitas': 'Seraías'},
+  'A8361': {'sessenta': 'sessenta'},
+  'H8386': {'luto': 'luto', 'lamentação': 'luto'},
+  'A8406': {
+    'ser frágil': 'ser frágil',
+    'ser fraco': 'ser frágil',
+    'pausa': 'ser frágil',
+  },
 };
 
 const _reviewedCompoundGlosses = {
