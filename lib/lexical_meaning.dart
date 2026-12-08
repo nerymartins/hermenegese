@@ -31782,6 +31782,45 @@ const _reviewedGlosses = {
     'um sacerdote (literalmente ou figurativamente)': 'sacerdote',
   },
   'G2429': {'humidade': 'umidade'},
+  'G2432': {
+    'alegria': 'alegria',
+    'felicidade': 'alegria',
+    'alacridade': 'alegria',
+  },
+  'G2439': {
+    'vestir': 'vestir',
+    'colocar': 'vestir',
+    'para vestir': 'vestir',
+    'para colocar': 'vestir',
+  },
+  'G2441': {'vestuário': 'roupa'},
+  'G2442A': {
+    'ansiar por': 'ansiar por',
+    'ter um grande afeto por': 'ansiar por',
+    'ter um amor ardente por': 'ansiar por',
+    'de afinidade incerta)': 'ansiar por',
+    'por muito tempo': 'ansiar por',
+  },
+  'G2455A': {
+    'Jodá': 'Jodá',
+    'Joda': 'Jodá',
+    'joda': 'Jodá',
+    'Judas (i.e. Jeúda), o nome de dez israelitas': 'Jodá',
+    'também da posteridade de um deles e sua região': 'Jodá',
+  },
+  'G2462': {'cavalo': 'cavalo', 'um cavalo': 'cavalo'},
+  'G2465': {
+    'como um anjo': 'como um anjo',
+    'angelical': 'como um anjo',
+    'como um anjo, i.e. angelic': 'como um anjo',
+  },
+  'G2466A': {
+    'Issacar': 'Issacar',
+    'Issachar': 'Issacar',
+    'issachar': 'Issacar',
+    'Isachar (i.e. Jissaskar), um filho de Jacó (figurativamente, seu descendente)':
+        'Issacar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
