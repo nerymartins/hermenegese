@@ -27532,6 +27532,54 @@ const _reviewedGlosses = {
     'padroeira': 'patrona',
     'assistente': 'patrona',
   },
+  'G4370': {
+    'correr para a presença de': 'correr até',
+    'correr em direcção a': 'correr até',
+    'apressar-se a encontrar-se ou a juntar-se': 'correr até',
+  },
+  'G4371': {
+    'peixes': 'peixe',
+    'comparar g3795': 'peixe',
+    'comparar g3795)': 'peixe',
+    'comido em adição ao pão': 'peixe',
+    'algo comido em adição ao pão': 'peixe',
+    'tempero': 'peixe',
+  },
+  'G4372': {
+    'novo e diferente': 'novo',
+    'anteriormente mortos': 'novo',
+    'recentemente feitos': 'novo',
+  },
+  'G4375': {
+    'adorável': 'agradável',
+    'amistoso': 'agradável',
+    'aceitável': 'agradável',
+  },
+  'G4376': {
+    'apresentação': 'oferta',
+    'oblação ou sacrifício': 'oferta',
+    'sacrifício': 'oferta',
+  },
+  'G4378': {
+    'derramar': 'derramamento',
+    'derramando (ou possivelmente aspersão)': 'derramamento',
+    'derramando': 'derramamento',
+    'aspersão': 'derramamento',
+    'afusão': 'derramamento',
+  },
+  'G4380': {
+    'parcialidade': 'ser parcial',
+    'mostrar favoritismo': 'ser parcial',
+    'mostrar parcialidade': 'ser parcial',
+    'favorecer um indivíduo': 'ser parcial',
+  },
+  'G4381': {
+    'respeitador de pessoas': 'pessoa parcial',
+    'aquele que mostra favoritismo': 'pessoa parcial',
+    'aceitante de uma face': 'pessoa parcial',
+    'exibir parcialidade': 'pessoa parcial',
+    'exibindo parcialidade': 'pessoa parcial',
+  },
 };
 
 const _reviewedCompoundGlosses = {
