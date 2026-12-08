@@ -30625,6 +30625,42 @@ const _reviewedGlosses = {
   'G5525': {'anel': 'dança', 'choir': 'dança'},
   'G5527': {'comida': 'alimentos', 'forragem': 'alimentos'},
   'G5529': {'chuzas': 'Chuza', 'oficial de herodes': ''},
+  'G5533': {'empréstimo-oferta': 'devedor'},
+  'G5534': {
+    'necessita ser': 'deve',
+    'deve ou deve ser': 'deve',
+    'necessita': 'deve',
+  },
+  'G5535': {
+    'estar sem': 'ter necessidade',
+    'falta': 'ter necessidade',
+    'a falta': 'ter necessidade',
+    'necessidade': 'ter necessidade',
+    'fazer': 'ter necessidade',
+    'estar na falta de': 'ter necessidade',
+    'na falta de': 'ter necessidade',
+  },
+  'G5538': {
+    'revelação de deus': 'revelação divina',
+    'resposta ou revelação divina': 'revelação divina',
+  },
+  'G5539': {'utilização': 'útil', 'atenciável': 'útil', 'util': 'útil'},
+  'G5540': {
+    'emprego': 'uso sexual',
+    'relações sexuais': 'uso sexual',
+    'função sexual': 'uso sexual',
+  },
+  'G5541': {
+    'ser gentil': 'agir com bondade',
+    'bondade': 'agir com bondade',
+    'mostrar-se útil': 'agir com bondade',
+    'agir benevolentemente': 'agir com bondade',
+  },
+  'G5542': {
+    'língua fina': 'discurso atraente',
+    'discurso justo': 'discurso atraente',
+    'plausibilidade': 'discurso atraente',
+  },
 };
 
 const _reviewedCompoundGlosses = {
