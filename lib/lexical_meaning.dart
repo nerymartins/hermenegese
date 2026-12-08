@@ -29032,6 +29032,48 @@ const _reviewedGlosses = {
     'consentir negociação': 'chegar a acordo',
     'estipulação': 'chegar a acordo',
   },
+  'G4935': {'em pouco tempo': 'brevemente', 'concisamente': 'brevemente'},
+  'G4938': {
+    'destruição': 'ruína',
+    'concussão ou fratura total de forma adequada': 'ruína',
+    'concussão ou fratura total': 'ruína',
+    'concreta': 'ruína',
+    'ruína completa': 'ruína',
+  },
+  'G4940': {
+    'chegar perto de': 'alcançar',
+    'ao acaso juntos': 'alcançar',
+    'encontrar-se com': 'alcançar',
+  },
+  'G4941': {
+    'sintyche': 'Sintique',
+    'syntyche': 'Sintique',
+    'mulher cristã': '',
+    'acidente': '',
+  },
+  'G4942': {
+    'para se juntar à hipocrisia': 'fingir juntos',
+    'juntar-se à hipocrisia': 'fingir juntos',
+    'agir hipocritamente em conjunto com': 'fingir juntos',
+  },
+  'G4943': {
+    'participar em ajudar': 'cooperar',
+    'auxiliar': 'cooperar',
+    'co-auxiliar': 'cooperar',
+    'ser co-auxiliar': 'cooperar',
+  },
+  'G4944': {
+    'para sofrermos juntos': 'sofrer junto com',
+    'sofrermos juntos': 'sofrer junto com',
+    'ter dores em companhia concerto': 'sofrer junto com',
+    'simultaneamente com': 'sofrer junto com',
+    'simpatizar': 'sofrer junto com',
+  },
+  'G4945': {
+    'gráfico': 'conspiração',
+    'juramento em conjunto': 'conspiração',
+    'enredo': 'conspiração',
+  },
 };
 
 const _reviewedCompoundGlosses = {
