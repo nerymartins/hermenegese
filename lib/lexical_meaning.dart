@@ -32866,6 +32866,32 @@ const _reviewedGlosses = {
     'para venerar, ou seja, adorar': 'adorar',
   },
   'G4582': {'lua': 'lua', 'a lua': 'lua'},
+  'G4591': {
+    'indicar': 'indicar',
+    'deixar claro': 'indicar',
+    'para indicar claramente': 'indicar',
+    'para deixar claro': 'indicar',
+  },
+  'G4596A': {
+    'de seda': 'de seda',
+    'Tecido de seda': 'de seda',
+    'tecido de seda': 'de seda',
+    'Sérico, ou seja, sedoso (substantivo neutro, tecido sedoso)': 'de seda',
+  },
+  'G4597': {'traça': 'traça', 'mariposa': 'traça', 'uma mariposa': 'traça'},
+  'G4602': {'silêncio': 'silêncio'},
+  'G4603A': {'de ferro': 'de ferro', 'Feito de ferro': 'de ferro'},
+  'G4604': {'ferro': 'ferro'},
+  'G4615': {
+    'mostarda': 'mostarda',
+    'Mostarda': 'mostarda',
+    'Mostarda (a planta)': 'mostarda',
+  },
+  'G4621': {
+    'trigo': 'trigo',
+    'grãos': 'trigo',
+    'grãos, especialmente trigo': 'trigo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
