@@ -31416,6 +31416,43 @@ const _reviewedGlosses = {
     'pôr os pés': 'intrometer-se',
   },
   'G1692': {'vomitar': 'vomitar'},
+  'G1699': {'meu': 'meu', 'minha': 'meu', 'mina': 'meu', 'de mim': 'meu'},
+  'G1702A': {
+    'zombaria': 'zombaria',
+    'ao ridículo': 'zombaria',
+    'zombar': 'zombaria',
+    'para zombar': 'zombaria',
+    'para zombar, ou seja, zombar': 'zombaria',
+  },
+  'G1713': {
+    'comerciante': 'comerciante',
+    'a (comerciante por grosso)': 'comerciante',
+  },
+  'G1721': {
+    'implantado': 'implantado',
+    'colocado em': 'implantado',
+    'permanentemente estabelecido em': 'implantado',
+    'implantado (figurativamente)': 'implantado',
+  },
+  'G1730': {
+    'prova': 'prova',
+    'evidência': 'prova',
+    'verificação': 'prova',
+    'indicação': 'prova',
+    'uma indicação (concretamente)': 'prova',
+  },
+  'G1732': {
+    'prova': 'prova',
+    'evidência': 'prova',
+    'verificação': 'prova',
+    'indicação': 'prova',
+    'indicação (abstractamente)': 'prova',
+  },
+  'G1733': {'onze': 'onze', 'um e dez, ou seja, onze': 'onze'},
+  'G1742': {
+    'vestuário': 'roupa',
+    'vestuário (especialmente o roupão exterior)': 'roupa',
+  },
 };
 
 const _reviewedCompoundGlosses = {
