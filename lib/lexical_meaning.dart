@@ -31042,6 +31042,25 @@ const _reviewedGlosses = {
   'G438': {'flor': 'flor'},
   'G448A': {'inexorável': 'impiedoso'},
   'G450A': {'levantar-se': 'saltar para cima'},
+  'G456': {'restaurar': 'reconstruir'},
+  'G464': {'lutar contra': 'lutar contra'},
+  'G481': {'desligado': 'oposto', 'offshore de': 'oposto'},
+  'G508A': {
+    'quarto de cima': 'andar superior',
+    'acima do solo': 'andar superior',
+    'segundo andar de um edifício': 'andar superior',
+    'cúpula ou uma varanda na história superior': 'andar superior',
+    'varanda na história superior': 'andar superior',
+  },
+  'G512': {
+    'sem vantagem': 'inútil',
+    'não tem qualquer benefício especial': 'inútil',
+    'inutilidade inútil ou': 'inútil',
+    'inutilidade': 'inútil',
+  },
+  'G517': {'invisível': 'invisível'},
+  'G518A': {'dizer': 'anunciar', 'informar': 'anunciar'},
+  'G532': {'não está pronto': 'não preparado'},
 };
 
 const _reviewedCompoundGlosses = {
