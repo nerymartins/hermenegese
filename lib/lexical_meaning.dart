@@ -27142,6 +27142,49 @@ const _reviewedGlosses = {
     'ribeiro ou frescor': 'rio',
     'água corrente': 'rio',
   },
+  'G4216': {
+    'fluvial': 'transportado por uma inundação',
+    'inundado por um ribeiro': 'transportado por uma inundação',
+  },
+  'G4220': {
+    'que': 'se',
+    'é isto ou aquilo': 'se',
+    'interrogativo como': 'se',
+    'interrogativo como advérbio': 'se',
+  },
+  'G4223': {
+    'lugar na itália': 'Puteoli',
+    'pequenos poços': 'Puteoli',
+    'molas minerais': 'Puteoli',
+    'potioli': 'Puteoli',
+  },
+  'G4224': {
+    'revelleting': 'orgia',
+    'farra': 'orgia',
+    'carousing': 'orgia',
+    'bebedouro ou um carrossel': 'orgia',
+  },
+  'G4227': {
+    'pudéis': 'Pudens',
+    'modesto': '',
+    'pudes': 'Pudens',
+    'cristão': '',
+  },
+  'G4230': {
+    'transacção': 'atividades',
+    'transação': 'atividades',
+    'negociação': 'atividades',
+  },
+  'G4231': {
+    'estar envolvido em negócios': 'fazer negócios',
+    'ocupar-se com': 'fazer negócios',
+    'trocar': 'fazer negócios',
+  },
+  'G4233': {
+    'oficial do tribunal': 'oficial de justiça',
+    'praticante': 'oficial de justiça',
+    'coleccionador oficial': 'oficial de justiça',
+  },
 };
 
 const _reviewedCompoundGlosses = {
