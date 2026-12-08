@@ -12066,6 +12066,7 @@ const _reviewedGlosses = {
     'G2274a': {'Hessao': ''},
     'G2275': {'Metriotes': ''},
     'G2276': {'Mikros': ''},
+    'G2276a': {'Pior': ''},
     'G2277': {'Momentos': ''},
     'G2278': {'Morphe': ''},
     'G2279': {'Murus': ''},
@@ -12085,12 +12086,12 @@ const _reviewedGlosses = {
     'G2293': {'Pamm': ''},
     'G2294': {'Pano': ''},
     'G2295': {'Par': ''},
-
     'G2296': {'Para': ''},
     'G2297': {'Parem': ''},
     'G2298': {'Paroikos': ''},
     'G2299': {'Parent': ''},
     'G2300': {'Pasch': ''},
+
     'G2301': {'Pathos': ''},
     'G2302': {'Paulonia': ''},
     'G2303': {'Peis': ''},
