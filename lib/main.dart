@@ -42,6 +42,7 @@ import 'bdb.dart';
 import 'lxt.dart';
 import 'hebrew_parsing.dart';
 import 'greek_parsing.dart';
+import 'greek_form_lemma.dart';
 
 const ink = Color(0xff18362b);
 const accent = Color(0xff176046);
@@ -350,6 +351,7 @@ class _StudyScreenState extends State<StudyScreen>
   late final File stateFile;
   late final File lxtFile;
   late final Map<String, dynamic> greekLexicon;
+  late final GreekFormLemmatizer greekFormLemmatizer;
   bool importingLxt = false;
   late final File westminsterFile;
   late final UhalLexicon uhal;
@@ -421,6 +423,7 @@ class _StudyScreenState extends State<StudyScreen>
     portugueseGlosses = bundled.portugueseGlosses;
     bdb = bundled.bdb;
     greekLexicon = bundled.greekLexicon;
+    greekFormLemmatizer = GreekFormLemmatizer(greekLexicon);
     hebrewExamples = bundled.hebrewExamples;
     edition = library.editions.keys.first;
     updateSelection();
@@ -4564,17 +4567,44 @@ class _StudyScreenState extends State<StudyScreen>
     final isAramaic =
         word != null &&
         (word.strong.startsWith('A') || word.morphology.startsWith('A'));
-    final matches = word == null
+    var matches = word == null
         ? const <UbsEntry>[]
         : (isHebrew || isAramaic)
         ? ubs.hebrew.lookup(word, aramaic: isAramaic)
         : ubs.greek.lookup(word);
+    // Greek words without a Strong number (frequent in imported LXX
+    // modules) usually find no dictionary entry by form alone. Derive
+    // the likely lemma from the form and tag so the usual senses and
+    // reviewed glosses apply; the displayed meaning stays in the
+    // citation form (verb infinitive, noun nominative singular).
+    var lexicalWord = word;
+    if (word != null &&
+        matches.isEmpty &&
+        !isHebrew &&
+        !isAramaic &&
+        word.lemma.isEmpty) {
+      final code = greekFormLemmatizer.strongFor(word.form, word.morphology);
+      final entry = code.isEmpty
+          ? null
+          : greekLexicon[code.substring(1)] as List?;
+      if (entry != null) {
+        lexicalWord = Word(
+          word.form,
+          entry[0] as String,
+          entry[1] as String,
+          word.morphology,
+          strong: code,
+          transliteration: entry.length > 2 ? entry[2] as String : '',
+        );
+        matches = ubs.greek.lookup(lexicalWord);
+      }
+    }
     final ubsEntries =
         showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
         ? matches
         : const <UbsEntry>[];
-    final editionGloss = word != null && showLexicalSource('strong')
-        ? word.gloss.trim()
+    final editionGloss = lexicalWord != null && showLexicalSource('strong')
+        ? lexicalWord.gloss.trim()
         : '';
     final editionTranslation = portugueseGlosses[editionGloss];
     final meaningSections = lexicalStemGroups(
@@ -4590,7 +4620,7 @@ class _StudyScreenState extends State<StudyScreen>
         ...?editionTranslation,
         if (uhalEntry != null) ...?portugueseGlosses[uhalEntry.gloss.trim()],
       ],
-      strong: word?.strong ?? '',
+      strong: lexicalWord?.strong ?? '',
     );
     String lexicalSpelling(String original, {String? vocalized}) {
       if (!selectedTransliteration) return original;

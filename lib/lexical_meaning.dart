@@ -1630,7 +1630,7 @@ const _reviewedGlosses = {
     'nação de israel': '',
     'pessoas não religiosas': '',
     'pessoas desta idade': '',
-    'convidados de casamento ou amigos do noivo': 'amigos do noivo',
+    'convidados de casamento ou amigos do noivo': 'amigo do noivo',
   },
   'H637': {
     'face': '',
@@ -2459,6 +2459,7 @@ const _reviewedGlosses = {
     'conduta': '',
     'estar num lugar': 'estar presente',
     'tornar-se ou vir a existir': 'vir a existir',
+    'havia': 'existir',
   },
   'H539': {
     'parar quieto': '',
@@ -3158,7 +3159,7 @@ const _reviewedGlosses = {
   },
   'G1391': {
     'poder glorioso': 'glória',
-    'poderes surpreendentes': 'poderes surpreendentes',
+    'poderes surpreendentes': 'poder surpreendente',
     'objetiva ou subjetiva': '',
   },
   'G1453': {
@@ -3702,7 +3703,7 @@ const _reviewedGlosses = {
     'para se aglomerar': 'aglomerar-se',
     'continuar a entregar-se a': 'continuar a entregar-se',
     'continuar a aplicar-se a': 'continuar a aplicar-se',
-    'para nos mantermos unidos': 'mantermo-nos unidos',
+    'para nos mantermos unidos': 'manter-se unido',
     'com uma multidão ou cerco ou prender': '',
   },
   'H215': {
@@ -4739,7 +4740,7 @@ const _reviewedGlosses = {
     'excessiva': '',
   },
   'G4102': {
-    'provas credíveis': 'provas credíveis',
+    'provas credíveis': 'prova credível',
     'fiabilidade': 'confiabilidade',
     'fé cristã': 'fé cristã',
     'convicção moral da verdade religiosa': 'convicção',
@@ -4769,6 +4770,8 @@ const _reviewedGlosses = {
     'meu caro rapaz': '',
     'minha querida': '',
     'pessoa de': '',
+    'alguém que tem as características de': '',
+    'descendentes': 'descendente',
   },
   'G5048': {
     'causar perfeição': '',
@@ -4779,7 +4782,7 @@ const _reviewedGlosses = {
     'tornar-se': '',
   },
   'G5056': {
-    'receitas': 'receitas',
+    'receitas': 'receita',
     'ou indefinidamente': '',
     'em especial': '',
     'ponto visado como limite': 'limite',
@@ -5679,9 +5682,15 @@ const _reviewedGlosses = {
     'circuito': '',
     'matéria': '',
     'circunstância ou período geral': '',
+    'no que diz respeito a': 'a respeito de',
   },
   'G4103': {'claro': 'claro', 'christian': 'cristão'},
-  'G4198': {'de sair': '', 'ao vivo': '', 'remover': ''},
+  'G4198': {
+    'de sair': '',
+    'ao vivo': '',
+    'remover': '',
+    'ir em frente fazendo': 'ir em frente',
+  },
   'G4253': {'na frente de': '', 'superior para': 'superior a', 'fore': ''},
   'G4254': {
     'trazer adiante para conduzir adiante': 'conduzir adiante',
@@ -6594,7 +6603,7 @@ const _reviewedGlosses = {
   'G545': {'não persuasível': ''},
   'G546': {'ameaça': '', 'à ameaça': ''},
   'G551': {
-    'incapaz de ser tentado': 'não pode ser tentado',
+    'incapaz de ser tentado': 'não tentado',
     'alguém que não pode ser tentado': '',
     'não tentado': '',
     'não tentador': '',
@@ -7007,9 +7016,9 @@ const _reviewedGlosses = {
     'sem elegância': '',
   },
   'G810': {
-    'acções insensatas': 'ações insensatas',
+    'acções insensatas': 'ação insensata',
     'acções imprudentes': '',
-    'ações insensatas': 'ações insensatas',
+    'ações insensatas': 'ação insensata',
     'ações imprudentes': '',
     'imprudência': '',
     'falta de salvação': '',
@@ -7304,6 +7313,7 @@ const _reviewedGlosses = {
     'necessário para ser colocado': '',
     'aptos para serem fundidos': '',
     'aplicados': '',
+    'deve ser colocado': 'ser aplicado',
   },
   'G993': {
     'boanerges significando filhos do trovão': '',
@@ -7892,7 +7902,7 @@ const _reviewedGlosses = {
   'G1494': {
     'carne de animais sacrificada a um ídolo': 'carne sacrificada a ídolos',
     'carnes de sacrifício': '',
-    'parte de uma oferta idólatra': 'partes',
+    'parte de uma oferta idólatra': 'parte',
     'sacrifício de imagem': '',
   },
   'G1495': {'imagem-adoração': ''},
@@ -9290,7 +9300,7 @@ const _reviewedGlosses = {
     'empregar ou para agir em direção a um de uma determinada maneira': '',
   },
   'G5561': {
-    'terras': 'terras',
+    'terras': 'terra',
     'distrito': '',
     'muitas vezes incluindo seus habitantes': '',
     'sala': '',
@@ -9842,7 +9852,11 @@ const _reviewedGlosses = {
     'ser enforcado de': 'pendurar',
     'enforcar': '',
   },
-  'G2928': {'por cobertura': '', 'ocultar': ''},
+  'G2928': {
+    'por cobertura': '',
+    'ocultar': '',
+    'fazer com que seja protegida': '',
+  },
   'G2962': {'supremo em autoridade': '', 'controlador': ''},
   'G2992': {'assim diferindo de g1218': '', 'povo em geral': ''},
   'G3049': {'fazer um inventário': '', 'estimar': ''},
@@ -9867,7 +9881,7 @@ const _reviewedGlosses = {
     'repartir': '',
     'divergir': '',
   },
-  'G3361': {'também se': ''},
+  'G3361': {'também se': '', 'para que não seja': ''},
   'G3551': {'também do evangelho': ''},
   'G3641': {
     'grau': '',
@@ -9877,7 +9891,13 @@ const _reviewedGlosses = {
   },
   'G3699': {'em qualquer local': ''},
   'G3745': {'como muito': '', 'grande': '', 'etc. como': '', 'longo': ''},
-  'G3784': {'estar sob obrigação cura': '', 'falhar no dever': ''},
+  'G3784': {
+    'estar sob obrigação cura': '',
+    'falhar no dever': '',
+    'tem que': 'dever',
+    'deve': 'dever',
+    'é necessário': 'ser necessário',
+  },
   'G3850': {
     'similitude': '',
     'narrativa fictícia de vida comum que transmite uma moral': '',
@@ -11553,11 +11573,11 @@ const _reviewedGlosses = {
   'G530': {'hora': ''},
   'G533': {'negar totalmente': '', 'renegar': '', 'abster-se': ''},
   'G536': {'começo de sacrifício': '', 'primícias': '', 'stetasto': ''},
-  'G569': {'ser incrédulo': ''},
-  'G570': {'descrença': ''},
+  'G569': {'ser incrédulo': '', 'não acreditares': '', 'não acreditando': ''},
+  'G570': {'descrença': '', 'não acreditares': '', 'não acreditando': ''},
   'G584': {'exposição': '', 'crédito': ''},
   'G588': {'bem-vindos': '', 'tomar plenamente': '', 'aprovar': ''},
-  'G606': {'reservar-se': ''},
+  'G606': {'reservar-se': '', 'deve': 'ser necessário'},
   'G645': {
     'arrastar adiante': '',
     'unshethe': '',
@@ -12258,6 +12278,8 @@ const _reviewedGlosses = {
     'necessidade': '',
     'probabilidade': '',
     'possibilidade ou hesitação': '',
+    'tem de ser': '',
+    'deve ser': '',
   },
   'G3304': {'em conformidade': '', 'pelo menos': ''},
   'G3346': {
@@ -12278,7 +12300,11 @@ const _reviewedGlosses = {
     'compartilhar ou participar': '',
     'pertencer': '',
   },
-  'G3379': {'em nenhum momento': '', 'e se algum dia': ''},
+  'G3379': {
+    'em nenhum momento': '',
+    'e se algum dia': '',
+    'para que não seja': '',
+  },
   'G3421': {
     'pensar novamente': '',
     'chamar': '',
@@ -12806,7 +12832,7 @@ const _reviewedGlosses = {
     'confirmar': '',
   },
   'G4747': {
-    'poderes sobrenaturais sobre este mundo': 'poderes espirituais',
+    'poderes sobrenaturais sobre este mundo': 'poder espiritual',
     'ordenado em arranjo': '',
     'constituinte serial basal': '',
     'fundamental': '',
@@ -15854,7 +15880,7 @@ const _reviewedGlosses = {
   'G26': {'festa de amor': '', 'afeição ou benevolência': ''},
   'G32': {'compare g34': '', 'pastor': ''},
   'G42': {'sacralidade': '', 'qualidade': ''},
-  'G48': {'tornar limpo': '', 'santificar': ''},
+  'G48': {'tornar limpo': '', 'santificar': '', 'fazer com que seja pura': ''},
   'G56': {'estado': ''},
   'G59': {'ir ao mercado': '', 'redimir': ''},
   'G60': {
@@ -16070,12 +16096,17 @@ const _reviewedGlosses = {
     'atribuir uma razão utilizada em argumento': '',
     'explicação ou intensificação': '',
   },
-  'G1081': {'produzir': ''},
-  'G1125': {'descrever': ''},
+  'G1081': {'produzir': '', 'alguém que tem as características de': ''},
+  'G1125': {'descrever': '', 'está escrito': 'escrever'},
   'G1128': {'praticar nu': '', 'trem': ''},
   'G1131': {'nu absoluto ou relativo': ''},
   'G1140': {'ser dæmônico': '', 'por extensão uma divindade': ''},
-  'G1163': {'etc. necessário': '', 'também': '', 'é era': ''},
+  'G1163': {
+    'etc. necessário': '',
+    'também': '',
+    'é era': '',
+    'deve': 'ser necessário',
+  },
   'G1183': {'para dízimo': '', 'dar ou tomar um décimo': ''},
   'G1184': {'aprovado': '', 'propícia': ''},
   'G1203': {'régua absoluta': ''},
@@ -16238,8 +16269,12 @@ const _reviewedGlosses = {
   },
   'G1817': {'produzir': '', 'objeto': '', 'surgir': ''},
   'G1821': {'demitir': ''},
-  'G1822': {'terminar': '', 'equipar plenamente': ''},
-  'G1832': {'é certo': ''},
+  'G1822': {
+    'terminar': '',
+    'equipar plenamente': '',
+    'fazer com que seja plenamente qualificado': '',
+  },
+  'G1832': {'é certo': '', 'deve': '', 'não deve': ''},
   'G1833': {'testar cuidadosamente': '', 'averiguar ou interrogar': ''},
   'G1834': {'considerar': '', 'ensaiar': '', 'desdobrar': ''},
   'G1841': {'saída': ''},
@@ -16379,7 +16414,11 @@ const _reviewedGlosses = {
     'show em si': '',
   },
   'G2304': {'semelhante a deus': '', 'divindade': ''},
-  'G2311': {'lançar uma base para': '', 'ereto': ''},
+  'G2311': {
+    'lançar uma base para': '',
+    'ereto': '',
+    'fazer com que seja firme em': 'fundamentar',
+  },
   'G2322': {'assistência especialmente médica': '', 'domésticos': ''},
   'G2323': {'adorar': '', 'aliviar': '', 'aguardar': '', 'menialmente': ''},
   'G2337': {'mamar': ''},
@@ -16474,6 +16513,7 @@ const _reviewedGlosses = {
     'humilhar': '',
     'neutralizar': '',
     'falsificar': '',
+    'fazer com que seja esvaziado de energia': '',
   },
   'G2774': {'coisa principal': '', 'montante': ''},
   'G2787': {'arca sagrada e a de noé': ''},
@@ -17008,6 +17048,7 @@ const _reviewedGlosses = {
     'ser completo': '',
     'realizar passivo': '',
     'implementar completamente': '',
+    'ter um barco enchendo rapidamente com água': 'inundar-se',
   },
   'G4848': {'viajar juntos': ''},
   'G4851': {'suportar juntos': '', 'recolher': '', 'vantagem': ''},
@@ -25127,6 +25168,7 @@ const _reviewedGlosses = {
     'fazer um escravo de': 'escravizar',
     'ganhar o controle sobre': 'escravizar',
     'escravizar totalmente': 'escravizar',
+    'fazer com que seja como um escravo': '',
   },
   'G2616': {
     'causar graves dificuldades': 'oprimir',
@@ -25479,6 +25521,7 @@ const _reviewedGlosses = {
   'G2828': {
     'festa em uma refeição': 'grupo comendo juntos',
     'reclinação': 'grupo comendo juntos',
+    'grupo comendo juntos': 'grupo reclinado',
   },
   'G2831': {
     'oscilar': 'ser atirado por ondas',
@@ -25502,7 +25545,7 @@ const _reviewedGlosses = {
     'liberal': 'pronto para compartilhar',
   },
   'G2844': {'participante': 'parceiro'},
-  'G2848': {'grão de semente': 'sementes'},
+  'G2848': {'grão de semente': 'semente'},
   'G2849': {'reduzir': '', 'castigar': 'punir'},
   'G2851': {'infligições penais': 'punição'},
   'G2854': {'cataplasma': 'pomada', 'gesso': 'pomada'},
@@ -26453,7 +26496,7 @@ const _reviewedGlosses = {
     'passiva ou casual': '',
   },
   'G3701': {'visualidade': 'visão', 'aparição': 'visão'},
-  'G3702': {'assados': 'cozidos'},
+  'G3702': {'assados': 'cozido'},
   'G3703': {'par-tide da estação': ''},
   'G3705': {'visto': 'visão', 'olhado': 'visão', 'espetáculo': 'visão'},
   'G3707': {'capaz de ser visto': 'visível'},
@@ -26488,6 +26531,7 @@ const _reviewedGlosses = {
   'G3716': {
     'ser de pé reto': 'viver direito',
     'ir diretamente para a frente': 'viver direito',
+    'viver como se deve': '',
   },
   'G3719': {'usar o amanhecer': '', 'reparar tempos': ''},
   'G3721': {'ao amanhecer': 'de manhã cedo'},
@@ -26517,12 +26561,16 @@ const _reviewedGlosses = {
     'precipitabilidade': 'violência súbita',
   },
   'G3733': {'ave': 'pássaro', 'galinha': 'pássaro'},
-  'G3734': {'de fronteira': 'limites', 'linha limite': 'limites'},
+  'G3734': {'de fronteira': 'limite', 'linha limite': 'limite'},
   'G3739': {'relativamente': ''},
   'G3740': {'como ou seja com g302': '', 'assim muitas vezes como': ''},
   'G3743': {'piedosamente': 'santo'},
   'G3744': {'fragrância': 'odor'},
-  'G3748': {'qualquer que': 'qualquer um', 'também qual mesmo': 'qualquer um'},
+  'G3748': {
+    'qualquer que': 'qualquer um',
+    'também qual mesmo': 'qualquer um',
+    'tanto faz': '',
+  },
   'G3749': {'artigos de barro': 'argila', 'frágil': 'argila'},
   'G3750': {'olfato': 'sensação de olfato'},
   'G3758': {'ah': 'aha'},
@@ -26587,7 +26635,7 @@ const _reviewedGlosses = {
   'G3832': {
     'com toda a família': 'juntamente com um agregado familiar inteiro',
   },
-  'G3833': {'armadura completa': 'armas e armaduras'},
+  'G3833': {'armadura completa': 'armadura'},
   'G3834': {'habilidade': 'astúcia', 'truque ou sofismas': 'astúcia'},
   'G3837': {'universalmente': 'em todo o lado'},
   'G3839': {'totalmente': 'em todo o lado'},
@@ -26669,8 +26717,15 @@ const _reviewedGlosses = {
   'G3894': {'rebelar-se': 'rebelião', 'irritação': 'rebelião'},
   'G3895': {'deixar de lado': 'abandonar', 'apostasar': 'abandonar'},
   'G3896': {'navegar perto': 'navegar por'},
-  'G3897': {'perto': 'muito semelhante', 'quase': 'muito semelhante'},
-  'G3898': {'de uma maneira próxima': 'muito semelhante'},
+  'G3897': {
+    'perto': 'muito semelhante',
+    'quase': 'muito semelhante',
+    'se assemelhando de perto': 'assemelhar-se de perto',
+  },
+  'G3898': {
+    'de uma maneira próxima': 'muito semelhante',
+    'se assemelhando de perto': 'assemelhar-se de perto',
+  },
   'G3899': {'viajar perto': 'passar'},
   'G3900': {
     'erro ou transgressão': 'transgressão',
@@ -26805,7 +26860,7 @@ const _reviewedGlosses = {
     'lar celestial': 'pátria',
   },
   'G3969': {'vida do pai': '', 'cristão': ''},
-  'G3970': {'tradicional': 'tradições'},
+  'G3970': {'tradicional': 'tradição'},
   'G3971': {'paterno': 'dos antepassados', 'hereditário': 'dos antepassados'},
   'G3974': {'paphos': 'Pafos', 'lugar em chipre': '', 'paphus': ''},
   'G3975': {
@@ -26833,8 +26888,8 @@ const _reviewedGlosses = {
   'G3984': {'teste': 'tentar', 'tentativa': 'tentar', 'experiência': 'tentar'},
   'G3987': {'testar': 'tentar'},
   'G3988': {
-    'persuadibilidade': 'meios de convencer',
-    'credulidade': 'meios de convencer',
+    'persuadibilidade': 'meio de convencer',
+    'credulidade': 'meio de convencer',
   },
   'G3989': {
     'mar profundo ou mar aberto': 'mar aberto',
@@ -27216,9 +27271,9 @@ const _reviewedGlosses = {
     'cristão': '',
   },
   'G4230': {
-    'transacção': 'atividades',
-    'transação': 'atividades',
-    'negociação': 'atividades',
+    'transacção': 'atividade',
+    'transação': 'atividade',
+    'negociação': 'atividade',
   },
   'G4231': {
     'estar envolvido em negócios': 'fazer negócios',
@@ -27293,8 +27348,8 @@ const _reviewedGlosses = {
     'germinar': 'brotar',
   },
   'G4262': {
-    'relativo às ovelhas': 'de ovelhas',
-    'através do qual foram conduzidos para jerusalém': 'de ovelhas',
+    'relativo às ovelhas': 'de ovelha',
+    'através do qual foram conduzidos para jerusalém': 'de ovelha',
   },
   'G4263': {'pessoa que é como uma ovelha': 'ovelha'},
   'G4264': {
@@ -28775,8 +28830,9 @@ const _reviewedGlosses = {
     'co-religionista': 'concidadão',
   },
   'G4849': {
-    'quarto de hóspedes': 'grupo comendo juntos',
-    'festa de bebida': 'grupo comendo juntos',
+    'quarto de hóspedes': 'grupo reclinado',
+    'festa de bebida': 'grupo reclinado',
+    'grupo comendo juntos': 'grupo reclinado',
   },
   'G4850': {'companheiro de idade': 'co-presbítero'},
   'G4852': {
@@ -29538,9 +29594,9 @@ const _reviewedGlosses = {
     'suportar os hábitos da pessoa': 'suportar',
   },
   'G5160': {
-    'nutrição': 'alimentos',
-    'rações': 'alimentos',
-    'alimento': 'alimentos',
+    'nutrição': 'alimento',
+    'rações': 'alimento',
+    'alimento': 'alimento',
   },
   'G5161': {'trofim': 'Trófimo', 'nutritivo': '', 'cristão': ''},
   'G5162': {
@@ -30420,11 +30476,11 @@ const _reviewedGlosses = {
     'cheirar': 'raivar',
   },
   'G5434': {
-    'madeira seca': 'gravetos',
-    'lenha': 'gravetos',
-    'paus': 'gravetos',
-    'galho seco': 'gravetos',
-    'dessecado': 'gravetos',
+    'madeira seca': 'graveto',
+    'lenha': 'graveto',
+    'paus': 'graveto',
+    'galho seco': 'graveto',
+    'dessecado': 'graveto',
   },
   'G5435': {'região da ásia menor': ''},
   'G5436': {
@@ -30668,13 +30724,14 @@ const _reviewedGlosses = {
     'fornecer': 'prover',
   },
   'G5525': {'anel': 'dança', 'choir': 'dança'},
-  'G5527': {'comida': 'alimentos', 'forragem': 'alimentos'},
+  'G5527': {'comida': 'alimento', 'forragem': 'alimento'},
   'G5529': {'chuzas': 'Chuza', 'oficial de herodes': ''},
   'G5533': {'empréstimo-oferta': 'devedor'},
   'G5534': {
-    'necessita ser': 'deve',
-    'deve ou deve ser': 'deve',
-    'necessita': 'deve',
+    'necessita ser': 'ser necessário',
+    'deve ou deve ser': 'ser necessário',
+    'necessita': 'ser necessário',
+    'deve': 'ser necessário',
   },
   'G5535': {
     'estar sem': 'ter necessidade',
@@ -32511,8 +32568,8 @@ const _reviewedGlosses = {
   },
   'G3599': {'dente': 'dente', 'um "dente"': 'dente'},
   'G3609A': {
-    'criados domésticos': 'criados domésticos',
-    'os criados domésticos': 'criados domésticos',
+    'criados domésticos': 'criado doméstico',
+    'os criados domésticos': 'criado doméstico',
     'doméstico, i.e. (como substantivo), parente, aderente':
         'criados domésticos',
   },
@@ -32938,9 +32995,9 @@ const _reviewedGlosses = {
     'grãos, especialmente trigo': 'trigo',
   },
   'G4621A': {
-    'alimentos': 'alimentos',
-    'grãos': 'alimentos',
-    'grãos, especialmente trigo': 'alimentos',
+    'alimentos': 'alimento',
+    'grãos': 'alimento',
+    'grãos, especialmente trigo': 'alimento',
   },
   'G4629': {'vestuário': 'roupa'},
   'G4634': {
@@ -32974,11 +33031,11 @@ const _reviewedGlosses = {
         'semear sobre',
   },
   'G4699': {'esponja': 'esponja', 'um "esponja"': 'esponja'},
-  'G4700': {'cinzas': 'cinzas'},
+  'G4700': {'cinzas': 'cinza'},
   'G4718': {
-    'uvas': 'uvas',
-    'cacho de uvas': 'uvas',
-    'um cacho de uvas (como se entrelaçadas)': 'uvas',
+    'uvas': 'uva',
+    'cacho de uvas': 'uva',
+    'um cacho de uvas (como se entrelaçadas)': 'uva',
   },
   'G4723': {
     'estéril': 'estéril',
@@ -33286,9 +33343,9 @@ const _reviewedGlosses = {
     'um "chasm" ou vaga (intervalo intransponível)': 'abismo',
   },
   'G5502': {
-    'querubins': 'querubins',
-    'criatura alada': 'querubins',
-    '"cherubim" (isto é, querubins ou querubins)': 'querubins',
+    'querubins': 'querubim',
+    'criatura alada': 'querubim',
+    '"cherubim" (isto é, querubins ou querubins)': 'querubim',
   },
   'G5503': {
     'viúva': 'viúva',
@@ -36030,6 +36087,26 @@ const _reviewedGlosses = {
   'G2258': {'etc. estava': 'estar', 'eu tu': ''},
   'G5025': {'etc. estes': 'estas', 'para ou com ou por': ''},
   'H8345': {'ord. ou fraccionado': 'fracionado'},
+  'G2071': {'será': 'ser'},
+  'G2252': {'eu estava': 'ser'},
+  'G3801': {'ser único e o que era e o que vinha': ''},
+  'G5600': {
+    'deve': '',
+    'poderia': 'poder',
+    'deveria': 'dever',
+    'bem como com outras partículas': '',
+    'também com g1487 e seus compostos': '',
+    'pode': '',
+  },
+  'G2041': {'resultado do que foi feito': ''},
+  'G4632': {
+    'esposa como contribuindo para a utilidade do marido]': '',
+    'bens': 'bem',
+    'mercadorias': 'mercadoria',
+  },
+  'G3364': {'dupla negativa fortalecendo a negação': ''},
+  'G2590': {'chegou a hora da colheita': ''},
+  'G1498': {'pode': 'ser', 'poderia ou deveria ser': ''},
 };
 
 const _reviewedCompoundGlosses = {

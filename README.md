@@ -243,7 +243,13 @@ raiz hebraica muda conforme o tronco verbal (binyan) — por exemplo למד,
 determinados troncos, os sentidos são separados pelo tronco, exibido em
 negrito (**Qal**, **Piel**, **Hifil**…), com os significados na formatação
 normal logo em seguida; sentidos sem tronco identificado aparecem por
-último, sem rótulo. Gerúndios aparecem como
+último, sem rótulo. A mesma regra vale para o grego: verbos aparecem
+sempre no infinitivo e substantivos, adjetivos e artigos no nominativo
+singular, inclusive em palavras gregas sem número de Strong nas edições
+importadas (frequentes na Septuaginta), cujo lema provável é derivado da
+forma e da etiqueta morfológica — por exemplo κατέκαμψαν (aoristo de
+κάμπτω) exibe “curvar-se”; nomes próprios capitalizados não são
+derivados. Gerúndios aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados
 (“especificamente”) são omitidos, “algo escrito” aparece sem o pronome
