@@ -31352,6 +31352,35 @@ const _reviewedGlosses = {
   'G1535': {'se também': 'quer', 'se ... se': 'quer', 'quer ... ou': 'quer'},
   'G1538': {'cada': 'cada'},
   'G1539': {'em todos os momentos': 'sempre', 'em todas as ocasiões': 'sempre'},
+  'G1540': {'cem': 'cem'},
+  'G1542': {'100 vezes': 'cem vezes', 'cem vezes mais': 'cem vezes'},
+  'G1561': {'esperar': 'expectativa', 'expectativa': 'expectativa'},
+  'G1573A': {
+    'perder a coragem': 'desanimar',
+    'desistir': 'desanimar',
+    'desanimar-se': 'desanimar',
+    'para ficar desanimado': 'desanimar',
+    'para perder a coragem': 'desanimar',
+    'ser (mau ou) fraco, ou seja (por implicação) falhar (no coração)':
+        'desanimar',
+  },
+  'G1599': {
+    'enviar': 'enviar',
+    'para enviar': 'enviar',
+    'para enviar adiante': 'enviar',
+  },
+  'G1604': {
+    'fim': 'conclusão',
+    'completação': 'conclusão',
+    'conclusão': 'conclusão',
+  },
+  'G1610': {
+    'arrancar': 'arrancar pela raiz',
+    'puxar para fora pelas raízes': 'arrancar pela raiz',
+    'para arrancar': 'arrancar pela raiz',
+    'para puxar para fora pelas raízes': 'arrancar pela raiz',
+  },
+  'G1623': {'sexta': 'sexto'},
 };
 
 const _reviewedCompoundGlosses = {
