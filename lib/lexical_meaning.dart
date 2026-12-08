@@ -31978,6 +31978,42 @@ const _reviewedGlosses = {
     'para casa permanentemente, ou seja, residir (literalmente ou figurativamente)':
         'habitar',
   },
+  'G2732': {
+    'habitação': 'habitação',
+    'local de habitação': 'habitação',
+    'um local de habitação': 'habitação',
+  },
+  'G2735A': {
+    'correção': 'correção',
+    'reforma': 'correção',
+    'algo feito totalmente vertical, ou seja, (figurativamente) retificação (especialmente, boa administração pública)':
+        'correção',
+  },
+  'G2736A': {'abaixo': 'abaixo', 'menos': 'abaixo', 'para baixo': 'abaixo'},
+  'G2739': {
+    'queimar': 'queimar',
+    'danos causados pelo calor': 'queimar',
+    'a danos causados pelo calor': 'queimar',
+    'para queimar': 'queimar',
+  },
+  'G2743A': {
+    'tornar insensível': 'tornar insensível',
+    'de recusar - se a escutar a consciência': 'tornar insensível',
+    'ser completamente insensível a': 'tornar insensível',
+    'para a marca ("cauterizar"), ou seja (por implicação) para tornar insensível (figurativamente)':
+        'tornar insensível',
+  },
+  'G2744A': {
+    'vangloriar-se': 'vangloriar-se',
+    'para se vangloriar': 'vangloriar-se',
+    'para vangloriar-se (em bom ou mau senso)': 'vangloriar-se',
+  },
+  'G2763': {'oleiro': 'oleiro', 'um oleiro': 'oleiro'},
+  'G2771': {
+    'ganho': 'ganho',
+    'lucro': 'ganho',
+    'ganho (caso específico ou genitivo)': 'ganho',
+  },
 };
 
 const _reviewedCompoundGlosses = {
