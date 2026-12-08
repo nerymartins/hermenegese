@@ -29262,6 +29262,41 @@ const _reviewedGlosses = {
   'G5022': {'boi': 'touro'},
   'G5023': {'estas coisas': 'este', 'ou seja': 'este'},
   'G5027': {'local de enterro': 'sepultamento', 'sepultamento': 'sepultamento'},
+  'G5029': {'possivelmente': 'talvez', 'em breve': 'talvez'},
+  'G5034': {
+    'tempo muito curto': 'rapidez',
+    'rapidamente': 'rapidez',
+    'em pressa': 'rapidez',
+    'breve espaço': 'rapidez',
+  },
+  'G5038': {'parede': 'muro da cidade'},
+  'G5039': {
+    'evidência': 'prova',
+    'símbolo': 'prova',
+    'critério de certeza': 'prova',
+    'prova convincente': 'prova',
+  },
+  'G5040': {
+    'meu querido amigo': 'meu filho',
+    'meu querido homem': 'meu filho',
+    'meu caro rapaz': 'meu filho',
+    'minha querida': 'meu filho',
+    'criança': 'meu filho',
+    'queridas': 'meu filho',
+  },
+  'G5041': {
+    'suportar': 'dar à luz',
+    'ser um filho-portador': 'dar à luz',
+    'pai': 'dar à luz',
+  },
+  'G5042': {'suportar': 'parto', 'parir': 'parto', 'maternidade': 'parto'},
+  'G5044': {
+    'para trás': 'criar filhos',
+    'trazer acima': 'criar filhos',
+    'aumentar': 'criar filhos',
+    'ser uma criança': 'criar filhos',
+    'cumprir as funções de uma mãe': 'criar filhos',
+  },
 };
 
 const _reviewedCompoundGlosses = {
