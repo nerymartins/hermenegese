@@ -26955,6 +26955,30 @@ const _reviewedGlosses = {
     'impostor ou enganador': 'enganador',
   },
   'G4109': {'placa de moldagem': 'Comprimido', 'tablet': 'Comprimido'},
+  'G4111': {
+    'fazer': 'moldar',
+    'formatar': 'moldar',
+    'à moda': 'moldar',
+    'forma ou fabricação': '',
+  },
+  'G4112': {
+    'fabrico': 'falso',
+    'inventado': 'falso',
+    'moldado': 'falso',
+    'artificial ou fictício': 'falso',
+  },
+  'G4115': {'fazer ampla': 'ampliar'},
+  'G4116': {'avenida': 'rua larga'},
+  'G4117': {'objeto tecido': 'trançado', 'trança': 'trançado'},
+  'G4120': {'trança': 'tecer', 'cordéis ou tranças': 'tecer'},
+  'G4122': {'exploração': 'explorar', 'ser cobiçoso': 'tirar partido de'},
+  'G4123': {
+    'pessoa cobiçada': 'pessoa gananciosa',
+    'ganancioso': 'pessoa gananciosa',
+    'daí um defraudador': 'pessoa gananciosa',
+    'ansioso para ganhar avareza': 'pessoa gananciosa',
+    'holding mais': 'pessoa gananciosa',
+  },
 };
 
 const _reviewedCompoundGlosses = {
