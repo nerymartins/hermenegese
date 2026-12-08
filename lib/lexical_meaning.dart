@@ -34611,6 +34611,34 @@ const _reviewedGlosses = {
     'é redondo': 'em círculos',
   },
   'H4533': {'véu': 'véu'},
+  'H4548A': {'prego': 'prego', 'peg': 'prego'},
+  'H4576': {'enxada': 'enxada'},
+  'H4588': {'escuridão': 'escuridão', 'sombras': 'escuridão'},
+  'H4601B': {
+    'Maaca': 'Maaca',
+    'Maacate': 'Maaca',
+    'maacate': 'Maaca',
+    'maakah': 'Maaca',
+    'nome de um lugar na Síria': 'Maaca',
+    'também de um mesopotâmio': 'Maaca',
+    'de três israelitas': 'Maaca',
+    'e de quatro israelitas e uma mulher síria': 'Maaca',
+  },
+  'H4624': {'parapeito': 'parapeito', 'parapet': 'parapeito'},
+  'H4641A': {
+    'Maaseias': 'Maaseias',
+    'maaséias': 'Maaseias',
+    'nome de dezesseis israelitas': 'Maaseias',
+  },
+  'H4641B': {
+    'Maaseias': 'Maaseias',
+    'maaséias': 'Maaseias',
+    'nome de dezesseis israelitas': 'Maaseias',
+  },
+  'H4648': {
+    'Mefibosete': 'Mefibosete',
+    'nome de dois israelitas': 'Mefibosete',
+  },
 };
 
 const _reviewedCompoundGlosses = {
