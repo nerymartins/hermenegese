@@ -34769,6 +34769,27 @@ const _reviewedGlosses = {
     'ou as pessoas': 'juventude',
     'início da vida': 'juventude',
   },
+  'H5283': {
+    'Naamã': 'Naamã',
+    'nome de um israelita e de um damasceno': 'Naamã',
+  },
+  'H5347': {'fêmea': 'fêmea', 'mulher': 'fêmea'},
+  'H5355': {
+    'inocente': 'inocente',
+    'livre de obrigações': 'inocente',
+    'não imputável': 'inocente',
+    'isento': 'inocente',
+  },
+  'H5357': {'fenda': 'fenda'},
+  'H5386': {'dívida': 'dívida'},
+  'H5388': {'esquecimento': 'esquecimento'},
+  'H5390': {'beijo': 'beijo'},
+  'H5417': {
+    'Natanael': 'Natanael',
+    'Netanel': 'Natanael',
+    'netanel': 'Natanael',
+    'nome de dez israelitas': 'Natanael',
+  },
 };
 
 const _reviewedCompoundGlosses = {
