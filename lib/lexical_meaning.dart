@@ -33235,6 +33235,37 @@ const _reviewedGlosses = {
     'para baixar': 'baixar',
     'para baixar (como em um vazio)': 'baixar',
   },
+  'G5490': {
+    'abismo': 'abismo',
+    'chasm': 'abismo',
+    'um "chasm" ou vaga (intervalo intransponível)': 'abismo',
+  },
+  'G5502': {
+    'querubins': 'querubins',
+    'criatura alada': 'querubins',
+    '"cherubim" (isto é, querubins ou querubins)': 'querubins',
+  },
+  'G5503': {
+    'viúva': 'viúva',
+    'viúva (como sem marido), literalmente ou figurativamente': 'viúva',
+  },
+  'G5507': {'mil': 'mil'},
+  'G5510': {'neve': 'neve'},
+  'G5512A': {
+    'zombar': 'zombar',
+    'zombaria': 'zombar',
+    'brincar com': 'zombar',
+    'a jeer': 'zombar',
+    'para brincar com': 'zombar',
+    'para jogar fora o lábio, i.e. jeer em': 'zombar',
+  },
+  'G5513': {'morno': 'morno', 'tépido': 'morno'},
+  'G5522A': {
+    'pó': 'pó',
+    'solo': 'pó',
+    'um montão (como derramado), ou seja, lixo': 'pó',
+    'sujidade solta': 'pó',
+  },
 };
 
 const _reviewedCompoundGlosses = {
