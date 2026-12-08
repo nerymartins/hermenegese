@@ -32741,6 +32741,36 @@ const _reviewedGlosses = {
     'mansidão, por implicação, humildade': 'mansidão',
   },
   'G4246': {'ancião': 'ancião', 'velho': 'ancião', 'um velho': 'ancião'},
+  'G4247': {'mulher idosa': 'mulher idosa', 'uma mulher idosa': 'mulher idosa'},
+  'G4249': {
+    'serrar ao meio': 'serrar ao meio',
+    'cortar em dois com uma serra': 'serrar ao meio',
+    'serrar em dois': 'serrar ao meio',
+    'para cortar em dois com uma serra': 'serrar ao meio',
+    'para serrar em dois': 'serrar ao meio',
+  },
+  'G4294': {
+    'preparar com antecedência': 'preparar com antecedência',
+    'para preparar com antecedência': 'preparar com antecedência',
+  },
+  'G4319A': {
+    'mendigo': 'mendigo',
+    'perguntar repetidamente (importação), ou seja, solicitar': 'mendigo',
+  },
+  'G4332A': {
+    'servir': 'servir',
+    'para servir': 'servir',
+    'para sentar perto, ou seja, assistir como um servo': 'servir',
+  },
+  'G4347A': {
+    'aderir': 'aderir',
+    'para se tornar uma parte de': 'aderir',
+    'para aderir': 'aderir',
+    'para se juntar a': 'aderir',
+    'para colar, ou seja, (figurativamente) para aderir': 'aderir',
+  },
+  'G4353': {'adorador': 'adorador', 'um adorador': 'adorador'},
+  'G4373': {'recentemente': 'recentemente'},
 };
 
 const _reviewedCompoundGlosses = {
