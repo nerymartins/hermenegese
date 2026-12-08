@@ -33301,6 +33301,20 @@ const _reviewedGlosses = {
     'comprar': 'comprar',
     'comprar (sinónimos com o G4092 anterior)': 'comprar',
   },
+  'G5609': {'ovo': 'ovo', 'ovo de galinha': 'ovo', 'um "ovo"': 'ovo'},
+  'G5612': {'rugir': 'rugir', 'uivar': 'rugir', 'para "roar"': 'rugir'},
+  'G5618': {
+    'assim como': 'assim como',
+    'Assim como': 'assim como',
+    'como': 'assim como',
+    'assim como, ou seja, exatamente como': 'assim como',
+  },
+  'G5621A': {
+    'orelha': 'orelha',
+    'orelha{n:001}': 'orelha',
+    'uma orelha, ou seja, uma das orelhas, ou talvez o lobo da orelha':
+        'orelha',
+  },
 };
 
 const _reviewedCompoundGlosses = {
