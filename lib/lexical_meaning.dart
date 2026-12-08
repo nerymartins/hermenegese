@@ -28399,6 +28399,33 @@ const _reviewedGlosses = {
   'G4725': {'grinalda': 'coroa', 'coroa de flores para mostrar': 'coroa'},
   'G4726': {'geme': 'gemido', 'suspirar': 'gemido', 'suspiro': 'gemido'},
   'G4730': {'calamidade': 'dificuldade', 'estreiteza de espaço': 'dificuldade'},
+  'G4733': {
+    'ser firme em': 'firmeza',
+    'posição firme': 'firmeza',
+    'estabelecido': 'firmeza',
+    'confirmação': 'firmeza',
+  },
+  'G4734': {'cristão': ''},
+  'G4743': {
+    'momento': 'instante',
+    'relâmpago': 'instante',
+    'instantânea': 'instante',
+    'flash': 'instante',
+    'ponto de tempo': 'instante',
+  },
+  'G4745': {
+    'alpendre': 'pórtico',
+    'colunata ou piazza interior': 'pórtico',
+    'colunata': 'pórtico',
+  },
+  'G4749': {
+    'equipamento': 'roupão longo',
+    'vestido comprido': 'roupão longo',
+    'roubo': 'roupão longo',
+  },
+  'G4751': {'abertura': 'estômago', 'estómago': 'estômago'},
+  'G4752': {'serviço militar': 'guerra', 'carreira apostólica': 'guerra'},
+  'G4757': {'campista': 'soldado', 'guerreiro': 'soldado'},
 };
 
 const _reviewedCompoundGlosses = {
