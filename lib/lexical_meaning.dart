@@ -30891,6 +30891,18 @@ const _reviewedGlosses = {
   'G30A': {'navio': 'recipiente'},
   'G45': {'âncora (como torto)': 'âncora'},
   'G57': {'desconhecido': 'desconhecido'},
+  'G83': {'incerteza': 'incerteza'},
+  'G90A': {
+    'sinceridade': 'integridade',
+    'incorruptibilidade': 'integridade',
+    'pureza': 'integridade',
+  },
+  'G95': {'injusto': 'injustamente'},
+  'G95A': {'administrador': 'Admin'},
+  'G99': {'incluindo o jónico': 'Mar Adriático'},
+  'G103': {'cantar': 'cantar'},
+  'G105': {'abutre': 'águia'},
+  'G121': {'sem culpa': 'inocente'},
 };
 
 const _reviewedCompoundGlosses = {
