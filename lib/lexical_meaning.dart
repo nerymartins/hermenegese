@@ -24786,6 +24786,21 @@ const _reviewedGlosses = {
             's symmetria':
         '',
   },
+  'G2365': {
+    'Pyrrho'
+            's early work':
+        '',
+  },
+  'G2366': {
+    'Pyrrho'
+            's epimerismos':
+        '',
+  },
+  'G2367': {
+    'Pyrrho'
+            's logos':
+        '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
