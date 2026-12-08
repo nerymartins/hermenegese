@@ -25493,6 +25493,18 @@ const _reviewedGlosses = {
   },
   'G2879': {'korah': 'Corá', 'israelita': '', 'core': '', 'korach': ''},
   'G2881': {'habitante de corinto': 'coríntio'},
+  'G2882': {'cidade da grécia': '', 'corintus': ''},
+  'G2883': {'cornelius': 'Cornélio', 'romano': ''},
+  'G2884': {'cor': 'coro', 'medida específica': 'coro'},
+  'G2885': {
+    'adorno': 'adornar',
+    'para rapé': '',
+    'colocar em ordem adequada': 'adornar',
+  },
+  'G2886': {'mundana': 'mundano'},
+  'G2890': {'quartus': 'Quarto', 'cristão': ''},
+  'G2891': {'cumi': 'levantar', 'levante-se': 'levantar'},
+  'G2892': {'custódia': 'guarda', 'sentinela romana': 'guarda'},
 };
 
 const _reviewedCompoundGlosses = {
