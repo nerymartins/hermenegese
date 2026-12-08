@@ -29210,6 +29210,37 @@ const _reviewedGlosses = {
     'tabernæ': 'estalagem',
     'inn': 'estalagem',
   },
+  'G5000': {
+    'tabitha': 'Tabita',
+    'tabjetha': 'Tabita',
+    'mulher cristã': '',
+    'gazela': '',
+  },
+  'G5001': {
+    'de forma ordenada': 'ordem',
+    'boa ordem': 'ordem',
+    'ordenado em arranjo': 'ordem',
+    'série ou sucessão': 'ordem',
+  },
+  'G5002': {
+    'determinado': 'fixado',
+    'escolhido': 'fixado',
+    'organizado': 'fixado',
+    'nomeado ou declarado': 'fixado',
+  },
+  'G5003': {
+    'ser triste': 'ser miserável',
+    'lamentar': 'ser miserável',
+    'ser infeliz': 'ser miserável',
+    'perceber a própria miséria': 'ser miserável',
+  },
+  'G5004': {'dificuldade': 'miséria', 'calamidade': 'miséria'},
+  'G5005': {'patético': 'miserável', 'durar o julgamento': 'miserável'},
+  'G5006': {
+    'talento-like em peso': 'pesar um talento',
+    'pesando um talento': 'pesar um talento',
+  },
+  'G5007': {'saldo': 'talento'},
 };
 
 const _reviewedCompoundGlosses = {
