@@ -27884,6 +27884,19 @@ const _reviewedGlosses = {
     'raiz': 'enraizar',
     'tornar-se estável': 'enraizar',
   },
+  'G4493': {'empurrão do olho': 'piscar', 'instante': 'piscar'},
+  'G4494': {'ser jogado sobre': 'agitar', 'subir': 'agitar'},
+  'G4497': {'israelita': '', 'rechobam': 'Roboão'},
+  'G4498': {'rhoda': 'Rode', 'serva': ''},
+  'G4499': {'rhodes': 'Rodes', 'rhodus': 'Rodes', 'ilha do mediterrâneo': ''},
+  'G4500': {
+    'com um ruído de correria': 'com um ruído estridente',
+    'com um acidente': 'com um ruído estridente',
+    'zunir': 'com um ruído estridente',
+    'zunindo': 'com um ruído estridente',
+  },
+  'G4502': {'reuben': 'Rúben', 'israelita': '', 'ruben': 'Rúben'},
+  'G4503': {'moabita': '', 'ruth': 'Rute'},
 };
 
 const _reviewedCompoundGlosses = {
