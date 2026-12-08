@@ -29350,6 +29350,19 @@ const _reviewedGlosses = {
     'quaternião ou pelotão de quatro soldados romanos':
         'grupo de quatro soldados',
   },
+  'G5070': {'quatro vezes mil': 'quatro mil'},
+  'G5071': {'400': 'quatrocentos'},
+  'G5072': {'espaço de quatro meses': 'durante quatro meses'},
+  'G5073': {'quatro vezes': 'quádruplo', 'quatro vezes mais': 'quádruplo'},
+  'G5077': {'consumir': 'reduzir a cinzas', 'incinerar': 'reduzir a cinzas'},
+  'G5078': {
+    'embarcações': 'arte',
+    'ocupação': 'arte',
+    'profissão': 'arte',
+    'habilidade': 'arte',
+  },
+  'G5079': {'fundador': 'artesão'},
+  'G5080': {'ficar líquido': 'derreter', 'liquefação': 'derreter'},
 };
 
 const _reviewedCompoundGlosses = {
