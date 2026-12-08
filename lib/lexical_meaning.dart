@@ -24964,6 +24964,31 @@ const _reviewedGlosses = {
   'G2513': {'limpo (literalmente ou figurativamente)': ''},
   'G2515': {'fezes': '', 'banco': 'assento'},
   'G2516': {'sentar': 'sentar-se', 'sessão': 'sentar-se'},
+  'G2517': {
+    'em ordem': 'em sequência',
+    'após o outro': 'em sequência',
+    'posteriormente': 'em sequência',
+    'consecutivamente': 'em sequência',
+  },
+  'G2519': {'guia': 'instrutor'},
+  'G2520': {'como tornando-se': '', 'alcançar': ''},
+  'G2522': {'quotidiana': 'diariamente'},
+  'G2527': {
+    'completo': 'completamente',
+    'totalidade': 'completamente',
+    'em geral': '',
+    'inteiramente': 'completamente',
+  },
+  'G2528': {
+    'para o braço completamente': 'armar completamente',
+    'equipar totalmente com armadura': 'armar completamente',
+  },
+  'G2529': {
+    'aprender sobre': 'perceber',
+    'contemplar plenamente': 'perceber',
+    'distintamente apreender': 'perceber',
+  },
+  'G2532': {'mesmo': 'também', 'além disso': 'também'},
 };
 
 const _reviewedCompoundGlosses = {
