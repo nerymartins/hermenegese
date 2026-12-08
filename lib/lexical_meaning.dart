@@ -32124,6 +32124,45 @@ const _reviewedGlosses = {
     'mosquito': 'mosquito',
     'um mosquito (do seu proboscis ardor)': 'mosquito',
   },
+  'G2977': {
+    'em segredo': 'em segredo',
+    'privado': 'em segredo',
+    'secretamente': 'em segredo',
+    'em privado': 'em segredo',
+  },
+  'G2987': {
+    'brilho': 'brilho',
+    'brilhar': 'brilho',
+    'radiância': 'brilho',
+    'brilhando': 'brilho',
+    'brilhosidade': 'brilho',
+  },
+  'G2995': {'garganta': 'garganta', 'a garganta ("larynx")': 'garganta'},
+  'G2997A': {
+    'estourar': 'estourar',
+    'estourar aberto': 'estourar',
+    'para estourar aberto': 'estourar',
+    'para rachar aberto (de uma queda)': 'estourar',
+  },
+  'G3006': {
+    'liso': 'liso',
+    'suave': 'liso',
+    'nível': 'liso',
+    'suave, ou seja, "nível"': 'liso',
+  },
+  'G3013': {'floco': 'floco', 'escala': 'floco', 'um floco': 'floco'},
+  'G3017': {
+    'Levi': 'Levi',
+    'levi': 'Levi',
+    'Levi, o nome de três israelitas': 'Levi',
+  },
+  'G3021': {
+    'branquear': 'branquear',
+    'fazer branco': 'branquear',
+    'clarear': 'branquear',
+    'para fazer branco': 'branquear',
+    'para clarear': 'branquear',
+  },
 };
 
 const _reviewedCompoundGlosses = {
