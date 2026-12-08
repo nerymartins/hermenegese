@@ -26888,6 +26888,39 @@ const _reviewedGlosses = {
     'enlouquecer': 'transformar',
   },
   'G4063': {'correr': 'correr ao redor', 'atravessar': 'correr ao redor'},
+  'G4064': {'transporte para cá e para lá': 'transportar'},
+  'G4065': {
+    'invalidar a autoridade de': 'desconsiderar',
+    'rejeitar': 'desconsiderar',
+    'pensar além': '',
+    'depreciar': 'desconsiderar',
+  },
+  'G4066': {
+    'em torno da região': 'região circundante',
+    'com g1093 implicada vizinhança': 'região circundante',
+    'circunjacente como': 'região circundante',
+  },
+  'G4067': {
+    'offscourings': 'lixo',
+    'escovado ao redor': 'lixo',
+    '-resíduos': 'lixo',
+    'escória': 'lixo',
+  },
+  'G4068': {
+    'para se gabar': 'vangloriar-se',
+    'ser um gaggart': 'vangloriar-se',
+    'talvez por reduplicação da base de g4008': '',
+    'vangloriar': 'vangloriar-se',
+  },
+  'G4069': {'persis': 'Pérsis', 'mulher persa': '', 'mulher cristã': ''},
+  'G4070': {'no ano passado': 'ano passado'},
+  'G4074': {
+    'peter': 'Pedro',
+    'como nome': '',
+    'rocha': '',
+    'petrus': '',
+    'apóstolo': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
