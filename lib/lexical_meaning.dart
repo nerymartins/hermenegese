@@ -26608,6 +26608,23 @@ const _reviewedGlosses = {
   'G3885': {'como se dissolvido': 'paralisado', 'paralítico': 'paralisado'},
   'G3888': {'para se relacionar próximo': ''},
   'G3889': {'consolação propriedade': '', 'abstracto': ''},
+  'G3890': {
+    'consolação de forma adequada': 'consolação',
+    'concreta': 'consolação',
+  },
+  'G3891': {
+    'desobedecer': 'violar a lei',
+    'transgredir': 'violar a lei',
+    'desobediência': 'violar a lei',
+    'transgressão': 'violar a lei',
+    'ser contra a lei': 'violar a lei',
+  },
+  'G3892': {'mal fazer': 'ato sem lei', 'transgressão': 'ato sem lei'},
+  'G3893': {'amargurar ao lado': '', 'exasperar': 'rebelar-se'},
+  'G3894': {'rebelar-se': 'rebelião', 'irritação': 'rebelião'},
+  'G3895': {'deixar de lado': 'abandonar', 'apostasar': 'abandonar'},
+  'G3896': {'navegar perto': 'navegar por'},
+  'G3897': {'perto': 'muito semelhante', 'quase': 'muito semelhante'},
 };
 
 const _reviewedCompoundGlosses = {
