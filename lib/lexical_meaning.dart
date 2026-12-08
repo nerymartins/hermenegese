@@ -25820,6 +25820,27 @@ const _reviewedGlosses = {
     'idólatra': '',
   },
   'G3155': {'sem qualquer finalidade': 'em vão', 'insensatez': 'em vão'},
+  'G3157': {'israelita': ''},
+  'G3160': {'israelita': '', 'matitias': ''},
+  'G3161': {'israelita e um cristão': '', 'matitias': ''},
+  'G3163': {'batalha': 'luta', 'controvérsia': 'luta'},
+  'G3164': {'para a guerra': '', 'discutir': 'luta', 'disputar': 'luta'},
+  'G3167': {'magnífico': 'grande ação'},
+  'G3171': {
+    'grande': 'grandemente',
+    'grandeza': 'grandemente',
+    'intenso': 'grandemente',
+    'ótimo': 'grandemente',
+    'terrível': '',
+    'muito': 'grandemente',
+  },
+  'G3174': {
+    'grande': 'grandeza',
+    'intenso': 'grandeza',
+    'ótimo': 'grandeza',
+    'terrível': '',
+    'magnitude': 'grandeza',
+  },
 };
 
 const _reviewedCompoundGlosses = {
