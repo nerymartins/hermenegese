@@ -29130,6 +29130,50 @@ const _reviewedGlosses = {
   },
   'G4965': {'sychar': 'Sicar', 'shekar': 'Sicar', 'lugar na palestina': ''},
   'G4968': {'vítima': 'sacrifício'},
+  'G4969': {'ao abate': 'matar', 'abater': 'matar', 'mutilar': 'matar'},
+  'G4970': {
+    'grande': 'muito',
+    'violentamente': 'muito',
+    'terrível': 'muito',
+    'excessivamente': 'muito',
+    'de derivação incerta como': 'muito',
+    'em alto grau': 'muito',
+  },
+  'G4971': {
+    'grande': 'muito',
+    'violentamente': 'muito',
+    'terrível': 'muito',
+    'excessivamente': 'muito',
+  },
+  'G4975': {'sobre': 'quase', 'próximo': 'quase'},
+  'G4979': {
+    'de derivação incerta': 'corda',
+    'de derivação incerta)': 'corda',
+    'arremesso': 'corda',
+    'cominho de relva ou gravata': 'corda',
+    'cabo': 'corda',
+  },
+  'G4981': {
+    'salão de palestras': 'escola',
+    'vadiagem ou o lazer': 'escola',
+    'vadiagem': 'escola',
+    'lazer': 'escola',
+  },
+  'G4984': {
+    'corpóreo ou físico': 'físico',
+    'forma corporal': 'físico',
+    'corpórea': 'físico',
+    'corpóreo': 'físico',
+    'corporal': 'físico',
+  },
+  'G4985': {
+    'forma corporal': 'físico',
+    'corpórea': 'físico',
+    'físico': 'físico',
+    'corpóreo': 'físico',
+    'corporal': 'físico',
+    'realmente': 'na realidade',
+  },
 };
 
 const _reviewedCompoundGlosses = {
