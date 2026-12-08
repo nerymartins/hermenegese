@@ -30991,6 +30991,14 @@ const _reviewedGlosses = {
     'acto de matar': 'execução',
   },
   'G338': {'sem culpa': 'inocente'},
+  'G340': {'restaurar': 'renovar', 'devolver': 'renovar'},
+  'G342': {'renovar': 'renovação', 'fazer novo': 'renovação'},
+  'G349': {'gritar': 'gritar'},
+  'G356': {'em relação a': 'proporção', 'em proporção a': 'proporção'},
+  'G359': {'deixar esta vida': 'morte', 'morrer': 'morte', 'partida': 'morte'},
+  'G361': {'sem culpa': 'sem pecado'},
+  'G362': {'esperar': 'esperar'},
+  'G367': {'nome de três israelitas': '', 'israelitas': ''},
 };
 
 const _reviewedCompoundGlosses = {
