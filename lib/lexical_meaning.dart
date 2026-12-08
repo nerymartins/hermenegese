@@ -34135,6 +34135,34 @@ const _reviewedGlosses = {
     'chileno': 'Hilém',
     'lugar na Palestina': 'Hilém',
   },
+  'H2433': {'graça': 'graça', 'beleza': 'graça', 'elegância': 'graça'},
+  'H2451': {
+    'sabedoria': 'sabedoria',
+    'inteligência': 'sabedoria',
+    'habilidade': 'sabedoria',
+  },
+  'A2452': {
+    'sabedoria': 'sabedoria',
+    'inteligência': 'sabedoria',
+    'habilidade': 'sabedoria',
+  },
+  'H2454': {
+    'sabedoria': 'sabedoria',
+    'inteligência': 'sabedoria',
+    'habilidade': 'sabedoria',
+  },
+  'H2472': {'sonho': 'sonho'},
+  'H2504': {'lombos': 'lombos', 'quadris': 'lombos'},
+  'H2537A': {
+    'Hamutal': 'Hamutal',
+    'chamutal ou chamital': 'Hamutal',
+    'israelitas': 'Hamutal',
+  },
+  'H2537B': {
+    'Hamutal': 'Hamutal',
+    'chamutal ou chamital': 'Hamutal',
+    'israelitas': 'Hamutal',
+  },
 };
 
 const _reviewedCompoundGlosses = {
