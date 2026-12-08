@@ -26295,6 +26295,30 @@ const _reviewedGlosses = {
   },
   'G3617': {'chefe de uma família': 'capitão do agregado familiar'},
   'G3621': {'propriedade': 'gerir uma casa'},
+  'G3626': {'morador em casa': 'dona de casa', 'domesticado': 'dona de casa'},
+  'G3627': {
+    'misericórdia': 'mostrar compaixão',
+    'terna compaixão': 'mostrar compaixão',
+    'exercer piedade': 'mostrar compaixão',
+  },
+  'G3628': {
+    'mostrar compaixão': 'compaixão',
+    'misericórdia': 'compaixão',
+    'terna compaixão': 'compaixão',
+    'pena': 'compaixão',
+  },
+  'G3630': {'bebedor habitual': 'bêbado'},
+  'G3632': {
+    'transbordamento de vinho': 'embriaguez',
+    'vinolência': 'embriaguez',
+  },
+  'G3633': {'fazer como': ''},
+  'G3634': {
+    'com negativo': '',
+    'tal ou que tipo de': 'que tipo de',
+    'não assim': 'que tipo de',
+  },
+  'G3635': {'ser lento': 'atrasar', 'repulsivo': 'atrasar'},
 };
 
 const _reviewedCompoundGlosses = {
