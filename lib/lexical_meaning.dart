@@ -31698,6 +31698,28 @@ const _reviewedGlosses = {
         'nordeste',
   },
   'G2149': {'espaçoso': 'espaçoso', 'largo': 'espaçoso'},
+  'G2167': {'alegria': 'alegria'},
+  'G2197': {
+    'Zacarias': 'Zacarias',
+    'Zacarias (i.e. Zacarias), o nome de dois israelitas': 'Zacarias',
+  },
+  'G2206A': {
+    'zelar': 'zelar',
+    'ser sincero': 'zelar',
+    'para ser sincero': 'zelar',
+    'para colocar o coração em': 'zelar',
+    'para ser completamente intento sobre': 'zelar',
+    'ter calor de sentir a favor ou contra': 'zelar',
+  },
+  'G2222': {'vida': 'vida', 'vida (literalmente ou figurativamente)': 'vida'},
+  'G2241': {
+    'Meu Deus!': 'meu Deus',
+    'meu Deus!': 'meu Deus',
+    'Meu Deus': 'meu Deus',
+  },
+  'G2251': {'nosso': 'nosso', 'de nós': 'nosso', 'nossa': 'nosso'},
+  'G2255': {'metade': 'metade', '(como substantivo) metade': 'metade'},
+  'G2256': {'meia hora': 'meia hora'},
 };
 
 const _reviewedCompoundGlosses = {
