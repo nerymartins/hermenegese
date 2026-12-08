@@ -29678,6 +29678,59 @@ const _reviewedGlosses = {
     'além do ¿acme¿': 'passada da idade de casar',
   },
   'G5232': {'aumentar acima do grau normal': 'aumentar muito'},
+  'G5233': {
+    'pecar contra': 'transgredir',
+    'transcender': 'transgredir',
+    'ultrapassar': 'transgredir',
+  },
+  'G5234': {
+    'em muito grande grau': 'excessivamente',
+    'extremamente': 'excessivamente',
+    'extremo': 'excessivamente',
+    'em grau extremo': 'excessivamente',
+  },
+  'G5235': {
+    'muito mais': 'exceder muito',
+    'muito maior': 'exceder muito',
+    'extraordinário': 'exceder muito',
+    'extremo': 'exceder muito',
+    'supremo': 'exceder muito',
+    'em um grau muito maior': 'exceder muito',
+    'lançar beyod a marca habitual': 'exceder muito',
+    'superar': 'exceder muito',
+  },
+  'G5236': {
+    'muito mais': 'excesso',
+    'muito maior': 'excesso',
+    'extraordinário': 'excesso',
+    'extremo': 'excesso',
+    'supremo': 'excesso',
+    'em um grau muito maior': 'excesso',
+    'arremesso para além dos outros': 'excesso',
+    'supereminência': 'excesso',
+  },
+  'G5238': {
+    'mais longe': 'além',
+    'ainda mais longe': 'além',
+    'acima dessas partes': 'além',
+  },
+  'G5239': {
+    'esticar para além': 'estender além',
+    'extender': 'estender além',
+    'estender': 'estender além',
+    'ultrapassar um limite': 'estender além',
+    'estender de forma desordenada': 'estender além',
+  },
+  'G5240': {
+    'fluir sobre': 'transbordar',
+    'atropelar': 'transbordar',
+    'derramar sobre': 'transbordar',
+  },
+  'G5244': {
+    'soberba': 'arrogante',
+    'despreocupado': 'arrogante',
+    'soberbos': 'arrogante',
+  },
 };
 
 const _reviewedCompoundGlosses = {
