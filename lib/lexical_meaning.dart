@@ -5020,31 +5020,6 @@ const _reviewedGlosses = {
     'criança do sexo feminino': '',
   },
   'G2398': {
-    'G2336': {
-      'Pyrrho'
-              's commentaries':
-          '',
-    },
-    'G2337': {
-      'Pyrrho'
-              's replies':
-          '',
-    },
-    'G2338': {
-      'Pyrrho'
-              's answers':
-          '',
-    },
-    'G2339': {
-      'Pyrrho'
-              's sayings':
-          '',
-    },
-    'G2340': {
-      'Pyrrho'
-              's maxims':
-          '',
-    },
     'propriedade de um': 'próprio',
     'seu próprio': '',
     'pertencer a si mesmo': '',
@@ -12064,67 +12039,7 @@ const _reviewedGlosses = {
   },
   'G2270': {
     'G2274a': {'Hessao': ''},
-    'G2275': {'Metriotes': ''},
-    'G2276': {'Mikros': ''},
     'G2276a': {'Pior': ''},
-    'G2277': {'Momentos': ''},
-    'G2278': {'Morphe': ''},
-    'G2279': {'Murus': ''},
-    'G2280': {'Myia': ''},
-    'G2281': {'Noma': ''},
-    'G2282': {'Nomos': ''},
-    'G2283': {'Oath': ''},
-    'G2284': {'Oikia': ''},
-    'G2285': {'Olethros': ''},
-    'G2286': {'Odontos': ''},
-    'G2287': {'Oikouros': ''},
-    'G2288': {'Ore': ''},
-    'G2289': {'Orgia': ''},
-    'G2290': {'Osteon': ''},
-    'G2291': {'Ousia': ''},
-    'G2292': {'Pab': ''},
-    'G2293': {'Pamm': ''},
-    'G2294': {'Pano': ''},
-    'G2295': {'Par': ''},
-    'G2296': {'Para': ''},
-    'G2297': {'Parem': ''},
-    'G2298': {'Paroikos': ''},
-    'G2299': {'Parent': ''},
-    'G2300': {'Pasch': ''},
-
-    'G2301': {'Pathos': ''},
-    'G2302': {'Paulonia': ''},
-    'G2303': {'Peis': ''},
-    'G2304': {'Penthera': ''},
-    'G2305': {'Phthora': ''},
-    'G2306': {'Phylacter': ''},
-    'G2307': {'Pole': ''},
-    'G2308': {'Ponos': ''},
-    'G2309': {'Porphyris': ''},
-    'G2310': {'Pistis': ''},
-    'G2316': {'Potis': ''},
-    'G2317': {'Prasia': ''},
-    'G2318': {'Pselphos': ''},
-    'G2319': {'Ptos': ''},
-    'G2320': {'Ptyx': ''},
-    'G2321': {'Pudor': ''},
-    'G2322': {'Pugē': ''},
-    'G2323': {'Pulchra': ''},
-    'G2324': {'Pulchritudo': ''},
-    'G2325': {'Pyrrho': ''},
-    'G2326': {'Pyrrhopea': ''},
-    'G2327': {'Pyrrhoist': ''},
-    'G2328': {'Pyrrhonistic': ''},
-    'G2329': {
-      'Pyrrho'
-              's student':
-          '',
-    },
-    'G2330': {
-      'Pyrrho'
-              's teacher':
-          '',
-    },
 
     'para não dizer nada': '',
     'manter-se parado': '',
@@ -16457,12 +16372,6 @@ const _reviewedGlosses = {
   'G2345': {'ferir': '', 'tem a ver com': '', 'manipular': ''},
   'G2350': {'estar em tumulto': '', 'perturbação': '', 'clamor': ''},
   'G2351': {'perturbação': ''},
-  'G2352': {'preterito': ''},
-  'G2353': {'mais-que-perfeito': ''},
-  'G2354': {'futuro simples': ''},
-  'G2355': {'futuro do futuro': ''},
-  'G2356': {'condicional': ''},
-  'G2357': {'mais-que-perfeito composto': ''},
   'G2358': {
     'fazer uma procissão aclamatória': '',
     'cantado em honra de baco': '',
@@ -16476,87 +16385,6 @@ const _reviewedGlosses = {
   'G2371': {'estar em uma luta furiosa': '', 'exasperar-se': ''},
   'G2372': {'paixão': ''},
   'G2380': {
-    'G2381': {'visita': ''},
-    'G2382': {'corslet': ''},
-    'G2383': {'sagrado': ''},
-    'G2384': {'ser um ladrão de templos': ''},
-    'G2385': {'destruidor de templos': ''},
-    'G2386': {'algo pendurado': ''},
-    'G2387': {'algo pendurado, especialmente a vela superior': ''},
-    'G2388': {
-      'algo pendurado, ou seja, (especialmente) a vela superior (ou foresail ou jib) de um navio':
-          '',
-    },
-    'G2389': {'alegria': ''},
-    'G2390': {'alegria ou exultação': ''},
-    'G2391': {'parte': ''},
-    'G2392': {'fração': ''},
-    'G2393': {'posterior': ''},
-    'G2394': {'progressivo': ''},
-    'G2395': {'protagonista': ''},
-    'G2396': {'provisor': ''},
-    'G2397': {'prospecto': ''},
-    'G2398': {'provisório': ''},
-    'G2399': {'próprio': ''},
-    'G2400': {'próprio de': ''},
-    'G2401': {'aberto': ''},
-    'G2402': {'acalantar': ''},
-    'G2403': {'acompanhar': ''},
-    'G2404': {'acordar': ''},
-    'G2405': {'actus': ''},
-    'G2406': {'adulescens': ''},
-    'G2407': {'aedes': ''},
-    'G2408': {'aeger': ''},
-    'G2409': {'aeneas': ''},
-    'G2410': {'aenigma': ''},
-    'G2411': {'agir': ''},
-    'G2412': {'agir com': ''},
-    'G2413': {'agir sobre': ''},
-    'G2414': {'agir contra': ''},
-    'G2415': {'agir para': ''},
-    'G2416': {'agir contra si mesmo': ''},
-    'G2417': {'agir com efeito': ''},
-    'G2418': {'agir com intuito': ''},
-    'G2419': {'agir com prazer': ''},
-    'G2420': {'agir com vontade': ''},
-    'G2421': {'ajustar': ''},
-    'G2422': {'alinhar': ''},
-    'G2423': {'alternar': ''},
-    'G2424': {'alterar': ''},
-    'G2425': {'ampliar': ''},
-    'G2426': {'analisar': ''},
-    'G2427': {'ancorar': ''},
-    'G2428': {'andar': ''},
-    'G2429': {'aparecer': ''},
-    'G2430': {'apetecer': ''},
-    'G2431': {'sagrado': ''},
-    'G2432': {'conciliar': ''},
-    'G2434': {'expiar': ''},
-    'G2435': {'expiatório': ''},
-    'G2436': {'víctima expiatória': ''},
-    'G2437': {'tampa da arca': ''},
-    'G2438': {'ser propício': ''},
-    'G2439': {'profético': ''},
-    'G2440': {'profetizar': ''},
-    'G2441': {'abster-se': ''},
-    'G2442': {'absorver': ''},
-    'G2443': {'adquirir': ''},
-    'G2444': {'agir': ''},
-    'G2445': {'agir com': ''},
-    'G2446': {'agir contra': ''},
-    'G2447': {'agir por': ''},
-    'G2448': {'agir sem': ''},
-    'G2449': {'agir sobre': ''},
-    'G2450': {'agir sobre si mesmo': ''},
-    'G2451': {'abuso': ''},
-    'G2452': {'abrir': ''},
-    'G2453': {'absorver': ''},
-    'G2455': {'acabar': ''},
-    'G2456': {'acompanhar': ''},
-    'G2457': {'acometer': ''},
-    'G2458': {'acometer-se': ''},
-    'G2459': {'acomodar': ''},
-    'G2460': {'acometer-se': ''},
     'por extensão à imolação': '',
     'correr respirar forte': '',
     'pelo fogo': '',
@@ -24853,96 +24681,6 @@ const _reviewedGlosses = {
     'planície do deserto': '',
   },
   'H7272': {'seguir': ''},
-  'G2359': {
-    'Pyrrho'
-            's climacter':
-        '',
-  },
-  'G2360': {
-    'Pyrrho'
-            's epimerismos':
-        '',
-  },
-  'G2361': {
-    'Pyrrho'
-            's logos':
-        '',
-  },
-  'G2363': {
-    'Pyrrho'
-            's symmetria':
-        '',
-  },
-  'G2365': {
-    'Pyrrho'
-            's early work':
-        '',
-  },
-  'G2366': {
-    'Pyrrho'
-            's epimerismos':
-        '',
-  },
-  'G2367': {
-    'Pyrrho'
-            's logos':
-        '',
-  },
-  'G2369': {
-    'Pyrrho'
-            's view 2':
-        '',
-  },
-  'G2370': {
-    'G2371': {'estar em uma luta furiosa': '', 'exasperar-se': ''},
-    'G2372': {'paixão': ''},
-    'G2373': {
-      'G2374': {
-        'Pyrrho'
-                's ethics':
-            '',
-      },
-      'G2375': {
-        'Pyrrho'
-                's method':
-            '',
-      },
-      'G2376': {
-        'G2377': {
-          'Pyrrho'
-                  's view 2':
-              '',
-        },
-        'G2378': {
-          'Pyrrho'
-                  's ethics':
-              '',
-        },
-        'G2379': {
-          'Pyrrho'
-                  's method':
-              '',
-        },
-        'G2380': {
-          'por extensão à imolação': '',
-          'correr respirar forte': '',
-          'pelo fogo': '',
-          'soprar': '',
-          'fumaça': '',
-          'sacrificar adequadamente': '',
-        },
-        'Pyrrho'
-                's doctrine':
-            '',
-      },
-      'Pyrrho'
-              's view 3':
-          '',
-    },
-    'Pyrrho'
-            's method':
-        '',
-  },
 };
 
 const _reviewedCompoundGlosses = {
