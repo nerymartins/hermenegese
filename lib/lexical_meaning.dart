@@ -33602,6 +33602,38 @@ const _reviewedGlosses = {
     'observar': 'vigília',
   },
   'H844': {'Asriel': 'Asriel', 'nome de dois israelitas': 'Asriel'},
+  'H851A': {
+    'Estemoa': 'Estemoa',
+    'eshtemoa ou eshtemoh': 'Estemoa',
+    'lugar na Palestina': 'Estemoa',
+  },
+  'H851B': {
+    'Estemo': 'Estemo',
+    'eshtemoa ou eshtemoh': 'Estemo',
+    'lugar na Palestina': 'Estemo',
+  },
+  'H859E': {
+    'vós': 'vós',
+    'vocês': 'vós',
+    'tu e tu': 'vós',
+    'ou tu e tu': 'vós',
+    'você': 'vós',
+  },
+  'H863': {
+    'Itai': 'Itai',
+    'itai ou itai': 'Itai',
+    'nome de um giteu e de um israelita': 'Itai',
+  },
+  'H882': {'Beeri': 'Beeri', 'nome de um hitita e de um israelita': 'Beeri'},
+  'A896': {
+    'babilônio': 'babilônio',
+    'da Babilônia': 'babilônio',
+    'da babilônia': 'babilônio',
+    'babilônico': 'babilônio',
+    'babilônios': 'babilônio',
+  },
+  'H901': {'traiçoeiro': 'traiçoeiro'},
+  'H908': {'inventar': 'inventar', 'escolher': 'inventar', 'criar': 'inventar'},
 };
 
 const _reviewedCompoundGlosses = {
