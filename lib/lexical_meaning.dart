@@ -35092,6 +35092,36 @@ const _reviewedGlosses = {
   },
   'H6021': {'Amasa': 'Amasa', 'nome de dois israelitas': 'Amasa'},
   'H6022': {'Amasai': 'Amasai', 'nome de três israelitas': 'Amasai'},
+  'H6084': {
+    'Ofra': 'Ofra',
+    'nome de um israelita e de dois lugares na Palestina': 'Ofra',
+  },
+  'H6085B': {
+    'Efrom': 'Efrom',
+    'Efrain': 'Efrom',
+    'efrain': 'Efrom',
+    'nome de um cananeu e de dois lugares na Palestina': 'Efrom',
+  },
+  'H6103A': {
+    'preguiça': 'preguiça',
+    'indolência': 'preguiça',
+    'lentidão': 'preguiça',
+  },
+  'H6103B': {
+    'preguiça': 'preguiça',
+    'indolência': 'preguiça',
+    'lentidão': 'preguiça',
+  },
+  'H6171': {
+    'jumento selvagem': 'jumento selvagem',
+    'onager': 'jumento selvagem',
+  },
+  'H6177': {
+    'Aroer': 'Aroer',
+    'nome de três lugares na Palestina ou perto': 'Aroer',
+  },
+  'H6214': {'Asael': 'Asael', 'nome de quatro israelitas': 'Asael'},
+  'H6283': {'abundância': 'abundância', 'copiosidade': 'abundância'},
 };
 
 const _reviewedCompoundGlosses = {
