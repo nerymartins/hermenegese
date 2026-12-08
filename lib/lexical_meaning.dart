@@ -28147,6 +28147,45 @@ const _reviewedGlosses = {
     'igreja': 'Sião',
   },
   'G4626': {'atear o chão': 'cavar', 'escavar': 'cavar'},
+  'G4627': {
+    'skiff': 'barco pequeno',
+    'eskiff': 'barco pequeno',
+    'guincho': 'barco pequeno',
+  },
+  'G4628': {'através da ideia de magreza': 'perna', 'magreza': 'perna'},
+  'G4630': {
+    'sceva': 'Ceva',
+    'cevas': 'Ceva',
+    'scævus': 'Ceva',
+    'israelita': '',
+    'canhoto': '',
+  },
+  'G4631': {
+    'coisas': 'equipamento',
+    'mobiliário': 'equipamento',
+    'sobressalente': 'equipamento',
+    'artefacto': 'equipamento',
+  },
+  'G4636': {
+    'corpo humano': 'corpo',
+    'cabana ou residência temporária': 'corpo',
+  },
+  'G4637': {
+    'vir para residir': 'habitar',
+    'vir morar': 'habitar',
+    'assumir a residência': 'habitar',
+    'para tenda ou acampamento': 'habitar',
+    'tenda ou acampamento': 'habitar',
+    'residir como deus fez no tabernáculo da antiguidade': 'habitar',
+    'símbolo de proteção e comunhão': 'habitar',
+  },
+  'G4639': {'protótipo fraco': 'prefiguração'},
+  'G4641': {
+    'teimoso': 'dureza de coração',
+    'completamente inflexível': 'dureza de coração',
+    'hard-heartness': 'dureza de coração',
+    'miséria de percepção': 'dureza de coração',
+  },
 };
 
 const _reviewedCompoundGlosses = {
