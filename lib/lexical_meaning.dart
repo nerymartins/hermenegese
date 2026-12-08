@@ -34997,6 +34997,17 @@ const _reviewedGlosses = {
     'provavelmente a andorinha': 'andorinha',
     'provavelmente andorinha': 'andorinha',
   },
+  'H5697+H7992': {
+    'Eglate Selisia': 'Eglate Selisia',
+    'eglate selisia': 'Eglate Selisia',
+  },
+  'H5714A': {'Ido': 'Ido'},
+  'H5714B': {'Ido': 'Ido'},
+  'H5717': {'Adiel': 'Adiel', 'nome de três israelitas': 'Adiel'},
+  'H5718A': {'Adaías': 'Adaías'},
+  'H5718B': {'Adaías': 'Adaías'},
+  'H5733': {'Adna': 'Adna', 'nome de dois israelitas': 'Adna'},
+  'H5734B': {'Adna': 'Adna'},
 };
 
 const _reviewedCompoundGlosses = {
