@@ -25627,6 +25627,19 @@ const _reviewedGlosses = {
   },
   'G3012': {'avental': 'toalha'},
   'G3014': {'doença do pavor': 'lepra', 'magreza': ''},
+  'G3015': {'escamoso': 'leproso'},
+  'G3016': {'pequena moeda': 'moeda minúscula', 'escalado': ''},
+  'G3018': {'lewis': '', 'cristão': ''},
+  'G3019': {'descendente de levi': 'levita'},
+  'G3020': {'relativo aos levitas': 'levítico'},
+  'G3022': {'brilhar': 'radiante'},
+  'G3024': {
+    'para não lembrar': 'esquecimento',
+    'perder de vista': 'esquecimento',
+    'esquecer': 'esquecimento',
+    'ignorar': 'esquecimento',
+  },
+  'G3025': {'vinho-vat': '', 'cocho': ''},
 };
 
 const _reviewedCompoundGlosses = {
