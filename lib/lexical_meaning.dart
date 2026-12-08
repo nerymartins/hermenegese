@@ -33115,6 +33115,49 @@ const _reviewedGlosses = {
     'um período de três anos (triênio)': 'período de três anos',
   },
   'G5151': {'três vezes': 'três vezes'},
+  'G5165': {'tigela': 'tigela', 'prato': 'tigela', 'uma tigela': 'tigela'},
+  'G5168A': {
+    'buraco': 'buraco',
+    'um orifício, ou seja, o olho da agulha': 'buraco',
+  },
+  'G5179A': {
+    'como exemplo': 'como exemplo',
+    'exemplo': 'como exemplo',
+    'modelo': 'como exemplo',
+    'um dado (como golpeado), ou seja (por implicação) um carimbo ou cicatriz':
+        'como exemplo',
+    'por analogia, uma forma, ou seja, uma estátua, (figurativamente) estilo ou semelhança':
+        'como exemplo',
+    'especialmente, um amostrador ("tipo"), ou seja, um modelo (para imitação) ou exemplo (para aviso)':
+        'como exemplo',
+  },
+  'G5182A': {
+    'perturbar-se': 'perturbar-se',
+    'angustiar': 'perturbar-se',
+    'angustiado': 'perturbar-se',
+    'desanimar-se': 'perturbar-se',
+    'para ser perturbado': 'perturbar-se',
+    'ficar chateado': 'perturbar-se',
+    'para fazer "turbid", ou seja, perturbar': 'perturbar-se',
+  },
+  'G5184': {'Tiro': 'Tiro', 'Pneu': 'Tiro', 'pneu': 'Tiro'},
+  'G5203': {
+    'hidrópico': 'hidrópico',
+    'sofrer de gotas': 'hidrópico',
+    'sofrendo de gotas': 'hidrópico',
+    'ser "dropsical"': 'hidrópico',
+  },
+  'G5204': {
+    'água': 'água',
+    'água (como se chuvosa) literalmente ou figurativamente': 'água',
+  },
+  'G5237A': {
+    'ignorar': 'ignorar',
+    'desperceber': 'ignorar',
+    'não prestar nenhuma atenção propositalmente a': 'ignorar',
+    'desconsideração': 'ignorar',
+    'para ignorar, ou seja, não punir': 'ignorar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
