@@ -12070,6 +12070,11 @@ const _reviewedGlosses = {
     'G2303': {'Peis': ''},
     'G2304': {'Penthera': ''},
     'G2305': {'Phthora': ''},
+    'G2306': {'Phylacter': ''},
+    'G2307': {'Pole': ''},
+    'G2308': {'Ponos': ''},
+    'G2309': {'Porphyris': ''},
+    'G2310': {'Pistis': ''},
 
     'para não dizer nada': '',
     'manter-se parado': '',
