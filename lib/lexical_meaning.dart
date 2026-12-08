@@ -29541,6 +29541,40 @@ const _reviewedGlosses = {
     'luxo ou devassidão': 'luxo',
     'devassidão': 'luxo',
   },
+  'G5173': {
+    'trifosa': 'Trifosa',
+    'tryphosa': 'Trifosa',
+    'mulher cristã': '',
+    'luxuriante': '',
+  },
+  'G5174': {'trôades': 'Trôade', 'lugar na ásia menor': '', 'estrada': ''},
+  'G5176': {
+    'roer ou mastigar': 'comer',
+    'ou talvez melhor de uma base de g5167 e g5149 através da idéia de um som craunching':
+        'comer',
+    'base de g5167 e g5149 através da idéia de um som craunching': 'comer',
+  },
+  'G5178': {
+    'atormentar': 'torturar',
+    'esticar-se num instrumento de tortura semelhante a um tambor': 'torturar',
+  },
+  'G5181': {'tyrannus': 'Tirano', 'efésio': ''},
+  'G5183': {
+    'de tiro': 'tiriano',
+    'habitante de tyrus': 'tiriano',
+    'tyrian': 'tiriano',
+  },
+  'G5185': {
+    'incapaz de ver': 'cego',
+    'incapaz de entender': 'cego',
+    'incapaz de compreender': 'cego',
+  },
+  'G5187': {
+    'ser loucamente arrogante': 'ser muito arrogante',
+    'ser extremamente orgulhoso': 'ser muito arrogante',
+    'envolver-se com fumo': 'ser muito arrogante',
+    'inflar com autoconceito': 'ser muito arrogante',
+  },
 };
 
 const _reviewedCompoundGlosses = {
