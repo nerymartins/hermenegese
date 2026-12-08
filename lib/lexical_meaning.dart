@@ -34742,6 +34742,33 @@ const _reviewedGlosses = {
   },
   'H5124': {'sonolência': 'sonolência'},
   'H5133': {'plumagem': 'plumagem', 'penas': 'plumagem', 'pinhão': 'plumagem'},
+  'A5135': {'fogo': 'fogo', 'chamas': 'fogo'},
+  'H5170B': {'bufar': 'bufar', 'resfolegar': 'bufar', 'ronco': 'bufar'},
+  'H5195': {'planta': 'planta'},
+  'H5213': {'faísca': 'faísca', 'fagulha': 'faísca'},
+  'A5232': {
+    'riquezas': 'riquezas',
+    'tesouro': 'riquezas',
+    'bens': 'riquezas',
+    'posses': 'riquezas',
+    'riqueza': 'riquezas',
+    'propriedade': 'riquezas',
+  },
+  'H5241': {'Nemuel': 'Nemuel', 'nome de dois israelitas': 'Nemuel'},
+  'H5271A': {
+    'juventude': 'juventude',
+    'mocidade': 'juventude',
+    'estado': 'juventude',
+    'ou as pessoas': 'juventude',
+    'início da vida': 'juventude',
+  },
+  'H5271B': {
+    'juventude': 'juventude',
+    'mocidade': 'juventude',
+    'estado': 'juventude',
+    'ou as pessoas': 'juventude',
+    'início da vida': 'juventude',
+  },
 };
 
 const _reviewedCompoundGlosses = {
