@@ -24905,6 +24905,14 @@ const _reviewedGlosses = {
     'judaico': 'à maneira judaica',
     'judaicamente ou de uma forma semelhante a um judaiano': '',
   },
+  'G2454': {'fé judaica e usos': ''},
+  'G2456': {'julia': 'Júlia', 'mulher cristã': ''},
+  'G2457': {'julius': 'Júlio', 'centurião': ''},
+  'G2458': {'junias': 'Júnias', 'cristão': ''},
+  'G2459': {'justus': 'Justo'},
+  'G2460': {'membro de um corpo de cavalaria': '', 'equestre': ''},
+  'G2461': {'cavaleiro': 'de cavalaria', 'força de cavalaria': ''},
+  'G2463': {'arco-íris ou halo': 'arco-íris'},
 };
 
 const _reviewedCompoundGlosses = {
