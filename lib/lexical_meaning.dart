@@ -24997,6 +24997,18 @@ const _reviewedGlosses = {
   'G2541': {'título do imperador romano': ''},
   'G2543': {'no entanto': 'embora'},
   'G2544': {'embora realmente': 'embora'},
+  'G2546': {'do mesmo modo naquele lugar': ''},
+  'G2548': {'que': 'aquele', 'do mesmo modo que': ''},
+  'G2550': {'mau caráter': '', 'travessura': ''},
+  'G2552': {'dificuldade': 'sofrimentos'},
+  'G2553': {'passar por dificuldades': 'sofrer dificuldades'},
+  'G2555': {
+    'erroneamente': 'malfeitor',
+    'mau-fazer': '',
+    'criminoso': 'malfeitor',
+  },
+  'G2557': {'erroneamente': 'malfeitor', 'criminoso': 'malfeitor'},
+  'G2561': {'maus-tratos': 'tratamento indevido'},
 };
 
 const _reviewedCompoundGlosses = {
