@@ -31943,6 +31943,41 @@ const _reviewedGlosses = {
     'inundação': 'dilúvio',
     'uma inundação': 'dilúvio',
   },
+  'G2640A': {
+    'remanescente': 'remanescente',
+    'pequena parte': 'remanescente',
+    'um resto, ou seja (por implicação) alguns': 'remanescente',
+  },
+  'G2649': {
+    'testemunhar contra': 'testemunhar contra',
+    'para testemunhar contra': 'testemunhar contra',
+  },
+  'G2652A': {'amaldiçoado': 'amaldiçoado', 'uma imprecação': 'amaldiçoado'},
+  'G2653B': {
+    'amaldiçoar': 'amaldiçoar',
+    'para amaldiçoar': 'amaldiçoar',
+    'para imprecar': 'amaldiçoar',
+  },
+  'G2654': {
+    'consumir completamente': 'consumir completamente',
+    'destruir completamente': 'consumir completamente',
+    'para consumir completamente': 'consumir completamente',
+  },
+  'G2667': {'cair': 'cair', 'para cair': 'cair'},
+  'G2725A': {
+    'acusador': 'acusador',
+    'contra um na assembleia, ou seja, um queixoso em direito': 'acusador',
+    'especialmente, Satanás': 'acusador',
+  },
+  'G2730A': {
+    'habitar': 'habitar',
+    'causar a habitar': 'habitar',
+    'colocar dentro': 'habitar',
+    'para colocar dentro': 'habitar',
+    'para causar a habitar': 'habitar',
+    'para casa permanentemente, ou seja, residir (literalmente ou figurativamente)':
+        'habitar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
