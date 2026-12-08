@@ -26074,6 +26074,18 @@ const _reviewedGlosses = {
     'fazer bocas': 'zombar',
     'ridicularizar': 'zombar',
   },
+  'G3457': {'pertencente a um moinho': 'de um moinho'},
+  'G3460': {'myra': 'Mirra', 'lugar na ásia menor': ''},
+  'G3461': {'muitos': 'inumerável', 'incontáveis': 'inumerável'},
+  'G3462': {'aplicar sem': ''},
+  'G3464': {'mirra ou óleo perfumado': 'perfume'},
+  'G3465': {'mysia': 'Mísia', 'região da ásia menor': ''},
+  'G3467': {'piscar': '', 'fechar': '', 'para fechar os olhos': ''},
+  'G3468': {
+    'da rubrica g3700': '',
+    'semelhante à base de g3433 e o rosto': '',
+    'toupeira ou uma marca de sopro': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
@@ -26094,10 +26106,7 @@ const _reviewedCompoundGlosses = {
         'embriaguez',
   },
   'G3180': {'viajando, ou seja, travesty (trackery)': 'artimanha ou engano'},
-  'G3464': {
-    '"mirro", ou seja, (por implicação) óleo perfumado':
-        'mirra ou óleo perfumado',
-  },
+  'G3464': {'"mirro", ou seja, (por implicação) óleo perfumado': 'perfume'},
   'G4543': {
     'Samo-thrace (Samos da Trácia), uma ilha no Mediterrâneo':
         'Samotrácia (ilha no mar Egeu)',
