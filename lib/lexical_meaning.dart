@@ -24782,6 +24782,14 @@ const _reviewedGlosses = {
     'encontrar': '',
   },
   'G2347': {'pressão': ''},
+  'G2349': {'passível de morrer': ''},
+  'G2352': {'causar graves dificuldades': 'esmagar', 'sobrecarregar': ''},
+  'G2353': {'unidade populacional': ''},
+  'G2354': {'cantar uma canto fúnebre': 'cantar um canto fúnebre'},
+  'G2356': {'observância cerimonial': ''},
+  'G2357': {'devotos': 'devoto', 'cerimonial na adoração': ''},
+  'G2359': {'de derivação incerta': ''},
+  'G2360': {'clamar': '', 'assustar': ''},
 };
 
 const _reviewedCompoundGlosses = {
