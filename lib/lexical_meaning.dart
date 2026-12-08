@@ -30869,6 +30869,28 @@ const _reviewedGlosses = {
     'útil ou útil': 'benéfico',
     'vantajoso': 'benéfico',
   },
+  'G1A': {
+    'início': 'alfa',
+    'a primeira': 'alfa',
+    'primeira': 'alfa',
+    'primeira letra do alfabeto': 'alfa',
+  },
+  'G7': {
+    'nome de dois israelitas': '',
+    'dois israelitas': '',
+    'israelitas': '',
+  },
+  'G17': {
+    'bem-feitor': 'benfeitor',
+    'virtuoso': 'benfeitor',
+    'um que faz o bem': 'benfeitor',
+    'um que beneficia outros': 'benfeitor',
+  },
+  'G24': {'raiva': 'indignação'},
+  'G30': {'navio': 'recipiente'},
+  'G30A': {'navio': 'recipiente'},
+  'G45': {'âncora (como torto)': 'âncora'},
+  'G57': {'desconhecido': 'desconhecido'},
 };
 
 const _reviewedCompoundGlosses = {
