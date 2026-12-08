@@ -31749,6 +31749,39 @@ const _reviewedGlosses = {
     'Espetáculo, ou seja (concretamente) um espetáculo': 'espetáculo',
   },
   'G2338': {'fêmea': 'fêmea', 'mulher': 'fêmea'},
+  'G2348': {
+    'morrer': 'morrer',
+    'morte': 'morrer',
+    'morrer (literalmente ou figurativamente)': 'morrer',
+  },
+  'G2366': {
+    'redemoinho': 'redemoinho',
+    'Tempestade de vento': 'redemoinho',
+    'tempestade de vento': 'redemoinho',
+    'rajada': 'redemoinho',
+  },
+  'G2392': {
+    'cura': 'cura',
+    'fazer bem': 'cura',
+    'curar': 'cura',
+    'para curar': 'cura',
+    'para fazer bem': 'cura',
+    'cura (o acto)': 'cura',
+  },
+  'G2395': {'médico': 'médico', 'curandeiro': 'médico', 'um médico': 'médico'},
+  'G2397A': {
+    'aparência': 'aparência',
+    'Forma': 'aparência',
+    'forma': 'aparência',
+    'uma visão (compare figurativamente "ideia"), ou seja, aspecto':
+        'aparência',
+  },
+  'G2402': {'suor': 'suor'},
+  'G2409': {
+    'sacerdote': 'sacerdote',
+    'um sacerdote (literalmente ou figurativamente)': 'sacerdote',
+  },
+  'G2429': {'humidade': 'umidade'},
 };
 
 const _reviewedCompoundGlosses = {
