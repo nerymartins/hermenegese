@@ -26979,6 +26979,35 @@ const _reviewedGlosses = {
     'ansioso para ganhar avareza': 'pessoa gananciosa',
     'holding mais': 'pessoa gananciosa',
   },
+  'G4125': {'lado': 'costela'},
+  'G4129': {
+    'crescer': 'aumentar muito',
+    'multiplicar': 'aumentar muito',
+    'causar um aumento': 'aumentar muito',
+    'aumentar': 'aumentar muito',
+  },
+  'G4131': {
+    'pessoa violenta': 'valentão',
+    'agressor': 'valentão',
+    'briguento': 'valentão',
+  },
+  'G4132': {
+    'água elevada': 'inundação',
+    'alagamento': 'inundação',
+    'frescor': 'inundação',
+  },
+  'G4133': {
+    'ainda que': 'mas',
+    'além disso': 'mas',
+    'poupe isso': 'mas',
+    'mas ainda': 'mas',
+  },
+  'G4136': {
+    'ter certeza': 'certeza completa',
+    'toda a confiança': 'certeza completa',
+  },
+  'G4140': {'indulgência': 'gratificação', 'enchimento': 'gratificação'},
+  'G4141': {'atacar': 'bater', 'infligir': 'bater'},
 };
 
 const _reviewedCompoundGlosses = {
