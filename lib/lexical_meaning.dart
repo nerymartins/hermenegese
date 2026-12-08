@@ -29922,6 +29922,40 @@ const _reviewedGlosses = {
     'respirar suavemente': 'soprar suavemente',
     'brisa': 'soprar suavemente',
   },
+  'G5289': {
+    'parar': 'desistência',
+    'cessar': 'desistência',
+    'desistir de fazer': 'desistência',
+    'encolhimento': 'desistência',
+    'apostasia': 'desistência',
+  },
+  'G5291': {'espalhar': 'espalhar debaixo'},
+  'G5292': {
+    'obediência': 'submissão',
+    'apresentação': 'submissão',
+    'subordinação': 'submissão',
+  },
+  'G5295': {
+    'navegar em': 'navegar sob abrigo',
+    'protegido por': 'navegar sob abrigo',
+    'correr para baixo': 'navegar sob abrigo',
+    'navegar para além': 'navegar sob abrigo',
+  },
+  'G5296': {'tipificação sob': 'modelo', 'esboço para imitação': 'modelo'},
+  'G5297': {
+    'perseverar': 'suportar',
+    'demonstrar resistência': 'suportar',
+    'sofrer dificuldades': 'suportar',
+    'suportar de baixo': 'suportar',
+  },
+  'G5298': {
+    'para se aposentar': 'retirar-se',
+    'ir embora': 'retirar-se',
+    'sair': 'retirar-se',
+    'desocupar': 'retirar-se',
+    'aposentar-se silenciosamente': 'retirar-se',
+  },
+  'G5300': {'porcas': 'porco'},
 };
 
 const _reviewedCompoundGlosses = {
