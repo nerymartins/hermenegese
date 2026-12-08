@@ -33315,6 +33315,45 @@ const _reviewedGlosses = {
     'uma orelha, ou seja, uma das orelhas, ou talvez o lobo da orelha':
         'orelha',
   },
+  'H22': {'Abiel': 'Abiel', 'Abiel, o nome de dois israelitas': 'Abiel'},
+  'H32A': {
+    'Abiail': 'Abiail',
+    'Abiail ou Abiail, o nome de três israelitas e dois israelitas': 'Abiail',
+  },
+  'H32B': {
+    'Abiail': 'Abiail',
+    'Abiail ou Abiail, o nome de três israelitas e dois israelitas': 'Abiail',
+  },
+  'H40': {
+    'Abimeleque': 'Abimeleque',
+    'Abimeleque, nome de dois reis filisteus e de dois israelitas':
+        'Abimeleque',
+  },
+  'H44': {
+    'Abiezer': 'Abiezer',
+    'Abiezer, o nome de dois israelitas': 'Abiezer',
+  },
+  'H48': {'Abirão': 'Abirão', 'Abirão, o nome de dois israelitas': 'Abirão'},
+  'H52A': {
+    'Abisai': 'Abisai',
+    'israelita': 'Abisai',
+    'meu pai é jesse': 'Abisai',
+    'Abisai, israelita': 'Abisai',
+    'O meu pai é jesse.': 'Abisai',
+    'O meu pai é jesse': 'Abisai',
+    'o meu pai é jesse': 'Abisai',
+  },
+  'H52B': {
+    'Abisai': 'Abisai',
+    'israelita': 'Abisai',
+    'meu pai é jesse': 'Abisai',
+    'Absai': 'Abisai',
+    'absai': 'Abisai',
+    'Abisai, israelita': 'Abisai',
+    'O meu pai é jesse.': 'Abisai',
+    'O meu pai é jesse': 'Abisai',
+    'o meu pai é jesse': 'Abisai',
+  },
 };
 
 const _reviewedCompoundGlosses = {
