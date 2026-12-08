@@ -25774,6 +25774,14 @@ const _reviewedGlosses = {
     'com um temperamento longo': '',
     'lenientemente': 'com paciência',
   },
+  'G3118': {'de longa duração': 'longo'},
+  'G3119': {'maciez': '', 'inervação': ''},
+  'G3121': {'anterior ao dilúvio': ''},
+  'G3122': {'mais ou particularmente': 'particularmente'},
+  'G3124': {'israelita': ''},
+  'G3126': {'mammonas': 'riqueza', 'avareza': 'riqueza'},
+  'G3127': {'manaen': 'Manaém', 'manaën': '', 'cristão': ''},
+  'G3128': {'israelita': '', 'manasses': 'Manassés', 'menasseque': ''},
 };
 
 const _reviewedCompoundGlosses = {
