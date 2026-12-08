@@ -35606,6 +35606,42 @@ const _reviewedGlosses = {
     'sebanjah': 'Sebanias',
     'nome de três ou quatro israelitas': 'Sebanias',
   },
+  'H7645B': {
+    'Sebanias': 'Sebanias',
+    'sebanjah': 'Sebanias',
+    'nome de três ou quatro israelitas': 'Sebanias',
+  },
+  'H7658': {'sete': 'sete'},
+  'H7697': {'loucura': 'loucura'},
+  'H7711A': {'secar': 'secar', 'queimar': 'secar', 'clarão': 'secar'},
+  'H7711B': {
+    'crestamento': 'crestamento',
+    'mangra': 'crestamento',
+    'clarão': 'crestamento',
+  },
+  'A7712': {
+    'esforçar-se': 'esforçar-se',
+    'lutar por': 'esforçar-se',
+    'empenhar-se': 'esforçar-se',
+    'luta': 'esforçar-se',
+  },
+  'H7717': {'testemunha': 'testemunha'},
+  'H7750': {
+    'desviados': 'desviados',
+    'tornar-se desregrado prática erradamente': 'desviados',
+    'os que se desviam': 'desviados',
+    'cair': 'desviados',
+    'desviar': 'desviados',
+    'detruir': 'desviados',
+    'idolatria': 'desviados',
+    'ou seja': 'desviados',
+    'intransitivamente e figurativamente': 'desviados',
+    'tornar-se desregrado': 'desviados',
+    'a saber': 'desviados',
+    'saber': 'desviados',
+    'desviar-se': 'desviados',
+    'extraviar-se': 'desviados',
+  },
 };
 
 const _reviewedCompoundGlosses = {
