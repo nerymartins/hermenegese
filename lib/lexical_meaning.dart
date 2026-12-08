@@ -25570,6 +25570,19 @@ const _reviewedGlosses = {
   'G2955': {'para se curvar': 'curvar-se', 'curvar para a frente': 'curvar-se'},
   'G2956': {'habitante de cyrene': '', 'cyrenæan': ''},
   'G2957': {'cirene': 'Cireno', 'região de áfrica': ''},
+  'G2958': {
+    'quirinius': 'Quirino',
+    'romano': '',
+    'cirenius': '',
+    'quirinus': '',
+  },
+  'G2959': {'mulher cristã': '', 'cyria': 'Senhora'},
+  'G2966': {'membro do corpo': ''},
+  'G2967': {'parar': 'prevenir'},
+  'G2968': {'pessoas lá': 'povo de uma aldeia'},
+  'G2969': {'cidade sem muralhas': 'cidade'},
+  'G2970': {'revelleting': 'orgia', 'carrossel': ''},
+  'G2972': {'porque': 'Cós', 'ilha no mediterrâneo': ''},
 };
 
 const _reviewedCompoundGlosses = {
