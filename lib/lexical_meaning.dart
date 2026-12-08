@@ -28426,6 +28426,33 @@ const _reviewedGlosses = {
   'G4751': {'abertura': 'estômago', 'estómago': 'estômago'},
   'G4752': {'serviço militar': 'guerra', 'carreira apostólica': 'guerra'},
   'G4757': {'campista': 'soldado', 'guerreiro': 'soldado'},
+  'G4760': {'corpo de tropas': 'exército', 'acampamento-terra': 'exército'},
+  'G4761': {
+    'mudar o significado de': 'deturpar',
+    'explicar falsamente': 'deturpar',
+    'interpretar mal': 'deturpar',
+    'mas apenas': 'deturpar',
+    'chave inglesa': 'deturpar',
+    'tortura': 'deturpar',
+    'perverter': 'deturpar',
+  },
+  'G4763': {
+    'vida sensual': 'viver sensualmente',
+    'viver com intemperança': 'viver sensualmente',
+    'luxúria': 'viver sensualmente',
+    'ser luxuoso': 'viver sensualmente',
+  },
+  'G4764': {'vida sensual': 'luxo', 'luxúria': 'luxo', 'esforço': 'luxo'},
+  'G4765': {'pequeno pardal': 'pardal'},
+  'G4767': {'odiado': 'odioso'},
+  'G4770': {
+    'aderente de uma filosofia certin': 'estoico',
+    'um que adere à filosofia estórica': 'estoico',
+    'estoico': 'estoico',
+    'estóico': 'estoico',
+    'stoic': 'estoico',
+  },
+  'G4772': {'parentes': 'parentesco', 'relação': 'parentesco'},
 };
 
 const _reviewedCompoundGlosses = {
