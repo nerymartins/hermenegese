@@ -24813,6 +24813,13 @@ const _reviewedGlosses = {
         '',
   },
   'G2370': {
+    'G2371': {'estar em uma luta furiosa': '', 'exasperar-se': ''},
+    'G2372': {'paixão': ''},
+    'G2373': {
+      'Pyrrho'
+              's view 3':
+          '',
+    },
     'Pyrrho'
             's method':
         '',
