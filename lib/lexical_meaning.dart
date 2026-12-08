@@ -33404,6 +33404,38 @@ const _reviewedGlosses = {
     'para apreender (muitas vezes com a idéia acessória de detenção em posse)':
         'suporte',
   },
+  'H274': {
+    'Acazias': 'Acazias',
+    'nome de um judeu e de um rei israelita': 'Acazias',
+  },
+  'H298': {
+    'airamita': 'airamita',
+    'achiramita ou descendente de achiram': 'airamita',
+  },
+  'H328A': {
+    'espíritos': 'espíritos',
+    'necromante': 'espíritos',
+    'suavemente': 'espíritos',
+    'mutterer': 'espíritos',
+    'murmuradores': 'espíritos',
+  },
+  'H328B': {
+    'lentamente': 'lentamente',
+    'suavemente': 'lentamente',
+    'necromante': 'lentamente',
+    'mutterer': 'lentamente',
+    'murmuradores': 'lentamente',
+  },
+  'H349A': {'como': 'como', 'como? ou como': 'como', 'também onde': 'como'},
+  'H349C': {'como': 'como', 'como? ou como': 'como', 'também onde': 'como'},
+  'H359A': {
+    'Elate': 'Elate',
+    'eloth ou elath': 'Elate',
+    'lugar no mar vermelho': 'Elate',
+    'árvore elevada': 'Elate',
+    's': 'Elate',
+  },
+  'A363': {'árvore': 'árvore'},
 };
 
 const _reviewedCompoundGlosses = {
