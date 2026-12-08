@@ -31316,6 +31316,22 @@ const _reviewedGlosses = {
   'G1421': {'difícil de interpretar': 'difícil de explicar'},
   'G1424A': {'pôr-do-sol': 'oeste', 'região ocidental': 'oeste'},
   'G1426': {'calúnia': 'difamação'},
+  'G1428': {'12o': 'décimo segundo'},
+  'G1431': {'gratuidade': 'dádiva', 'presente': 'dádiva'},
+  'G1434': {'doação': 'dádiva', 'presente': 'dádiva'},
+  'G1437A': {
+    'se é certo': 'se de fato',
+    'se é que é verdade': 'se de fato',
+    'partícula condicional': 'se de fato',
+    'no caso de': 'se de fato',
+    'desde que': 'se de fato',
+    'frequentemente utilizado em conexão com outras partículas para denotar indefinição ou incerteza':
+        'se de fato',
+  },
+  'G1440': {'setenta': 'setenta'},
+  'G1441': {'setenta vezes': 'setenta vezes'},
+  'G1442': {'sétimo': 'sétimo'},
+  'G1464': {'impedimento': 'obstáculo'},
 };
 
 const _reviewedCompoundGlosses = {
