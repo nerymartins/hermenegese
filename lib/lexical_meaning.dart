@@ -30443,6 +30443,42 @@ const _reviewedGlosses = {
     'germinar ou crescer sprout': 'crescer',
     'germinar': 'crescer',
   },
+  'G5454': {
+    'buraco': 'toca',
+    'den': 'toca',
+    'covil': 'toca',
+    'toca ou esconderijo': 'toca',
+  },
+  'G5459': {'luz': 'estrela da manhã', 'fósforo': 'estrela da manhã'},
+  'G5466': {
+    'um caldeu': 'caldeu',
+    'nativo ou a região do eufrates inferior': 'caldeu',
+    'chaldæan': 'caldeu',
+    'kasdi': 'caldeu',
+  },
+  'G5468': {
+    'exercer auto-controle': 'controlar',
+    'ser um bit-lider': 'controlar',
+    'bit-lider': 'controlar',
+    'frear': 'controlar',
+  },
+  'G5469': {
+    'bit': 'freio',
+    'bridle': 'freio',
+    'meio-fio ou um pára-cabeças': 'freio',
+  },
+  'G5470': {'cobre': 'de bronze', 'de bronze (brass ou cobre)': 'de bronze'},
+  'G5471': {
+    'metalurgia': 'artesão do cobre',
+    'aparelho de trabalho em cobre ou braseiro': 'artesão do cobre',
+    'braseiro': 'artesão do cobre',
+  },
+  'G5472': {
+    'cobre': 'calcedônia',
+    'chalcedonia': 'calcedônia',
+    'ágata, calcedónia': 'calcedônia',
+    'ágata': 'calcedônia',
+  },
 };
 
 const _reviewedCompoundGlosses = {
