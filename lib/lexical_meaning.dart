@@ -32929,6 +32929,49 @@ const _reviewedGlosses = {
         'semear sobre',
   },
   'G4699': {'esponja': 'esponja', 'um "esponja"': 'esponja'},
+  'G4700': {'cinzas': 'cinzas'},
+  'G4718': {
+    'uvas': 'uvas',
+    'cacho de uvas': 'uvas',
+    'um cacho de uvas (como se entrelaçadas)': 'uvas',
+  },
+  'G4723': {
+    'estéril': 'estéril',
+    'não pode ter filhos': 'estéril',
+    '"estéril"': 'estéril',
+  },
+  'G4728': {
+    'estreito': 'estreito',
+    'estreito (de obstáculos que se aproximam)': 'estreito',
+  },
+  'G4738': {
+    'peito': 'peito',
+    'tórax': 'peito',
+    'peito, ou seja, peito': 'peito',
+  },
+  'G4744': {
+    'brilhar': 'brilhar',
+    'para o brilho': 'brilhar',
+    'deslumbrar': 'brilhar',
+    'relâmpago': 'brilhar',
+    'flash': 'brilhar',
+    'para brilhar': 'brilhar',
+    'para deslumbrar': 'brilhar',
+    'para brilhar, ou seja, flash intensamente': 'brilhar',
+  },
+  'G4746A': {
+    'ramo folhoso': 'ramo folhoso',
+    'pressa': 'ramo folhoso',
+    'uma propagação (como se pisoteada plana) de materiais soltos para um sofá, ou seja (por implicação) um ramo de uma árvore assim empregada':
+        'ramo folhoso',
+  },
+  'G4773A': {
+    'parenta': 'parenta',
+    'relativo': 'parenta',
+    'fairswoman': 'parenta',
+    'um parente (por sangue)': 'parenta',
+    'por extensão, um compatriota': 'parenta',
+  },
 };
 
 const _reviewedCompoundGlosses = {
