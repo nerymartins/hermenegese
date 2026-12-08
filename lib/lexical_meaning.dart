@@ -28996,6 +28996,42 @@ const _reviewedGlosses = {
     'para residirem juntos': 'viver com',
     'residirem juntos': 'viver com',
   },
+  'G4925': {
+    'construir': 'ser construído em conjunto',
+    'compor em companhia de outros cristãos': 'ser construído em conjunto',
+    'compor': 'ser construído em conjunto',
+  },
+  'G4926': {'conversar': 'falar com', 'conversar mutuamente': 'falar com'},
+  'G4927': {
+    'para fronteira com': 'estar ao lado de',
+    'fronteira com': 'estar ao lado de',
+    'à fronteira entre si': 'estar ao lado de',
+    'adjacente': 'estar ao lado de',
+  },
+  'G4928': {'contenção': 'dificuldade', 'ansiedade': 'dificuldade'},
+  'G4929': {
+    'ordem': 'ordenar',
+    'dizer': 'ordenar',
+    'comando': 'ordenar',
+    'dirigir': 'ordenar',
+    'organizar conjuntamente': 'ordenar',
+    'instruir': 'ordenar',
+  },
+  'G4930': {'total conclusão': 'fim', 'consumação': 'fim'},
+  'G4932': {
+    'acabar com isso': 'encurtar',
+    'fazer concisamente': 'encurtar',
+    'contrair por corte': 'encurtar',
+  },
+  'G4934': {
+    'chegar a acordo sobre': 'chegar a acordo',
+    'acordo conjunto': 'chegar a acordo',
+    'acordo mútuo': 'chegar a acordo',
+    'organizar juntos': 'chegar a acordo',
+    'colocar em conjunto': 'chegar a acordo',
+    'consentir negociação': 'chegar a acordo',
+    'estipulação': 'chegar a acordo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
