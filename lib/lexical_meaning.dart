@@ -33657,6 +33657,41 @@ const _reviewedGlosses = {
   'H986': {'confiança': 'confiança', 'esperança': 'confiança'},
   'H987': {'segurança': 'segurança', 'confiança': 'segurança'},
   'H1000': {'ovo': 'ovo'},
+  'H1004+H1588': {'Bete-Hagã': 'Bete-Hagã', 'bete-hagã': 'Bete-Hagã'},
+  'H1010A': {
+    'Bete-Baal-Meom': 'Bete-Baal-Meom',
+    'beth-baal-meon': 'Bete-Baal-Meom',
+    'lugar na Palestina': 'Bete-Baal-Meom',
+  },
+  'H1010B': {
+    'Bete-Meom': 'Bete-Meom',
+    'beth-baal-meon': 'Bete-Meom',
+    'lugar na Palestina': 'Bete-Meom',
+  },
+  'H1065A': {
+    'choro': 'choro',
+    'pranto': 'choro',
+    'por analogia': 'choro',
+    'gotejamento': 'choro',
+  },
+  'H1065B': {
+    'fonte': 'fonte',
+    'vertente': 'fonte',
+    'nascente': 'fonte',
+    'choro': 'fonte',
+    'por analogia': 'fonte',
+    'gotejamento': 'fonte',
+  },
+  'H1083': {'Bilga': 'Bilga', 'nome de dois israelitas': 'Bilga'},
+  'H1092': {'Bilã': 'Bilã', 'nome de um edomita e de um israelita': 'Bilã'},
+  'H1110B': {
+    'ruína': 'ruína',
+    'destruição': 'ruína',
+    'para aniquilar': 'ruína',
+    'aniquilar': 'ruína',
+    'resíduos': 'ruína',
+    'resíduos de postura': 'ruína',
+  },
 };
 
 const _reviewedCompoundGlosses = {
