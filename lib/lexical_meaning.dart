@@ -24827,6 +24827,29 @@ const _reviewedGlosses = {
             '',
       },
       'G2376': {
+        'G2377': {
+          'Pyrrho'
+                  's view 2':
+              '',
+        },
+        'G2378': {
+          'Pyrrho'
+                  's ethics':
+              '',
+        },
+        'G2379': {
+          'Pyrrho'
+                  's method':
+              '',
+        },
+        'G2380': {
+          'por extensão à imolação': '',
+          'correr respirar forte': '',
+          'pelo fogo': '',
+          'soprar': '',
+          'fumaça': '',
+          'sacrificar adequadamente': '',
+        },
         'Pyrrho'
                 's doctrine':
             '',
