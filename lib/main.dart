@@ -4578,6 +4578,7 @@ class _StudyScreenState extends State<StudyScreen>
     // reviewed glosses apply; the displayed meaning stays in the
     // citation form (verb infinitive, noun nominative singular).
     var lexicalWord = word;
+    var derivedGreek = false;
     if (word != null &&
         matches.isEmpty &&
         !isHebrew &&
@@ -4597,6 +4598,7 @@ class _StudyScreenState extends State<StudyScreen>
           transliteration: entry.length > 2 ? entry[2] as String : '',
         );
         matches = ubs.greek.lookup(lexicalWord);
+        derivedGreek = true;
       }
     }
     final ubsEntries =
@@ -4622,6 +4624,28 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       strong: lexicalWord?.strong ?? '',
     );
+    // A derived Greek verb (no lemma in the edition) gets the
+    // infinitive line below the term, like the Lemma line of tagged
+    // words: "Infinitivo: curvar-se" for the conjugated κατέκαμψαν.
+    bool isGreekVerbLemma(String lemma) {
+      final normalized = normalize(lemma);
+      return normalized.endsWith('ω') ||
+          normalized.endsWith('ομαι') ||
+          normalized.endsWith('μαι') ||
+          normalized.endsWith('μι');
+    }
+
+    final firstMeaning = meaningSections
+        .expand((section) => section.groups)
+        .expand((group) => group)
+        .toList();
+    final derivedInfinitive =
+        derivedGreek &&
+            lexicalWord != null &&
+            isGreekVerbLemma(lexicalWord.lemma) &&
+            firstMeaning.isNotEmpty
+        ? firstMeaning.first
+        : '';
     String lexicalSpelling(String original, {String? vocalized}) {
       if (!selectedTransliteration) return original;
       if (!isHebrew) return transliterateGreek(original);
@@ -4757,6 +4781,11 @@ class _StudyScreenState extends State<StudyScreen>
                             word.transliteration,
                         ].join(' · '),
                         () => searchLexicalForm(word),
+                      ),
+                    if (derivedInfinitive.isNotEmpty)
+                      lexicalSearchText(
+                        'Infinitivo $derivedInfinitive',
+                        () => searchLexicalForm(lexicalWord!),
                       ),
                     if (root != null)
                       lexicalSearchText(

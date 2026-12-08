@@ -25110,10 +25110,7 @@ const _reviewedGlosses = {
   'G2569': {'fazer bem': 'fazer o bem', 'viver virtuosamente': 'fazer o bem'},
   'G2571': {'capa': 'véu'},
   'G2576': {'fechar': '', 'para fechar': '', 'fechar os olhos': ''},
-  'G2578': {
-    'para se curvar diante de': 'curvar-se diante de',
-    'dobrar': 'curvar-se',
-  },
+  'G2578': {'para se curvar diante de': 'curvar-se diante de', 'dobrar': ''},
   'G2579': {'e se': ''},
   'G2580': {'lugar na palestina': ''},
   'G2582': {'rainha egípcia': '', 'candacè': ''},
@@ -36347,9 +36344,26 @@ List<({String stem, List<List<String>> groups})> lexicalStemGroups(
       ));
     }
   }
-  final extra = _homogenizeVerbGlosses(
+  var extra = _homogenizeVerbGlosses(
     _withoutContainedParaphrases(_cleanedParts(extraGlosses, code, seen)),
   );
+  if (extra.isNotEmpty && labelled.isNotEmpty) {
+    // Supplementary glosses that merely repeat the core of an earlier
+    // sense ("curvar-se" next to "curvar-se diante de") are repetition,
+    // not a new meaning: drop them from the extra group.
+    final earlier = [for (final entry in labelled) ...entry.group];
+    bool containedInEarlier(String part) {
+      final needle = ' ${part.toLowerCase()} ';
+      return earlier.any(
+        (earlierPart) => ' ${earlierPart.toLowerCase()} '.contains(needle),
+      );
+    }
+
+    extra = [
+      for (final part in extra)
+        if (!containedInEarlier(part)) part,
+    ];
+  }
   if (extra.isNotEmpty) {
     labelled.add((stem: '', group: _byUsability(extra)));
   }
