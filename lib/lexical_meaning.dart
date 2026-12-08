@@ -25505,6 +25505,18 @@ const _reviewedGlosses = {
   'G2890': {'quartus': 'Quarto', 'cristão': ''},
   'G2891': {'cumi': 'levantar', 'levante-se': 'levantar'},
   'G2892': {'custódia': 'guarda', 'sentinela romana': 'guarda'},
+  'G2893': {'descarregar': 'fazer menos pesado'},
+  'G2894': {'cabaz': 'cesta grande'},
+  'G2895': {'colchão': 'cama'},
+  'G2896': {
+    'chamar em voz alta grito agudo': '',
+    'exclamar': 'gritar',
+    'intrair': '',
+  },
+  'G2897': {'dissipação bêbada': 'embriaguez'},
+  'G2903': {'mais forte': 'excelente', 'muito honrado': 'excelente'},
+  'G2905': {'clamar': 'gritar'},
+  'G2911': {'inclinação íngremes': 'precipício', 'pender': 'precipício'},
 };
 
 const _reviewedCompoundGlosses = {
@@ -25522,7 +25534,7 @@ const _reviewedCompoundGlosses = {
   },
   'G2897': {
     'corretamente, uma dor de cabeça (como uma convulsão de dor) da embriaguez, isto é (por implicação) um debauch (por analogia, um glut)':
-        'embriaguez ou excesso na bebida',
+        'embriaguez',
   },
   'G3180': {'viajando, ou seja, travesty (trackery)': 'artimanha ou engano'},
   'G3464': {
