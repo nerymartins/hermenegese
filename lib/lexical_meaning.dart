@@ -25852,6 +25852,24 @@ const _reviewedGlosses = {
   'G3183': {'embriagado': 'bêbado', 'bêbado habitual': 'bêbado'},
   'G3189': {'cor escura': 'preto'},
   'G3190': {'israelita': '', 'meleas': ''},
+  'G3194': {'melita': '', 'ilha no mediterrâneo': ''},
+  'G3196': {'membro ou parte do corpo': 'membro'},
+  'G3198': {'melchisedek': 'Melquisedeque', 'patriarca': ''},
+  'G3199A': {
+    'para se preocupar com': 'preocupar-se',
+    'pensar em': 'preocupar-se',
+    'ser preocupante': 'preocupar-se',
+    'estar ansioso sobre': 'preocupar-se',
+  },
+  'G3200': {'pele de ovino': 'pergaminho'},
+  'G3202': {
+    'culpas constantes': 'queixoso',
+    'detecção de falhas': 'queixoso',
+    'culpar o destino': 'queixoso',
+    'queruloso': 'queixoso',
+  },
+  'G3305': {'realmente embora': 'no entanto'},
+  'G3312': {'separador': 'divisor'},
 };
 
 const _reviewedCompoundGlosses = {
