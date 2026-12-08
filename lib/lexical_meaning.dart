@@ -30045,6 +30045,32 @@ const _reviewedGlosses = {
     'rumor': 'relatório',
   },
   'G5347': {'romano': '', 'festivo': ''},
+  'G5349': {'mortal': 'perecível', 'decaído': 'perecível'},
+  'G5350': {
+    'completar': 'falar',
+    'proclamar': 'falar',
+    'proferir um som claro': 'falar',
+  },
+  'G5352': {
+    'semelhante à base de g5351 e g3703': 'outono tardio',
+    'semelhante à base de g5351) e g3703 (que significa outono tardio)':
+        'outono tardio',
+    'outono': 'outono tardio',
+  },
+  'G5354': {
+    'ter ciúmes': 'ter inveja',
+    'ter ciúmes de': 'ter inveja',
+    'ciúmes': 'ter inveja',
+  },
+  'G5355': {'ciúme': 'inveja', 'má vontade': 'inveja', 'detracção': 'inveja'},
+  'G5357': {'copo raso largo': 'tigela', 'phial': 'tigela'},
+  'G5358': {
+    'amar o que é bom': 'amar o bem',
+    'gostar do que é bom': 'amar o bem',
+    'afeiçoado ao bem': 'amar o bem',
+    'promotor da virtude': 'amar o bem',
+  },
+  'G5359': {'lugar na ásia menor': ''},
 };
 
 const _reviewedCompoundGlosses = {
