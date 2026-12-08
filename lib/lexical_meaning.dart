@@ -33378,6 +33378,32 @@ const _reviewedGlosses = {
   },
   'H154': {'Edrei': 'Edrei', 'o nome de dois lugares na Palestina': 'Edrei'},
   'H208': {'Onã': 'Onã', 'o nome de um edomita e de um israelita': 'Onã'},
+  'H211': {
+    'Ofir': 'Ofir',
+    'nome de um filho de joctã': 'Ofir',
+    'e de uma região de ouro no oriente': 'Ofir',
+  },
+  'H212': {'roda': 'roda'},
+  'H221': {'Uri': 'Uri', 'nome de três israelitas': 'Uri'},
+  'H222': {'Uriel': 'Uriel', 'nome de dois israelitas': 'Uriel'},
+  'H231': {'hissopo': 'hissopo'},
+  'H256A': {
+    'Acabe': 'Acabe',
+    'nome dum rei de israel e de um profeta em babilônia': 'Acabe',
+  },
+  'H256B': {
+    'Acabe': 'Acabe',
+    'nome dum rei de israel e de um profeta em babilônia': 'Acabe',
+  },
+  'H270B': {
+    'suporte': 'suporte',
+    'apreender': 'suporte',
+    'para apreender': 'suporte',
+    'agarrar': 'suporte',
+    'tomar conta de': 'suporte',
+    'para apreender (muitas vezes com a idéia acessória de detenção em posse)':
+        'suporte',
+  },
 };
 
 const _reviewedCompoundGlosses = {
