@@ -27349,6 +27349,47 @@ const _reviewedGlosses = {
     'prever': 'predizer',
     'ser testemunha com antecedência': 'predizer',
   },
+  'G4304': {
+    'para pré-medicar': 'planejar com antecedência',
+    'pré-medicar': 'planejar com antecedência',
+  },
+  'G4305': {
+    'para se preocupar de antemão': 'preocupar-se de antemão',
+    'cuidar com antecedência': 'preocupar-se de antemão',
+  },
+  'G4307': {
+    'ter em mente fazer': 'previdência',
+    'dar atenção de antemão': 'previdência',
+    'visão': 'previdência',
+    'cuidados ou fornecimentos providenciais': 'previdência',
+  },
+  'G4309': {
+    'decidir antecipadamente': 'predeterminar',
+    'decidir com antecedência': 'predeterminar',
+    'determinar com antecedência': 'predeterminar',
+    'limitar com antecedência': 'predeterminar',
+  },
+  'G4310': {
+    'para já sofrer': 'sofrer antes',
+    'já sofrer': 'sofrer antes',
+    'passar por dificuldades anteriores': 'sofrer antes',
+  },
+  'G4312': {
+    'queda para a frente': 'imprudente',
+    'comprimento da cabeça': 'imprudente',
+    'precipitado': 'imprudente',
+  },
+  'G4313': {
+    'ir em frente de': 'preceder',
+    'para chumbo': 'preceder',
+    'chumbo': 'preceder',
+    'mostrar o caminho para': 'preceder',
+  },
+  'G4316': {
+    'para endereço': 'chamar',
+    'endereço': 'chamar',
+    'saudação pelo nome': 'chamar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
