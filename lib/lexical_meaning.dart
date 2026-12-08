@@ -28696,6 +28696,39 @@ const _reviewedGlosses = {
     'estar presente em conjunto': 'reunir-se',
     'aparecer no auxílio': 'reunir-se',
   },
+  'G4837': {
+    'ser encorajado em conjunto': 'ser encorajado junto',
+    'ser encorajado ao mesmo tempo': 'ser encorajado junto',
+    'consolar em conjunto': 'ser encorajado junto',
+  },
+  'G4838': {
+    'trazer junto com': 'levar junto',
+    'levar junto em companhia': 'levar junto',
+  },
+  'G4840': {
+    'estar com': 'estar presente com',
+    'para estarmos juntos': 'estar presente com',
+    'estarmos juntos': 'estar presente com',
+    'agora presentes': 'estar presente com',
+  },
+  'G4841': {
+    'para se juntar ao sofrimento': 'sofrer junto',
+    'assumir a parte do sofrimento': 'sofrer junto',
+    'para sofrermos juntos': 'sofrer junto',
+    'experimentar a dor em conjunto ou do mesmo tipo': 'sofrer junto',
+    'perseguição': 'sofrer junto',
+    'simpatizar': 'sofrer junto',
+  },
+  'G4842': {'enviar em companhia': 'enviar com', 'enviar juntos': 'enviar com'},
+  'G4843': {
+    'levar por cercar completamente': 'abraçar',
+    'seriamente lançar os braços sobre um': 'abraçar',
+  },
+  'G4844': {'tomar uma bebida em companhia': 'beber juntos'},
+  'G4847': {
+    'nativo da mesma cidade': 'concidadão',
+    'co-religionista': 'concidadão',
+  },
 };
 
 const _reviewedCompoundGlosses = {
