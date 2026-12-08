@@ -25956,6 +25956,26 @@ const _reviewedGlosses = {
     'flutuar ou ficar ansioso': 'preocupar-se',
   },
   'G3350': {'mudança de morada': 'deportação', 'expatriação': 'deportação'},
+  'G3351': {
+    'deportação': 'deportar',
+    'transferir como um colono ou cativo': 'deportar',
+    'colonizar ou exilado': 'deportar',
+  },
+  'G3352': {'participação': 'parceria', 'relações sexuais': 'parceria'},
+  'G3353': {'participante': 'parceiro', 'associado': 'parceiro'},
+  'G3355': {
+    'medidor': 'medida',
+    'certa medida padrão de capacidade para líquidos': 'medida',
+  },
+  'G3356': {
+    'ser gentilmente disposto para': 'ser gentil',
+    'lidar com': 'ser gentil',
+    'ser moderado na paixão': 'ser gentil',
+    'suave': 'ser gentil',
+  },
+  'G3357': {'ligeiramente': 'moderadamente'},
+  'G3367': {'coisa': '', 'mulher': '', 'nem sequer uma homem': ''},
+  'G3368': {'nem mesmo nunca': 'nunca'},
 };
 
 const _reviewedCompoundGlosses = {
