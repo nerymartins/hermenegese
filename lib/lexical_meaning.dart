@@ -26383,6 +26383,32 @@ const _reviewedGlosses = {
   'G3681': {'notoriedade': 'desgraça', 'provocação': 'desgraça'},
   'G3682': {'onesimus': 'Onésimo', 'rentável': '', 'cristão': ''},
   'G3683': {'portador de lucros': '', 'cristão': ''},
+  'G3684': {'grande': '', 'pertencente a um cu': ''},
+  'G3685': {
+    'receber uma prestação': 'receber ajuda',
+    'favorecir-se': 'receber ajuda',
+    'para o qual outra forma prolongada é usada como alternativa em alguns tempos':
+        '',
+    'satisfazer': 'receber ajuda',
+    'derivar prazer ou vantagem de': 'receber ajuda',
+  },
+  'G3690': {'vinagre': 'vinagre de vinho'},
+  'G3692': {'caverna': '', 'nascente': ''},
+  'G3695': {'equipar': 'preparar'},
+  'G3700': {
+    'ser visto por': 'ser visível',
+    'com olhos abertos': '',
+    'como em algo notável': '',
+    'olhar': '',
+    'portanto': '',
+    'mas mais contínua': '',
+    'diferente do g991': '',
+    'enquanto g2300': '',
+    'significa uma inspeção séria': '',
+    'passiva ou casual': '',
+  },
+  'G3701': {'visualidade': 'visão', 'aparição': 'visão'},
+  'G3702': {'assados': 'cozidos'},
 };
 
 const _reviewedCompoundGlosses = {
