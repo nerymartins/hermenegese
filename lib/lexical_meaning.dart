@@ -31061,6 +31061,25 @@ const _reviewedGlosses = {
   'G517': {'invisível': 'invisível'},
   'G518A': {'dizer': 'anunciar', 'informar': 'anunciar'},
   'G532': {'não está pronto': 'não preparado'},
+  'G547': {'ameaçar': 'ameaça'},
+  'G558': {'pessoa livre': 'liberto'},
+  'G570A': {
+    'para não ter fé suficiente': 'pouca fé',
+    'não ter fé suficiente': 'pouca fé',
+    'ter fé limitada': 'pouca fé',
+    'descrença': 'pouca fé',
+    'infidelidade': 'pouca fé',
+  },
+  'G594': {
+    'receber': 'aceitação',
+    'aceitar': 'aceitação',
+    'a receber': 'aceitação',
+    'recepção': 'aceitação',
+  },
+  'G607': {'cortar a cabeça': 'decapitar'},
+  'G610': {'decisão judicial': 'decisão'},
+  'G612': {'resposta': 'resposta'},
+  'G621A': {'lamber limpo': 'lamber'},
 };
 
 const _reviewedCompoundGlosses = {
