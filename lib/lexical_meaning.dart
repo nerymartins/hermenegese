@@ -25028,6 +25028,18 @@ const _reviewedGlosses = {
     'para se curvar diante de': 'curvar-se diante de',
     'dobrar': 'curvar-se',
   },
+  'G2579': {'e se': ''},
+  'G2580': {'lugar na palestina': ''},
+  'G2582': {'rainha egípcia': '', 'candacè': ''},
+  'G2585': {'retalho': '', 'adulterar': ''},
+  'G2587': {'região da ásia menor': ''},
+  'G2591': {'carpus': 'Carpo', 'cristão': ''},
+  'G2593': {
+    'ser frutífero': 'frutífero',
+    'fecunda': 'frutífero',
+    'frutificação': 'frutífero',
+  },
+  'G2594': {'ser forte': 'perseverar', 'firme': 'perseverar'},
 };
 
 const _reviewedCompoundGlosses = {
