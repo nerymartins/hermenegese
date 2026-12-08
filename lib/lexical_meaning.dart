@@ -34163,6 +34163,38 @@ const _reviewedGlosses = {
     'chamutal ou chamital': 'Hamutal',
     'israelitas': 'Hamutal',
   },
+  'H2557B': {
+    'fermentado': 'fermentado',
+    'levedado': 'fermentado',
+    'fermento': 'fermentado',
+    'extorsão': 'fermentado',
+    'qualquer coisa levedada': 'fermentado',
+  },
+  'H2590B': {
+    'embalsamamento': 'embalsamamento',
+    'embalsamagem': 'embalsamamento',
+    'especiarias': 'embalsamamento',
+    'por implicação': 'embalsamamento',
+    'ao embalsamamento': 'embalsamamento',
+    'também para amadurecer': 'embalsamamento',
+  },
+  'A2591': {'trigo': 'trigo'},
+  'H2642': {
+    'deficiência': 'deficiência',
+    'coisa que falta': 'deficiência',
+    'o que está faltando': 'deficiência',
+    'o que falta': 'deficiência',
+  },
+  'H2668': {'liberdade': 'liberdade'},
+  'H2669A': {
+    'separado': 'separado',
+    'isolado': 'separado',
+    'prostração por doença': 'separado',
+    'liberdade': 'separado',
+    'separabilidade': 'separado',
+  },
+  'H2689': {'trombeta': 'trombeta'},
+  'H2695A': {'Hezro': 'Hezro', 'chetsro': 'Hezro', 'israelita': 'Hezro'},
 };
 
 const _reviewedCompoundGlosses = {
