@@ -34311,6 +34311,20 @@ const _reviewedGlosses = {
   },
   'H3006': {'terra seca': 'terra seca'},
   'H3035A': {'Ido': 'Ido', 'jiddo': 'Ido', 'israelita': 'Ido'},
+  'H3035B': {'Jadai': 'Jadai', 'jiddo': 'Jadai', 'israelita': 'Jadai'},
+  'H3039B': {'amor': 'amor', 'amados': 'amor', 'meu amado': 'amor'},
+  'H3043': {'Jediael': 'Jediael', 'nome de três israelitas': 'Jediael'},
+  'H3058': {'Jeú': 'Jeú', 'nome de cinco israelitas': 'Jeú'},
+  'H3082': {
+    'Jonadabe': 'Jonadabe',
+    'nome de um israelita e de um árabe': 'Jonadabe',
+  },
+  'H3097': {'Joabe': 'Joabe', 'nome de três israelitas': 'Joabe'},
+  'H3100': {'Joel': 'Joel', 'nome de doze israelitas': 'Joel'},
+  'H3103': {
+    'Jobabe': 'Jobabe',
+    'nome de dois israelitas e de três estrangeiros': 'Jobabe',
+  },
 };
 
 const _reviewedCompoundGlosses = {
