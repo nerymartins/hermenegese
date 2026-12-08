@@ -4589,9 +4589,8 @@ class _StudyScreenState extends State<StudyScreen>
           : greekLexicon[code.substring(1)] as List?;
       if (entry != null) {
         // The derivation strips the preverb (συνέπεσεν -> πίπτω);
-        // the citation infinitive keeps it when the compound exists
-        // in the Strong/UBS index (συμπίπτω), even under the base
-        // code's senses. Meaning/code are unchanged.
+        // the citation infinitive always keeps it (συμπίπτω), even
+        // under the base code's senses. Meaning/code are unchanged.
         var lemma = entry[0] as String;
         final normalizedLemma = normalize(lemma);
         final normalizedForm = normalize(word.form);
@@ -4626,18 +4625,22 @@ class _StudyScreenState extends State<StudyScreen>
             normalizedLemma,
             preverb,
           );
-          // συμπίπτω has no Strong entry of its own (UBS G4098a):
-          // rebuild the full infinitive from the preverb as written
-          // in the form (συν- before π, συμ- before labials).
-          if (compoundLemma == null && normalizedLemma == 'πιπτω') {
+          // Always keep the form's preverb in the citation
+          // infinitive, even when the compound has no entry of its
+          // own (συμπίπτω is UBS-only): rebuild it from the preverb
+          // as written in the form (συν- assimilates to συμ- before
+          // labials). The meaning/code stay those of the base verb.
+          if (compoundLemma == null) {
+            final first = normalizedLemma.isEmpty ? '' : normalizedLemma[0];
             final joinedPreverb =
-                const {'συν': 'συμ', 'συμ': 'συμ'}[preverb] ?? preverb;
+                (preverb == 'συν' &&
+                    const {'π', 'β', 'φ', 'ψ', 'μ'}.contains(first))
+                ? 'συμ'
+                : preverb;
             compoundLemma = '$joinedPreverb$lemma';
           }
-          if (compoundLemma != null) {
-            lemma = compoundLemma;
-            break;
-          }
+          lemma = compoundLemma;
+          break;
         }
         lexicalWord = Word(
           word.form,

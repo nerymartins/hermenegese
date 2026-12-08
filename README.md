@@ -262,8 +262,9 @@ infinitivo fica na seção Significado. Na **Bíblia Grega Transliterada**,
 a mesma linha segue o padrão apenas em alfabeto latino:
 “Infinitivo: sympiptō” para synepesen (e “Nominativo: prosōpon” para as
 demais classes), sem incluir a letra grega. Quando a derivação remove
-um preverbo, a linha exibe o infinitivo composto correspondente
-(synepesen → sympiptō), mantendo os sentidos do verbo simples. Gerúndios
+um preverbo, a linha sempre exibe o infinitivo composto com o
+preverbo da forma conjugada (synepesen → sympiptō), mantendo os
+sentidos do verbo simples. Gerúndios
 aparecem como
 infinitivo (“brilhando” → “brilhar”, “continuar
 pensando sobre” → “pensar sobre”), advérbios meta isolados
