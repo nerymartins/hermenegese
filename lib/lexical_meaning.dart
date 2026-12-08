@@ -30188,6 +30188,53 @@ const _reviewedGlosses = {
     'sofismas judeus': 'filosofia',
   },
   'G5386': {'estudioso': 'filósofo', 'gosta de coisas sábias': 'filósofo'},
+  'G5387': {
+    'muito amoroso': 'muito afetuoso',
+    'calorosamente devotado a': 'muito afetuoso',
+    'afeiçoado aos parentes naturais': 'muito afetuoso',
+    'fraterno para com o companheiro cristão': 'muito afetuoso',
+  },
+  'G5388': {
+    'amar os próprios filhos': 'amante dos filhos',
+    'aquele que ama crianças': 'amante dos filhos',
+    'afeiçoado aos filhos': 'amante dos filhos',
+    'maternal': 'amante dos filhos',
+  },
+  'G5389': {
+    'fazer algo que a ambição de alguém': 'ambicionar',
+    'ser afeiçoado à honra': 'ambicionar',
+    'afeiçoado à honra': 'ambicionar',
+    'emulus': 'ambicionar',
+    'aspirar a': 'ambicionar',
+    'para aspirar a': 'ambicionar',
+  },
+  'G5390': {
+    'de uma forma amigável': 'com bondade',
+    'amavelmente': 'com bondade',
+    'com simpatia da mente': 'com bondade',
+    'gentilmente': 'com bondade',
+  },
+  'G5393': {'phlegon': 'Flegonte', 'em chamas': '', 'cristão': ''},
+  'G5394': {
+    'colocar fogo': 'inflamar',
+    'iniciar um incêndio': 'inflamar',
+    'acender uma lâmpada': 'inflamar',
+    'acender': 'inflamar',
+    'causar uma chama': 'inflamar',
+    'inflamar com paixão': 'inflamar',
+  },
+  'G5396': {
+    'ser um tagarela ou um trifler': 'falar disparate',
+    'tagarela ou um trifler': 'falar disparate',
+    'berrar de forma insensata ou travessura': 'falar disparate',
+    'babbler': 'falar disparate',
+  },
+  'G5397': {
+    'um que fala absurdos': 'tagarela',
+    'fofoca': 'tagarela',
+    'pessoa garrulosa': 'tagarela',
+    'prater': 'tagarela',
+  },
 };
 
 const _reviewedCompoundGlosses = {
