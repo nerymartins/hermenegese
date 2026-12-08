@@ -32037,6 +32037,29 @@ const _reviewedGlosses = {
     'cauda': 'Cauda',
     'Claude, uma ilha perto de Creta': 'Cauda',
   },
+  'G2804': {
+    'Cláudio': 'Cláudio',
+    'Cláudio, o nome de dois romanos.': 'Cláudio',
+  },
+  'G2812': {
+    'ladrão': 'ladrão',
+    'um ladrão (literalmente ou figurativamente)': 'ladrão',
+  },
+  'G2825A': {
+    'maca': 'maca',
+    'cama': 'maca',
+    'paletes': 'maca',
+    'cot': 'maca',
+    'um sofá (para dormir, enjoar, sentar ou comer)': 'maca',
+  },
+  'G2829': {'roubo': 'roubo', 'roubar': 'roubo'},
+  'G2846': {'quarto': 'quarto', 'um quarto': 'quarto'},
+  'G2850': {'lisonja': 'lisonja', 'lisonjeiro': 'lisonja'},
+  'G2862': {
+    'colônia': 'colônia',
+    'uma "colónia" romana para veteranos': 'colônia',
+  },
+  'G2876': {'corvo': 'corvo', 'um corvo (da sua voracidade)': 'corvo'},
 };
 
 const _reviewedCompoundGlosses = {
