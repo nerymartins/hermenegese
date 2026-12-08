@@ -30794,6 +30794,47 @@ const _reviewedGlosses = {
   },
   'G5588': {'calúnia secreta': 'tagarela'},
   'G5589': {'sucata': 'migalha', 'pouco ou um bocado': 'migalha'},
+  'G5592': {'arrefecer': 'frio'},
+  'G5594': {
+    'diminuir muito': 'esmorecer',
+    'ficar frio': 'esmorecer',
+    'de g4154': 'esmorecer',
+    'de redução da temperatura por evaporação para esmorecer': 'esmorecer',
+    'por um lado': 'esmorecer',
+    'por outro': 'esmorecer',
+    'respirar voluntariamente mas suavemente': 'esmorecer',
+    'diferir assim': 'esmorecer',
+    'da base de g109': 'esmorecer',
+  },
+  'G5596': {
+    'pouco de pão': 'pedaço de pão',
+    'boca cheia': 'pedaço de pão',
+    'migalha ou um bocado': 'pedaço de pão',
+  },
+  'G5597': {'esfregar': 'triturar'},
+  'G5598': {
+    'fim': 'ômega',
+    'última': 'ômega',
+    'finalidade': 'ômega',
+    'última letra do alfabeto grego': 'ômega',
+  },
+  'G5599': {
+    'como nota de exclamação': 'Ó',
+    'oh': 'Ó',
+    'como sinal do caso vocativo': 'Ó',
+  },
+  'G5603': {
+    'enquanto g5215 especialmente uma composição métrica religiosa': 'canção',
+    'cantilação hebraica': 'canção',
+    'ode': 'canção',
+  },
+  'G5614': {
+    'hosanna': 'hosana',
+    'oh': 'hosana',
+    'salvo': 'hosana',
+    'hoshia-na': 'hosana',
+    'exclamação de adoração': 'hosana',
+  },
 };
 
 const _reviewedCompoundGlosses = {
