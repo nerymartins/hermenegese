@@ -32304,7 +32304,8 @@ const _reviewedGlosses = {
   'G3380': {'ainda não': 'ainda não'},
   'G3382': {'coxa': 'coxa', 'uma coxa': 'coxa'},
   'G3383': {
-    'nem...nem': 'nem...nem',
+    'nem sequer': 'nem sequer',
+    'nem sequer nem': 'nem sequer',
     'nem': 'nem...nem',
     'nem ... nem': 'nem...nem',
     'não demasiado': 'nem...nem',
@@ -32561,6 +32562,38 @@ const _reviewedGlosses = {
     'não é, portanto, isto é, (afirmativamente) portanto ou assim': 'portanto',
   },
   'G3768': {'ainda não': 'ainda não'},
+  'G3769': {'cauda': 'cauda', 'uma cauda': 'cauda'},
+  'G3771': {'do céu': 'do céu'},
+  'G3777': {
+    'nem sequer': 'nem sequer',
+    'nem sequer nem': 'nem sequer',
+    'não demasiado': 'nem sequer',
+    'nem ... nem': 'nem sequer',
+    'não demasiado, ou seja, nem sequer nem': 'nem sequer',
+    'por analogia, nem sequer': 'nem sequer',
+  },
+  'G3780': {'não': 'não', 'Não é verdade.': 'não', '[Glossos - en]': 'não'},
+  'G3812': {'desde a infância': 'desde a infância'},
+  'G3830': {
+    'estalajadeiro': 'estalajadeiro',
+    'gerente de um hotel': 'estalajadeiro',
+    'Um estalajadeiro (em direção a uma caravana)': 'estalajadeiro',
+  },
+  'G3837A': {
+    'em todo lugar': 'em todo lugar',
+    'em todo o lado': 'em todo lugar',
+    'em qualquer lugar': 'em todo lugar',
+    'Por todo o lado.': 'em todo lugar',
+    'Por todo o lado': 'em todo lugar',
+    'por todo o lado': 'em todo lugar',
+    'universalmente': 'em todo lugar',
+  },
+  'G3851A': {
+    'arriscar a vida': 'arriscar a vida',
+    'risco': 'arriscar a vida',
+    'arriscar a vida da pessoa': 'arriscar a vida',
+    'para consulta errônea, ou seja, desrespeito': 'arriscar a vida',
+  },
 };
 
 const _reviewedCompoundGlosses = {
