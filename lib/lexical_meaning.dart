@@ -28651,6 +28651,51 @@ const _reviewedGlosses = {
   },
   'G4825': {'consultor': 'conselheiro'},
   'G4827': {'co-aprendiz': 'outro discípulo', 'co-learner': 'outro discípulo'},
+  'G4828': {
+    'apoiar por testemunho': 'testemunhar em apoio',
+    'apresentar elementos de prova de apoio': 'testemunhar em apoio',
+    'testemunhar em conjunto': 'testemunhar em apoio',
+    'corroborar por evidências': 'testemunhar em apoio',
+  },
+  'G4829': {
+    'ter uma parte de junto com outros': 'participar',
+    'participar em': 'participar',
+    'partilhar em conjunto': 'participar',
+  },
+  'G4830': {
+    'parceiro': 'participante',
+    'sharer': 'participante',
+    'co-participante': 'participante',
+  },
+  'G4831': {
+    'para se juntar como imitador': 'co-imitador',
+    'ser um imitador junto com outros': 'co-imitador',
+    'imitador articular': 'co-imitador',
+    'colega de voto': 'co-imitador',
+  },
+  'G4832': {
+    'da mesma forma': 'semelhante na forma',
+    'similar na forma': 'semelhante na forma',
+    'formados em conjunto': 'semelhante na forma',
+    'semelhantes': 'semelhante na forma',
+  },
+  'G4834': {
+    'compartilhar nos sofrimentos de': 'sofrer com',
+    'ter simpatia por': 'ser simpático com',
+  },
+  'G4835': {
+    'ter um sentimento de companheirismo': 'simpático',
+    'mutuamente comiserativo': 'simpático',
+  },
+  'G4836': {
+    'para se juntarem': 'reunir-se',
+    'ir juntos': 'reunir-se',
+    'encontrar': 'reunir-se',
+    'montar': 'reunir-se',
+    'por consequência': 'reunir-se',
+    'estar presente em conjunto': 'reunir-se',
+    'aparecer no auxílio': 'reunir-se',
+  },
 };
 
 const _reviewedCompoundGlosses = {
