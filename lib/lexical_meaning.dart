@@ -25423,6 +25423,29 @@ const _reviewedGlosses = {
     'atribuir': 'escolher',
   },
   'G2823': {'pote de barro usado para assar em': ''},
+  'G2824': {'declive': ''},
+  'G2825': {
+    'bier': 'maca',
+    'sentar ou comer': '',
+    'enjoar': '',
+    'sofá para dormir': 'sofá',
+  },
+  'G2826': {'palete ou pequeno sofá': 'cama'},
+  'G2828': {
+    'festa em uma refeição': 'grupo comendo juntos',
+    'reclinação': 'grupo comendo juntos',
+  },
+  'G2831': {
+    'oscilar': 'ser atirado por ondas',
+    'flutuar': 'ser atirado por ondas',
+  },
+  'G2832': {'israelita': ''},
+  'G2833': {
+    'desejar ouvir o que se quer ouvir': 'ser desejoso de ouvir',
+    'fazer cócegas': 'ser desejoso de ouvir',
+    'coçar': 'ser desejoso de ouvir',
+  },
+  'G2834': {'cnidus': 'Cnido', 'lugar na ásia menor': ''},
 };
 
 const _reviewedCompoundGlosses = {
