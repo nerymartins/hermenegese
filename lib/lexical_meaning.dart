@@ -26643,6 +26643,44 @@ const _reviewedGlosses = {
     'ao acaso perto': 'estar presente por acaso',
     'cair com': '',
   },
+  'G3910': {
+    'não muito': 'por um pouco',
+    'temporário': 'por um pouco',
+    'no mesmo instante': '',
+    'momentâneo': 'por um pouco',
+  },
+  'G3912': {
+    'para ficares louco': 'ser louco',
+    'insanidade': 'ser louco',
+    'loucura': 'ser louco',
+    'não estar no juízo perfeito': 'ser louco',
+    'pensar mal': '',
+  },
+  'G3913': {
+    'para ficares louco': 'loucura',
+    'ser louco': 'loucura',
+    'estar fora de si': 'loucura',
+    'não estar no juízo perfeito': 'loucura',
+    'insanidade': 'loucura',
+    'insensatez': 'loucura',
+  },
+  'G3914': {
+    'para o inverno próximo': 'passar o inverno',
+    'ficar com durante a estação chuvosa': 'passar o inverno',
+  },
+  'G3915': {'inverno sobre': ''},
+  'G3916': {'na própria coisa': '', 'instantaneamente': 'imediatamente'},
+  'G3919': {
+    'causar de fora': 'introduzir furtivamente',
+    'trazer': 'introduzir furtivamente',
+    'levar de lado': '',
+    'introduzir sub-repticiamente': 'introduzir furtivamente',
+  },
+  'G3920': {
+    'falsamente fingindo': 'introduzido furtivamente',
+    'juntado falsamente': 'introduzido furtivamente',
+    'contrabandeado para dentro': 'introduzido furtivamente',
+  },
 };
 
 const _reviewedCompoundGlosses = {
