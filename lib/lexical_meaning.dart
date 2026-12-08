@@ -35045,6 +35045,34 @@ const _reviewedGlosses = {
     'por isso para definhar': 'fraco',
     'vire-se para o lado': 'fraco',
   },
+  'H5857B': {
+    'Aiá': 'Aiá',
+    'Ai': 'Aiá',
+    'ai': 'Aiá',
+    'Aia': 'Aiá',
+    'aia': 'Aiá',
+    'Aiate': 'Aiá',
+    'aiate': 'Aiá',
+    'aja ou ajath': 'Aiá',
+    'lugar na Palestina': 'Aiá',
+  },
+  'H5879A': {
+    'Enaim': 'Enaim',
+    'enajim ou enam': 'Enaim',
+    'lugar na Palestina': 'Enaim',
+  },
+  'H5879B': {
+    'Enaim': 'Enaim',
+    'Enã': 'Enaim',
+    'enã': 'Enaim',
+    'enajim ou enam': 'Enaim',
+    'lugar na Palestina': 'Enaim',
+  },
+  'H5896': {'Ira': 'Ira', 'nome de três israelitas': 'Ira'},
+  'H5908': {'aranha': 'aranha'},
+  'H5909': {'rato': 'rato', 'camundongo': 'rato'},
+  'H5923': {'jugo': 'jugo', 'canga': 'jugo', 'opressão': 'jugo'},
+  'H5935A': {'Alvã': 'Alvã', 'alvan ou aljan': 'Alvã', 'idumaeano': 'Alvã'},
 };
 
 const _reviewedCompoundGlosses = {
