@@ -29468,6 +29468,45 @@ const _reviewedGlosses = {
     'segunda história': 'terceiro andar',
     'terceiro telhado': 'terceiro andar',
   },
+  'G5153': {'três vezes mil': 'três mil'},
+  'G5155': {
+    'peludo': 'de cabelo',
+    'feito de cabelo': 'de cabelo',
+    'mohair': 'de cabelo',
+  },
+  'G5156': {
+    'agitar': 'tremor',
+    'tremer': 'tremor',
+    'tremores': 'tremor',
+    'tremer de medo': 'tremor',
+    'tremendo de medo': 'tremor',
+    'trembling': 'tremor',
+  },
+  'G5157': {
+    'girar': 'volta ou mudança',
+    'girando': 'volta ou mudança',
+    'variação': 'volta ou mudança',
+    'revolução': 'volta ou mudança',
+  },
+  'G5159': {
+    'ser muito paciente com': 'suportar',
+    'suportar os hábitos da pessoa': 'suportar',
+  },
+  'G5160': {
+    'nutrição': 'alimentos',
+    'rações': 'alimentos',
+    'alimento': 'alimentos',
+  },
+  'G5161': {'trofim': 'Trófimo', 'nutritivo': '', 'cristão': ''},
+  'G5162': {
+    'sentido': 'ama',
+    'serva': 'ama',
+    'enfermeira (no britânico, não americano, sentido)': 'ama',
+    'enfermeira': 'ama',
+    'enfermeira no britânico, não americano': 'ama',
+    'enfermeira no britânico, não americano, sentido': 'ama',
+    'nutridor': 'ama',
+  },
 };
 
 const _reviewedCompoundGlosses = {
