@@ -31282,6 +31282,27 @@ const _reviewedGlosses = {
     'direito (como auto-evidente), ou seja, justiça (o princípio, uma decisão, ou sua execução)':
         'condenação',
   },
+  'G1353': {
+    'para viajar através de': 'viajar por',
+    'viajar através de': 'viajar por',
+    'viajar por todo o lado': 'viajar por',
+  },
+  'G1364A': {
+    'grande número de': 'incontáveis',
+    'incalculável': 'incontáveis',
+    'duas vezes': 'incontáveis',
+  },
+  'G1367': {'dois mil': 'dois mil'},
+  'G1373': {'ter sede': 'sede'},
+  'G1375': {'perseguir': 'perseguição', 'assediar': 'perseguição'},
+  'G1376': {'um perseguidor': 'perseguidor'},
+  'G1381A': {
+    'exame': 'prova',
+    'teste': 'prova',
+    'para testar': 'prova',
+    'aprovar': 'prova',
+  },
+  'G1397': {'subserviência': 'escravidão'},
 };
 
 const _reviewedCompoundGlosses = {
