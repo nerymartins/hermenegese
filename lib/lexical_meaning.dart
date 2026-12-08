@@ -34450,6 +34450,24 @@ const _reviewedGlosses = {
   'A3675': {'colega': 'colega', 'associado': 'colega'},
   'A3705': {'agora': 'agora'},
   'H3714': {'viga': 'viga', 'caibro': 'viga'},
+  'H3715A': {
+    'leão novo': 'leão novo',
+    'aldeia': 'leão novo',
+    'aldeias': 'leão novo',
+    'também um leão jovem': 'leão novo',
+  },
+  'H3725': {'expiação': 'expiação', 'expiation': 'expiação'},
+  'A3744': {'arauto': 'arauto', 'porta-voz': 'arauto'},
+  'A3745': {'proclamar': 'proclamar', 'fazer proclamação': 'proclamar'},
+  'H3750': {'açafrão': 'açafrão', 'crocus': 'açafrão'},
+  'H3753': {'dromedário': 'dromedário', 'camelo': 'dromedário'},
+  'A3764': {'trono': 'trono', 'cadeira': 'trono', 'assento': 'trono'},
+  'H3808': {
+    'não': 'não',
+    'nada': 'não',
+    'por implicação': 'não',
+    'frequentemente utilizado com outras partículas': 'não',
+  },
 };
 
 const _reviewedCompoundGlosses = {
