@@ -26597,6 +26597,17 @@ const _reviewedGlosses = {
   },
   'G3871': {'cobrir ao lado': 'esconder', 'véu': 'esconder'},
   'G3873': {'ser rápido ou fácil': '', 'ficar perto': 'estar presente'},
+  'G3876': {'desatenção': 'desobediência'},
+  'G3881': {
+    'colocar o seu curso próximo': 'navegar ao longo da costa',
+    'navegar passado': 'navegar ao longo da costa',
+  },
+  'G3882': {'do mar': 'região costeira', 'ao lado do sal': 'região costeira'},
+  'G3883': {'transmutação': 'alteração', 'inconstância': 'alteração'},
+  'G3884': {'misreckon': '', 'ilusão': 'enganar'},
+  'G3885': {'como se dissolvido': 'paralisado', 'paralítico': 'paralisado'},
+  'G3888': {'para se relacionar próximo': ''},
+  'G3889': {'consolação propriedade': '', 'abstracto': ''},
 };
 
 const _reviewedCompoundGlosses = {
