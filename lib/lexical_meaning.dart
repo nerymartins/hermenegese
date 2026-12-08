@@ -24790,6 +24790,24 @@ const _reviewedGlosses = {
   'G2357': {'devotos': 'devoto', 'cerimonial na adoração': ''},
   'G2359': {'de derivação incerta': ''},
   'G2360': {'clamar': '', 'assustar': ''},
+  'G2361': {
+    'gota de sangue': 'coágulo de sangue',
+    'coágulo': 'coágulo de sangue',
+  },
+  'G2363': {'lugar na ásia menor': ''},
+  'G2365': {'querida filha': 'filhinha', 'filhote': ''},
+  'G2367': {
+    'de madeira de citrom': 'de madeira de citron',
+    'feito de madeira de citron': '',
+  },
+  'G2369': {'lugar de fumigação': '', 'alter de incenso': 'altar de incenso'},
+  'G2370': {
+    'oferta de incenso': 'queimar incenso',
+    'oferecer vapores aromáticos': '',
+    'fumigar': 'queimar incenso',
+  },
+  'G2373': {'colocar em uma paixão': ''},
+  'G2375': {'escudo grande': 'escudo'},
 };
 
 const _reviewedCompoundGlosses = {
