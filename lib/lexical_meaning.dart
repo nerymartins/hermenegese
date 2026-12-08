@@ -32194,6 +32194,44 @@ const _reviewedGlosses = {
     'magia': 'praticar magia',
     'para praticar magia': 'praticar magia',
   },
+  'G3104A': {
+    'Mená': 'Mená',
+    'Menna': 'Mená',
+    'menna': 'Mená',
+    'Mainan, um israelita': 'Mená',
+  },
+  'G3125': {'avó': 'avó', 'uma avó': 'avó'},
+  'G3130': {
+    'loucura': 'loucura',
+    'para ficares louco': 'loucura',
+    'ser louco': 'loucura',
+    'estar fora de si': 'loucura',
+    'não estar no juízo perfeito': 'loucura',
+    'insanidade': 'loucura',
+  },
+  'G3135': {'pérola': 'pérola', 'uma pérola': 'pérola'},
+  'G3139': {
+    'mármore': 'mármore',
+    'mármore (sob a forma de branco brilhante)': 'mármore',
+  },
+  'G3147': {
+    'chicotear': 'chicotear',
+    'bater com um chicote': 'chicotear',
+    'açoite': 'chicotear',
+    'flagelação': 'chicotear',
+    'chicoteamento': 'chicotear',
+    'chicotear (literalmente)': 'chicotear',
+  },
+  'G3156A': {
+    'Mateus': 'Mateus',
+    'Matthæus (ou seja, Matthitjah), um israelita e um cristão': 'Mateus',
+  },
+  'G3158A': {
+    'Matatá': 'Matatá',
+    'Matthat': 'Matatá',
+    'matthat': 'Matatá',
+    'Matthat (ou seja, Mattithjah), o nome de dois israelitas': 'Matatá',
+  },
 };
 
 const _reviewedCompoundGlosses = {
