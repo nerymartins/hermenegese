@@ -28879,6 +28879,49 @@ const _reviewedGlosses = {
     'despertar em companhia de': 'ressuscitar junto com',
     'reviver em semelhança com': 'ressuscitar junto com',
   },
+  'G4894A': {
+    'saber algo junto com outra pessoa': 'saber',
+    'ver completamente': 'saber',
+    'compreender': 'saber',
+    'tornar-se consciente': 'saber',
+    'ser consciente': 'saber',
+    'informado de': 'saber',
+  },
+  'G4894B': {
+    'saber sobre': 'compreender',
+    'aprender sobre': 'compreender',
+    'para se tornar plenamente consciente de': 'compreender',
+    'realizar plenamente': 'compreender',
+    'compreender com clareza': 'compreender',
+    'ver completamente': 'compreender',
+  },
+  'G4896': {
+    'para se juntarem': 'reunir',
+    'ir juntos': 'reunir',
+    'encontrar': 'reunir',
+    'montar': 'reunir',
+  },
+  'G4897': {'entrar em companhia com': 'entrar com'},
+  'G4898': {
+    'acompanhante de viagem': 'companheiro de viagem',
+    'co-ausente de casa': 'companheiro de viagem',
+    'co-absentee de casa': 'companheiro de viagem',
+  },
+  'G4901': {
+    'testemunhar em conjunto': 'testemunhar junto com',
+    'unir-se na adição de provas': 'testemunhar junto com',
+    'acrescentar o testemunho de alguém a': 'testemunhar junto com',
+  },
+  'G4902': {
+    'participar em companhia com': 'acompanhar',
+    'viajar em companhia com': 'acompanhar',
+  },
+  'G4903': {
+    'para trabalhar em conjunto com': 'trabalhar junto com',
+    'ser ativo junto com': 'trabalhar junto com',
+    'ser um colega de trabalho': 'trabalhar junto com',
+    'cooperar': 'trabalhar junto com',
+  },
 };
 
 const _reviewedCompoundGlosses = {
