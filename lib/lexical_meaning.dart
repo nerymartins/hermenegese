@@ -25474,6 +25474,25 @@ const _reviewedGlosses = {
     'diferir do g2359': '',
   },
   'G2866': {'convalescente': 'estar em melhor saúde'},
+  'G2868': {'pulverulência': 'pó'},
+  'G2869': {'para se cansar': '', 'relaxar': ''},
+  'G2870': {'bater o peito': 'luto', 'luto devidamente': 'luto'},
+  'G2871': {
+    'ao abate': 'matança',
+    'matar': 'matança',
+    'derrotar': 'matança',
+    'corte': 'matança',
+    'carnificina': 'matança',
+  },
+  'G2874': {'chorume': 'esterco'},
+  'G2878': {
+    'por extensão próprio tesouro': '',
+    'presente consagrado': 'oferta',
+    'oferta votiva e a oferta': 'oferta',
+    'sala onde as caixas de contribuição estavam': '',
+  },
+  'G2879': {'korah': 'Corá', 'israelita': '', 'core': '', 'korach': ''},
+  'G2881': {'habitante de corinto': 'coríntio'},
 };
 
 const _reviewedCompoundGlosses = {
