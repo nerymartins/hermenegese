@@ -27311,6 +27311,44 @@ const _reviewedGlosses = {
     'predisposto': 'ansioso',
     'prontidão': 'ansioso',
   },
+  'G4290': {
+    'de bom grado': 'ansiosamente',
+    'se desejar': 'ansiosamente',
+    'ansioso': 'ansiosamente',
+    'com alegria': 'ansiosamente',
+  },
+  'G4292': {'irritar': 'provocar', 'chamar a si mesmo': 'provocar'},
+  'G4293': {
+    'prever': 'predizer',
+    'anunciar de antemão': 'predizer',
+    'prometer': 'predizer',
+  },
+  'G4296': {
+    'proclamar antecipadamente': 'pregar de antemão',
+    'anunciar': 'pregar de antemão',
+  },
+  'G4297': {
+    'mudar para melhor': 'progresso',
+    'avançar': 'progresso',
+    'progredir': 'progresso',
+    'avanço': 'progresso',
+  },
+  'G4299': {
+    'decidir injustamente': 'parcialidade',
+    'julgar de forma prejudicial': 'parcialidade',
+    'preconceito': 'parcialidade',
+    'pré-julgamento': 'parcialidade',
+    'pré-posse': 'parcialidade',
+  },
+  'G4300': {
+    'autorizar antecipadamente': 'estabelecer antecipadamente',
+    'validar com antecedência': 'estabelecer antecipadamente',
+    'ratificar anteriormente': 'estabelecer antecipadamente',
+  },
+  'G4303': {
+    'prever': 'predizer',
+    'ser testemunha com antecedência': 'predizer',
+  },
 };
 
 const _reviewedCompoundGlosses = {
