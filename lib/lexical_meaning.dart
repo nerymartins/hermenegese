@@ -34468,6 +34468,51 @@ const _reviewedGlosses = {
     'por implicação': 'não',
     'frequentemente utilizado com outras partículas': 'não',
   },
+  'A3809': {'não': 'não', 'por implicação': 'não'},
+  'H3826': {
+    'coração': 'coração',
+    'mente': 'coração',
+    'coragem': 'coração',
+    'atenção': 'coração',
+  },
+  'H3827': {'chama': 'chama'},
+  'H3833A': {
+    'leão': 'leão',
+    'leoa': 'leão',
+    'rugir': 'leão',
+    'leoa como o mais feroz': 'leão',
+  },
+  'H3833B': {
+    'leoa': 'leoa',
+    'leão': 'leoa',
+    'rugir': 'leoa',
+    'leoa como o mais feroz': 'leoa',
+  },
+  'H3833C': {
+    'leão': 'leão',
+    'leoa': 'leão',
+    'rugir': 'leão',
+    'leoa como o mais feroz': 'leão',
+  },
+  'H3856A': {
+    'enfraquecer': 'enfraquecer',
+    'desfalecer': 'enfraquecer',
+    'ficar fraco': 'enfraquecer',
+    'para ser raivoso': 'enfraquecer',
+    'insano': 'enfraquecer',
+    'também ao definhamento': 'enfraquecer',
+    'espantar': 'enfraquecer',
+    'surte': 'enfraquecer',
+    'louco': 'enfraquecer',
+  },
+  'H3856B': {
+    'louco': 'louco',
+    'para ser raivoso': 'louco',
+    'insano': 'louco',
+    'também ao definhamento': 'louco',
+    'espantar': 'louco',
+    'surte': 'louco',
+  },
 };
 
 const _reviewedCompoundGlosses = {
