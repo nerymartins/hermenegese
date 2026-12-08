@@ -35504,6 +35504,37 @@ const _reviewedGlosses = {
     'poder': 'Carnaim',
   },
   'H7166': {'tornozelo': 'tornozelo'},
+  'H7176': {'cidade': 'cidade'},
+  'H7224': {'primeiro': 'primeiro'},
+  'H7285B': {
+    'multidão': 'multidão',
+    'bando': 'multidão',
+    'tumulto': 'multidão',
+    'tumultuosa multidão': 'multidão',
+  },
+  'H7345A': {
+    'Reabias': 'Reabias',
+    'recabias': 'Reabias',
+    'israelita': 'Reabias',
+  },
+  'H7345B': {
+    'Reabias': 'Reabias',
+    'recabias': 'Reabias',
+    'israelita': 'Reabias',
+  },
+  'H7384A': {
+    'Rifate': 'Rifate',
+    'neto de Jafé e seus descendentes': 'Rifate',
+    'neto de jafé e seus descendentes': 'Rifate',
+  },
+  'H7384B': {
+    'Rifate': 'Rifate',
+    'Difate': 'Rifate',
+    'difate': 'Rifate',
+    'neto de Jafé e seus descendentes': 'Rifate',
+    'neto de jafé e seus descendentes': 'Rifate',
+  },
+  'H7389': {'pobreza': 'pobreza'},
 };
 
 const _reviewedCompoundGlosses = {
