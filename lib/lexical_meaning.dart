@@ -27853,6 +27853,37 @@ const _reviewedGlosses = {
   'G4477': {'rahab': 'Raabe', 'rachab': 'Raabe', 'cananéia': ''},
   'G4478': {'rachel': 'Raquel', 'rachel.': 'Raquel', 'esposa de jacó': ''},
   'G4479': {'rebecca': 'Rebeca', 'esposa de isaac': '', 'ribkah': 'Rebeca'},
+  'G4480': {
+    'transporte': 'carruagem',
+    'vagão': 'carruagem',
+    'reda': 'carruagem',
+    'carro de quatro rodas': 'carruagem',
+  },
+  'G4482': {'fluxo': 'fluir', 'como água': 'fluir'},
+  'G4484': {'rhegium': 'Régio', 'lugar na itália': ''},
+  'G4485': {
+    'crash': 'destruição',
+    'queda': 'destruição',
+    'rasgado': 'destruição',
+    'fragmento': 'destruição',
+  },
+  'G4488': {'rhesa': 'Resa', 'israelita': '', 'refaja': 'Resa'},
+  'G4489': {'orador': 'advogado', 'advogado forense': 'advogado'},
+  'G4490': {
+    'em tantas palavras': 'expressamente',
+    'assim': 'expressamente',
+    'assim,': 'expressamente',
+    'tal como disse': 'expressamente',
+    'de forma franca': 'expressamente',
+    'claramente': 'expressamente',
+  },
+  'G4492': {
+    'estar enraizado em': 'enraizar',
+    'reforçar': 'enraizar',
+    'para raiz': 'enraizar',
+    'raiz': 'enraizar',
+    'tornar-se estável': 'enraizar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
