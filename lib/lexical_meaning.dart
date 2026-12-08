@@ -27840,6 +27840,19 @@ const _reviewedGlosses = {
     'escrupulosidade': 'crime',
     'comportamento fácil': 'crime',
   },
+  'G4468': {
+    'erro': 'crime',
+    'escrupulosidade': 'crime',
+    'imprudência': 'crime',
+    'malignidade': 'crime',
+  },
+  'G4469': {'numskull': 'tolo', 'ó vazio': 'tolo', 'não vales nada': 'tolo'},
+  'G4470': {'patch': 'pedaço de pano', 'rag': 'pedaço de pano'},
+  'G4471': {'ramah': 'Ramá', 'lugar na palestina': '', 'rama': 'Ramá'},
+  'G4475': {'bater': 'bofetada', 'chicotear': 'bofetada', 'tapa': 'bofetada'},
+  'G4477': {'rahab': 'Raabe', 'rachab': 'Raabe', 'cananéia': ''},
+  'G4478': {'rachel': 'Raquel', 'rachel.': 'Raquel', 'esposa de jacó': ''},
+  'G4479': {'rebecca': 'Rebeca', 'esposa de isaac': '', 'ribkah': 'Rebeca'},
 };
 
 const _reviewedCompoundGlosses = {
