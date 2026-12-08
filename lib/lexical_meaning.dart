@@ -33206,6 +33206,35 @@ const _reviewedGlosses = {
     'medicamentos ("farmácia"), ou seja (por extensão) magia (literalmente ou figurativamente)':
         'feitiçaria',
   },
+  'G5333': {'feiticeiro': 'feiticeiro'},
+  'G5335': {
+    'afirmar': 'afirmar',
+    'declarar': 'afirmar',
+    'para afirmar': 'afirmar',
+  },
+  'G5341A': {
+    'manto': 'manto',
+    'camuflagem': 'manto',
+    'revestimento': 'manto',
+    'roupão': 'manto',
+    'um manto (surtout)': 'manto',
+  },
+  'G5391A': {
+    'humilde': 'humilde',
+    'amigável da mente, ou seja, tipo': 'humilde',
+  },
+  'G5392A': {
+    'amordaçar': 'amordaçar',
+    'para não comer': 'amordaçar',
+    'para amordaçar': 'amordaçar',
+  },
+  'G5395': {'chama': 'chama', 'uma chama': 'chama'},
+  'G5464': {'granizo': 'granizo'},
+  'G5465': {
+    'baixar': 'baixar',
+    'para baixar': 'baixar',
+    'para baixar (como em um vazio)': 'baixar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
