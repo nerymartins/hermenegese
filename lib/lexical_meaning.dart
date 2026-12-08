@@ -34380,6 +34380,32 @@ const _reviewedGlosses = {
     'queimar': 'lareira',
   },
   'H3349': {'obediência': 'obediência', 'respeito': 'obediência'},
+  'H3356': {'Jaquim': 'Jaquim', 'nome de dois israelitas': 'Jaquim'},
+  'H3388A': {
+    'Jerusa': 'Jerusa',
+    'jerusha ou jerushah': 'Jerusa',
+    'como israelitas': 'Jerusa',
+    'tomada de posse de': 'Jerusa',
+    'casado': 'Jerusa',
+  },
+  'A3390': {'Jerusalém': 'Jerusalém'},
+  'H3404A': {'Jerias': 'Jerias', 'jerijah': 'Jerias', 'israelita': 'Jerias'},
+  'H3404B': {'Jerias': 'Jerias', 'jerijah': 'Jerias', 'israelita': 'Jerias'},
+  'H3406A': {
+    'Jerimote': 'Jerimote',
+    'jerimote ou jeremote': 'Jerimote',
+    'nome de doze israelitas': 'Jerimote',
+  },
+  'H3437': {
+    'Jasube': 'Jasube',
+    'jashub': 'Jasube',
+    'nome de dois israelitas': 'Jasube',
+  },
+  'H3449A': {
+    'Issias': 'Issias',
+    'jishshijah': 'Issias',
+    'nome de cinco israelitas': 'Issias',
+  },
 };
 
 const _reviewedCompoundGlosses = {
