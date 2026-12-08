@@ -25446,6 +25446,21 @@ const _reviewedGlosses = {
     'coçar': 'ser desejoso de ouvir',
   },
   'G2834': {'cnidus': 'Cnido', 'lugar na ásia menor': ''},
+  'G2835': {
+    'quadranos': 'quadrante',
+    'quadrano': 'quadrante',
+    'quarta parte de um': '',
+  },
+  'G2838': {'dormir': 'sono', 'repouso': 'sono', 'estar a dormir': 'sono'},
+  'G2843': {
+    'comunicação': 'pronto para compartilhar',
+    'liberal': 'pronto para compartilhar',
+  },
+  'G2844': {'participante': 'parceiro'},
+  'G2848': {'grão de semente': 'sementes'},
+  'G2849': {'reduzir': '', 'castigar': 'punir'},
+  'G2851': {'infligições penais': 'punição'},
+  'G2854': {'cataplasma': 'pomada', 'gesso': 'pomada'},
 };
 
 const _reviewedCompoundGlosses = {
