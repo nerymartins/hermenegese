@@ -31654,6 +31654,50 @@ const _reviewedGlosses = {
     'diferente': 'de outro modo',
     'com exclusão da': 'de outro modo',
   },
+  'G2090': {'preparar': 'preparar', 'para preparar': 'preparar'},
+  'G2095A': {
+    'muito bem': 'muito bem',
+    'Muito bem.': 'muito bem',
+    'bem': 'muito bem',
+    'Bem': 'muito bem',
+    'bom': 'muito bem',
+    'excelente': 'muito bem',
+    '(adverbialmente) bem': 'muito bem',
+  },
+  'G2115A': {
+    'com alegria': 'com alegria',
+    'incentivado': 'com alegria',
+    'em bons espíritos, ou seja, alegre': 'com alegria',
+  },
+  'G2118': {
+    'retidão': 'retidão',
+    'justo': 'retidão',
+    'justiça': 'retidão',
+    'rectidão': 'retidão',
+  },
+  'G2127A': {
+    'abençoar': 'abençoar',
+    'benção': 'abençoar',
+    'bênção': 'abençoar',
+    'para falar bem, i.e. (religioso) para abençoar (obrigado ou invocar uma bênção sobre, prosperar)':
+        'abençoar',
+  },
+  'G2145A': {
+    'dedicado': 'dedicado',
+    'consagrados a': 'dedicado',
+    'serviço dedicado de': 'dedicado',
+    'devoção': 'dedicado',
+    'sentando-se bem em direção, ou seja, (figurativamente) assíduo (serviço neutro, diligente)':
+        'dedicado',
+  },
+  'G2148A': {
+    'nordeste': 'nordeste',
+    'Nordeste': 'nordeste',
+    'um Nordeste': 'nordeste',
+    'uma tempestade do Oriente (ou sudeste), ou seja (na frase moderna) um Levanter':
+        'nordeste',
+  },
+  'G2149': {'espaçoso': 'espaçoso', 'largo': 'espaçoso'},
 };
 
 const _reviewedCompoundGlosses = {
