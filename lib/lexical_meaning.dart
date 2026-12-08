@@ -25841,6 +25841,17 @@ const _reviewedGlosses = {
     'terrível': '',
     'magnitude': 'grandeza',
   },
+  'G3175': {'grandes': 'pessoa muito importante'},
+  'G3177': {'explicar mais': 'traduzir'},
+  'G3178': {
+    'bêbar-se': 'embriagar-se',
+    'intoxicação intoxicante': 'embriaguez',
+  },
+  'G3180': {'artimanha ou engano': 'engano'},
+  'G3182': {'intoxicar': 'embriagar-se'},
+  'G3183': {'embriagado': 'bêbado', 'bêbado habitual': 'bêbado'},
+  'G3189': {'cor escura': 'preto'},
+  'G3190': {'israelita': '', 'meleas': ''},
 };
 
 const _reviewedCompoundGlosses = {
