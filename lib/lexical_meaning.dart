@@ -26004,6 +26004,28 @@ const _reviewedGlosses = {
   'G3405': {'retribuição': 'recompensa'},
   'G3406': {'renumerador': 'recompensador'},
   'G3407': {'trabalhador assalariado': 'trabalhador contratado'},
+  'G3409': {'sair por salários': 'contratar'},
+  'G3410': {
+    'contratado': 'habitação alugada',
+    'alugado': 'habitação alugada',
+    'edifício alugado': 'habitação alugada',
+  },
+  'G3411': {'trabalhador assalariado': 'trabalhador contratado'},
+  'G3412': {'mitileno': 'Mitilene', 'cidade na ilha de lesbos': ''},
+  'G3413': {'michael': 'Miguel', 'arcanjo': ''},
+  'G3414': {
+    'certo peso': 'quantidade de dinheiro',
+    'mna': 'quantidade de dinheiro',
+  },
+  'G3415': {
+    'pensar novamente': 'lembrar',
+    'chamar': 'lembrar',
+    'memória': 'lembrar',
+    'lembrança': 'lembrar',
+    'recordar': 'lembrar',
+    'recompensar ou punir': '',
+  },
+  'G3416': {'cristão': ''},
 };
 
 const _reviewedCompoundGlosses = {
