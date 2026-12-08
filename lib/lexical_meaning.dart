@@ -26706,6 +26706,30 @@ const _reviewedGlosses = {
   },
   'G3929': {'praetermission': '', 'tolerância': 'desconsideração'},
   'G3932': {'moça': ''},
+  'G3934': {'parthian': 'parto', 'habitante de parthia': 'parto'},
+  'G3937': {'constante': '', 'cristão': ''},
+  'G3940': {
+    'ficar': 'residência no estrangeiro',
+    'hora de residência': 'residência no estrangeiro',
+  },
+  'G3941': {
+    'ter uma casa próxima': 'residente temporário',
+    'morador': 'residente temporário',
+  },
+  'G3943': {
+    'ficar perto de vinho': 'bebedor pesado',
+    'beber com frequência': 'bebedor pesado',
+  },
+  'G3944': {'ter ido embora': 'passar', 'fugir junto': 'passar'},
+  'G3945': {
+    'ser muito semelhante a': 'ser como',
+    'para se assemelhar': 'ser como',
+  },
+  'G3946': {
+    'semelhante a uma estreita': 'muito semelhante',
+    'quase iguais': 'muito semelhante',
+    'semelhantes': 'muito semelhante',
+  },
 };
 
 const _reviewedCompoundGlosses = {
