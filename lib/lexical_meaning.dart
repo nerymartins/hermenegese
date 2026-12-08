@@ -28096,6 +28096,32 @@ const _reviewedGlosses = {
     'maxilar-osso': 'face',
     'maxilar': 'face',
   },
+  'G4601': {
+    'para não dizer nada sobre': 'ficar calado',
+    'ficar quieto sobre': 'ficar calado',
+    'para ficar quieto sobre': 'ficar calado',
+    'manter em silêncio': 'ficar calado',
+  },
+  'G4605': {'sidon': 'Sidom', 'tsidon': 'Sidom', 'lugar na palestina': ''},
+  'G4607': {
+    'assassino': 'sicário',
+    'terrorista': 'sicário',
+    'punhal-homem ou assassino': 'sicário',
+    'saqueador': 'sicário',
+  },
+  'G4608': {
+    'cerveja': 'bebida forte',
+    'licor intoxicante': 'bebida forte',
+    'fermentado': 'bebida forte',
+    'intensamente fermentado': 'bebida forte',
+  },
+  'G4609': {'cristão': ''},
+  'G4610': {'silvanus': 'Silvano', 'silvan': 'Silvano', 'cristão': ''},
+  'G4611': {'siloam': 'Siloé', 'shiloach': 'Siloé', 'piscina de jerusalém': ''},
+  'G4612': {
+    'cobertura estreita': 'avental',
+    'semicíncicio ou semi-girda': 'avental',
+  },
 };
 
 const _reviewedCompoundGlosses = {
