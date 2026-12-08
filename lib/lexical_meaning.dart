@@ -28621,6 +28621,36 @@ const _reviewedGlosses = {
     'seduzir': 'fazer um cativo de',
   },
   'G4813': {'despojar': 'roubar'},
+  'G4814': {
+    'conversar': 'falar com',
+    'conversarmos': 'falar com',
+    'para conversarmos': 'falar com',
+  },
+  'G4816': {'escolher': 'recolher', 'arrancar': 'recolher'},
+  'G4817': {
+    'falar com': 'conversar',
+    'para contarmos juntos': 'conversar',
+    'contarmos juntos': 'conversar',
+    'deliberados': 'conversar',
+  },
+  'G4818': {
+    'de sentir pena de': 'sentir tristeza com',
+    'sentir pena de': 'sentir tristeza com',
+    'tristeza em alguém': 'sentir tristeza com',
+    'afligir em conjunto': 'sentir tristeza com',
+  },
+  'G4819': {
+    'caminhar': 'acontecer',
+    'transpire juntos': 'acontecer',
+    'transpirar': 'acontecer',
+    'concordar': 'acontecer',
+  },
+  'G4821': {
+    'para sermos reis juntos': 'reinar com',
+    'ser co-regente': 'reinar com',
+  },
+  'G4825': {'consultor': 'conselheiro'},
+  'G4827': {'co-aprendiz': 'outro discípulo', 'co-learner': 'outro discípulo'},
 };
 
 const _reviewedCompoundGlosses = {
