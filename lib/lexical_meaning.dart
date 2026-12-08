@@ -24765,6 +24765,23 @@ const _reviewedGlosses = {
   'G2326': {'ou seja': ''},
   'G2327': {'ceifeira': 'ceifeiro', 'colhedora': 'ceifeiro'},
   'G2328': {'aquecer-se': 'aquecer'},
+  'G2330': {'calor': ''},
+  'G2331': {
+    'tessalonicenses': 'tessalonicense',
+    'tessalónica': '',
+    'habitante da tessalónica': '',
+  },
+  'G2332': {'lugar na ásia menor': '', 'tessalónica': 'Tessalônica'},
+  'G2333': {'israelita': '', 'theudas': 'Teudas'},
+  'G2336': {'receptáculo': ''},
+  'G2340': {'armadilha': 'caçar'},
+  'G2341': {
+    'estar em uma luta séria com': '',
+    'ter que enfrentar': 'lutar com feras',
+    'ser um lutador de feras': '',
+    'encontrar': '',
+  },
+  'G2347': {'pressão': ''},
 };
 
 const _reviewedCompoundGlosses = {
