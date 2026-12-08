@@ -33094,6 +33094,27 @@ const _reviewedGlosses = {
     'escrita': 'inscrição',
     'um titulo ou "título" (placard)': 'inscrição',
   },
+  'G5103A': {
+    'Tício': 'Tício',
+    'Títio': 'Tício',
+    'títio': 'Tício',
+    'Tito, um cristão': 'Tício',
+  },
+  'G5115': {
+    'arco': 'arco',
+    'um arco (aparentemente como o tecido mais simples)': 'arco',
+  },
+  'G5134': {'ferida': 'ferida', 'uma ferida': 'ferida'},
+  'G5140': {'três': 'três', '"três"': 'três'},
+  'G5144': {'trinta': 'trinta'},
+  'G5145': {'trezentos': 'trezentos'},
+  'G5148': {
+    'período de três anos': 'período de três anos',
+    'durante três anos': 'período de três anos',
+    'um período de três anos': 'período de três anos',
+    'um período de três anos (triênio)': 'período de três anos',
+  },
+  'G5151': {'três vezes': 'três vezes'},
 };
 
 const _reviewedCompoundGlosses = {
