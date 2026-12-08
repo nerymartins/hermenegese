@@ -35170,6 +35170,42 @@ const _reviewedGlosses = {
     'puah ou puvvah': 'Puá',
     'nome de dois israelitas': 'Puá',
   },
+  'H6312B': {
+    'Puá': 'Puá',
+    'Puva': 'Puá',
+    'puva': 'Puá',
+    'puah ou puvvah': 'Puá',
+    'nome de dois israelitas': 'Puá',
+  },
+  'A6353': {'oleiro': 'oleiro'},
+  'H6363B': {
+    'primogênito': 'primogênito',
+    'primeiro filho': 'primogênito',
+    'fissura': 'primogênito',
+    'ou seja': 'primogênito',
+    'primórdios': 'primogênito',
+  },
+  'H6409': {'Paltiel': 'Paltiel', 'nome de dois israelitas': 'Paltiel'},
+  'H6410A': {
+    'Pelatias': 'Pelatias',
+    'pelatjah': 'Pelatias',
+    'nome de quatro israelitas': 'Pelatias',
+  },
+  'H6410B': {
+    'Pelatias': 'Pelatias',
+    'pelatjah': 'Pelatias',
+    'nome de quatro israelitas': 'Pelatias',
+  },
+  'H6411A': {
+    'Pelaías': 'Pelaías',
+    'pelajah': 'Pelaías',
+    'nome de três israelitas': 'Pelaías',
+  },
+  'H6411B': {
+    'Pelaías': 'Pelaías',
+    'pelajah': 'Pelaías',
+    'nome de três israelitas': 'Pelaías',
+  },
 };
 
 const _reviewedCompoundGlosses = {
