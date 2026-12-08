@@ -15825,6 +15825,7 @@ const _reviewedGlosses = {
   },
   'H8672': {'nove ou nono': '', 'nonad': ''},
   'G11': {'patriarca hebreu': ''},
+  'H8673': {'Novo': ''},
   'G19': {'bondade': '', 'virtude ou beneficência': ''},
   'G26': {'festa de amor': '', 'afeição ou benevolência': ''},
   'G32': {'compare g34': '', 'pastor': ''},
