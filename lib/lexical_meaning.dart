@@ -25782,6 +25782,17 @@ const _reviewedGlosses = {
   'G3126': {'mammonas': 'riqueza', 'avareza': 'riqueza'},
   'G3127': {'manaen': 'Manaém', 'manaën': '', 'cristão': ''},
   'G3128': {'israelita': '', 'manasses': 'Manassés', 'menasseque': ''},
+  'G3131': {'homem': '', 'goma comestível': ''},
+  'G3132': {
+    'para divino': '',
+    'feitiços absolutos sob pretensão de prever': '',
+  },
+  'G3133': {'morrer': 'desaparecer', 'extinguir': 'desaparecer'},
+  'G3134': {'maranatha': '', 'exclamação do julgamento divino próximo': ''},
+  'G3136': {'martha': 'Marta', 'mulher cristã': ''},
+  'G3137': {'maria ou mariam': '', 'mirjam': ''},
+  'G3138': {'marcar': 'Marcos', 'marcus': '', 'cristão': ''},
+  'G3144': {'por analogia': ''},
 };
 
 const _reviewedCompoundGlosses = {
