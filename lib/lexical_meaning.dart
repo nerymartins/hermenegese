@@ -32594,6 +32594,48 @@ const _reviewedGlosses = {
     'arriscar a vida da pessoa': 'arriscar a vida',
     'para consulta errônea, ou seja, desrespeito': 'arriscar a vida',
   },
+  'G3859A': {
+    'discussão constante': 'discussão constante',
+    'Argumento contínuo': 'discussão constante',
+    'argumento contínuo': 'discussão constante',
+    'Desemprego, ou seja, a intromissão': 'discussão constante',
+  },
+  'G3869A': {
+    'sentar-se ao lado': 'sentar-se ao lado',
+    'sentar-se por': 'sentar-se ao lado',
+    'para sentar-se por': 'sentar-se ao lado',
+    'para sentar perto': 'sentar-se ao lado',
+    'para sentar-se perto': 'sentar-se ao lado',
+  },
+  'G3917': {'leopardo': 'leopardo', 'um leopardo': 'leopardo'},
+  'G3950': {
+    'raiva': 'raiva',
+    'provocar-se': 'raiva',
+    'sendo provocado': 'raiva',
+  },
+  'G3962A': {
+    'antepassado': 'antepassado',
+    'ancestral': 'antepassado',
+    'um "pai" (literalmente ou figurativamente, próximo ou mais remoto)':
+        'antepassado',
+  },
+  'G3977': {
+    'plano': 'plano',
+    'nível': 'plano',
+    'nível (como fácil para os pés)': 'plano',
+  },
+  'G3981': {'persuasivo': 'persuasivo', 'convincente': 'persuasivo'},
+  'G3996': {
+    'lamentar': 'lamentar',
+    'estar triste': 'lamentar',
+    'dor': 'lamentar',
+    'chorar': 'lamentar',
+    'tristeza': 'lamentar',
+    'para lamentar': 'lamentar',
+    'Para chorar': 'lamentar',
+    'para chorar': 'lamentar',
+    'para lamentar (o sentimento ou o ato)': 'lamentar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
