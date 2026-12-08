@@ -31122,6 +31122,31 @@ const _reviewedGlosses = {
     'parte do dinheiro de compra ou do imóvel previamente concedido como garantia para o resto':
         'penhor',
   },
+  'G729A': {'sem costura': 'sem costura'},
+  'G731': {
+    'não dito': 'inexprimível',
+    'o que não pode ser falado': 'inexprimível',
+    'indizível': 'inexprimível',
+  },
+  'G750': {
+    'pastor de cabeça': 'pastor principal',
+    'pastor chefe': 'pastor principal',
+  },
+  'G760A': {'asa': 'Asafe', 'israelita': ''},
+  'G777': {
+    'sem alimentos': 'sem comer',
+    'sem desejar alimentos': 'sem comer',
+    'sem (tomar) alimentos': 'sem comer',
+  },
+  'G780': {'feliz': 'com prazer'},
+  'G781': {'tolo': 'insensato'},
+  'G782A': {
+    'tirar a licença de': 'despedir-se',
+    'dar adeus a': 'despedir-se',
+    'envolver nos braços': 'despedir-se',
+    'saudar': 'despedir-se',
+    'acolher': 'despedir-se',
+  },
 };
 
 const _reviewedCompoundGlosses = {
