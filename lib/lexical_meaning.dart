@@ -28060,6 +28060,42 @@ const _reviewedGlosses = {
   },
   'G4588': {'sergius': 'Sérgio', 'romano': ''},
   'G4589': {'seth': 'Sete', 'patriarca': ''},
+  'G4590': {'patriarca': ''},
+  'G4592': {'indicação': 'sinal', 'cerimonial ou sobrenaturalmente': 'sinal'},
+  'G4593': {
+    'tomar nota de que': 'prestar especial atenção a',
+    'marca': 'prestar especial atenção a',
+    'distinguir': 'prestar especial atenção a',
+  },
+  'G4594': {
+    'em geral': 'hoje',
+    'no presente': 'hoje',
+    'agora': 'hoje',
+    'este dia': 'hoje',
+    'até agora': 'hoje',
+  },
+  'G4595': {
+    'queda': 'apodrecer',
+    'decadência': 'apodrecer',
+    'decaimento': 'apodrecer',
+    'para putrefação': 'apodrecer',
+    'perecer': 'apodrecer',
+  },
+  'G4598': {
+    'arruinado por mariposas': 'comido pela traça',
+    'comido por traça': 'comido pela traça',
+    'comido por mariposa': 'comido pela traça',
+  },
+  'G4599': {
+    'tornar mais capaz': 'fortalecer',
+    'reforçar': 'fortalecer',
+    'confirmar': 'fortalecer',
+  },
+  'G4600': {
+    'face ou lado da face': 'face',
+    'maxilar-osso': 'face',
+    'maxilar': 'face',
+  },
 };
 
 const _reviewedCompoundGlosses = {
