@@ -31453,6 +31453,39 @@ const _reviewedGlosses = {
     'vestuário': 'roupa',
     'vestuário (especialmente o roupão exterior)': 'roupa',
   },
+  'G1750': {
+    'enrolar': 'enrolar',
+    'para invólucro': 'enrolar',
+    'para envoltório': 'enrolar',
+    'bandagem': 'enrolar',
+    'a bandagem': 'enrolar',
+  },
+  'G1760A': {
+    'ponderar': 'ponderar',
+    'pensar seriamente sobre': 'ponderar',
+    'para ponderar': 'ponderar',
+    'para ser inspírito, ou seja, ponderar': 'ponderar',
+  },
+  'G1766': {'nono': 'nono'},
+  'G1767': {'nove': 'nove'},
+  'G1768A': {'noventa': 'noventa', 'noventa e nove': 'noventa'},
+  'G1769A': {
+    'mudo': 'mudo',
+    'sem palavras': 'mudo',
+    'emboscado': 'mudo',
+    'mudo (como fazer sinais), ou seja, silencioso de espanto': 'mudo',
+  },
+  'G1773': {
+    'à noite': 'à noite',
+    'na noite': 'à noite',
+    '(adverbialmente) à noite': 'à noite',
+  },
+  'G1782A': {
+    'daí': 'daí',
+    'daqui': 'daí',
+    'portanto (literalmente ou figurativamente)': 'daí',
+    '(repetido) em ambos os lados': 'daí',
+  },
 };
 
 const _reviewedCompoundGlosses = {
