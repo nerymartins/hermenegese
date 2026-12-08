@@ -29871,6 +29871,57 @@ const _reviewedGlosses = {
     'agir sob uma parte fingida': 'hipocrisia',
     'engano': 'hipocrisia',
   },
+  'G5273': {
+    'pretender': 'hipócrita',
+    'aquele que age hipócritamente': 'hipócrita',
+    'ator sob um personagem assumido': 'hipócrita',
+    'desmontador': 'hipócrita',
+  },
+  'G5275': {
+    'deixar-se': 'ser deixado para trás',
+    'ser deixado': 'ser deixado para trás',
+    'permanecer': 'ser deixado para trás',
+    'deixar sob': 'ser deixado para trás',
+  },
+  'G5276': {
+    'vinhedo': 'cocho sob o lagar',
+    'recipiente sob a prensa': 'cocho sob o lagar',
+    'cuba de vinho mais baixa': 'cocho sob o lagar',
+  },
+  'G5280': {
+    'pensar novamente': 'recordação',
+    'lembrar': 'recordação',
+    'fazer lembrar': 'recordação',
+    'fazer pensar novamente': 'recordação',
+    'lembrança': 'recordação',
+    'recordação ou lembrança': 'recordação',
+  },
+  'G5281': {
+    'ser capaz de perseverar': 'perseverança',
+    'resistência': 'perseverança',
+    'alegre perseverança': 'perseverança',
+    'constância': 'perseverança',
+  },
+  'G5282': {
+    'imaginar': 'suspeitar',
+    'suposição': 'suspeitar',
+    'suspeita': 'suspeitar',
+    'pensar em': 'suspeitar',
+    'supor ou suposição': 'suspeitar',
+    'conjectura': 'suspeitar',
+    'para falsamente suspeitar': 'suspeitar',
+    'falsamente suspeitar': 'suspeitar',
+  },
+  'G5284': {
+    'para navegar sob o abrigo de': 'navegar sob abrigo',
+    'navegar em': 'navegar sob abrigo',
+    'protegido por': 'navegar sob abrigo',
+    'navegar sob o lee de': 'navegar sob abrigo',
+  },
+  'G5285': {
+    'respirar suavemente': 'soprar suavemente',
+    'brisa': 'soprar suavemente',
+  },
 };
 
 const _reviewedCompoundGlosses = {
