@@ -35893,6 +35893,7 @@ const _reviewedGlosses = {
     'enganação': 'engano',
   },
   'H8670': {'pagamento': 'pagamento', 'presente': 'pagamento'},
+  'H8671': {'nono': 'nono'},
 };
 
 const _reviewedCompoundGlosses = {
