@@ -30950,6 +30950,18 @@ const _reviewedGlosses = {
     'de outros lugares': 'de outro lugar',
     'de alguma outra forma': 'de outro lugar',
   },
+  'G237A': {'outros': 'em outro lugar', 'de outros lugares': 'em outro lugar'},
+  'G240': {'ao outro': 'uns dos outros', 'um ao outro': 'uns dos outros'},
+  'G246': {'gentio': 'estrangeiro', 'pagão': 'estrangeiro'},
+  'G247': {'diferente': 'de outro modo', 'com exclusão da': 'de outro modo'},
+  'G250': {'aloés (a pastilha elástica)': 'aloés', 'aloes': 'aloés'},
+  'G259': {'capturar-se': 'captura', 'para ser capturado': 'captura'},
+  'G261': {
+    'sem aprendizagem': 'ignorante',
+    'não- educado': 'ignorante',
+    'não educado': 'ignorante',
+  },
+  'G265': {'erro': 'pecado'},
 };
 
 const _reviewedCompoundGlosses = {
