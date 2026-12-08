@@ -26111,6 +26111,26 @@ const _reviewedGlosses = {
   'G3489': {'ser naufragado enrolado': ''},
   'G3490': {'capitão': 'proprietário do navio'},
   'G3491': {'barco': 'navio'},
+  'G3492': {'barqueiro': 'marinheiro'},
+  'G3493': {'nahor': 'Naor', 'nachor': '', 'avô de abraão': ''},
+  'G3496': {'lugar na macedônia': '', 'nova cidade': ''},
+  'G3499': {
+    'subjugar': 'parar completamente',
+    'amortecer': 'parar completamente',
+  },
+  'G3503': {'novidade': ''},
+  'G3504': {
+    'conversão recente': 'recém-convertido',
+    'jovem convertido': 'recém-convertido',
+    'recém-plantado': '',
+  },
+  'G3506': {
+    'para movimento': 'acenar',
+    'ao gesto': 'acenar',
+    'sinal': 'acenar',
+    'nod': '',
+  },
+  'G3507': {'turvação': 'nuvem'},
 };
 
 const _reviewedCompoundGlosses = {
