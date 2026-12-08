@@ -31552,6 +31552,44 @@ const _reviewedGlosses = {
     'para supervenar, ou seja, chegar, ocorrer, impendir, atacar, (figurativamente) influenciar':
         'sobrevir',
   },
+  'G1913': {
+    'montar': 'montar',
+    'causar a assembleia': 'montar',
+    'para causar a montagem': 'montar',
+    'causar a montagem (um animal)': 'montar',
+  },
+  'G1923': {
+    'inscrição': 'inscrição',
+    'escrita': 'inscrição',
+    'uma inscrição': 'inscrição',
+  },
+  'G1935': {
+    'condenado à morte': 'condenado à morte',
+    'condenado a morrer': 'condenado à morte',
+  },
+  'G1938': {
+    'desejoso': 'desejoso',
+    'pessoa que deseja muito': 'desejoso',
+    'aquele que deseja muito': 'desejoso',
+    'uma craver': 'desejoso',
+  },
+  'G1944A': {
+    'amaldiçoado': 'amaldiçoado',
+    'imprecated, ou seja, execrável': 'amaldiçoado',
+  },
+  'G1960': {'com cuidado': 'com cuidado', 'cuidadosamente': 'com cuidado'},
+  'G1965': {
+    'perjuro': 'perjuro',
+    'sob juramento': 'perjuro',
+    'fiador': 'perjuro',
+    'perjurer': 'perjuro',
+    'sob juramento, isto é, um fiador': 'perjuro',
+  },
+  'G1966A': {
+    'no dia seguinte': 'no dia seguinte',
+    'Supervening, isto é (G2250 ou G3571 expresso ou implícito) o dia ou noite que se segue':
+        'no dia seguinte',
+  },
 };
 
 const _reviewedCompoundGlosses = {
