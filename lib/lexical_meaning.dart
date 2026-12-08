@@ -34325,6 +34325,35 @@ const _reviewedGlosses = {
     'Jobabe': 'Jobabe',
     'nome de dois israelitas e de três estrangeiros': 'Jobabe',
   },
+  'H3135': {'Joás': 'Joás', 'nome de dois israelitas': 'Joás'},
+  'H3147': {'Jotão': 'Jotão', 'nome de três israelitas': 'Jotão'},
+  'H3199': {
+    'Jaquim': 'Jaquim',
+    'nome de três israelitas e de uma coluna do templo': 'Jaquim',
+  },
+  'H3205B': {
+    'nascimento': 'nascimento',
+    'estar de parto': 'nascimento',
+    'parir': 'nascimento',
+    'dar à luz': 'nascimento',
+    'para suportar jovens': 'nascimento',
+    'causativamente': 'nascimento',
+    'para gerar': 'nascimento',
+    'medicamente': 'nascimento',
+    'para atuar como parteira': 'nascimento',
+    'especificamente': 'nascimento',
+    'para mostrar linhagem': 'nascimento',
+    'urso': 'nascimento',
+    'trazer adiante': 'nascimento',
+    'beget': 'nascimento',
+  },
+  'H3207': {'menina': 'menina', 'moça': 'menina', 'donzela': 'menina'},
+  'H3209': {'nascido': 'nascido'},
+  'H3220+H5488': {
+    'mar dos Juncos': 'mar dos Juncos',
+    'mar dos juncos': 'mar dos Juncos',
+  },
+  'H3257': {'pá': 'pá', 'espátula': 'pá'},
 };
 
 const _reviewedCompoundGlosses = {
