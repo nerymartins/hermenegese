@@ -27800,6 +27800,46 @@ const _reviewedGlosses = {
     'partícula eclistica de forma indeterminada': '',
     'utilizado apenas na composição': '',
   },
+  'G4459': {
+    'de modo interrogativo': 'como',
+    'em que sentido? às vezes a pergunta é indireta': 'como',
+    'quanto': 'como',
+    'também como exclamação': 'como',
+    'como?': 'como',
+  },
+  'G4460': {
+    'rahab': 'Raabe',
+    'raab': 'Raabe',
+    'rachab': 'Raabe',
+    'cananéia': '',
+  },
+  'G4461': {
+    'rabino': 'Rabi',
+    'mestre': 'Rabi',
+    'meu mestre': 'Rabi',
+    'como título oficial de honra': '',
+  },
+  'G4462': {
+    'meu mestre': 'Rabôni',
+    'meu professor': 'Rabôni',
+    'correspondente a g4461': '',
+  },
+  'G4463': {
+    'atacar com uma vara': 'bater com uma vara ou haste',
+    'golpes de vara': 'bater com uma vara ou haste',
+    'bastinado': 'bater com uma vara ou haste',
+  },
+  'G4465': {
+    'polícia': 'oficial',
+    'suporte de hastes': 'oficial',
+    'lictor romano': 'oficial',
+  },
+  'G4466': {'reu': 'Reú', 'patriarca': '', 'ragau': 'Reú'},
+  'G4467': {
+    'erro': 'crime',
+    'escrupulosidade': 'crime',
+    'comportamento fácil': 'crime',
+  },
 };
 
 const _reviewedCompoundGlosses = {
