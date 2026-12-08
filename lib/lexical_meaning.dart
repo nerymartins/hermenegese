@@ -108,7 +108,7 @@ const _grammaticalGlossWords = {
   'definido',
   'demonstrativo',
   'epíteto',
-  'feminino',
+  'de mulher',
   'futuro',
   'gramatical',
   'imperativo',
@@ -31214,6 +31214,18 @@ const _reviewedGlosses = {
     'um que nasceu': 'nascido',
   },
   'G1111': {'resmungar': 'reclamar', 'queixa': 'reclamar'},
+  'G1113': {'queixoso': 'resmungão'},
+  'G1117': {'carga (a partir de um navio)': 'carga'},
+  'G1125A': {'gravar': 'escrever'},
+  'G1132': {'nudez': 'nudez'},
+  'G1134': {
+    'de mulheres': 'de mulher',
+    'mulher': 'de mulher',
+    'fêmea': 'de mulher',
+  },
+  'G1151': {'novilha': 'novilha'},
+  'G1157A': {'adivinho': 'credor'},
+  'G1160': {'despesas': 'custo', 'consumidor': 'custo'},
 };
 
 const _reviewedCompoundGlosses = {
