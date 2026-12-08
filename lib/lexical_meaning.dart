@@ -25399,6 +25399,18 @@ const _reviewedGlosses = {
   'G2790': {'cantor de liras': 'harpista'},
   'G2791': {'região da ásia menor': ''},
   'G2797': {'israelita': '', 'cis': 'Quis'},
+  'G2798': {'galho ou ramo': 'ramo'},
+  'G2799': {'choro': 'chorar', 'uivar em voz alta': ''},
+  'G2800': {'fractura': 'partir o pão'},
+  'G2803': {'claudia': 'Cláudia', 'mulher cristã': ''},
+  'G2805': {'chorar': 'choro', 'lamentar': 'choro', 'lamentação': 'choro'},
+  'G2807': {'meios de': 'meio', 'chave para': 'chave'},
+  'G2808': {'não ter compaixão por': 'recusar compaixão'},
+  'G2809': {
+    'roubar': 'roubo',
+    'mas usada no ato': '',
+    'roubar a coisa propriamente roubada': 'roubo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
