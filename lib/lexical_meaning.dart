@@ -28453,6 +28453,43 @@ const _reviewedGlosses = {
     'stoic': 'estoico',
   },
   'G4772': {'parentes': 'parentesco', 'relação': 'parentesco'},
+  'G4773': {'relativo': 'parente', 'parente (por sangue)': 'parente'},
+  'G4774': {
+    'permitir': 'permissão',
+    'a permitir': 'permissão',
+    'concessão': 'permissão',
+    'conhecimento dos colegas': 'permissão',
+  },
+  'G4775': {
+    'sentado com': 'sentar-se com',
+    'sentar-se em companhia com': 'sentar-se com',
+    'para sentar-se em companhia com': 'sentar-se com',
+  },
+  'G4777': {
+    'para se juntar ao sofrimento': 'sofrer junto',
+    'assumir a parte do sofrimento': 'sofrer junto',
+    'para sofrermos juntos': 'sofrer junto',
+    'sofrer dificuldades em companhia com': 'sofrer junto',
+  },
+  'G4778': {
+    'para se juntar ao sofrimento': 'sofrer junto',
+    'assumir a parte do sofrimento': 'sofrer junto',
+    'para sofrermos juntos': 'sofrer junto',
+    'suportar perseguição juntos': 'sofrer junto',
+    'maltratar em companhia com': 'sofrer junto',
+  },
+  'G4779': {'chamar juntos': 'convocar'},
+  'G4780': {
+    'manter em segredo': 'ocultar',
+    'esconder': 'ocultar',
+    'ocultar completamente': 'ocultar',
+  },
+  'G4781': {
+    'ser sobrecarregado com problemas': 'curvar-se sob dificuldades',
+    'ser curvado com dificuldades': 'curvar-se sob dificuldades',
+    'afligir': 'curvar-se sob dificuldades',
+    'dobrar juntos': 'curvar-se sob dificuldades',
+  },
 };
 
 const _reviewedCompoundGlosses = {
