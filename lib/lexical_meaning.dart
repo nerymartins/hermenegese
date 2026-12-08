@@ -26934,6 +26934,27 @@ const _reviewedGlosses = {
   'G4085': {'acondicionar': 'pressionar para baixo'},
   'G4086': {'linguagem persuasiva': 'discurso convincente'},
   'G4090': {'violentamente': 'amargamente'},
+  'G4091': {
+    'firme': '',
+    'romano': '',
+    'pressionado de perto': '',
+    'pilatus': '',
+  },
+  'G4097': {
+    'da base de g4008': '',
+    'ao tráfego': '',
+    'ao escoamento como mercadoria ou à escravatura': '',
+  },
+  'G4099': {'pisidia': 'Pisídia', 'região da ásia menor': ''},
+  'G4101': {'fidedigno': 'puro', 'genuíno': 'puro'},
+  'G4104': {'garantir': 'vir a acreditar'},
+  'G4107': {'rover': '', 'mestre errático': ''},
+  'G4108': {
+    'causar alguém a ser enganado': 'enganador',
+    'perambular': 'enganador',
+    'impostor ou enganador': 'enganador',
+  },
+  'G4109': {'placa de moldagem': 'Comprimido', 'tablet': 'Comprimido'},
 };
 
 const _reviewedCompoundGlosses = {
