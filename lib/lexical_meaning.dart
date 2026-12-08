@@ -32232,6 +32232,47 @@ const _reviewedGlosses = {
     'matthat': 'Matatá',
     'Matthat (ou seja, Mattithjah), o nome de dois israelitas': 'Matatá',
   },
+  'G3159A': {
+    'Matias': 'Matias',
+    'matias': 'Matias',
+    'Matthias (ou seja, Mattithjah), um israelita': 'Matias',
+  },
+  'G3166A': {
+    'vangloriar-se': 'vangloriar-se',
+    'para se vangloriar': 'vangloriar-se',
+    'para falar grande, ou seja, ser grandiloquente (arrogante, egoísta)':
+        'vangloriar-se',
+  },
+  'G3192': {'mel': 'mel'},
+  'G3197': {
+    'Melqui': 'Melqui',
+    'Melchi': 'Melqui',
+    'melchi': 'Melqui',
+    'Melchi (ou seja Malki), o nome de dois israelitas': 'Melqui',
+  },
+  'G3201': {
+    'culpar': 'culpar',
+    'Acusar': 'culpar',
+    'acusar': 'culpar',
+    'Culpar': 'culpar',
+  },
+  'G3304A': {
+    'pelo contrário': 'pelo contrário',
+    'por outro lado': 'pelo contrário',
+    'mas': 'pelo contrário',
+    'Então, pelo menos...': 'pelo contrário',
+  },
+  'G3309': {
+    'preocupar-se': 'preocupar-se',
+    'estar preocupado com': 'preocupar-se',
+    'estar ansioso sobre': 'preocupar-se',
+    'para estar preocupado com': 'preocupar-se',
+    'para estar ansioso sobre': 'preocupar-se',
+  },
+  'G3317': {
+    'meia-noite': 'meia-noite',
+    'meia-noite (especialmente como um relógio)': 'meia-noite',
+  },
 };
 
 const _reviewedCompoundGlosses = {
