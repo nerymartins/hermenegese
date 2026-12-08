@@ -34651,6 +34651,36 @@ const _reviewedGlosses = {
   'H4858': {'conflagração': 'conflagração', 'elevado': 'conflagração'},
   'H4859': {'empréstimo': 'empréstimo', 'dívida': 'empréstimo'},
   'H4870': {'erro': 'erro', 'engano': 'erro'},
+  'H4879': {'erro': 'erro'},
+  'H4880': {'remo': 'remo'},
+  'H4884': {'medida': 'medida', 'medida (de líquidos)': 'medida'},
+  'H4918': {
+    'Mesulão': 'Mesulão',
+    'Mesulã': 'Mesulão',
+    'mesulã': 'Mesulão',
+    'nome de dezessete israelitas': 'Mesulão',
+  },
+  'H4920A': {
+    'Meselemias': 'Meselemias',
+    'meselemia': 'Meselemias',
+    'israelita': 'Meselemias',
+  },
+  'H4920B': {
+    'Meselemias': 'Meselemias',
+    'meselemia': 'Meselemias',
+    'israelita': 'Meselemias',
+  },
+  'H4924C': {
+    'comida boa': 'comida boa',
+    'melhor comida': 'comida boa',
+    'gordura': 'comida boa',
+    'férteis': 'comida boa',
+    'local': 'comida boa',
+    'campo fértil': 'comida boa',
+    'prato rico': 'comida boa',
+    'homem robusto': 'comida boa',
+  },
+  'A4961': {'banquete': 'banquete', 'festa': 'banquete'},
 };
 
 const _reviewedCompoundGlosses = {
