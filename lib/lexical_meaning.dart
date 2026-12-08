@@ -33885,6 +33885,56 @@ const _reviewedGlosses = {
     'governar': 'permanecer',
     'ele não pode lidar com': 'permanecer',
   },
+  'H1779A': {
+    'juízo': 'juízo',
+    'acórdão': 'juízo',
+    'acórdão (processo, justiça, sentença ou tribunal)': 'juízo',
+    'por implicação também contenda': 'juízo',
+    'trono de julgamento': 'juízo',
+  },
+  'A1799A': {
+    'memorial': 'memorial',
+    'memorando': 'memorial',
+    'registo': 'memorial',
+    'registro': 'memorial',
+  },
+  'A1799B': {
+    'memorial': 'memorial',
+    'memorando': 'memorial',
+    'registo': 'memorial',
+    'registro': 'memorial',
+  },
+  'H1806A': {
+    'Delaías': 'Delaías',
+    'delajah': 'Delaías',
+    'nome de cinco israelitas': 'Delaías',
+  },
+  'H1806B': {
+    'Delaías': 'Delaías',
+    'delajah': 'Delaías',
+    'nome de cinco israelitas': 'Delaías',
+  },
+  'H1824A': {
+    'silêncio': 'silêncio',
+    'ficar em silêncio': 'silêncio',
+    'ficar quieto': 'silêncio',
+    'manter-se calado': 'silêncio',
+    'cessação': 'silêncio',
+    'pausa': 'silêncio',
+    'descanso': 'silêncio',
+  },
+  'H1824B': {
+    'metade': 'metade',
+    'silêncio': 'metade',
+    'cessação': 'metade',
+    'pausa': 'metade',
+    'descanso': 'metade',
+  },
+  'H1844': {
+    'conhecimento': 'conhecimento',
+    'compreensão': 'conhecimento',
+    'opinião': 'conhecimento',
+  },
 };
 
 const _reviewedCompoundGlosses = {
