@@ -25261,6 +25261,17 @@ const _reviewedGlosses = {
     'virar de cabeça para baixo': 'derrubar',
   },
   'G2691': {'tornar-se voluptuosa contra': ''},
+  'G2693': {'prostrar': '', 'reduzir': ''},
+  'G2694': {'arrastar para baixo': 'arrastar com força', 'prisão': ''},
+  'G2695': {'ao abate': 'matar', 'abater': 'matar'},
+  'G2696': {'selar de perto': 'selar'},
+  'G2698': {'colocar para baixo': '', 'depósito': ''},
+  'G2699': {'mutilar': 'mutilação', 'corte': 'mutilação'},
+  'G2701': {
+    'correr para baixo para': 'correr para baixo',
+    'apressar de uma torre': '',
+  },
+  'G2703': {'para se refugiar': 'fugir para a segurança'},
 };
 
 const _reviewedCompoundGlosses = {
