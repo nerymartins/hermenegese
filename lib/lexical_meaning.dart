@@ -29334,6 +29334,22 @@ const _reviewedGlosses = {
     'serviço de receitas': 'local de trabalho de um cobrador de impostos',
     'serviço de impostos': 'local de trabalho de um cobrador de impostos',
   },
+  'G5059': {
+    'sinal': 'presságio',
+    'portent': 'presságio',
+    'prodígio ou presságio': 'presságio',
+  },
+  'G5060': {'tertius': 'Tércio', 'terceiro': '', 'cristão': ''},
+  'G5061': {'tertulus': 'Tértulo', 'tertulo': 'Tértulo', 'romano': ''},
+  'G5062A': {'muito tempo': 'quarenta'},
+  'G5066': {'relativo ao quarto dia': 'no quarto dia'},
+  'G5067': {'quarta parte': 'quarto'},
+  'G5068': {'de quatro cantos': 'quadrado'},
+  'G5069': {
+    'pelotão': 'grupo de quatro soldados',
+    'quaternião ou pelotão de quatro soldados romanos':
+        'grupo de quatro soldados',
+  },
 };
 
 const _reviewedCompoundGlosses = {
