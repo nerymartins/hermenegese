@@ -31108,6 +31108,20 @@ const _reviewedGlosses = {
     'nunca': 'porventura não',
   },
   'G689': {'aram': 'Aram', 'ram': 'Aram', 'israelita': ''},
+  'G689A': {'aram': 'Arni', 'ram': 'Arni', 'israelita': ''},
+  'G693A': {'feito de prata': 'de prata'},
+  'G704': {'um cordeiro': 'cordeiro', 'macho': 'cordeiro'},
+  'G715A': {'obstruindo por ferocidade': 'urso'},
+  'G719': {'articulação (do corpo)': 'articulação'},
+  'G722': {'usar um arado': 'arar'},
+  'G723': {'arado': 'arado'},
+  'G728': {
+    'garantia': 'penhor',
+    'primeira parcela': 'penhor',
+    'pagamento por desembolso': 'penhor',
+    'parte do dinheiro de compra ou do imóvel previamente concedido como garantia para o resto':
+        'penhor',
+  },
 };
 
 const _reviewedCompoundGlosses = {
