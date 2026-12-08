@@ -25329,6 +25329,14 @@ const _reviewedGlosses = {
     'gravação': 'queimar',
     'incendiar': 'queimar',
   },
+  'G2742': {'brilho': ''},
+  'G2744': {'para se vangloriar': 'vangloriar-se'},
+  'G2747': {'cencreae': 'Cencreia', 'cencreæ': '', 'porto de corinto': ''},
+  'G2748': {'cedro': 'Cedrom', 'cedron': '', 'riacho perto de jerusalém': ''},
+  'G2750': {'envolver em faixas': '', 'folha de enrolamento': ''},
+  'G2751': {'ao tosquia': 'tosquia'},
+  'G2752': {'grito de incitação': 'comando'},
+  'G2753': {'incitar por palavra': 'comando', 'hail': ''},
 };
 
 const _reviewedCompoundGlosses = {
