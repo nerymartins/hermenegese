@@ -28013,6 +28013,29 @@ const _reviewedGlosses = {
     'sarra': 'Sara',
     'esposa de abraão': '',
   },
+  'G4565': {'distrito da palestina': '', 'saron': 'Sarom', 'sharon': 'Sarom'},
+  'G4567': {'acusador': ''},
+  'G4568': {
+    'lote': 'medida',
+    'saton': 'medida',
+    'certa medida para as coisas secas': 'medida',
+  },
+  'G4569': {'nome judeu de paulo': ''},
+  'G4572': {
+    'de você': 'de si mesmo',
+    'sua': 'de si mesmo',
+    'si próprio': 'de si mesmo',
+    'a si próprio': 'de si mesmo',
+    'de ti mesmo': 'de si mesmo',
+  },
+  'G4576': {'venerar': 'adorar', 'reverenciar': 'adorar'},
+  'G4577': {
+    'cadeia ou corda': 'cadeia',
+    'cadeia (de metal) ou corda (de fibra)': 'cadeia',
+    'semelhante a g138': 'cadeia',
+    'semelhante a g138)': 'cadeia',
+  },
+  'G4580': {'secundus': 'Segundo', 'segunda': 'Segundo', 'cristão': ''},
 };
 
 const _reviewedCompoundGlosses = {
