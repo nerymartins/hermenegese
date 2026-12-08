@@ -30303,6 +30303,61 @@ const _reviewedGlosses = {
     'expor': 'explicar',
     'indicar': 'explicar',
   },
+  'G5422': {
+    'induzir em erro': 'enganar',
+    'engano': 'enganar',
+    'ser um enganador de mentes': 'enganar',
+    'enganador de mentes': 'enganar',
+    'iludir': 'enganar',
+  },
+  'G5423': {
+    'pessoa que engana': 'enganador',
+    'enganador de mentes': 'enganador',
+    'sedutor': 'enganador',
+  },
+  'G5424': {
+    'modo de pensar': 'mente',
+    'planeamento ponderado': 'mente',
+    'perspectivas': 'mente',
+    'de simpatia os sentimentos ou natureza sensível': 'mente',
+    'por extensão a mente ou as faculdades cognitivas': 'mente',
+    'midrifo': 'mente',
+  },
+  'G5425': {
+    'ter muito medo': 'tremer de medo',
+    'arrepio': 'tremer de medo',
+    'bristle': 'tremer de medo',
+    'arrefecer': 'tremer de medo',
+  },
+  'G5427': {
+    'planeamento ponderado': 'modo de pensar',
+    'perspectivas': 'modo de pensar',
+    'inclinação ou finalidade': 'modo de pensar',
+  },
+  'G5429': {
+    'com compreensão': 'prudente',
+    'com insight': 'prudente',
+    'sabiamente': 'prudente',
+    'em um mau sentido convencido': 'prudente',
+    'enquanto g4680 denota habilidade prática ou perspicácia': 'prudente',
+    'pensativo': 'prudente',
+    'sagaz ou discreto implicando um caráter cauteloso': 'prudente',
+  },
+  'G5430': {
+    'sábio': 'prudentemente',
+    'sabiamente': 'prudentemente',
+    'com compreensão': 'prudentemente',
+    'com insight': 'prudentemente',
+  },
+  'G5431': {
+    'ponderar': 'dar atenção a',
+    'deixar a mente da pessoa ficar': 'dar atenção a',
+    'fixar a atenção em': 'dar atenção a',
+    'continuar pensando sobre': 'dar atenção a',
+    'pensar sobre': 'dar atenção a',
+    'estar ansioso': 'dar atenção a',
+    'exercitar o pensamento': 'dar atenção a',
+  },
 };
 
 const _reviewedCompoundGlosses = {
