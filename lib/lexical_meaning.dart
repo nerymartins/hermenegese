@@ -25752,6 +25752,28 @@ const _reviewedGlosses = {
     'pronunciar afortunado': 'considerar como feliz',
   },
   'G3107': {'bem longe': '', 'sangramento supremo': '', 'afortunado': 'feliz'},
+  'G3108': {
+    'beatificação': 'felicidade',
+    'atribuição de boa sorte': 'felicidade',
+  },
+  'G3109': {'macedónia': 'Macedônia', 'região da grécia': ''},
+  'G3110': {
+    'macedónio': 'macedônio',
+    'habitante da macedónia': 'macedônio',
+    'macedon': 'macedônio',
+  },
+  'G3111': {
+    'açougue': 'Mercado da carne',
+    'mercado de carne ou uma loja de provisões': 'Mercado da carne',
+  },
+  'G3112': {'à distância': 'longe'},
+  'G3113': {'à distância ou à distância': 'longe'},
+  'G3115': {'tolerância ou fortitude': 'paciência'},
+  'G3116': {
+    'doente': 'com paciência',
+    'com um temperamento longo': '',
+    'lenientemente': 'com paciência',
+  },
 };
 
 const _reviewedCompoundGlosses = {
