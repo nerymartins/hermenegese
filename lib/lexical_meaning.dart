@@ -24766,6 +24766,26 @@ const _reviewedGlosses = {
     'planície do deserto': '',
   },
   'H7272': {'seguir': ''},
+  'G2359': {
+    'Pyrrho'
+            's climacter':
+        '',
+  },
+  'G2360': {
+    'Pyrrho'
+            's epimerismos':
+        '',
+  },
+  'G2361': {
+    'Pyrrho'
+            's logos':
+        '',
+  },
+  'G2363': {
+    'Pyrrho'
+            's symmetria':
+        '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
