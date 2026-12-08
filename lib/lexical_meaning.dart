@@ -26730,6 +26730,29 @@ const _reviewedGlosses = {
     'quase iguais': 'muito semelhante',
     'semelhantes': 'muito semelhante',
   },
+  'G3947': {
+    'provocar-se': 'irritar-se',
+    'desanimar-se': 'irritar-se',
+    'afiar ao lado': '',
+    'exasperar': 'irritar-se',
+  },
+  'G3949': {
+    'causar provocação': 'irritar',
+    'ao lado da raiva': 'irritar',
+    'enfurecer': 'irritar',
+  },
+  'G3951': {'incitar junto': 'agitar', 'estimular': 'agitar'},
+  'G3953': {'prato lateral': 'prato'},
+  'G3954': {
+    'negrito': 'coragem',
+    'garantia': 'coragem',
+    'franqueza': 'coragem',
+    'publicidade': 'coragem',
+    'toda a franqueza': 'coragem',
+  },
+  'G3959': {'lugar na ásia menor': ''},
+  'G3963': {'patmus': '', 'ilhota no mediterrâneo': ''},
+  'G3966': {'progenitor': 'patriarca'},
 };
 
 const _reviewedCompoundGlosses = {
