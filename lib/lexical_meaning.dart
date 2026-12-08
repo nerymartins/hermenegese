@@ -26921,6 +26921,19 @@ const _reviewedGlosses = {
     'petrus': '',
     'apóstolo': '',
   },
+  'G4075': {'rocha-like': 'solo rochoso', 'rocky': 'solo rochoso'},
+  'G4076': {'rue': 'arruda', 'arrude': 'arruda'},
+  'G4078': {
+    'colocar': 'montar',
+    'configurar': 'montar',
+    'ereta': 'montar',
+    'fixar': 'montar',
+  },
+  'G4079': {'pedal': 'leme'},
+  'G4082': {'carteira ou bolsa de couro para alimentos': 'saco de viagem'},
+  'G4085': {'acondicionar': 'pressionar para baixo'},
+  'G4086': {'linguagem persuasiva': 'discurso convincente'},
+  'G4090': {'violentamente': 'amargamente'},
 };
 
 const _reviewedCompoundGlosses = {
