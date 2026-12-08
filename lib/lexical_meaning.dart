@@ -32273,6 +32273,36 @@ const _reviewedGlosses = {
     'meia-noite': 'meia-noite',
     'meia-noite (especialmente como um relógio)': 'meia-noite',
   },
+  'G3344A': {
+    'transformar': 'transformar',
+    'causar ser diferente de': 'transformar',
+    'mudar para': 'transformar',
+    'para transformar em': 'transformar',
+    'para causar ser diferente de': 'transformar',
+    'para virar, ou seja, transmutar ou (figurativamente) corromper':
+        'transformar',
+  },
+  'G3347': {'depois': 'depois', 'então': 'depois'},
+  'G3359': {'testa': 'testa', 'a testa (como oposto ao semblante)': 'testa'},
+  'G3365': {
+    'de modo algum': 'de modo algum',
+    'de fato': 'de modo algum',
+    'Não': 'de modo algum',
+    'não': 'de modo algum',
+    'Não, de fato, não.': 'de modo algum',
+    'certamente que não': 'de modo algum',
+  },
+  'G3372': {
+    'comprimento': 'comprimento',
+    'comprimento (literalmente ou figurativamente)': 'comprimento',
+  },
+  'G3374': {
+    'pele de ovelha': 'pele de ovelha',
+    'lã': 'pele de ovelha',
+    'uma pele de ovelha': 'pele de ovelha',
+  },
+  'G3380': {'ainda não': 'ainda não'},
+  'G3382': {'coxa': 'coxa', 'uma coxa': 'coxa'},
 };
 
 const _reviewedCompoundGlosses = {
