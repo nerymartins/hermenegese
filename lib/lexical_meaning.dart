@@ -34432,6 +34432,24 @@ const _reviewedGlosses = {
   'H3521': {'Cabul': 'Cabul', 'nome de dois lugares na Palestina': 'Cabul'},
   'A3546': {'poder': 'poder', 'ser capaz de': 'poder', 'ser capaz': 'poder'},
   'H3550': {'sacerdócio': 'sacerdócio'},
+  'H3553': {'capacete': 'capacete'},
+  'H3628': {'prisão': 'prisão'},
+  'A3660': {
+    'assim': 'assim',
+    'assim ou assim': 'assim',
+    'em conformidade': 'assim',
+    'como se segue': 'assim',
+  },
+  'H3668': {
+    'Quenaana': 'Quenaana',
+    'Quenaaná': 'Quenaana',
+    'quenaaná': 'Quenaana',
+    'nome de dois israelitas': 'Quenaana',
+  },
+  'H3674': {'colega': 'colega', 'associado': 'colega'},
+  'A3675': {'colega': 'colega', 'associado': 'colega'},
+  'A3705': {'agora': 'agora'},
+  'H3714': {'viga': 'viga', 'caibro': 'viga'},
 };
 
 const _reviewedCompoundGlosses = {
