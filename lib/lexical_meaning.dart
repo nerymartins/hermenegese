@@ -12090,6 +12090,19 @@ const _reviewedGlosses = {
     'G2323': {'Pulchra': ''},
     'G2324': {'Pulchritudo': ''},
     'G2325': {'Pyrrho': ''},
+    'G2326': {'Pyrrhopea': ''},
+    'G2327': {'Pyrrhoist': ''},
+    'G2328': {'Pyrrhonistic': ''},
+    'G2329': {
+      'Pyrrho'
+              's student':
+          '',
+    },
+    'G2330': {
+      'Pyrrho'
+              's teacher':
+          '',
+    },
 
     'para não dizer nada': '',
     'manter-se parado': '',
