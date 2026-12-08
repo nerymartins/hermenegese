@@ -26838,6 +26838,24 @@ const _reviewedGlosses = {
     'iluminar ao redor': 'brilhar ao redor',
     'investir com uma auréola': 'brilhar ao redor',
   },
+  'G4035': {
+    'sair por todo o lado': 'ser deixado para trás',
+    'sobreviver': 'ser deixado para trás',
+  },
+  'G4036': {'entristecido por toda parte': 'triste'},
+  'G4037': {'ficar por perto': 'esperar'},
+  'G4038': {'ao redor': 'em torno de', 'circunjacente': 'em torno de'},
+  'G4039': {'ser um vizinho': 'viver perto', 'residir ao redor': 'viver perto'},
+  'G4040': {'alojado ao redor': 'vizinho'},
+  'G4042': {
+    'ser mantido ao redor': 'passagem',
+    'como circunscrito': 'passagem',
+    'passagem da escritura': 'passagem',
+  },
+  'G4044': {
+    'penetrar inteiramente': 'experimentar',
+    'transfixo': 'experimentar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
