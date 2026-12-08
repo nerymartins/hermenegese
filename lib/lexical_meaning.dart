@@ -25704,6 +25704,21 @@ const _reviewedGlosses = {
     'pessoa feroz': 'pessoa perigosa',
     'lobo feroz': 'pessoa perigosa',
   },
+  'G3077': {'dificuldade': 'tristeza'},
+  'G3078': {'governador de abilene': '', 'desânimo': ''},
+  'G3079': {'romano': '', 'lysias': ''},
+  'G3080': {'ao divórcio': 'divórcio', 'afrouxamento': ''},
+  'G3081': {
+    'responde ao propósito': 'ser vantajoso',
+    'é vantajoso': 'ser vantajoso',
+  },
+  'G3082': {'lystra': 'Listra', 'lugar na ásia menor': ''},
+  'G3083': {
+    'afrouxar com': '',
+    'preço de redenção': 'resgate',
+    'expiação': 'resgate',
+  },
+  'G3084': {'libertação': 'libertar', 'para resgate': 'libertar'},
 };
 
 const _reviewedCompoundGlosses = {
