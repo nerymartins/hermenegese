@@ -34270,6 +34270,47 @@ const _reviewedGlosses = {
     'Tobias': 'Tobias',
     'nome de três israelitas e de um samaritano': 'Tobias',
   },
+  'H2902A': {
+    'rebocar': 'rebocar',
+    'cobrir': 'rebocar',
+    'caiar': 'rebocar',
+    'pintar': 'rebocar',
+    'revestir': 'rebocar',
+    'para esfregar': 'rebocar',
+    'esfregar': 'rebocar',
+    'especialmente com cal': 'rebocar',
+    'ser manchado': 'rebocar',
+    'manchado': 'rebocar',
+  },
+  'H2902B': {
+    'estar coberto': 'estar coberto',
+    'tapar-se': 'estar coberto',
+    'besuntar-se': 'estar coberto',
+    'ser tapado': 'estar coberto',
+    'ficar besuntado': 'estar coberto',
+    'para esfregar': 'estar coberto',
+    'esfregar': 'estar coberto',
+    'especialmente com cal': 'estar coberto',
+    'ser manchado': 'estar coberto',
+    'manchado': 'estar coberto',
+  },
+  'H2977A': {
+    'Josias': 'Josias',
+    'josquias': 'Josias',
+    'nome de dois israelitas': 'Josias',
+  },
+  'H2977B': {
+    'Josias': 'Josias',
+    'josquias': 'Josias',
+    'nome de dois israelitas': 'Josias',
+  },
+  'H2994': {'cunhada': 'cunhada'},
+  'H2995': {
+    'Jabneel': 'Jabneel',
+    'nome de dois lugares na Palestina': 'Jabneel',
+  },
+  'H3006': {'terra seca': 'terra seca'},
+  'H3035A': {'Ido': 'Ido', 'jiddo': 'Ido', 'israelita': 'Ido'},
 };
 
 const _reviewedCompoundGlosses = {
