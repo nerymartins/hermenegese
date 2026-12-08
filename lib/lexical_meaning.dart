@@ -31332,6 +31332,26 @@ const _reviewedGlosses = {
   'G1441': {'setenta vezes': 'setenta vezes'},
   'G1442': {'sétimo': 'sétimo'},
   'G1464': {'impedimento': 'obstáculo'},
+  'G1486A': {
+    'estar no hábito de': 'ter o hábito de',
+    'manter uma tradição': 'ter o hábito de',
+    'realizar um costume': 'ter o hábito de',
+    'utilizar (por hábito ou convencionalidade)': 'ter o hábito de',
+  },
+  'G1503A': {
+    'ser como': 'parecer-se com',
+    'ser semelhante a': 'parecer-se com',
+    'para se assemelhar': 'parecer-se com',
+  },
+  'G1524': {'mover para': 'entrar', 'entrar em': 'entrar'},
+  'G1528': {
+    'para convidar a entrar': 'convidar a entrar',
+    'convidar a entrar': 'convidar a entrar',
+  },
+  'G1530A': {'acabar': 'sair correndo', 'apressar-se': 'sair correndo'},
+  'G1535': {'se também': 'quer', 'se ... se': 'quer', 'quer ... ou': 'quer'},
+  'G1538': {'cada': 'cada'},
+  'G1539': {'em todos os momentos': 'sempre', 'em todas as ocasiões': 'sempre'},
 };
 
 const _reviewedCompoundGlosses = {
