@@ -24824,6 +24824,35 @@ const _reviewedGlosses = {
   'G2391': {'jared': 'Jarede', 'anterior ao dilúvio': ''},
   'G2393': {'jasper': 'jaspe', 'jóia': ''},
   'G2394': {'prestes a curar': '', 'cristão': '', 'jason': 'Jasom'},
+  'G2399': {'pessoa privada': '', 'ignorante': ''},
+  'G2401': {
+    'idumea': 'Idumeia',
+    'idumæa': '',
+    'edom': '',
+    'região oriental da palestina': '',
+  },
+  'G2403': {'jezebel': 'Jezabel', 'mulher de tiro': ''},
+  'G2404': {
+    'hierapolis': 'Hierápolis',
+    'lugar na ásia menor': '',
+    'cidade santa': '',
+  },
+  'G2405': {
+    'ser um sacerdote': '',
+    'sacerdotalidade': '',
+    'função sacerdotal': 'sacerdócio',
+  },
+  'G2406': {
+    'ser um sacerdote': '',
+    'fraternidade sacerdotal': '',
+    'ordem sacerdotal': 'sacerdócio',
+  },
+  'G2407': {
+    'ser um sacerdote': 'servir como sacerdote',
+    'ser sacerdote': 'servir como sacerdote',
+    'desempenhar as suas funções': '',
+  },
+  'G2408': {'israelita': '', 'hieremias': 'Jeremias'},
 };
 
 const _reviewedCompoundGlosses = {
