@@ -25040,6 +25040,23 @@ const _reviewedGlosses = {
     'frutificação': 'frutífero',
   },
   'G2594': {'ser forte': 'perseverar', 'firme': 'perseverar'},
+  'G2595': {'speck': 'cisco', 'splinter': 'cisco', 'galho ou palha seco': ''},
+  'G2599': {'impor sobre': ''},
+  'G2600': {'declividade': 'inclinação'},
+  'G2603': {
+    'julgar como não merecedor de uma recompensa': 'desqualificar',
+    'condenar': '',
+    'atribuir o preço contra': '',
+    'defraudar': '',
+  },
+  'G2605': {'falar sobre': 'anunciar', 'proclamar em todo': 'proclamar'},
+  'G2606': {
+    'para rir': 'rir',
+    'ao ridículo': 'zombar',
+    'para rir para baixo': '',
+  },
+  'G2607': {'encontrar falha com': '', 'notar contra': ''},
+  'G2608': {'partir-se': '', 'render-se em pedaços': ''},
 };
 
 const _reviewedCompoundGlosses = {
