@@ -29605,6 +29605,45 @@ const _reviewedGlosses = {
   },
   'G5194': {'cristal': 'vidro'},
   'G5200': {'verde': 'húmido', 'molhado': 'húmido', 'fresco': 'húmido'},
+  'G5201': {
+    'recipiente para abastecimento familiar': 'jarro de água',
+    'jarro': 'jarro de água',
+  },
+  'G5202': {
+    'ser um bebedor de água': 'beber água',
+    'abster-se de bebidas vinosas': 'beber água',
+  },
+  'G5205': {'chuveiro': 'chuva', 'água da chuva': 'chuva'},
+  'G5206': {
+    'adotar': 'adoção',
+    'adopção': 'adoção',
+    'colocação como filho': 'adoção',
+    'filiação cristã em relação a deus': 'adoção',
+  },
+  'G5211': {
+    'himeneus': 'Himeneu',
+    'hymenæal': 'Himeneu',
+    'hymenæus': 'Himeneu',
+    'adversário do cristianismo': '',
+  },
+  'G5212': {
+    'de você': 'vosso',
+    'sua': 'vosso',
+    'seu': 'vosso',
+    'pertencente a você': 'vosso',
+  },
+  'G5214': {
+    'cantar uma canção de louvor': 'cantar um hino',
+    'para hino': 'cantar um hino',
+    'cantar uma ode religiosa': 'cantar um hino',
+    'celebrar em canção': 'cantar um hino',
+  },
+  'G5215': {
+    'semelhante ao g103': 'hino',
+    'comparar h5667': 'hino',
+    'comparar h5667)': 'hino',
+    'ode religioso': 'hino',
+  },
 };
 
 const _reviewedCompoundGlosses = {
