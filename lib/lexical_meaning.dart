@@ -26151,6 +26151,17 @@ const _reviewedGlosses = {
     'criança': 'imaturo',
     'cristão imaturo': 'imaturo',
   },
+  'G3517': {'nereus': 'Nereu', 'cristão': ''},
+  'G3518': {'israelita': '', 'nerijas': ''},
+  'G3519': {'ilhota': 'pequena ilha'},
+  'G3522': {'para rápido': 'jejuar', 'abster-se de comer': 'jejuar'},
+  'G3523': {
+    'não comer': 'estar com muita fome',
+    'abstinente de alimentos': 'estar com muita fome',
+  },
+  'G3524': {'circunspecto': 'contido'},
+  'G3526': {'preto': '', 'cristão': ''},
+  'G3527': {'vitorioso': '', 'cristão': ''},
 };
 
 const _reviewedCompoundGlosses = {
