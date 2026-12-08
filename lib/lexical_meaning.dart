@@ -29575,6 +29575,36 @@ const _reviewedGlosses = {
     'envolver-se com fumo': 'ser muito arrogante',
     'inflar com autoconceito': 'ser muito arrogante',
   },
+  'G5188': {
+    'até o brilho': 'queimar',
+    'fazer um fumo': 'queimar',
+    'lentamente consumir sem chama': 'queimar',
+  },
+  'G5189': {'de um violento': 'tempestuoso', 'vento forte': 'tempestuoso'},
+  'G5190': {
+    'tychicus': 'Tíquico',
+    'fortuito': '',
+    'afortunado': '',
+    'cristão': '',
+    'tiquico': 'Tíquico',
+  },
+  'G5191': {
+    'azul profundo': 'azul',
+    'hyacinthine': 'azul',
+    'jacinthine': 'azul',
+  },
+  'G5192': {
+    'alguma jóia de uma cor azul profunda': 'jacinto',
+    'zirkon': 'jacinto',
+    'jacinth': 'jacinto',
+  },
+  'G5193': {
+    'vidrado': 'de vidro',
+    'vidro': 'de vidro',
+    'transparente': 'de vidro',
+  },
+  'G5194': {'cristal': 'vidro'},
+  'G5200': {'verde': 'húmido', 'molhado': 'húmido', 'fresco': 'húmido'},
 };
 
 const _reviewedCompoundGlosses = {
