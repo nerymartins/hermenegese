@@ -26360,6 +26360,14 @@ const _reviewedGlosses = {
   'G3655': {'tempestade de trovão': 'tempestade'},
   'G3656': {'estar em companhia com': 'falar', 'conversar': 'falar'},
   'G3657': {'companheirismo': 'companhia', 'relações sexuais': 'companhia'},
+  'G3659': {'visão': 'olho'},
+  'G3660': {'juramento': 'jurar', 'tomar juramento': 'jurar'},
+  'G3661': {'por unanimidade': 'unanimemente'},
+  'G3663': {'da mesma forma afetada': 'mesmo tipo de sentimentos'},
+  'G3667': {'ser semelhante': 'semelhança', 'formulário': ''},
+  'G3668': {'de forma semelhante': 'da mesma forma'},
+  'G3669': {'ser semelhante': 'semelhança', 'assimilação': 'semelhança'},
+  'G3671': {'reconhecimento': 'confissão'},
 };
 
 const _reviewedCompoundGlosses = {
