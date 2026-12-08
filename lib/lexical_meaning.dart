@@ -26681,6 +26681,31 @@ const _reviewedGlosses = {
     'juntado falsamente': 'introduzido furtivamente',
     'contrabandeado para dentro': 'introduzido furtivamente',
   },
+  'G3921': {
+    'para se estabelecer ao lado': 'entrar num grupo despercebido',
+    'hospedar-se furtivamente': 'entrar num grupo despercebido',
+  },
+  'G3922': {
+    'entrar ao lado': 'entrar num grupo despercebido',
+    'sobrevir ou esteatily': 'entrar num grupo despercebido',
+  },
+  'G3923': {
+    'fazer todos os esforços para': 'fazer o melhor de si',
+    'tentar o mais duro possível': 'fazer o melhor de si',
+    'suportar ao lado': '',
+    'introduzir simultaneamente': '',
+  },
+  'G3924': {'perto de fora': 'além de'},
+  'G3926': {
+    'assediar ainda mais': 'causar dificuldade extra',
+    'irritar': 'causar dificuldade extra',
+  },
+  'G3927': {
+    'estrangeiro residente': 'alienígena',
+    'alienígena ao lado': 'alienígena',
+  },
+  'G3929': {'praetermission': '', 'tolerância': 'desconsideração'},
+  'G3932': {'moça': ''},
 };
 
 const _reviewedCompoundGlosses = {
