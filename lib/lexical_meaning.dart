@@ -32684,6 +32684,32 @@ const _reviewedGlosses = {
     'adverbialmente (com G1537) violentamente': 'muito mais',
     'preeminência neutro (como substantivo)': 'muito mais',
   },
+  'G4058': {'pomba': 'pomba', 'pombo': 'pomba', 'um pombo': 'pomba'},
+  'G4072': {'voar': 'voar'},
+  'G4073': {
+    'rocha': 'rocha',
+    'rock': 'rocha',
+    'a (massa de) rocha (literalmente ou figurativamente)': 'rocha',
+  },
+  'G4081': {'lama': 'lama', 'argila': 'lama'},
+  'G4093': {
+    'tabuleta': 'tabuleta',
+    'Comprimido': 'tabuleta',
+    'comprimido': 'tabuleta',
+    'um comprimido (para escrita)': 'tabuleta',
+  },
+  'G4094': {'prato': 'prato', 'chapa': 'prato', 'um prato': 'prato'},
+  'G4098A': {
+    'cair junto': 'cair junto',
+    'ao colapso': 'cair junto',
+    'cair (literalmente ou figurativamente)': 'cair junto',
+  },
+  'G4099A': {
+    'de Pisídia': 'de Pisídia',
+    'Pisidiano': 'de Pisídia',
+    'pisidiano': 'de Pisídia',
+    'Pisídia, uma região da Ásia Menor': 'de Pisídia',
+  },
 };
 
 const _reviewedCompoundGlosses = {
