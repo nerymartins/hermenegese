@@ -33158,6 +33158,54 @@ const _reviewedGlosses = {
     'desconsideração': 'ignorar',
     'para ignorar, ou seja, não punir': 'ignorar',
   },
+  'G5241': {
+    'interceder por': 'interceder por',
+    'interceder pela': 'interceder por',
+    'Interceder em nome de': 'interceder por',
+    'interceder em nome de': 'interceder por',
+  },
+  'G5243': {
+    'orgulho': 'orgulho',
+    'arrogância': 'orgulho',
+    'soberba': 'orgulho',
+  },
+  'G5244A': {
+    'extremamente': 'extremamente',
+    'em muito grande grau': 'extremamente',
+    'extremo': 'extremamente',
+    'em grau extremo': 'extremamente',
+    'que aparecem acima de outros (conspícuos), ou seja, (figurativamente) soberbos':
+        'extremamente',
+  },
+  'G5277': {
+    'deixar para trás': 'deixar para trás',
+    'causar a permanência após': 'deixar para trás',
+    'abandonar': 'deixar para trás',
+    'para causar a permanência após': 'deixar para trás',
+    'deixar para trás, ou seja, deixar para trás': 'deixar para trás',
+  },
+  'G5283': {
+    'suspeita': 'suspeita',
+    'imaginar': 'suspeita',
+    'suposição': 'suspeita',
+    'suspeitar': 'suspeita',
+    'Conjectura': 'suspeita',
+    'conjectura': 'suspeita',
+    'para falsamente suspeitar': 'suspeita',
+    'para suspeitar': 'suspeita',
+  },
+  'G5301': {'hissopo': 'hissopo', 'hyssop': 'hissopo', '"hyssop"': 'hissopo'},
+  'G5314': {'glutão': 'glutão', 'um glutão': 'glutão'},
+  'G5331A': {
+    'feitiçaria': 'feitiçaria',
+    'lançar feitiços sobre': 'feitiçaria',
+    'magia': 'feitiçaria',
+    'para praticar magia': 'feitiçaria',
+    'para lançar feitiços sobre': 'feitiçaria',
+    'para se envolver em feitiçaria': 'feitiçaria',
+    'medicamentos ("farmácia"), ou seja (por extensão) magia (literalmente ou figurativamente)':
+        'feitiçaria',
+  },
 };
 
 const _reviewedCompoundGlosses = {
