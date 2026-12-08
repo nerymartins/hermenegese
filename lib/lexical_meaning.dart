@@ -34718,6 +34718,30 @@ const _reviewedGlosses = {
     'desacato': 'humilhação',
     'blasfêmia': 'humilhação',
   },
+  'H5007B': {
+    'desprezo': 'desprezo',
+    'desrespeito': 'desprezo',
+    'blasfêmia': 'desprezo',
+    'desdém': 'desprezo',
+    'desacato': 'desprezo',
+  },
+  'H5083': {'bainha': 'bainha', 'presente': 'presente'},
+  'H5084': {'bainha': 'bainha'},
+  'A5085': {'corpo': 'corpo', 'bainha': 'corpo', 'figurativamente': 'corpo'},
+  'A5094A': {
+    'luz': 'luz',
+    'iluminação': 'luz',
+    'insight': 'luz',
+    'sabedoria': 'luz',
+  },
+  'A5094B': {
+    'iluminação': 'iluminação',
+    'compreensão': 'iluminação',
+    'insight': 'iluminação',
+    'sabedoria': 'iluminação',
+  },
+  'H5124': {'sonolência': 'sonolência'},
+  'H5133': {'plumagem': 'plumagem', 'penas': 'plumagem', 'pinhão': 'plumagem'},
 };
 
 const _reviewedCompoundGlosses = {
