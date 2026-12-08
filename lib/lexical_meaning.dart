@@ -34008,6 +34008,53 @@ const _reviewedGlosses = {
     'por implicação': 'enganar',
     'simular': 'enganar',
   },
+  'H2067': {'Zabdi': 'Zabdi', 'nome de quatro israelitas': 'Zabdi'},
+  'H2069A': {
+    'Zebadias': 'Zebadias',
+    'zebadjah': 'Zebadias',
+    'nome de nove israelitas': 'Zebadias',
+  },
+  'H2069B': {
+    'Zebadias': 'Zebadias',
+    'zebadjah': 'Zebadias',
+    'nome de nove israelitas': 'Zebadias',
+  },
+  'H2080A': {
+    'Zebuda': 'Zebuda',
+    'Zebida': 'Zebuda',
+    'zebida': 'Zebuda',
+    'zebidah': 'Zebuda',
+    'israelita': 'Zebuda',
+  },
+  'H2080B': {
+    'Zebuda': 'Zebuda',
+    'Zebida': 'Zebuda',
+    'zebida': 'Zebuda',
+    'zebidah': 'Zebuda',
+    'israelita': 'Zebuda',
+  },
+  'H2087': {
+    'arrogância': 'arrogância',
+    'soberba': 'arrogância',
+    'presunção': 'arrogância',
+    'insolência': 'arrogância',
+  },
+  'H2124': {'Ziza': 'Ziza', 'nome de dois israelitas': 'Ziza'},
+  'H2142B': {
+    'cronista': 'cronista',
+    'porta-voz': 'cronista',
+    'arquivista': 'cronista',
+    'bem': 'cronista',
+    'marcar': 'cronista',
+    'ou seja': 'cronista',
+    'lembrar': 'cronista',
+    'por implicação': 'cronista',
+    'para mencionar': 'cronista',
+    'lembrar-se': 'cronista',
+    'pensar em': 'cronista',
+    'ligado': 'cronista',
+    'menção de': 'cronista',
+  },
 };
 
 const _reviewedCompoundGlosses = {
