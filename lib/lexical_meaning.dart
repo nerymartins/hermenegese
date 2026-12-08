@@ -27580,6 +27580,42 @@ const _reviewedGlosses = {
     'exibir parcialidade': 'pessoa parcial',
     'exibindo parcialidade': 'pessoa parcial',
   },
+  'G4382': {
+    'ser parcial': 'parcialidade',
+    'mostrar favoritismo': 'parcialidade',
+    'favoritismo': 'parcialidade',
+  },
+  'G4385': {'proteger': 'esticar', 'prostrar gravata': 'esticar'},
+  'G4386': {
+    'antes': 'anterior',
+    'anteriormente': 'anterior',
+    'primeira vez': 'anterior',
+  },
+  'G4389': {'para se virar para a frente': 'instar', 'encorajar': 'instar'},
+  'G4390': {
+    'correr em frente de': 'correr à frente de',
+    'correr para a frente': 'correr à frente de',
+    'ultrapassar': 'correr à frente de',
+    'preceder': 'correr à frente de',
+  },
+  'G4391': {
+    'ser anterior': 'existir antes',
+    'existir anteriormente': 'existir antes',
+    'ser ou fazer algo anteriormente': 'existir antes',
+  },
+  'G4393': {
+    'fazer existir claramente': 'produzir',
+    'trazer adiante': 'produzir',
+    'existir': 'produzir',
+    'levar adiante': 'produzir',
+  },
+  'G4395': {
+    'fazer enunciados inspirados': 'profetizar',
+    'falar sob inspiração': 'profetizar',
+    'divino': 'profetizar',
+    'predizer eventos': 'profetizar',
+    'exercer o cargo profético': 'profetizar',
+  },
 };
 
 const _reviewedCompoundGlosses = {
