@@ -26547,6 +26547,33 @@ const _reviewedGlosses = {
   'G3837': {'universalmente': 'em todo o lado'},
   'G3839': {'totalmente': 'em todo o lado'},
   'G3842': {'quando': ''},
+  'G3846': {
+    'de volta': 'chegar a um lugar',
+    'navegar para': 'chegar a um lugar',
+    'comparar': '',
+    'lançar ao lado': '',
+  },
+  'G3847': {
+    'desobedecer': 'transgressão',
+    'violar a lei': 'transgressão',
+    'transgredir': 'transgressão',
+    'desobediência': 'transgressão',
+    'violação': 'transgressão',
+  },
+  'G3848': {'violador': 'transgressor'},
+  'G3849': {
+    'instar': 'insistir',
+    'força contrária à': '',
+    'compelir': 'insistir',
+  },
+  'G3852': {'mandato': 'ordem'},
+  'G3853': {
+    'ordem': 'ordenar',
+    'comando': 'ordenar',
+    'transmitir uma mensagem': 'ordenar',
+  },
+  'G3856': {'mostrar ao lado': '', 'expor à infâmia': 'envergonhar'},
+  'G3857': {'parque': '', 'éden lugar de felicidade futura': ''},
 };
 
 const _reviewedCompoundGlosses = {
