@@ -32060,6 +32060,35 @@ const _reviewedGlosses = {
     'uma "colónia" romana para veteranos': 'colônia',
   },
   'G2876': {'corvo': 'corvo', 'um corvo (da sua voracidade)': 'corvo'},
+  'G2877': {'menina': 'menina', 'uma (pequena) menina': 'menina'},
+  'G2878A': {
+    'tesouro do templo': 'tesouro do templo',
+    'Tesouro do templo': 'tesouro do templo',
+    'tesouraria': 'tesouro do templo',
+    'uma oferta votiva e a oferta': 'tesouro do templo',
+    'um presente consagrado (ao Fundo do Templo)': 'tesouro do templo',
+    'por extensão (o último termo) o próprio Tesouro, ou seja, a sala onde as caixas de contribuição estavam':
+        'tesouro do templo',
+  },
+  'G2898': {
+    'crânio': 'crânio',
+    'crânio (no NT κρανίον é usado apenas como um nome para o monte de Gólgota)':
+        'crânio',
+    'um crânio ("crânio")': 'crânio',
+  },
+  'G2900': {'poderoso': 'poderoso'},
+  'G2907': {'carne': 'carne', 'Carne (açougueiro)': 'carne'},
+  'G2915': {'cevada': 'cevada'},
+  'G2923': {
+    'juiz': 'juiz',
+    'um juiz (processo genitivo ou especialmente)': 'juiz',
+  },
+  'G2927A': {
+    'oculto': 'oculto',
+    'em segredo': 'oculto',
+    'privado': 'oculto',
+    'oculto, ou seja, privado': 'oculto',
+  },
 };
 
 const _reviewedCompoundGlosses = {
