@@ -27008,6 +27008,28 @@ const _reviewedGlosses = {
   },
   'G4140': {'indulgência': 'gratificação', 'enchimento': 'gratificação'},
   'G4141': {'atacar': 'bater', 'infligir': 'bater'},
+  'G4142': {'barco': 'barco pequeno'},
+  'G4143': {'veleiro': 'navio'},
+  'G4144': {'navegar': 'navegação', 'vela': 'navegação'},
+  'G4148': {
+    'fazer com que se torne rico': 'enriquecer',
+    'causar uma abundância de': 'enriquecer',
+    'enriquecer em': 'enriquecer',
+  },
+  'G4154': {
+    'vento': 'soprar',
+    'respirar com força': 'soprar',
+    'brisa': 'soprar',
+  },
+  'G4156': {
+    'estrangulado': 'sufocado',
+    'animal sufocado até à morte': 'sufocado',
+  },
+  'G4158': {
+    'roupão longo': 'manto que chega aos pés',
+    'vestido atingindo os tornozelos': 'manto que chega aos pés',
+  },
+  'G4161': {'o que é feito': 'produto', 'tecido': 'produto'},
 };
 
 const _reviewedCompoundGlosses = {
