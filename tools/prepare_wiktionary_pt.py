@@ -28,7 +28,7 @@ def main() -> None:
     data = json.loads(source.read_text(encoding="utf-8"))
     out = {}
     for code, senses in data.items():
-        match = re.fullmatch(r"([GHA])0*(\d+)", str(code).strip().upper())
+        match = re.fullmatch(r"([GHA])0*(\d+)([AB]?)", str(code).strip().upper())
         if not match:
             continue
         cleaned = [
@@ -37,7 +37,7 @@ def main() -> None:
         ]
         cleaned = [sense for sense in cleaned if sense]
         if cleaned:
-            out[f"{match.group(1)}{int(match.group(2))}"] = cleaned
+            out[f"{match.group(1)}{int(match.group(2))}{match.group(3).lower()}"] = cleaned
     buffer = io.BytesIO()
     with gzip.GzipFile(
         filename="", mode="wb", compresslevel=9, mtime=0, fileobj=buffer
