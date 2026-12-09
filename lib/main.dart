@@ -4682,20 +4682,53 @@ class _StudyScreenState extends State<StudyScreen>
         ? lexicalWord.gloss.trim()
         : '';
     final editionTranslation = portugueseGlosses[editionGloss];
+    bool isGreekVerbLemma(String lemma) {
+      final normalized = normalize(lemma);
+      return normalized.endsWith('ω') ||
+          normalized.endsWith('ομαι') ||
+          normalized.endsWith('μαι') ||
+          normalized.endsWith('μι');
+    }
+
+    final wordMorphology = lexicalWord?.morphology ?? '';
+    final isVerbWord =
+        lexicalWord != null &&
+        (wordMorphology.startsWith('V') ||
+            wordMorphology.startsWith('v') ||
+            (!isHebrew &&
+                !isAramaic &&
+                lexicalWord.lemma.isNotEmpty &&
+                isGreekVerbLemma(lexicalWord.lemma)));
+    final isAdverbWord = wordMorphology.startsWith('ADV');
+    // UBS phraseological sub-senses (definitions such as "(uma
+    // expressão, literalmente: ter no útero)") are meanings of the
+    // whole expression, not of this word: keeping their glosses here
+    // would show "grávida" or "brevemente" as senses of ἐν itself.
+    bool isExpressionSense(String definition) {
+      final text = definition.trimLeft().toLowerCase();
+      return text.startsWith('(uma expressão') ||
+          text.startsWith('(a expression') ||
+          text.startsWith('(an expression');
+    }
+
     final meaningSections = lexicalStemGroups(
       [
         for (final entry in ubsEntries)
-          for (final sense in entry.senses) sense.glosses,
+          for (final sense in entry.senses)
+            if (!isExpressionSense(sense.definition)) sense.glosses,
       ],
       [
         for (final entry in ubsEntries)
-          for (final sense in entry.senses) sense.stem,
+          for (final sense in entry.senses)
+            if (!isExpressionSense(sense.definition)) sense.stem,
       ],
       [
         ...?editionTranslation,
         if (uhalEntry != null) ...?portugueseGlosses[uhalEntry.gloss.trim()],
       ],
       strong: lexicalWord?.strong ?? '',
+      isVerb: isVerbWord,
+      isAdverb: isAdverbWord,
     );
     // Greek citation line below the term, replacing the generic
     // "Lema" label: nouns/adjectives/prepositions/adverbs show the
@@ -4704,13 +4737,6 @@ class _StudyScreenState extends State<StudyScreen>
     // συνέπεσεν). The Portuguese infinitive stays in Significado.
     // In the transliterated Greek Bible the same pattern is kept in
     // Latin script only: "Infinitivo: sympiptō" (no Greek letter).
-    bool isGreekVerbLemma(String lemma) {
-      final normalized = normalize(lemma);
-      return normalized.endsWith('ω') ||
-          normalized.endsWith('ομαι') ||
-          normalized.endsWith('μαι') ||
-          normalized.endsWith('μι');
-    }
 
     String lexicalSpelling(String original, {String? vocalized}) {
       if (!selectedTransliteration) return original;

@@ -36306,15 +36306,146 @@ List<List<String>> lexicalSenseGroups(
   List<Iterable<String>> senseGlosses,
   Iterable<String> extraGlosses, {
   String strong = '',
+  bool isVerb = true,
+  bool isAdverb = false,
 }) => [
   for (final section in lexicalStemGroups(
     senseGlosses,
     const [],
     extraGlosses,
     strong: strong,
+    isVerb: isVerb,
+    isAdverb: isAdverb,
   ))
     ...section.groups,
 ];
+
+/// Drops glosses whose part of speech does not match the word: verb
+/// infinitives ("morrer" for the noun θάνατος, "causar" for the
+/// preposition ἐν) when the word is not a verb, and -mente adverbs
+/// ("brevemente", "facilmente") when it is not an adverb (a -mente
+/// group that empties disappears instead of being kept). A group
+/// whose verb glosses would all be dropped is kept intact.
+List<String> _withoutWrongPosGlosses(
+  List<String> parts, {
+  required bool isVerb,
+  required bool isAdverb,
+}) {
+  if (parts.isEmpty || (isVerb && isAdverb)) return parts;
+  String fold(String s) => s
+      .toLowerCase()
+      .replaceAll('á', 'a')
+      .replaceAll('à', 'a')
+      .replaceAll('â', 'a')
+      .replaceAll('ã', 'a')
+      .replaceAll('é', 'e')
+      .replaceAll('ê', 'e')
+      .replaceAll('í', 'i')
+      .replaceAll('ó', 'o')
+      .replaceAll('ô', 'o')
+      .replaceAll('õ', 'o')
+      .replaceAll('ú', 'u')
+      .replaceAll('ç', 'c');
+  const infinitiveNouns = {'lugar', 'altar', 'mar', 'lar', 'par', 'mulher'};
+  const verbStarts = {
+    'estar',
+    'ser',
+    'ficar',
+    'tornar',
+    'fazer',
+    'ir',
+    'vir',
+    'ter',
+    'dar',
+    'por',
+    'pôr',
+    'haver',
+    'deixar',
+    'mostrar',
+    'colocar',
+    'voltar',
+    'chegar',
+    'passar',
+    'entrar',
+    'sair',
+    'levantar',
+    'erguer',
+    'tomar',
+    'pegar',
+    'levar',
+    'trazer',
+    'enviar',
+    'mandar',
+    'conceder',
+    'permitir',
+    'impedir',
+    'procurar',
+    'buscar',
+    'receber',
+    'conhecer',
+    'saber',
+    'querer',
+    'poder',
+    'dever',
+    'começar',
+    'continuar',
+    'terminar',
+    'acabar',
+    'permanecer',
+  };
+  bool infinitiveToken(String t) {
+    var token = t;
+    if (token.endsWith('se') && token.length > 4) {
+      token = token.substring(0, token.length - 2);
+    }
+    return token.length >= 5 &&
+        (token.endsWith('ar') ||
+            token.endsWith('er') ||
+            token.endsWith('ir')) &&
+        !infinitiveNouns.contains(token);
+  }
+
+  bool isInfinitiveGloss(String part) {
+    final toks = fold(part)
+        .split(RegExp(r'[^\p{L}]+', unicode: true))
+        .where((t) => t.isNotEmpty)
+        .toList();
+    if (toks.isEmpty) return false;
+    if (toks.first == 'para' && toks.length > 1) {
+      return infinitiveToken(toks[1]) || verbStarts.contains(toks[1]);
+    }
+    if (verbStarts.contains(toks.first)) return true;
+    return toks.length == 1 && infinitiveToken(toks.first);
+  }
+
+  bool isMenteAdverb(String part) {
+    final toks = fold(part)
+        .split(RegExp(r'[^\p{L}]+', unicode: true))
+        .where((t) => t.isNotEmpty)
+        .toList();
+    return toks.length == 1 &&
+        toks.first.length >= 7 &&
+        toks.first.endsWith('mente') &&
+        toks.first != 'mente' &&
+        toks.first != 'semente';
+  }
+
+  var result = parts;
+  if (!isVerb) {
+    final filtered = [
+      for (final part in result)
+        if (!isInfinitiveGloss(part)) part,
+    ];
+    if (filtered.isNotEmpty) result = filtered;
+  }
+  if (!isAdverb) {
+    result = [
+      for (final part in result)
+        if (!isMenteAdverb(part)) part,
+    ];
+  }
+  return result;
+}
 
 /// [lexicalSenseGroups] with the Hebrew verbal stem (tronco verbal) of
 /// each dictionary sense from [senseStems] (parallel to [senseGlosses],
@@ -36329,12 +36460,23 @@ List<({String stem, List<List<String>> groups})> lexicalStemGroups(
   List<String> senseStems,
   Iterable<String> extraGlosses, {
   String strong = '',
+  bool isVerb = true,
+  bool isAdverb = false,
 }) {
   final code = strongKey(strong);
   final seen = <String>{};
+  List<String> finish(List<String> parts) {
+    final filtered = _withoutWrongPosGlosses(
+      parts,
+      isVerb: isVerb,
+      isAdverb: isAdverb,
+    );
+    return isVerb ? _homogenizeVerbGlosses(filtered) : filtered;
+  }
+
   final labelled = <({String stem, List<String> group})>[];
   for (var i = 0; i < senseGlosses.length; i++) {
-    final parts = _homogenizeVerbGlosses(
+    final parts = finish(
       _withoutContainedParaphrases(_cleanedParts(senseGlosses[i], code, seen)),
     );
     if (parts.isNotEmpty) {
@@ -36344,7 +36486,7 @@ List<({String stem, List<List<String>> groups})> lexicalStemGroups(
       ));
     }
   }
-  var extra = _homogenizeVerbGlosses(
+  var extra = finish(
     _withoutContainedParaphrases(_cleanedParts(extraGlosses, code, seen)),
   );
   if (extra.isNotEmpty && labelled.isNotEmpty) {
@@ -36368,7 +36510,7 @@ List<({String stem, List<List<String>> groups})> lexicalStemGroups(
     labelled.add((stem: '', group: _byUsability(extra)));
   }
   if (labelled.isEmpty) {
-    final fallback = _homogenizeVerbGlosses(
+    final fallback = finish(
       _withoutContainedParaphrases(
         _fallbackParts(code, [
           for (final senses in senseGlosses) ...senses,
