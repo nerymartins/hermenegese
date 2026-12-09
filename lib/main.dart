@@ -341,6 +341,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   late final UbsLexicon ubs;
   late final Map<String, List<String>> portugueseGlosses;
+  late final Map<String, List<List<String>>> wiktionaryGreek;
   late final File preferencesFile;
   Map<String, Object?>? lastSearchSnapshot;
   Future<void> preferenceWrites = Future.value();
@@ -421,6 +422,7 @@ class _StudyScreenState extends State<StudyScreen>
     uhal = bundled.uhal;
     ubs = bundled.ubs;
     portugueseGlosses = bundled.portugueseGlosses;
+    wiktionaryGreek = bundled.wiktionaryGreek;
     bdb = bundled.bdb;
     greekLexicon = bundled.greekLexicon;
     greekFormLemmatizer = GreekFormLemmatizer(greekLexicon);
@@ -4711,21 +4713,34 @@ class _StudyScreenState extends State<StudyScreen>
           text.startsWith('(an expression');
     }
 
+    // Wiktionary meanings (translated) replace the UBS Greek senses
+    // where present; lemmas without a Wiktionary entry keep the UBS
+    // senses and supplementary glosses below as fallback.
+    final wiktionarySenses =
+        !isHebrew && !isAramaic && showLexicalSource('ubsGreek')
+        ? wiktionaryGreek[strongKey(lexicalWord?.strong ?? '')]
+        : null;
     final meaningSections = lexicalStemGroups(
-      [
-        for (final entry in ubsEntries)
-          for (final sense in entry.senses)
-            if (!isExpressionSense(sense.definition)) sense.glosses,
-      ],
-      [
-        for (final entry in ubsEntries)
-          for (final sense in entry.senses)
-            if (!isExpressionSense(sense.definition)) sense.stem,
-      ],
-      [
-        ...?editionTranslation,
-        if (uhalEntry != null) ...?portugueseGlosses[uhalEntry.gloss.trim()],
-      ],
+      wiktionarySenses ??
+          [
+            for (final entry in ubsEntries)
+              for (final sense in entry.senses)
+                if (!isExpressionSense(sense.definition)) sense.glosses,
+          ],
+      wiktionarySenses != null
+          ? [for (final _ in wiktionarySenses) '']
+          : [
+              for (final entry in ubsEntries)
+                for (final sense in entry.senses)
+                  if (!isExpressionSense(sense.definition)) sense.stem,
+            ],
+      wiktionarySenses != null
+          ? const <String>[]
+          : [
+              ...?editionTranslation,
+              if (uhalEntry != null)
+                ...?portugueseGlosses[uhalEntry.gloss.trim()],
+            ],
       strong: lexicalWord?.strong ?? '',
       isVerb: isVerbWord,
       isAdverb: isAdverbWord,

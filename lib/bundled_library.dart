@@ -65,6 +65,7 @@ Future<
     Map<String, List<String>> portugueseGlosses,
     Map<String, dynamic> greekLexicon,
     Map<String, Map<String, List<String>>> hebrewExamples,
+    Map<String, List<List<String>>> wiktionaryGreek,
   })
 >
 loadBundledLibrary() async {
@@ -76,6 +77,7 @@ loadBundledLibrary() async {
       'uhal',
       'ubs_pt',
       'lexical_glosses_pt',
+      'wiktionary_pt',
       'bdb',
       'hebrew_morphology',
       'cross_references',
@@ -153,6 +155,12 @@ loadBundledLibrary() async {
       uhal: UhalLexicon(read('uhal') as Map<String, dynamic>),
       apparatus: GreekApparatus(
         read('greek_apparatus') as Map<String, dynamic>,
+      ),
+      wiktionaryGreek: (read('wiktionary_pt') as Map<String, dynamic>).map(
+        (code, senses) => MapEntry(code, [
+          for (final sense in (senses as List).cast<List>())
+            sense.cast<String>(),
+        ]),
       ),
     );
   });

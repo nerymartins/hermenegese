@@ -214,3 +214,13 @@ o equivalente é vinculado ao seu código. Dicionários consultados para
 equivalentes incluem [Cambridge inglês–português](https://dictionary.cambridge.org/dictionary/english-portuguese/),
 [Michaelis](https://michaelis.uol.com.br/moderno-portugues/) e
 [Priberam](https://dicionario.priberam.org/).
+
+## Significados do Wikcionário (grego)
+
+As glosas gregas de `wiktionary_pt.json.gz` vêm das definições dos verbetes
+de grego antigo do [Wikcionário](https://www.wiktionary.org/) (inglês e
+português, CC BY-SA 4.0), traduzidas para o português: verbos sempre no
+infinitivo, substantivos e adjetivos no singular, sem anglicismos nem
+verbos compostos. Onde não há verbete, permanecem as glosas atuais da UBS
+e do Strong. Para regenerar, execute
+`python tools/prepare_wiktionary_pt.py <traduções.json>`.
