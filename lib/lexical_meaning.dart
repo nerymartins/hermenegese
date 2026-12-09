@@ -36323,9 +36323,11 @@ List<List<String>> lexicalSenseGroups(
 /// Drops glosses whose part of speech does not match the word: verb
 /// infinitives ("morrer" for the noun θάνατος, "causar" for the
 /// preposition ἐν) when the word is not a verb, and -mente adverbs
-/// ("brevemente", "facilmente") when it is not an adverb (a -mente
-/// group that empties disappears instead of being kept). A group
-/// whose verb glosses would all be dropped is kept intact.
+/// ("brevemente", "facilmente", also inside phrases like
+/// "permanentemente estabelecido") when it is not an adverb: the
+/// -mente word is removed from the gloss and a group that empties
+/// disappears instead of being kept. A group whose verb glosses
+/// would all be dropped is kept intact.
 List<String> _withoutWrongPosGlosses(
   List<String> parts, {
   required bool isVerb,
@@ -36418,16 +36420,72 @@ List<String> _withoutWrongPosGlosses(
     return toks.length == 1 && infinitiveToken(toks.first);
   }
 
-  bool isMenteAdverb(String part) {
-    final toks = fold(part)
-        .split(RegExp(r'[^\p{L}]+', unicode: true))
-        .where((t) => t.isNotEmpty)
-        .toList();
-    return toks.length == 1 &&
-        toks.first.length >= 7 &&
-        toks.first.endsWith('mente') &&
-        toks.first != 'mente' &&
-        toks.first != 'semente';
+  // Words ending in -mente that are not adverbs: "mente" (mind),
+  // "semente" (seed) and the adjective "clemente" (merciful).
+  const menteNonAdverbs = {'mente', 'semente', 'clemente'};
+
+  bool isMenteToken(String token) {
+    final t = fold(token);
+    return t.length >= 7 && t.endsWith('mente') && !menteNonAdverbs.contains(t);
+  }
+
+  // Removes -mente adverbs wherever they occur in a gloss of a word
+  // that is not an adverb: "permanentemente estabelecido" becomes
+  // "estabelecido", "plenitude especialmente do corpo" becomes
+  // "plenitude do corpo", and a gloss that was only the adverb
+  // becomes empty (and is dropped by the caller).
+  String withoutMenteTokens(String part) {
+    var removed = false;
+    final stripped = part.replaceAllMapped(RegExp(r'\p{L}+', unicode: true), (
+      match,
+    ) {
+      if (isMenteToken(match[0]!)) {
+        removed = true;
+        return '';
+      }
+      return match[0]!;
+    });
+    if (!removed) return part;
+    var cleaned = stripped
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .replaceAll(RegExp(r'\s+([,.;:!?])'), r'$1')
+        .trim()
+        .replaceAll(RegExp(r'^[,.;:!?-]+'), '')
+        .replaceAll(RegExp(r'[,.;:!?-]+$'), '')
+        .trim();
+    // Connectors/prepositions left dangling by the removal ("morte
+    // súbita e violentamente" -> "morte súbita").
+    const orphans = {
+      'a',
+      'o',
+      'e',
+      'ou',
+      'de',
+      'do',
+      'da',
+      'dos',
+      'das',
+      'em',
+      'para',
+      'com',
+      'por',
+      'pelo',
+      'pela',
+      'pelos',
+      'pelas',
+    };
+    bool isOrphan(String token) => orphans.contains(
+      fold(token).replaceAll(RegExp(r'^[,.;:!?]+|[,.;:!?]+$'), ''),
+    );
+    var tokens = cleaned.split(' ').where((t) => t.isNotEmpty).toList();
+    while (tokens.length > 1 && isOrphan(tokens.last)) {
+      tokens = tokens.sublist(0, tokens.length - 1);
+    }
+    while (tokens.length > 1 && isOrphan(tokens.first)) {
+      tokens = tokens.sublist(1);
+    }
+    if (tokens.length == 1 && isOrphan(tokens.first)) return '';
+    return tokens.join(' ').replaceAll(RegExp(r'[,.;:!?-]+$'), '').trim();
   }
 
   var result = parts;
@@ -36439,9 +36497,10 @@ List<String> _withoutWrongPosGlosses(
     if (filtered.isNotEmpty) result = filtered;
   }
   if (!isAdverb) {
+    final stripped = [for (final part in result) withoutMenteTokens(part)];
     result = [
-      for (final part in result)
-        if (!isMenteAdverb(part)) part,
+      for (final part in stripped)
+        if (part.isNotEmpty) part,
     ];
   }
   return result;

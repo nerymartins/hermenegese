@@ -4710,7 +4710,14 @@ class _StudyScreenState extends State<StudyScreen>
                 !isAramaic &&
                 lexicalWord.lemma.isNotEmpty &&
                 isGreekVerbLemma(lexicalWord.lemma)));
-    final isAdverbWord = wordMorphology.startsWith('ADV');
+    // Greek adverbs are tagged ADV; Hebrew/Aramaic ones are D (bare
+    // HD/AD, or a /D segment after prefixes, e.g. HC/D, HR/D).
+    final morphologySegments = wordMorphology.split('/');
+    final isAdverbWord =
+        wordMorphology.startsWith('ADV') ||
+        morphologySegments.first == 'HD' ||
+        morphologySegments.first == 'AD' ||
+        morphologySegments.any((segment) => segment == 'D');
     // UBS phraseological sub-senses (definitions such as "(uma
     // expressão, literalmente: ter no útero)") are meanings of the
     // whole expression, not of this word: keeping their glosses here
