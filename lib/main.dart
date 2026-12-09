@@ -4750,15 +4750,6 @@ class _StudyScreenState extends State<StudyScreen>
               ],
             ),
           ),
-          if (analysisPage != AnalysisPage.word)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: configureLexicalSources,
-                icon: const Icon(Icons.tune),
-                label: const Text('Fontes'),
-              ),
-            ),
           const Divider(height: 1),
           Expanded(
             child: ListView(
