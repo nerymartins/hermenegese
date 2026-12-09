@@ -6217,6 +6217,13 @@ class GreekFormLemmatizer {
     'χυτρα\u0000N1A-NSF': 'χύτρα',
     'χωνευτηριον\u0000N2N-ASN': 'χωνευτήριον',
     'ωχρα\u0000A1A-DSF': 'ὤχρα',
+    'εκολαψεν\u0000VAI-AAI3S': 'κολάπτω',
+    'κυουσιν\u0000V1-PAI3P': 'κύω',
+    'λαψη\u0000VA-AAS3S': 'λάπτω',
+    'πασατω\u0000VA-AAD3S': 'πάσσω',
+    'πασσει\u0000V1-PAI3S': 'πάσσω',
+    'πασσοντοσ\u0000V1-PAPGSM': 'πάσσω',
+    'πασσων\u0000V1-PAPNSM': 'πάσσω',
   };
 
   /// Display lemma of the compound `preverb + baseNormalizedLemma`
