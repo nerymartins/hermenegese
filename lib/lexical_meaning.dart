@@ -37406,7 +37406,9 @@ String _withoutExplanations(String gloss) {
     return '';
   }
   final ouTokens = text.split(' ');
-  if (ouTokens.first.toLowerCase() == 'ou') {
+  // A standalone "ou" is a complete gloss (ἤ "ou"); only a leading
+  // "ou" in a longer fragment is stripped/dropped below.
+  if (ouTokens.first.toLowerCase() == 'ou' && ouTokens.length > 1) {
     if (ouTokens.length <= 2) return '';
     text = ouTokens.sublist(1).join(' ');
   }
@@ -37434,7 +37436,11 @@ String _withoutExplanations(String gloss) {
   if (tokens.contains('etc')) return '';
   if (tokens.any((t) => t == 'i.e' || t == 'i.e.')) return '';
   final lastToken = tokens.last.split('.').last;
-  if (lastToken == 'ou' || lastToken == 'e') return '';
+  // A trailing "e"/"ou" makes a longer fragment incomplete ("falar
+  // e"); a gloss that is only "e"/"ou" is complete (καί, ἤ).
+  if (tokens.length > 1 && (lastToken == 'ou' || lastToken == 'e')) {
+    return '';
+  }
   if (_singlePrepositionGlosses.contains(text.toLowerCase())) return '';
   final firstToken = tokens.first;
   if (_bareEndingPrepositions.contains(tokens.last) &&
@@ -37456,14 +37462,20 @@ String _withoutExplanations(String gloss) {
   }
   text = words.join(' ');
   final rest = text.toLowerCase().split(' ');
-  if (rest.last.split('.').last == 'ou' || rest.last == 'e') return '';
-  if (rest.every(
-    (t) =>
-        _metaGlossWords.contains(t) ||
-        _grammaticalGlossWords.contains(t) ||
-        t == 'ou' ||
-        t == 'e',
-  )) {
+  if (rest.length > 1 &&
+      (rest.last.split('.').last == 'ou' || rest.last == 'e')) {
+    return '';
+  }
+  final standaloneConjunction =
+      rest.length == 1 && (rest.first == 'ou' || rest.first == 'e');
+  if (!standaloneConjunction &&
+      rest.every(
+        (t) =>
+            _metaGlossWords.contains(t) ||
+            _grammaticalGlossWords.contains(t) ||
+            t == 'ou' ||
+            t == 'e',
+      )) {
     return '';
   }
   if (text.split(' ').length > 14 || _expressionGloss.hasMatch(text)) {
