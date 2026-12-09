@@ -4675,6 +4675,15 @@ class _StudyScreenState extends State<StudyScreen>
         );
         matches = ubs.greek.lookup(lexicalWord);
       }
+      if (entry == null) {
+        final inserted = greekFormLemmatizer.insertedLemmaFor(
+          word.form,
+          word.morphology,
+        );
+        if (inserted != null) {
+          lexicalWord = Word(word.form, inserted, '', word.morphology);
+        }
+      }
     }
     final ubsEntries =
         showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
