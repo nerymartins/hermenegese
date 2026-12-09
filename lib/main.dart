@@ -4391,6 +4391,35 @@ class _StudyScreenState extends State<StudyScreen>
     child: _LexicalSearchLink(value: value, onSearch: search),
   );
 
+  // Visible command-line term for a lexical citation/root search:
+  // '.' followed by the form's letters only (no diacritics), in the
+  // displayed script — transliterated Latin when transliteration is
+  // on — never the Strong code.
+  String lexicalCommandTerm(Word word, {String? root}) {
+    final source = selectedWordEdition;
+    final hebrewAramaicWord =
+        word.strong.startsWith('H') ||
+        word.strong.startsWith('A') ||
+        word.morphology.startsWith('A') ||
+        (source != null && library.rightToLeft.contains(source));
+    final form = root ?? word.lemma;
+    if (form.isEmpty) return '';
+    if (hebrewAramaicWord) {
+      if (selectedTransliteration) {
+        return normalize(transliterateHebrewConsonants(form))
+            .replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
+      }
+      return hebrewWithFinalForms(hebrewLetters(form));
+    }
+    if (selectedTransliteration) {
+      return normalize(transliterateGreek(form))
+          .replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
+    }
+    return greekWithFinalSigma(
+      normalize(form).replaceAll(RegExp(r'[^\p{L}]', unicode: true), ''),
+    );
+  }
+
   void searchLexicalForm(Word word, {String? root}) {
     final source = selectedWordEdition;
     if (source == null || !editionEnabled(source)) return;
@@ -4406,7 +4435,7 @@ class _StudyScreenState extends State<StudyScreen>
         word.morphology.startsWith('A') ||
         library.rightToLeft.contains(source);
     if (root != null || hebrewAramaicWord) {
-      final term = hebrewWithFinalForms(hebrewLetters(root ?? word.lemma));
+      final term = lexicalCommandTerm(word, root: root);
       if (term.isEmpty) {
         findWord(word.lemma, SearchMode.lemma, source);
         return;
@@ -4435,10 +4464,7 @@ class _StudyScreenState extends State<StudyScreen>
       return;
     }
     if (word.lemma.isNotEmpty) {
-      final term = greekWithFinalSigma(
-        normalize(word.lemma)
-            .replaceAll(RegExp(r'[^\p{L}]', unicode: true), ''),
-      );
+      final term = lexicalCommandTerm(word);
       if (term.isNotEmpty) {
         findWord(word.lemma, SearchMode.lemma, source, displayText: '.$term');
         return;
@@ -4974,10 +5000,22 @@ class _StudyScreenState extends State<StudyScreen>
                       label: const Text('Buscar ocorrências'),
                       onPressed: () {
                         final source = selectedWordEdition!;
+                        final term = lexicalCommandTerm(lexicalWord ?? word);
+                        final displayText = term.isEmpty ? null : '.$term';
                         if (word.strong.isNotEmpty) {
-                          findWord(word.strong, SearchMode.strong, source);
+                          findWord(
+                            word.strong,
+                            SearchMode.strong,
+                            source,
+                            displayText: displayText,
+                          );
                         } else {
-                          findWord(word.lemma, SearchMode.lemma, source);
+                          findWord(
+                            word.lemma,
+                            SearchMode.lemma,
+                            source,
+                            displayText: displayText,
+                          );
                         }
                       },
                     ),
