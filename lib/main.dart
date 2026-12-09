@@ -4385,81 +4385,6 @@ class _StudyScreenState extends State<StudyScreen>
     savePreferences();
   }
 
-  void showUbsDomains() {
-    final catalogs = UbsDomainCatalog.values
-        .where((catalog) => showLexicalSource(catalog.key))
-        .toList();
-    if (catalogs.isEmpty) return;
-    var catalog = catalogs.first;
-    var query = '';
-    showDialog<void>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, refresh) {
-          final entries = ubs.domains[catalog]!.entries
-              .where(
-                (entry) =>
-                    normalize('${entry.key} ${entry.value.first}')
-                        .contains(query),
-              )
-              .toList();
-          return AlertDialog(
-            title: const Text('Domínios semânticos UBS'),
-            content: SizedBox(
-              width: 510,
-              height: 450,
-              child: Column(
-                children: [
-                  DropdownButton<UbsDomainCatalog>(
-                    isExpanded: true,
-                    value: catalog,
-                    items: [
-                      for (final item in catalogs)
-                        DropdownMenuItem(value: item, child: Text(item.label)),
-                    ],
-                    onChanged: (item) => refresh(() => catalog = item!),
-                  ),
-                  TextField(
-                    decoration: const InputDecoration(
-                      labelText: 'Filtrar domínios',
-                    ),
-                    onChanged: (value) =>
-                        refresh(() => query = normalize(value)),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: entries.length,
-                      itemBuilder: (context, index) {
-                        final entry = entries[index];
-                        return ExpansionTile(
-                          key: ValueKey((catalog, entry.key)),
-                          title: Text('${entry.key} · ${entry.value.first}'),
-                          children: [
-                            for (final paragraph in entry.value.skip(1))
-                              ListTile(
-                                title: originalScriptSelectable(paragraph),
-                              ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Fechar'),
-              ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
   Widget lexicalSearchText(String value, VoidCallback search) => Tooltip(
     message:
         'Clique duas vezes para pesquisar todas as formas na linha de comando',
@@ -4872,22 +4797,6 @@ class _StudyScreenState extends State<StudyScreen>
                   Tooltip(
                     message: lexicalSourcesDescription,
                     child: heading('Análise lexical'),
-                  ),
-                  Wrap(
-                    children: [
-                      TextButton.icon(
-                        icon: const Icon(Icons.tune),
-                        label: const Text('Fontes'),
-                        onPressed: configureLexicalSources,
-                      ),
-                      if (UbsDomainCatalog.values.any(
-                        (catalog) => showLexicalSource(catalog.key),
-                      ))
-                        TextButton(
-                          onPressed: showUbsDomains,
-                          child: const Text('Domínios UBS'),
-                        ),
-                    ],
                   ),
                   const SizedBox(height: 16),
                   if (inspectedEdition case final name?)
