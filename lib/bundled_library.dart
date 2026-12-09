@@ -65,7 +65,7 @@ Future<
     Map<String, List<String>> portugueseGlosses,
     Map<String, dynamic> greekLexicon,
     Map<String, Map<String, List<String>>> hebrewExamples,
-    Map<String, List<List<String>>> wiktionaryGreek,
+    Map<String, List<List<String>>> wiktionaryGlosses,
   })
 >
 loadBundledLibrary() async {
@@ -156,7 +156,7 @@ loadBundledLibrary() async {
       apparatus: GreekApparatus(
         read('greek_apparatus') as Map<String, dynamic>,
       ),
-      wiktionaryGreek: (read('wiktionary_pt') as Map<String, dynamic>).map(
+      wiktionaryGlosses: (read('wiktionary_pt') as Map<String, dynamic>).map(
         (code, senses) => MapEntry(code, [
           for (final sense in (senses as List).cast<List>())
             sense.cast<String>(),

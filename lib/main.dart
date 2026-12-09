@@ -341,7 +341,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   late final UbsLexicon ubs;
   late final Map<String, List<String>> portugueseGlosses;
-  late final Map<String, List<List<String>>> wiktionaryGreek;
+  late final Map<String, List<List<String>>> wiktionaryGlosses;
   late final File preferencesFile;
   Map<String, Object?>? lastSearchSnapshot;
   Future<void> preferenceWrites = Future.value();
@@ -422,7 +422,7 @@ class _StudyScreenState extends State<StudyScreen>
     uhal = bundled.uhal;
     ubs = bundled.ubs;
     portugueseGlosses = bundled.portugueseGlosses;
-    wiktionaryGreek = bundled.wiktionaryGreek;
+    wiktionaryGlosses = bundled.wiktionaryGlosses;
     bdb = bundled.bdb;
     greekLexicon = bundled.greekLexicon;
     greekFormLemmatizer = GreekFormLemmatizer(greekLexicon);
@@ -4722,12 +4722,12 @@ class _StudyScreenState extends State<StudyScreen>
           text.startsWith('(an expression');
     }
 
-    // Wiktionary meanings (translated) replace the UBS Greek senses
-    // where present; lemmas without a Wiktionary entry keep the UBS
-    // senses and supplementary glosses below as fallback.
+    // Wiktionary meanings (translated) replace the UBS senses where
+    // present; lemmas without a Wiktionary entry keep the UBS senses
+    // and supplementary glosses below as fallback.
     final wiktionarySenses =
-        !isHebrew && !isAramaic && showLexicalSource('ubsGreek')
-        ? wiktionaryGreek[strongKey(lexicalWord?.strong ?? '')]
+        showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
+        ? wiktionaryGlosses[strongKey(lexicalWord?.strong ?? '')]
         : null;
     final meaningSections = lexicalStemGroups(
       wiktionarySenses ??

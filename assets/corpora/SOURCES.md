@@ -215,10 +215,10 @@ equivalentes incluem [Cambridge inglês–português](https://dictionary.cambrid
 [Michaelis](https://michaelis.uol.com.br/moderno-portugues/) e
 [Priberam](https://dicionario.priberam.org/).
 
-## Significados do Wikcionário (grego)
+## Significados do Wikcionário (grego e hebraico/aramaico)
 
-As glosas gregas de `wiktionary_pt.json.gz` vêm das definições dos verbetes
-de grego antigo do [Wikcionário](https://www.wiktionary.org/) (inglês e
+As glosas de `wiktionary_pt.json.gz` vêm das definições dos verbetes
+de grego antigo e de hebraico/aramaico bíblico do [Wikcionário](https://www.wiktionary.org/) (inglês e
 português, CC BY-SA 4.0), traduzidas para o português: verbos sempre no
 infinitivo, substantivos e adjetivos no singular, sem anglicismos nem
 verbos compostos. Onde não há verbete, permanecem as glosas atuais da UBS
