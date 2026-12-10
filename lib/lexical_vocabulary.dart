@@ -924,6 +924,7 @@ const _currentGlossVocabulary = {
   'adjetivo': '',
   'pronome': '',
   'partícula': '',
+  'partícula do objeto direto': 'partícula do objeto direto',
   'transitivo': '',
   'intransitivo': '',
   'causativo': '',
