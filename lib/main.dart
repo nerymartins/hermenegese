@@ -3130,6 +3130,10 @@ class _StudyScreenState extends State<StudyScreen>
     String? latinForm,
     bool transliterated = false,
   }) {
+    // Holding Shift freezes the right column on the current word:
+    // hover (tapped=false) must not change it while the mouse keeps
+    // moving. A click/tap still selects explicitly.
+    if (!tapped && HardwareKeyboard.instance.isShiftPressed) return;
     if (hiddenAnalysisPages.contains(AnalysisPage.word) ||
         !tapped && analysisPage != AnalysisPage.word)
       return;
