@@ -3160,6 +3160,28 @@ class _StudyScreenState extends State<StudyScreen>
     });
   }
 
+  /// Switches the lexical analysis to a prefix's standalone lemma
+  /// (בְּ, לְ, וְ, הַ...) when its link in "Morfologia da forma" is
+  /// double-clicked. Builds a synthetic word for that lemma in the
+  /// current verse/edition so the usual panel (lemma, root,
+  /// morphology, meaning) describes the prefix itself.
+  void inspectPrefixWord(String lemma) {
+    final verse = currentVerse;
+    final source = selectedWordEdition;
+    if (verse == null || source == null || lemma.isEmpty) return;
+    final morphology = switch (lemma) {
+      'בְּ' => 'HR',
+      'לְ' => 'HR',
+      'כְּ' => 'HR',
+      'מִן' => 'HR',
+      'וְ' => 'HC',
+      'הַ' => 'HTd',
+      _ => 'HR',
+    };
+    final prefixWord = Word(lemma, lemma, '', morphology);
+    inspectWord(verse, source, prefixWord, tapped: true);
+  }
+
   void searchReadingText(String source, String query) {
     setState(() {
       if (edition != source) {
@@ -5009,11 +5031,23 @@ class _StudyScreenState extends State<StudyScreen>
                               ),
                             ].join(' · '),
                           ),
-                      ] else if (isHebrew)
+                      ] else if (isHebrew) ...[
+                        // Each conjunction/preposition/article prefix is
+                        // a link: double-clicking it switches the
+                        // lexical analysis to that prefix's own lemma
+                        // (בְּ, לְ, וְ, הַ...), like the head word.
+                        for (final prefix in hebrewPrefixes(
+                          word.form,
+                          word.morphology,
+                        ))
+                          lexicalSearchText(
+                            '${prefix.kind} ${prefix.letter} (${prefix.translit})',
+                            () => inspectPrefixWord(prefix.lemma),
+                          ),
                         SelectableText(
                           hebrewMorphologyLine(word.form, word.morphology),
-                        )
-                      else
+                        ),
+                      ] else
                         SelectableText(
                           describeGreekParsing(
                                 word.morphology,

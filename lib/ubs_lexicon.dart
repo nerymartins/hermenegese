@@ -79,7 +79,15 @@ class UbsDictionary {
       return c >= 0x05d0 && c <= 0x05ea;
     }).join();
     var prepLetter = letters.isEmpty ? '' : letters[0];
-    if (prepLetter == 'ו' && letters.length > 1) {
+    // A leading ו is the conjunction itself when the word's tag
+    // starts with C (וְ...); otherwise it is a conjunction glued
+    // to a preposition+head (וּבְהַ...), whose preposition is next.
+    final isConjunctionHead =
+        word.morphology.startsWith('HC') ||
+        word.morphology.startsWith('AC') ||
+        word.morphology == 'HC' ||
+        word.morphology == 'AC';
+    if (!isConjunctionHead && prepLetter == 'ו' && letters.length > 1) {
       prepLetter = letters[1];
     }
     final prepLemmaKey = switch (prepLetter) {
@@ -87,6 +95,8 @@ class UbsDictionary {
       'ל' => normalize('לְ'),
       'כ' => normalize('כְּ'),
       'מ' => normalize('מִן'),
+      'ו' => normalize('וְ'),
+      'ה' => normalize('הַ'),
       _ => null,
     };
     if (prepLemmaKey == null) return const [];
@@ -100,6 +110,8 @@ class UbsDictionary {
       'ל' => const ['para', 'a'],
       'כ' => const ['como'],
       'מ' => const ['de'],
+      'ו' => const ['e'],
+      'ה' => const ['o', 'a'],
       _ => const <String>[],
     };
     if (wiktionaryGlossesForPrep.isNotEmpty) {
@@ -109,6 +121,8 @@ class UbsDictionary {
             'ב' => 'בְּ',
             'ל' => 'לְ',
             'כ' => 'כְּ',
+            'ו' => 'וְ',
+            'ה' => 'הַ',
             _ => prepLetter,
           },
           senses: [

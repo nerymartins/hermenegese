@@ -214,6 +214,33 @@ String _describePart(
   ].join(' · ');
 }
 
+/// One conjunction/preposition/article prefix of a Hebrew/Aramaic
+/// word: its class label ("Preposição"), Hebrew letter ("ב") and
+/// transliteration ("b"), plus the standalone lemma it links to
+/// on double-click (see [hebrewPrefixLemma]).
+typedef HebrewPrefix = ({
+  String kind,
+  String letter,
+  String translit,
+  String lemma,
+});
+
+/// Link target for a prefix letter: the standalone word whose
+/// lexical analysis the panel should show when the prefix is
+/// double-clicked. Prepositions/conjunction/article link to their
+/// own entries (בְּ/לְ/כְּ/מִן/וְ/הַ, synthesized from Wiktionary
+/// when present in ubs_lexicon.dart). Returns '' when the prefix
+/// has no standalone lemma (relative ש).
+String hebrewPrefixLemma(String letter) => switch (letter) {
+  'ב' => 'בְּ',
+  'ל' => 'לְ',
+  'כ' => 'כְּ',
+  'מ' => 'מִן',
+  'ו' => 'וְ',
+  'ה' => 'הַ',
+  _ => '',
+};
+
 /// Prefix letters (conjunction/preposition/article) shown before
 /// the head description in "Morfologia da forma", as
 /// "Preposição ב (b)", "Conjunção ו (w)", "Artigo ה (h)".
@@ -224,8 +251,8 @@ String _describePart(
 /// the surface form (skipping a leading conjunctive ו when the
 /// prefix itself is the conjunction, and skipping article ה
 /// doubling). Returns null when there is no such prefix.
-String? hebrewPrefixLabel(String form, String code) {
-  if (code.isEmpty || !const ['H', 'A'].contains(code[0])) return null;
+List<HebrewPrefix> hebrewPrefixes(String form, String code) {
+  if (code.isEmpty || !const ['H', 'A'].contains(code[0])) return const [];
   final segments = code.substring(1).split('/');
   // Head = first segment that is not a prefix segment. MorphHB
   // prefixes appear as bare C/R/T and, when the next morpheme
@@ -245,14 +272,14 @@ String? hebrewPrefixLabel(String form, String code) {
     headIndex = i;
     break;
   }
-  if (headIndex == 0) return null;
+  if (headIndex == 0) return const [];
   // Letters of the surface form (no vowel points/cantillation).
   final letters = form.runes.map((r) => String.fromCharCode(r)).where((ch) {
     final c = ch.codeUnitAt(0);
     return c >= 0x05d0 && c <= 0x05ea;
   }).toList();
-  if (letters.isEmpty) return null;
-  final labels = <String>[];
+  if (letters.isEmpty) return const [];
+  final prefixes = <HebrewPrefix>[];
   var letterPos = 0;
   for (var i = 0; i < headIndex; i++) {
     final seg = segments[i];
@@ -266,17 +293,30 @@ String? hebrewPrefixLabel(String form, String code) {
     } else if (seg.startsWith('T')) {
       kind = 'Artigo';
     } else {
-      return null;
+      return const [];
     }
-    if (letterPos >= letters.length) return null;
+    if (letterPos >= letters.length) return const [];
     final letter = letters[letterPos];
     final translit = _hebrewLatinLetters[letter] ?? '';
     // Article ה often doubles (הַהוּא): keep pointing at the first.
-    labels.add('$kind $letter ($translit)');
+    prefixes.add((
+      kind: kind,
+      letter: letter,
+      translit: translit,
+      lemma: hebrewPrefixLemma(letter),
+    ));
     letterPos++;
   }
-  if (labels.isEmpty) return null;
-  return labels.join(' + ');
+  return prefixes;
+}
+
+/// Joined prefix label ("Preposição ב (b) + Artigo ה (h)"), or null
+/// when the word has no conjunction/preposition/article prefix.
+String? hebrewPrefixLabel(String form, String code) {
+  final prefixes = hebrewPrefixes(form, code);
+  if (prefixes.isEmpty) return null;
+  return [for (final p in prefixes) '${p.kind} ${p.letter} (${p.translit})']
+      .join(' + ');
 }
 
 final Map<String, String> _hebrewLatinLetters = {
