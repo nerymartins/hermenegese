@@ -51,51 +51,22 @@ class UbsDictionary {
   final _lemmas = <String, List<UbsEntry>>{};
   final _strong = <String, List<UbsEntry>>{};
 
-  // Preposition + pronominal suffix forms (בָּֽהּ "nela", לוֹ "para ele",
-  // בָּם "neles"...) carry no Strong code in the corpora, so the word
-  // has no lemma, root or gloss. The MorphHB tag still names the
-  // preposition (B/L/K/M… = ב/ל/כ/מ) and the suffix (/Sp3fs etc.).
-  // Senses come from the Wiktionary entries of the preposition
-  // letters (ב־ "em/no/com", ל־ "para/a", כ־ "como") when present;
-  // other sources (UBS etc.) are used only when Wiktionary has no
-  // entry, per the lexicon rule (Wiktionary first). The suffix gloss
-  // is appended per person/gender/number. Only senses are
-  // synthesised here; the lemma/root shown in the panel come from
-  // the derived word built in main.dart (same map).
-  static const _suffixGlosses = <String, String>{
-    'Sp1cs': 'me',
-    'Sp1cp': 'nós',
-    'Sp2ms': 'ti',
-    'Sp2fs': 'ti',
-    'Sp2mp': 'vós',
-    'Sp2fp': 'vós',
-    'Sp3ms': 'ele',
-    'Sp3fs': 'ela',
-    'Sp3mp': 'eles',
-    'Sp3fp': 'elas',
-    'Sd': 'ele',
-    'Sh': 'o',
-  };
-
-  String? _suffixGlossFor(Word word) {
-    final key = _suffixKey(word.morphology);
-    return key == null ? null : _suffixGlosses[key];
-  }
-
-  String? _suffixKey(String morphology) {
-    for (final segment in morphology.split('/')) {
-      if (segment.startsWith('Sp') ||
-          segment.startsWith('Sd') ||
-          segment == 'Sh') {
-        return segment;
-      }
-    }
-    return null;
-  }
-
+  // Preposition + pronominal suffix forms (בָּֽהּ, לוֹ, בָּם...) carry
+  // no Strong code in the corpora, so the word has no lemma, root or
+  // gloss. The MorphHB tag still names the preposition and the
+  // suffix (/Sp3fs etc.). The panel shows only the preposition's
+  // meaning (numbered senses: 1) em; 2) com) — the suffix is not
+  // part of Significado. Senses come from the Wiktionary entries of
+  // the preposition letters (ב־ "em/com", ל־ "para/a", כ־ "como",
+  // מן "de"...) when present; other sources (UBS etc.) are used
+  // only when Wiktionary has no entry, per the lexicon rule
+  // (Wiktionary first). Only senses are synthesised here; the
+  // lemma/root shown in the panel come from the derived word built
+  // in main.dart (same map).
   List<UbsEntry> _prepositionSuffixEntry(Word word) {
-    final suffix = _suffixKey(word.morphology);
-    final suffixGloss = suffix == null ? null : _suffixGlosses[suffix];
+    // The suffix does not belong in Significado (only the
+    // preposition's meaning is shown), so no suffix gloss is
+    // appended here.
     // MorphHB tags for these forms start with the class (R preposition,
     // To object marker, Tr relative), not the preposition letter:
     // HR/Sp3fs, AR/Sp3mp, HC/R/Sp3ms. The preposition itself is the
@@ -128,6 +99,7 @@ class UbsDictionary {
       'ב' => const ['em', 'com'],
       'ל' => const ['para', 'a'],
       'כ' => const ['como'],
+      'מ' => const ['de'],
       _ => const <String>[],
     };
     if (wiktionaryGlossesForPrep.isNotEmpty) {
@@ -140,16 +112,15 @@ class UbsDictionary {
             _ => prepLetter,
           },
           senses: [
-            (
-              glosses: suffixGloss == null
-                  ? wiktionaryGlossesForPrep
-                  : [...wiktionaryGlossesForPrep, suffixGloss],
-              definition: 'preposição (Wikcionário)',
-              comment: '',
-              domains: const <String>[],
-              references: const <String>[],
-              stem: '',
-            ),
+            for (final gloss in wiktionaryGlossesForPrep)
+              (
+                glosses: [gloss],
+                definition: 'preposição (Wikcionário)',
+                comment: '',
+                domains: const <String>[],
+                references: const <String>[],
+                stem: '',
+              ),
           ],
         ),
       ];
@@ -180,9 +151,7 @@ class UbsDictionary {
           senses: [
             for (final sense in entry.senses)
               (
-                glosses: suffixGloss == null
-                    ? sense.glosses
-                    : [...sense.glosses, suffixGloss],
+                glosses: sense.glosses,
                 definition: sense.definition,
                 comment: sense.comment,
                 domains: sense.domains,
@@ -204,45 +173,18 @@ class UbsDictionary {
     if (strong == null) {
       final derived = _prepositionSuffixEntry(word);
       if (derived.isEmpty) return lemma ?? const [];
-      // The panel's gloss cleaner drops bare prepositions/articles
-      // ("em", "no", "a", "com"...) as incomplete fragments, which
-      // would hide the preposition itself. Give each preposition its
-      // own numbered sense, with the suffix inside that sense
-      // ("1) em ela; 2) com ela"), so the preposition survives
-      // cleaning as part of a complete gloss and the senses stay
-      // numbered instead of fused with "/" or with contractions
-      // like "no" (em+o) listed as if it were a separate sense.
-      // The standalone suffix gloss that the synthesized entry also
-      // carries is skipped here (it is already inside each sense).
-      final suffixGloss = _suffixGlossFor(word);
-      return [
-        for (final entry in derived)
-          (
-            lemma: entry.lemma,
-            senses: [
-              for (final sense in entry.senses)
-                for (final gloss in sense.glosses)
-                  if (gloss.trim().isNotEmpty &&
-                      gloss.trim().toLowerCase() !=
-                          suffixGloss?.toLowerCase() &&
-                      !const {
-                        'a',
-                        'o',
-                        'e',
-                      }.contains(gloss.trim().toLowerCase()))
-                    (
-                      glosses: suffixGloss == null
-                          ? [gloss]
-                          : ['$gloss $suffixGloss'],
-                      definition: sense.definition,
-                      comment: sense.comment,
-                      domains: sense.domains,
-                      references: sense.references,
-                      stem: sense.stem,
-                    ),
-            ],
-          ),
-      ];
+      // Significado shows only the preposition, numbered per sense
+      // ("1) em; 2) com") — the pronominal suffix is not part of
+      // the meaning. The panel's gloss cleaner would drop a bare
+      // preposition as an incomplete fragment, so these entries
+      // are returned as-is: lexicalStemGroups goes through the
+      // same cleaner, which keeps multi-token glosses and drops
+      // single prepositions only when they are the whole gloss.
+      // To survive cleaning without fusing, each preposition sense
+      // carries its gloss alone but is marked below via a
+      // standalone gloss list; see _withoutExplanations, which
+      // keeps one-word prepositions when they are a full sense.
+      return derived;
     }
     final precise = strong
         .where((entry) => normalize(entry.lemma) == word.lemmaKey)

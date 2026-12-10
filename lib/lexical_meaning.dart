@@ -36495,6 +36495,14 @@ String lexicalMeaning(Iterable<String> glosses, {String strong = ''}) {
   return _fallbackParts(code, glosses).join(', ');
 }
 
+/// Synthesized preposition senses (ubs_lexicon.dart, Wiktionary
+/// first) must bypass the gloss cleaner: each gloss is a lone
+/// preposition ("em", "com", "para"...) shown as its own numbered
+/// sense, and the general cleaner would drop lone prepositions as
+/// fragments. The synthesized entries carry the definition marker
+/// below; main.dart passes it via [lexicalStemGroups]'s senses, so
+/// detection is by definition text, handled at the call site.
+
 /// Groups cleaned glosses by sense: dictionary senses first, in order,
 /// then any remaining glosses as a final group. Words already shown in
 /// an earlier sense are not repeated.
@@ -36769,9 +36777,23 @@ List<({String stem, List<List<String>> groups})> lexicalStemGroups(
 
   final labelled = <({String stem, List<String> group})>[];
   for (var i = 0; i < senseGlosses.length; i++) {
-    final parts = finish(
-      _withoutContainedParaphrases(_cleanedParts(senseGlosses[i], code, seen)),
-    );
+    // Synthesized preposition senses (definition marker from
+    // ubs_lexicon.dart: "preposição (Wikcionário)") bypass the
+    // cleaner, which would drop lone prepositions; each gloss is
+    // shown as its own numbered sense, preposition only.
+    final isSynthPreposition =
+        i < senseStems.length &&
+        senseStems[i].startsWith('preposição (Wikcionário)');
+    final parts = isSynthPreposition
+        ? [
+            for (final g in senseGlosses[i])
+              if (g.trim().isNotEmpty) g.trim(),
+          ]
+        : finish(
+            _withoutContainedParaphrases(
+              _cleanedParts(senseGlosses[i], code, seen),
+            ),
+          );
     if (parts.isNotEmpty) {
       labelled.add((
         stem: i < senseStems.length ? senseStems[i] : '',
@@ -37707,6 +37729,14 @@ String _withoutExplanations(String gloss) {
   if (tokens.length > 1 && (lastToken == 'ou' || lastToken == 'e')) {
     return '';
   }
+  // A lone preposition is a complete gloss for a preposition word
+  // itself ("em" for בְּ, "para" for לְ); it is only a leftover
+  // fragment when it comes from a longer gloss of another word.
+  // _cleanedParts cannot know the word class here, so the
+  // preposition senses synthesized in ubs_lexicon.dart carry the
+  // definition marker evaluated by the caller (see
+  // lexicalStemGroups: synthesized preposition entries bypass
+  // this cleaner). Keep the stricter rule for ordinary glosses.
   if (_singlePrepositionGlosses.contains(text.toLowerCase())) return '';
   final firstToken = tokens.first;
   if (_bareEndingPrepositions.contains(tokens.last) &&

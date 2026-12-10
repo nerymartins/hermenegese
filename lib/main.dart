@@ -4786,7 +4786,10 @@ class _StudyScreenState extends State<StudyScreen>
           : [
               for (final entry in ubsEntries)
                 for (final sense in entry.senses)
-                  if (!isExpressionSense(sense.definition)) sense.stem,
+                  if (!isExpressionSense(sense.definition))
+                    sense.definition.startsWith('preposição (Wikcionário)')
+                        ? 'preposição (Wikcionário)'
+                        : sense.stem,
             ],
       wiktionarySensesForWord != null
           ? const <String>[]
