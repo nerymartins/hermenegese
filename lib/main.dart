@@ -4420,6 +4420,38 @@ class _StudyScreenState extends State<StudyScreen>
     child: _LexicalSearchLink(value: value, onSearch: search),
   );
 
+  // "Morfologia da forma" line with each conjunction/preposition/
+  // article prefix as an inline double-click link to that prefix's
+  // own lemma (בְּ, לְ, וְ, הַ…): "Preposição ב (b) + Substantivo…".
+  // The head description stays plain selectable text.
+  Widget hebrewMorphologyText(String form, String morphology) {
+    final prefixes = hebrewPrefixes(form, morphology);
+    final line = hebrewMorphologyLine(form, morphology);
+    if (prefixes.isEmpty) return SelectableText(line);
+    final parts = describeHebrewParsing(morphology);
+    final head = parts
+        .skipWhile((p) {
+          final headWord = p.split(' ').first;
+          return headWord == 'Conjunção' ||
+              headWord == 'Preposição' ||
+              headWord == 'Partícula';
+        })
+        .join(' + ');
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (var i = 0; i < prefixes.length; i++) ...[
+          if (i > 0) const Text(' + '),
+          lexicalSearchText(
+            '${prefixes[i].kind} ${prefixes[i].letter} (${prefixes[i].translit})',
+            () => inspectPrefixWord(prefixes[i].lemma),
+          ),
+        ],
+        if (head.isNotEmpty) ...[const Text(' + '), SelectableText(head)],
+      ],
+    );
+  }
+
   // Visible command-line term for a lexical citation/root search:
   // '.' followed by the form's letters only (no diacritics), in the
   // displayed script — transliterated Latin when transliteration is
@@ -5031,23 +5063,13 @@ class _StudyScreenState extends State<StudyScreen>
                               ),
                             ].join(' · '),
                           ),
-                      ] else if (isHebrew) ...[
-                        // Each conjunction/preposition/article prefix is
-                        // a link: double-clicking it switches the
-                        // lexical analysis to that prefix's own lemma
-                        // (בְּ, לְ, וְ, הַ...), like the head word.
-                        for (final prefix in hebrewPrefixes(
-                          word.form,
-                          word.morphology,
-                        ))
-                          lexicalSearchText(
-                            '${prefix.kind} ${prefix.letter} (${prefix.translit})',
-                            () => inspectPrefixWord(prefix.lemma),
-                          ),
-                        SelectableText(
-                          hebrewMorphologyLine(word.form, word.morphology),
-                        ),
-                      ] else
+                      ] else if (isHebrew)
+                        // The prefix link sits directly in the
+                        // morphology line ("Preposição ב (b) + ..."):
+                        // double-clicking the prefixed description
+                        // switches the analysis to that prefix lemma.
+                        hebrewMorphologyText(word.form, word.morphology)
+                      else
                         SelectableText(
                           describeGreekParsing(
                                 word.morphology,
