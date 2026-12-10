@@ -77,6 +77,11 @@ class UbsDictionary {
     'Sh': 'o',
   };
 
+  String? _suffixGlossFor(Word word) {
+    final key = _suffixKey(word.morphology);
+    return key == null ? null : _suffixGlosses[key];
+  }
+
   String? _suffixKey(String morphology) {
     for (final segment in morphology.split('/')) {
       if (segment.startsWith('Sp') ||
@@ -116,9 +121,11 @@ class UbsDictionary {
     if (prepLemmaKey == null) return const [];
     // Wiktionary first (rule for the whole lexicon): the preposition
     // letters have their own entries (ב־, ל־, כ־). Use them when
-    // present; UBS senses below are only a fallback.
+    // present; UBS senses below are only a fallback. Each
+    // preposition becomes its own sense (see lookup), so "no"
+    // (contraction of em+o) is not listed as a separate sense.
     final wiktionaryGlossesForPrep = switch (prepLetter) {
-      'ב' => const ['em', 'no', 'com'],
+      'ב' => const ['em', 'com'],
       'ל' => const ['para', 'a'],
       'כ' => const ['como'],
       _ => const <String>[],
@@ -199,40 +206,40 @@ class UbsDictionary {
       if (derived.isEmpty) return lemma ?? const [];
       // The panel's gloss cleaner drops bare prepositions/articles
       // ("em", "no", "a", "com"...) as incomplete fragments, which
-      // would hide the preposition itself. Merge preposition +
-      // suffix into a single gloss per sense ("nela", "para ele")
-      // so the meaning survives cleaning as one unit.
+      // would hide the preposition itself. Give each preposition its
+      // own numbered sense, with the suffix inside that sense
+      // ("1) em ela; 2) com ela"), so the preposition survives
+      // cleaning as part of a complete gloss and the senses stay
+      // numbered instead of fused with "/" or with contractions
+      // like "no" (em+o) listed as if it were a separate sense.
+      // The standalone suffix gloss that the synthesized entry also
+      // carries is skipped here (it is already inside each sense).
+      final suffixGloss = _suffixGlossFor(word);
       return [
         for (final entry in derived)
           (
             lemma: entry.lemma,
             senses: [
               for (final sense in entry.senses)
-                (
-                  glosses: [
-                    if (sense.glosses.isNotEmpty)
-                      () {
-                        final others = sense.glosses
-                            .where((g) => g.trim().isNotEmpty)
-                            .toList();
-                        // Last gloss is the suffix (appended above);
-                        // join the rest (the preposition) with it.
-                        if (others.isEmpty) return '';
-                        if (others.length == 1) return others.single;
-                        final suffixWord = others.last;
-                        final prepWords = others.sublist(0, others.length - 1);
-                        // "em/no/com + ela" -> "nela"; in general join
-                        // with a space so "para ele" stays readable.
-                        final prep = prepWords.join('/');
-                        return '$prep $suffixWord';
-                      }(),
-                  ].where((g) => g.isNotEmpty).toList(),
-                  definition: sense.definition,
-                  comment: sense.comment,
-                  domains: sense.domains,
-                  references: sense.references,
-                  stem: sense.stem,
-                ),
+                for (final gloss in sense.glosses)
+                  if (gloss.trim().isNotEmpty &&
+                      gloss.trim().toLowerCase() !=
+                          suffixGloss?.toLowerCase() &&
+                      !const {
+                        'a',
+                        'o',
+                        'e',
+                      }.contains(gloss.trim().toLowerCase()))
+                    (
+                      glosses: suffixGloss == null
+                          ? [gloss]
+                          : ['$gloss $suffixGloss'],
+                      definition: sense.definition,
+                      comment: sense.comment,
+                      domains: sense.domains,
+                      references: sense.references,
+                      stem: sense.stem,
+                    ),
             ],
           ),
       ];
