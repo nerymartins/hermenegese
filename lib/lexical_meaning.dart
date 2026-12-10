@@ -13219,7 +13219,7 @@ const _reviewedGlosses = {
   'H575': {'para onde': '', 'portanto': '', 'também aqui e ali': ''},
   'H582': {'enos': '', 'homem em geral': '', 'homens': ''},
   'H583': {'ser humano': '', 'mortal': '', 'enosh': ''},
-  'H590': {'-um navio ou uma frota': '', 'navios': ''},
+  'H590': {'-um navio ou uma frota': '', 'navios': '', 'ego': ''},
   'H597': {'insistir': '', 'restrição': ''},
   'A598': {'à aflição': ''},
   'H603': {'lagartixa': '', 'chorar': '', 'gemer': '', 'berrar': ''},
@@ -17764,7 +17764,7 @@ const _reviewedGlosses = {
   'H577': {'agora': '', 'ah': '', 'i': '', 'nós': '', 'rogai-vos': ''},
   'H585': {'gemer': '', 'suspirar': ''},
   'H588': {'lugar na palestina': '', 'anacharath': ''},
-  'H589': {'i': ''},
+  'H589': {'i': '', 'ego': 'eu'},
   'H595': {'i': ''},
   'H592': {'gemer': ''},
   'H593': {'israelita': '', 'aniam': '', 'lamento das pessoas': ''},
@@ -36408,6 +36408,16 @@ List<String> _withoutWrongPosGlosses(
   }
 
   bool isInfinitiveGloss(String part) {
+    // Comma/"e"/"ou"-separated alternatives are judged one by one:
+    // "ser, existir" is two infinitives, not one phrase.
+    final alternatives = part
+        .split(RegExp(r'\s*,\s*|\s+(?:e|ou)\s+'))
+        .map((a) => a.trim())
+        .where((a) => a.isNotEmpty)
+        .toList();
+    if (alternatives.length > 1) {
+      return alternatives.every(isInfinitiveGloss);
+    }
     final toks = fold(part)
         .split(RegExp(r'[^\p{L}]+', unicode: true))
         .where((t) => t.isNotEmpty)
@@ -36418,6 +36428,27 @@ List<String> _withoutWrongPosGlosses(
     }
     if (verbStarts.contains(toks.first)) return true;
     return toks.length == 1 && infinitiveToken(toks.first);
+  }
+
+  // "ser, existir" as a single gloss is two infinitive alternatives,
+  // not one phrase (הוּא, a pronoun, showing "ser, existir" next to
+  // "ele"). For a non-verb word, drop the alternatives that are
+  // infinitives and keep the rest joined: "ficar alto, alto"
+  // (adjective) becomes "alto"; a part made only of infinitives
+  // becomes empty and is dropped by the caller.
+  String withoutInfinitiveAlternatives(String part) {
+    final alternatives = part
+        .split(RegExp(r'\s*,\s*|\s+(?:e|ou)\s+'))
+        .map((a) => a.trim())
+        .where((a) => a.isNotEmpty)
+        .toList();
+    if (alternatives.length < 2) return part;
+    final kept = [
+      for (final alternative in alternatives)
+        if (!isInfinitiveGloss(alternative)) alternative,
+    ];
+    if (kept.length == alternatives.length) return part;
+    return kept.join(', ');
   }
 
   // Words ending in -mente that are not adverbs: "mente" (mind),
@@ -36490,11 +36521,18 @@ List<String> _withoutWrongPosGlosses(
 
   var result = parts;
   if (!isVerb) {
-    final filtered = [
+    final mapped = [
       for (final part in result)
-        if (!isInfinitiveGloss(part)) part,
+        if (!isInfinitiveGloss(part)) withoutInfinitiveAlternatives(part),
     ];
-    if (filtered.isNotEmpty) result = filtered;
+    // A group whose verb glosses would all be dropped is kept
+    // intact, so a word never loses its only meaning here.
+    if (mapped.any((part) => part.isNotEmpty)) {
+      result = [
+        for (final part in mapped)
+          if (part.isNotEmpty) part,
+      ];
+    }
   }
   if (!isAdverb) {
     final stripped = [for (final part in result) withoutMenteTokens(part)];
@@ -36543,6 +36581,38 @@ List<({String stem, List<List<String>> groups})> lexicalStemGroups(
         stem: i < senseStems.length ? senseStems[i] : '',
         group: _byUsability(parts),
       ));
+    }
+  }
+  // For a non-verb word, a whole sense made only of verb glosses
+  // (e.g. הוּא/הִוא showing the verb sense "ser, existir" from the
+  // homographic verb entry) is not a meaning of this word: drop
+  // such senses when another sense remains. A word whose senses
+  // are all verb glosses keeps them (POS tag may be wrong).
+  // The group must be tested together: _withoutWrongPosGlosses
+  // keeps a lone verb gloss intact by design, so testing parts
+  // one by one would never recognise a verb-only sense.
+  if (!isVerb && labelled.length > 1) {
+    bool onlyVerbGlosses(List<String> group) {
+      // Probe with a known non-verb gloss: in a two-part group the
+      // fallback ("keep verb glosses when nothing remains") does
+      // not apply, so a pure verb part is dropped by the filter
+      // and only the probe survives.
+      bool isVerbPart(String part) => _withoutWrongPosGlosses(
+        [part, 'zzzprobe'],
+        isVerb: false,
+        isAdverb: isAdverb,
+      ).every((p) => p == 'zzzprobe');
+      return group.every(isVerbPart);
+    }
+
+    final kept = [
+      for (final entry in labelled)
+        if (!onlyVerbGlosses(entry.group)) entry,
+    ];
+    if (kept.isNotEmpty && kept.length < labelled.length) {
+      labelled
+        ..clear()
+        ..addAll(kept);
     }
   }
   var extra = finish(

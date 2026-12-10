@@ -4656,14 +4656,42 @@ class _StudyScreenState extends State<StudyScreen>
     }
 
     final wordMorphology = lexicalWord?.morphology ?? '';
+    // Part of speech of this occurrence. Greek tags start with the
+    // class (V-…, N-…, ADV…). Hebrew/Aramaic (MorphHB) tags may carry
+    // one-letter prefixes (C conjunction, T article/relative, R
+    // preposition) before the class segment, e.g. HPp3ms (pronoun),
+    // HTd/Pp3ms, HC/Vqw3ms (verb): the class is the first segment
+    // that is not a bare prefix, after stripping the leading H/A.
+    String morphologyClass(String morphology) {
+      for (final rawSegment in morphology.split('/')) {
+        var segment = rawSegment;
+        if (segment.length > 1 &&
+            (segment.startsWith('H') || segment.startsWith('A')) &&
+            segment[1].toUpperCase() == segment[1] &&
+            segment[1] != segment[1].toLowerCase()) {
+          segment = segment.substring(1);
+        }
+        if (segment.length == 1 && 'CTR'.contains(segment)) continue;
+        return segment;
+      }
+      return '';
+    }
+
+    final morphologyClassOfWord = morphologyClass(wordMorphology);
     final isVerbWord =
         lexicalWord != null &&
-        (wordMorphology.startsWith('V') ||
+        (morphologyClassOfWord.startsWith('V') ||
+            wordMorphology.startsWith('V') ||
             wordMorphology.startsWith('v') ||
             (!isHebrew &&
                 !isAramaic &&
                 lexicalWord.lemma.isNotEmpty &&
-                isGreekVerbLemma(lexicalWord.lemma)));
+                isGreekVerbLemma(lexicalWord.lemma) &&
+                (morphologyClassOfWord.isEmpty ||
+                    morphologyClassOfWord.startsWith('V') ||
+                    morphologyClassOfWord.startsWith('N') ||
+                    morphologyClassOfWord.startsWith('A') ||
+                    morphologyClassOfWord.startsWith('ADV'))));
     // Greek adverbs are tagged ADV; Hebrew/Aramaic ones are D (bare
     // HD/AD, or a /D segment after prefixes, e.g. HC/D, HR/D).
     final morphologySegments = wordMorphology.split('/');
