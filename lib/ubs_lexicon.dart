@@ -196,7 +196,46 @@ class UbsDictionary {
     if (aramaic) return lemma ?? const [];
     if (strong == null) {
       final derived = _prepositionSuffixEntry(word);
-      return derived.isNotEmpty ? derived : (lemma ?? const []);
+      if (derived.isEmpty) return lemma ?? const [];
+      // The panel's gloss cleaner drops bare prepositions/articles
+      // ("em", "no", "a", "com"...) as incomplete fragments, which
+      // would hide the preposition itself. Merge preposition +
+      // suffix into a single gloss per sense ("nela", "para ele")
+      // so the meaning survives cleaning as one unit.
+      return [
+        for (final entry in derived)
+          (
+            lemma: entry.lemma,
+            senses: [
+              for (final sense in entry.senses)
+                (
+                  glosses: [
+                    if (sense.glosses.isNotEmpty)
+                      () {
+                        final others = sense.glosses
+                            .where((g) => g.trim().isNotEmpty)
+                            .toList();
+                        // Last gloss is the suffix (appended above);
+                        // join the rest (the preposition) with it.
+                        if (others.isEmpty) return '';
+                        if (others.length == 1) return others.single;
+                        final suffixWord = others.last;
+                        final prepWords = others.sublist(0, others.length - 1);
+                        // "em/no/com + ela" -> "nela"; in general join
+                        // with a space so "para ele" stays readable.
+                        final prep = prepWords.join('/');
+                        return '$prep $suffixWord';
+                      }(),
+                  ].where((g) => g.isNotEmpty).toList(),
+                  definition: sense.definition,
+                  comment: sense.comment,
+                  domains: sense.domains,
+                  references: sense.references,
+                  stem: sense.stem,
+                ),
+            ],
+          ),
+      ];
     }
     final precise = strong
         .where((entry) => normalize(entry.lemma) == word.lemmaKey)
