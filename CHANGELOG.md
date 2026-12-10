@@ -1,5 +1,9 @@
 # Atualizações do hermenegese
 
+## 0.9.27
+
+- Palavras gregas do NT passam a mostrar, na análise lexical, a Morfologia da forma e o Significado do léxico personalizado (`assets/custom/lexico_personalizado.json`) quando ele tem a entrada; sem entrada nesse léxico, valem UBS, Strong, UHAL e Wikcionário como antes, e sem entrada em nenhuma fonte o campo fica oculto. Códigos ARAM/HEB da morfologia do NT descritos como Aramaico/Hebreu.
+
 ## 0.9.26
 
 - Painel contínuo da análise lexical, com o Significado reunido das fontes habilitadas, sentidos numerados e fontes indicadas no título da análise.

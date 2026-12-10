@@ -15,6 +15,7 @@ import 'atlas.dart';
 import 'book_names.dart';
 import 'bundled_exports.dart';
 import 'bundled_library.dart';
+import 'custom_lexicon.dart';
 import 'context_search.dart';
 import 'flashcards.dart';
 import 'library.dart';
@@ -342,6 +343,7 @@ class _StudyScreenState extends State<StudyScreen>
   late final UbsLexicon ubs;
   late final Map<String, List<String>> portugueseGlosses;
   late final Map<String, List<List<String>>> wiktionaryGlosses;
+  CustomLexicon customLexicon = CustomLexicon.empty;
   late final File preferencesFile;
   Map<String, Object?>? lastSearchSnapshot;
   Future<void> preferenceWrites = Future.value();
@@ -423,6 +425,7 @@ class _StudyScreenState extends State<StudyScreen>
     ubs = bundled.ubs;
     portugueseGlosses = bundled.portugueseGlosses;
     wiktionaryGlosses = bundled.wiktionaryGlosses;
+    customLexicon = await CustomLexicon.load();
     bdb = bundled.bdb;
     greekLexicon = bundled.greekLexicon;
     greekFormLemmatizer = GreekFormLemmatizer(greekLexicon);
@@ -4687,6 +4690,34 @@ class _StudyScreenState extends State<StudyScreen>
         showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
         ? wiktionaryGlosses[strongKey(lexicalWord?.strong ?? '')]
         : null;
+    // Palavras gregas do NT: Morfologia da forma e Significado vêm primeiro
+    // do léxico personalizado (lib/custom_lexicon.dart), quando ele tem a
+    // entrada; sem entrada nesse léxico, vale o comportamento normal
+    // (UBS/Strong/UHAL/Wikcionário). Hebraico, aramaico e Septuaginta
+    // não são afetados.
+    final isSeptuagintWord =
+        selectedWordEdition == lxtEdition ||
+        (selectedWordEdition == bgtEdition &&
+            library.editions[lxtEdition]?.containsKey(
+                  normalize(selectedWordReference ?? ''),
+                ) ==
+                true);
+    final useCustomLexicon =
+        customLexiconReplacesGreek &&
+        word != null &&
+        !isHebrew &&
+        !isAramaic &&
+        !isSeptuagintWord;
+    final customMorphology = useCustomLexicon
+        ? customLexicon.morphology(word.morphology)
+        : null;
+    final customMeaning = useCustomLexicon
+        ? customLexicon.meaning(
+            (lexicalWord?.lemma.isNotEmpty ?? false)
+                ? lexicalWord!.lemma
+                : word.lemma,
+          )
+        : null;
     final meaningSections = lexicalStemGroups(
       wiktionarySenses ??
           [
@@ -4866,96 +4897,112 @@ class _StudyScreenState extends State<StudyScreen>
                         'Raiz ${lexicalSpelling(verbalLemma)}',
                         () => searchLexicalForm(word, root: verbalLemma),
                       ),
-                    const Divider(height: 24),
-                    Text(
-                      'Morfologia da forma',
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: 6),
-                    if (readings.isNotEmpty) ...[
-                      for (final reading in readings)
-                        SelectableText(
-                          [
-                            if (normalize(reading.lemma) != word.lemmaKey)
-                              lexicalSpelling(reading.lemma),
-                            ...describeHebrewParsing(
-                              reading.code,
-                              westminster: true,
-                            ),
-                          ].join(' · '),
-                        ),
-                    ] else if (isHebrew)
-                      SelectableText(
-                        describeHebrewParsing(word.morphology).isEmpty
-                            ? word.morphology
-                            : describeHebrewParsing(word.morphology)
-                                  .join(' + '),
-                      )
-                    else
-                      SelectableText(
-                        describeGreekParsing(
-                              word.morphology,
-                              septuagint:
-                                  selectedWordEdition == lxtEdition ||
-                                  (selectedWordEdition == bgtEdition &&
-                                      library.editions[lxtEdition]?.containsKey(
-                                            normalize(
-                                              selectedWordReference ?? '',
-                                            ),
-                                          ) ==
-                                          true),
-                            ) ??
-                            word.morphology,
+                    if (customMorphology != null) ...[
+                      const Divider(height: 24),
+                      Text(
+                        'Morfologia da forma',
+                        style: Theme.of(context).textTheme.titleSmall,
                       ),
-                    if (meaningSections.any(
-                      (section) => section.groups.isNotEmpty,
-                    )) ...[
+                      const SizedBox(height: 6),
+                      SelectableText(customMorphology),
+                    ] else ...[
+                      const Divider(height: 24),
+                      Text(
+                        'Morfologia da forma',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 6),
+                      if (readings.isNotEmpty) ...[
+                        for (final reading in readings)
+                          SelectableText(
+                            [
+                              if (normalize(reading.lemma) != word.lemmaKey)
+                                lexicalSpelling(reading.lemma),
+                              ...describeHebrewParsing(
+                                reading.code,
+                                westminster: true,
+                              ),
+                            ].join(' · '),
+                          ),
+                      ] else if (isHebrew)
+                        SelectableText(
+                          describeHebrewParsing(word.morphology).isEmpty
+                              ? word.morphology
+                              : describeHebrewParsing(word.morphology)
+                                    .join(' + '),
+                        )
+                      else
+                        SelectableText(
+                          describeGreekParsing(
+                                word.morphology,
+                                septuagint:
+                                    selectedWordEdition == lxtEdition ||
+                                    (selectedWordEdition == bgtEdition &&
+                                        library.editions[lxtEdition]
+                                                ?.containsKey(
+                                                  normalize(
+                                                    selectedWordReference ?? '',
+                                                  ),
+                                                ) ==
+                                            true),
+                              ) ??
+                              word.morphology,
+                        ),
+                    ],
+                    if (customMeaning != null ||
+                        (!useCustomLexicon &&
+                            meaningSections.any(
+                              (section) => section.groups.isNotEmpty,
+                            ))) ...[
                       const Divider(height: 24),
                       Text(
                         'Significado',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 6),
-                      SelectableText.rich(
-                        originalScriptTypography(
-                          TextSpan(
-                            children: [
-                              for (
-                                var s = 0;
-                                s < meaningSections.length;
-                                s++
-                              ) ...[
-                                if (s > 0) const TextSpan(text: '\n'),
-                                if (meaningSections[s].stem.isNotEmpty)
-                                  TextSpan(
-                                    text: '${meaningSections[s].stem}: ',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
+                      if (customMeaning != null)
+                        SelectableText(customMeaning)
+                      else
+                        SelectableText.rich(
+                          originalScriptTypography(
+                            TextSpan(
+                              children: [
+                                for (
+                                  var s = 0;
+                                  s < meaningSections.length;
+                                  s++
+                                ) ...[
+                                  if (s > 0) const TextSpan(text: '\n'),
+                                  if (meaningSections[s].stem.isNotEmpty)
+                                    TextSpan(
+                                      text: '${meaningSections[s].stem}: ',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
+                                  TextSpan(
+                                    text: meaningSections[s].groups.length <= 1
+                                        ? meaningSections[s].groups.isEmpty
+                                              ? ''
+                                              : meaningSections[s].groups.first
+                                                    .join(', ')
+                                        : [
+                                            for (
+                                              var i = 0;
+                                              i <
+                                                  meaningSections[s]
+                                                      .groups
+                                                      .length;
+                                              i++
+                                            )
+                                              '${i + 1}) ${meaningSections[s].groups[i].join(', ')}',
+                                          ].join('; '),
                                   ),
-                                TextSpan(
-                                  text: meaningSections[s].groups.length <= 1
-                                      ? meaningSections[s].groups.isEmpty
-                                            ? ''
-                                            : meaningSections[s].groups.first
-                                                  .join(', ')
-                                      : [
-                                          for (
-                                            var i = 0;
-                                            i <
-                                                meaningSections[s]
-                                                    .groups
-                                                    .length;
-                                            i++
-                                          )
-                                            '${i + 1}) ${meaningSections[s].groups[i].join(', ')}',
-                                        ].join('; '),
-                                ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
                         ),
-                      ),
                     ],
                     if (usage != null) ...[
                       const Divider(height: 24),

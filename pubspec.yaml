@@ -1,7 +1,7 @@
 name: hermenegese
 description: Auxiliar exegético para leitura, pesquisa e análise bíblica.
 publish_to: none
-version: 0.9.26+35
+version: 0.9.27+36
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.1"
@@ -20,6 +20,7 @@ flutter:
     - CHANGELOG.md
     - assets/biblioteca.json
     - assets/corpora/
+    - assets/custom/
     - assets/interlinear/pt/
     - assets/reference/
     - assets/fonts/tinos/OFL.txt

@@ -217,6 +217,14 @@ Na **Análise lexical**, a forma hebraica fica alinhada à direita. Consulte a f
 morfologia da palavra selecionada. O número de Strong continua disponível
 como índice para **Buscar ocorrências**.
 
+**Palavras gregas do NT (léxico personalizado).** Nelas, **Morfologia da forma** e **Significado**
+vêm primeiro de `assets/custom/lexico_personalizado.json`, gerado por
+`tools/prepare_lexico_personalizado.py` a partir da planilha do léxico analítico: a morfologia
+(coluna E da aba Análise) tem itens separados por “ · ” e o significado (coluna C da aba Léxico) traz sentidos
+numerados. Se a palavra não tem entrada nesse léxico, valem as demais fontes (UBS, Strong, UHAL,
+Wikcionário) como de costume; sem entrada em nenhuma fonte, o campo fica oculto. Hebraico, aramaico
+e Septuaginta não mudam.
+
 **Significado** reúne as glosas das fontes habilitadas em uma lista separada
 por vírgulas, sem duplicatas, sem artigos iniciais, sem explicações entre
 parênteses e sem redundâncias literais do inglês, como “voltar para trás”, sem
