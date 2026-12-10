@@ -4722,6 +4722,30 @@ class _StudyScreenState extends State<StudyScreen>
         showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
         ? wiktionaryGlosses[strongKey(lexicalWord?.strong ?? '')]
         : null;
+    // Gendered personal pronouns: the dictionary entry (Strong) does
+    // not split by gender, but the occurrence does (MorphHB Pp3ms /
+    // Pp3fs, Pp3mp / Pp3fp, …). For הוּא/הִוא (H1931/H1932) the
+    // feminine form means "ela"; the masculine "ele". The reviewed
+    // glosses in lexical_meaning.dart already suppress the verb
+    // senses of the homographic verb entry (ser/existir) and the
+    // demonstrative sense; here a feminine occurrence of these
+    // codes gets "ela" in place of "ele".
+    final pronounCode = strongKey(lexicalWord?.strong ?? word?.strong ?? '');
+    final isFemininePronounOccurrence =
+        (pronounCode == 'H1931' || pronounCode == 'H1932') &&
+        (morphologyClassOfWord.contains('3fs') ||
+            morphologyClassOfWord.contains('3fp') ||
+            RegExp(r'3f[sp]').hasMatch(wordMorphology));
+    final wiktionarySensesForWord =
+        isFemininePronounOccurrence && wiktionarySenses != null
+        ? [
+            for (final sense in wiktionarySenses)
+              [
+                for (final gloss in sense)
+                  gloss.trim().toLowerCase() == 'ele' ? 'ela' : gloss,
+              ],
+          ]
+        : wiktionarySenses;
     // Palavras gregas do NT: Morfologia da forma e Significado vêm primeiro
     // do léxico personalizado (lib/custom_lexicon.dart), quando ele tem a
     // entrada; sem entrada nesse léxico, vale o comportamento normal
@@ -4751,20 +4775,20 @@ class _StudyScreenState extends State<StudyScreen>
           )
         : null;
     final meaningSections = lexicalStemGroups(
-      wiktionarySenses ??
+      wiktionarySensesForWord ??
           [
             for (final entry in ubsEntries)
               for (final sense in entry.senses)
                 if (!isExpressionSense(sense.definition)) sense.glosses,
           ],
-      wiktionarySenses != null
-          ? [for (final _ in wiktionarySenses) '']
+      wiktionarySensesForWord != null
+          ? [for (final _ in wiktionarySensesForWord) '']
           : [
               for (final entry in ubsEntries)
                 for (final sense in entry.senses)
                   if (!isExpressionSense(sense.definition)) sense.stem,
             ],
-      wiktionarySenses != null
+      wiktionarySensesForWord != null
           ? const <String>[]
           : [
               ...?editionTranslation,
