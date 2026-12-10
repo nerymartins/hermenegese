@@ -13363,8 +13363,10 @@ const _reviewedGlosses = {
   'H1056': {
     'vale de baca': '',
     'vale na palestina': '',
-    'baca': '',
+    'baca': 'Baca',
     'árvore de bálsamo': '',
+    'chorar': '',
+    'para chorar': '',
   },
   'H1057': {
     'balsameira': '',
@@ -13372,7 +13374,11 @@ const _reviewedGlosses = {
     'choupo': '',
     'talvez o bálsamo': '',
     'árvore que chora algumas árvores que destilam gengivas': '',
+    'chorar': '',
+    'para chorar': '',
   },
+  'H1059': {'chorar': 'choro'},
+  'H1344': {'orgulhoso': 'orgulho', 'gay': '', 'fluir': '', 'subir': ''},
   'H1100': {
     'pessoa inútil': '',
     'de morte': '',
@@ -18272,8 +18278,23 @@ const _reviewedGlosses = {
   'H1091': {'alarme': '', 'destruição': '', 'terrores': ''},
   'A1093': {'impostos especiais de consumo': ''},
   'H1094': {'coisas desgastadas': ''},
-  'H1095': {'nome da babilônia de daniel': '', 'belteshatstsar': ''},
-  'A1096': {'nome da babilônia de daniel': '', 'belteshatstsar': ''},
+  'H1095': {
+    'nome da babilônia de daniel': '',
+    'belteshatstsar': '',
+    'Beltessazar': 'Beltessazar',
+    'beltessazar': 'Beltessazar',
+    'nome da Babilônia dado por': 'Beltessazar',
+  },
+  'H1096': {
+    'Beltessazar': 'Beltessazar',
+    'beltessazar': 'Beltessazar',
+    'nome da Babilônia dado por': 'Beltessazar',
+  },
+  'A1096': {
+    'nome da babilônia de daniel': '',
+    'belteshatstsar': '',
+    'Beltessazar': 'Beltessazar',
+  },
   'H1098': {'mistura': '', 'ração': '', 'forragens': ''},
   'H1102': {'manter em': '', 'amordaçar': '', 'lift': ''},
   'H1103': {'recolher figos': '', 'beliscar figos de sicômoro': ''},
@@ -36170,6 +36191,9 @@ const _reviewedGlosses = {
 };
 
 const _reviewedCompoundGlosses = {
+  'H1095': {'beltessazar, o nome babilônico dado por': 'Beltessazar'},
+  'H1096': {'beltessazar, o nome babilônico dado por': 'Beltessazar'},
+  'A1096': {'beltessazar, o nome babilônico dado por': 'Beltessazar'},
   'G128': {'um Æthiopian (como um blackamoor)': 'etíope'},
   'G736': {
     'algo pendurado), ou seja, (especialmente) a vela superior (ou foresail ou jib) de um navio':
