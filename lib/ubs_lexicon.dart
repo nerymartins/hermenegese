@@ -51,6 +51,109 @@ class UbsDictionary {
   final _lemmas = <String, List<UbsEntry>>{};
   final _strong = <String, List<UbsEntry>>{};
 
+  // Preposition + pronominal suffix forms (בָּֽהּ "nela", לוֹ "para ele",
+  // בָּם "neles"...) carry no Strong code in the corpora, so the word
+  // has no lemma, root or gloss. The MorphHB tag still names the
+  // preposition (B/L/K/M… = ב/ל/כ/מ) and the suffix (/Sp3fs etc.):
+  // map them to the preposition's UBS senses, with the suffix gloss
+  // appended per person/gender/number. Only senses are synthesised
+  // here; the lemma/root shown in the panel come from the derived
+  // word built in main.dart (same map).
+  static const _suffixGlosses = <String, String>{
+    'Sp1cs': 'me',
+    'Sp1cp': 'nós',
+    'Sp2ms': 'ti',
+    'Sp2fs': 'ti',
+    'Sp2mp': 'vós',
+    'Sp2fp': 'vós',
+    'Sp3ms': 'ele',
+    'Sp3fs': 'ela',
+    'Sp3mp': 'eles',
+    'Sp3fp': 'elas',
+    'Sd': 'ele',
+    'Sh': 'o',
+  };
+
+  String? _suffixKey(String morphology) {
+    for (final segment in morphology.split('/')) {
+      if (segment.startsWith('Sp') ||
+          segment.startsWith('Sd') ||
+          segment == 'Sh') {
+        return segment;
+      }
+    }
+    return null;
+  }
+
+  List<UbsEntry> _prepositionSuffixEntry(Word word) {
+    final suffix = _suffixKey(word.morphology);
+    final suffixGloss = suffix == null ? null : _suffixGlosses[suffix];
+    // MorphHB tags for these forms start with the class (R preposition,
+    // To object marker, Tr relative), not the preposition letter:
+    // HR/Sp3fs, AR/Sp3mp, HC/R/Sp3ms. The preposition itself is the
+    // first consonant of the surface form (ב/ל/כ/מ…), optionally
+    // preceded by a conjunction ו. Recover it from the letters.
+    final letters = word.form.runes.map((r) => String.fromCharCode(r)).where((
+      ch,
+    ) {
+      final c = ch.codeUnitAt(0);
+      return c >= 0x05d0 && c <= 0x05ea;
+    }).join();
+    var prepLetter = letters.isEmpty ? '' : letters[0];
+    if (prepLetter == 'ו' && letters.length > 1) {
+      prepLetter = letters[1];
+    }
+    final prepLemmaKey = switch (prepLetter) {
+      'ב' => normalize('בְּ'),
+      'ל' => normalize('לְ'),
+      'כ' => normalize('כְּ'),
+      'מ' => normalize('מִן'),
+      _ => null,
+    };
+    if (prepLemmaKey == null) return const [];
+    var base = _lemmas[prepLemmaKey];
+    // ל has no UBS lemma row of its own (it appears only inside
+    // lemmata like לְ... in other entries): synthesize its senses
+    // from the standard preposition glosses.
+    if ((base == null || base.isEmpty) && prepLetter == 'ל') {
+      base = [
+        (
+          lemma: 'לְ',
+          senses: [
+            (
+              glosses: const ['para', 'a'],
+              definition: 'preposição',
+              comment: '',
+              domains: const <String>[],
+              references: const <String>[],
+              stem: '',
+            ),
+          ],
+        ),
+      ];
+    }
+    if (base == null || base.isEmpty) return const [];
+    return [
+      for (final entry in base)
+        (
+          lemma: entry.lemma,
+          senses: [
+            for (final sense in entry.senses)
+              (
+                glosses: suffixGloss == null
+                    ? sense.glosses
+                    : [...sense.glosses, suffixGloss],
+                definition: sense.definition,
+                comment: sense.comment,
+                domains: sense.domains,
+                references: sense.references,
+                stem: sense.stem,
+              ),
+          ],
+        ),
+    ];
+  }
+
   List<UbsEntry> lookup(Word word, {bool aramaic = false}) {
     final lemma = _lemmas[word.lemmaKey];
     final code = strongKey(word.strong);
@@ -58,7 +161,10 @@ class UbsDictionary {
     // Greek shares Strong numbers between homographs. A matching lemma
     // narrows those results. Aramaic A codes are distinct from Hebrew H codes.
     if (aramaic) return lemma ?? const [];
-    if (strong == null) return lemma ?? const [];
+    if (strong == null) {
+      final derived = _prepositionSuffixEntry(word);
+      return derived.isNotEmpty ? derived : (lemma ?? const []);
+    }
     final precise = strong
         .where((entry) => normalize(entry.lemma) == word.lemmaKey)
         .toList();

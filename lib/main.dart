@@ -4831,7 +4831,33 @@ class _StudyScreenState extends State<StudyScreen>
 
     final usage = word == null ? null : hebrewExamples[word.strong];
     final verbalLemma = word == null ? '' : hebrewLetters(word.lemma);
-    final root = word == null ? null : uhal.rootFor(word.strong);
+    // Preposition+pronominal-suffix forms without a Strong code
+    // (בָּֽהּ, לוֹ, בָּם...) get their lemma from the UBS preposition
+    // entry synthesized in ubs_lexicon.dart; the root shown is the
+    // preposition letter itself.
+    final prepSuffixLemma = word != null && word.strong.isEmpty
+        ? () {
+            final letters = hebrewLetters(word.form);
+            if (letters.isEmpty) return '';
+            var head = letters[0];
+            if (head == 'ו' && letters.length > 1) head = letters[1];
+            return switch (head) {
+              'ב' => 'בְּ',
+              'ל' => 'לְ',
+              'כ' => 'כְּ',
+              'מ' => 'מִן',
+              _ => '',
+            };
+          }()
+        : '';
+    final displayLemma =
+        word != null && word.lemma.isEmpty && prepSuffixLemma.isNotEmpty
+        ? prepSuffixLemma
+        : (word?.lemma ?? '');
+    final root = word == null
+        ? null
+        : (uhal.rootFor(word.strong) ??
+              (prepSuffixLemma.isNotEmpty ? prepSuffixLemma : null));
     final annotationVerse =
         selectedWordEdition == wlcEdition && selectedWordReference != null
         ? (library.editions[wlcEdition]?[normalize(selectedWordReference!)])
@@ -4932,10 +4958,10 @@ class _StudyScreenState extends State<StudyScreen>
                         ].join(' · '),
                         () => searchLexicalForm(lexicalWord!),
                       )
-                    else if (word.lemma.isNotEmpty)
+                    else if (displayLemma.isNotEmpty)
                       lexicalSearchText(
                         [
-                          'Lema ${lexicalSpelling(word.lemma, vocalized: word.transliteration)}',
+                          'Lema ${lexicalSpelling(displayLemma, vocalized: word.transliteration)}',
                           if (!selectedTransliteration &&
                               word.transliteration.isNotEmpty)
                             word.transliteration,
