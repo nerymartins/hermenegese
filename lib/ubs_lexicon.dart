@@ -54,11 +54,14 @@ class UbsDictionary {
   // Preposition + pronominal suffix forms (בָּֽהּ "nela", לוֹ "para ele",
   // בָּם "neles"...) carry no Strong code in the corpora, so the word
   // has no lemma, root or gloss. The MorphHB tag still names the
-  // preposition (B/L/K/M… = ב/ל/כ/מ) and the suffix (/Sp3fs etc.):
-  // map them to the preposition's UBS senses, with the suffix gloss
-  // appended per person/gender/number. Only senses are synthesised
-  // here; the lemma/root shown in the panel come from the derived
-  // word built in main.dart (same map).
+  // preposition (B/L/K/M… = ב/ל/כ/מ) and the suffix (/Sp3fs etc.).
+  // Senses come from the Wiktionary entries of the preposition
+  // letters (ב־ "em/no/com", ל־ "para/a", כ־ "como") when present;
+  // other sources (UBS etc.) are used only when Wiktionary has no
+  // entry, per the lexicon rule (Wiktionary first). The suffix gloss
+  // is appended per person/gender/number. Only senses are
+  // synthesised here; the lemma/root shown in the panel come from
+  // the derived word built in main.dart (same map).
   static const _suffixGlosses = <String, String>{
     'Sp1cs': 'me',
     'Sp1cp': 'nós',
@@ -111,10 +114,40 @@ class UbsDictionary {
       _ => null,
     };
     if (prepLemmaKey == null) return const [];
+    // Wiktionary first (rule for the whole lexicon): the preposition
+    // letters have their own entries (ב־, ל־, כ־). Use them when
+    // present; UBS senses below are only a fallback.
+    final wiktionaryGlossesForPrep = switch (prepLetter) {
+      'ב' => const ['em', 'no', 'com'],
+      'ל' => const ['para', 'a'],
+      'כ' => const ['como'],
+      _ => const <String>[],
+    };
+    if (wiktionaryGlossesForPrep.isNotEmpty) {
+      return [
+        (
+          lemma: switch (prepLetter) {
+            'ב' => 'בְּ',
+            'ל' => 'לְ',
+            'כ' => 'כְּ',
+            _ => prepLetter,
+          },
+          senses: [
+            (
+              glosses: suffixGloss == null
+                  ? wiktionaryGlossesForPrep
+                  : [...wiktionaryGlossesForPrep, suffixGloss],
+              definition: 'preposição (Wikcionário)',
+              comment: '',
+              domains: const <String>[],
+              references: const <String>[],
+              stem: '',
+            ),
+          ],
+        ),
+      ];
+    }
     var base = _lemmas[prepLemmaKey];
-    // ל has no UBS lemma row of its own (it appears only inside
-    // lemmata like לְ... in other entries): synthesize its senses
-    // from the standard preposition glosses.
     if ((base == null || base.isEmpty) && prepLetter == 'ל') {
       base = [
         (
