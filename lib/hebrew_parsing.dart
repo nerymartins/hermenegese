@@ -214,6 +214,101 @@ String _describePart(
   ].join(' · ');
 }
 
+/// Prefix letters (conjunction/preposition/article) shown before
+/// the head description in "Morfologia da forma", as
+/// "Preposição ב (b)", "Conjunção ו (w)", "Artigo ה (h)".
+/// Determined from the MorphHB tag segments in order: a bare
+/// single-letter C (conjunction), R (preposition) or T (article,
+/// including the Td/Ti definite-article forms) segment before the
+/// head is a prefix; its Hebrew letter is the first consonant of
+/// the surface form (skipping a leading conjunctive ו when the
+/// prefix itself is the conjunction, and skipping article ה
+/// doubling). Returns null when there is no such prefix.
+String? hebrewPrefixLabel(String form, String code) {
+  if (code.isEmpty || !const ['H', 'A'].contains(code[0])) return null;
+  final segments = code.substring(1).split('/');
+  // Head = first segment that is not a prefix segment. MorphHB
+  // prefixes appear as bare C/R/T and, when the next morpheme
+  // follows directly, with a trailing d/t/r attached (Rd = definite
+  // preposition, Td/Ti = article, Tr = relative marker).
+  bool isPrefixSegment(String seg) =>
+      seg == 'C' ||
+      seg == 'R' ||
+      seg == 'Rd' ||
+      seg == 'Tr' ||
+      seg.startsWith('Td') ||
+      seg.startsWith('Ti') ||
+      seg == 'T';
+  var headIndex = segments.length;
+  for (var i = 0; i < segments.length; i++) {
+    if (isPrefixSegment(segments[i])) continue;
+    headIndex = i;
+    break;
+  }
+  if (headIndex == 0) return null;
+  // Letters of the surface form (no vowel points/cantillation).
+  final letters = form.runes.map((r) => String.fromCharCode(r)).where((ch) {
+    final c = ch.codeUnitAt(0);
+    return c >= 0x05d0 && c <= 0x05ea;
+  }).toList();
+  if (letters.isEmpty) return null;
+  final labels = <String>[];
+  var letterPos = 0;
+  for (var i = 0; i < headIndex; i++) {
+    final seg = segments[i];
+    final String? kind;
+    if (seg == 'C') {
+      kind = 'Conjunção';
+    } else if (seg == 'R' || seg == 'Rd') {
+      kind = 'Preposição';
+    } else if (seg == 'Tr') {
+      kind = 'Relativo';
+    } else if (seg.startsWith('T')) {
+      kind = 'Artigo';
+    } else {
+      return null;
+    }
+    if (letterPos >= letters.length) return null;
+    final letter = letters[letterPos];
+    final translit = _hebrewLatinLetters[letter] ?? '';
+    // Article ה often doubles (הַהוּא): keep pointing at the first.
+    labels.add('$kind $letter ($translit)');
+    letterPos++;
+  }
+  if (labels.isEmpty) return null;
+  return labels.join(' + ');
+}
+
+final Map<String, String> _hebrewLatinLetters = {
+  'א': 'ʾ',
+  'ב': 'b',
+  'ג': 'g',
+  'ד': 'd',
+  'ה': 'h',
+  'ו': 'w',
+  'ז': 'z',
+  'ח': 'ḥ',
+  'ט': 'ṭ',
+  'י': 'y',
+  'כ': 'k',
+  'ך': 'k',
+  'ל': 'l',
+  'מ': 'm',
+  'ם': 'm',
+  'נ': 'n',
+  'ן': 'n',
+  'ס': 's',
+  'ע': 'ʿ',
+  'פ': 'p',
+  'ף': 'p',
+  'צ': 'ṣ',
+  'ץ': 'ṣ',
+  'ק': 'q',
+  'ר': 'r',
+  'ש': 'š',
+  'ת': 't',
+};
+
 List<String> describeHebrewParsing(String code, {bool westminster = false}) {
   if (code.isEmpty) return [];
   if (westminster) {
@@ -240,6 +335,30 @@ List<String> describeHebrewParsing(String code, {bool westminster = false}) {
           when text.isNotEmpty)
         text,
   ];
+}
+
+/// Full "Morfologia da forma" line for a Hebrew/Aramaic word: any
+/// conjunction/preposition/article prefix is shown with its Hebrew
+/// letter and transliteration ("Preposição ב (b)"), followed by
+/// the rest of the parsing ("Substantivo · comum · feminino,
+/// singular, estado absoluto"). Falls back to [code] alone when
+/// the parsing is empty.
+String hebrewMorphologyLine(String form, String code) {
+  final parts = describeHebrewParsing(code);
+  if (parts.isEmpty) return code;
+  final prefix = hebrewPrefixLabel(form, code);
+  if (prefix == null) return parts.join(' + ');
+  // Drop the bare prefix classes from the tail (they are now shown
+  // with letter/transliteration); keep the head description.
+  final head = parts
+      .skipWhile((p) {
+        final headWord = p.split(' ').first;
+        return headWord == 'Conjunção' ||
+            headWord == 'Preposição' ||
+            headWord == 'Partícula';
+      })
+      .join(' + ');
+  return head.isEmpty ? prefix : '$prefix + $head';
 }
 
 Map<String, Map<String, List<String>>> indexHebrewVerbExamples(

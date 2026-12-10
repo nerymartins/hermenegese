@@ -5011,10 +5011,7 @@ class _StudyScreenState extends State<StudyScreen>
                           ),
                       ] else if (isHebrew)
                         SelectableText(
-                          describeHebrewParsing(word.morphology).isEmpty
-                              ? word.morphology
-                              : describeHebrewParsing(word.morphology)
-                                    .join(' + '),
+                          hebrewMorphologyLine(word.form, word.morphology),
                         )
                       else
                         SelectableText(
