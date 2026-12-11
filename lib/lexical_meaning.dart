@@ -1000,6 +1000,12 @@ const _reviewedGlosses = {
     'in': '',
     'on': '',
     'pouco de tempo': 'brevemente',
+    'em casa de': 'em',
+    'na terra de': 'em',
+    'rodeado de': 'entre',
+    'vestindo': 'em',
+    'sobre': 'sobre',
+    'entre': 'entre',
   },
   'H8180': {
     'povo da cidade': 'concidadão',
