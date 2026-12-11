@@ -4460,7 +4460,11 @@ const _reviewedGlosses = {
     'no lugar': '',
     'tempo': '',
     'ordem ou classificação': 'ordem',
-    'início': '',
+    'início': 'começo',
+    'primeiro': 'começo',
+    'chefe': 'principal',
+    'coisa principal': 'parte principal',
+    'primeiro de tudo': 'primeiro de tudo',
   },
   'H7227': {
     'mais numerosos do que': 'mais numeroso',
@@ -36302,6 +36306,10 @@ const _reviewedGlosses = {
 };
 
 const _reviewedCompoundGlosses = {
+  'H7225': {
+    'primeiro, no lugar, tempo, ordem ou classificação : - início, chefe, coisa principal':
+        'começo, princípio',
+  },
   'H1095': {'beltessazar, o nome babilônico dado por': 'Beltessazar'},
   'H1096': {'beltessazar, o nome babilônico dado por': 'Beltessazar'},
   'A1096': {'beltessazar, o nome babilônico dado por': 'Beltessazar'},
