@@ -1565,6 +1565,7 @@ const _reviewedGlosses = {
     'itc': '',
   },
   'G1537': {
+    'por meio de': 'de',
     'em resultado de': 'como resultado de',
     'de todas as idades passadas': '',
     'desde o início dos tempos': '',
@@ -2379,6 +2380,7 @@ const _reviewedGlosses = {
     'regra geral': '',
   },
   'G575': {
+    'por causa de': 'por',
     'por um pouco': 'brevemente',
     'não muito': '',
     'por um': '',
@@ -3205,6 +3207,7 @@ const _reviewedGlosses = {
     'por': '',
   },
   'G3844': {
+    'por causa de': 'por',
     'no parecer de': '',
     'no sentença de': '',
     'contrário a': 'contrário',
@@ -4464,7 +4467,7 @@ const _reviewedGlosses = {
     'primeiro': 'começo',
     'chefe': 'principal',
     'coisa principal': 'parte principal',
-    'primeiro de tudo': 'primeiro de tudo',
+    'primeiro de tudo': 'primeiramente',
   },
   'H7227': {
     'mais numerosos do que': 'mais numeroso',
@@ -4871,6 +4874,7 @@ const _reviewedGlosses = {
   },
   'G156': {'razão motivo': ''},
   'G473': {
+    'em vez de': 'em lugar de',
     'para efeitos de': '',
     'então': 'então',
     'em vez ou por causa de': '',
@@ -5737,6 +5741,7 @@ const _reviewedGlosses = {
     'também para transmitir': 'transmitir',
   },
   'G4012': {
+    'por causa de': 'por',
     'de local': '',
     'ao redor': '',
     'bem': '',
@@ -5816,6 +5821,7 @@ const _reviewedGlosses = {
     'retirar ou aposentar': 'retirar',
   },
   'G5228': {
+    'em vez de': 'em lugar de',
     'de lugar': '',
     'em vez disso': '',
     'mais do que': '',
@@ -12261,6 +12267,11 @@ const _reviewedGlosses = {
   },
   'G2374': {'portal ou entrada a abertura ou o fechamento': ''},
   'G2443': {'para efeitos de': '', 'para que isso': 'para que', 'saber': ''},
+  'H4480': {'por causa de': 'de'},
+  'H8478': {'em vez de': 'em lugar de'},
+  'H8479': {'em vez de': 'em lugar de'},
+  'A8479': {'em vez de': 'em lugar de'},
+  'G1752': {'por causa de': 'por'},
   'G2453': {'judéia': '', 'pertencente a jehudah': '', 'judæan': ''},
   'G2480': {
     'ser capaz de': 'poder',
@@ -26057,7 +26068,10 @@ const _reviewedGlosses = {
   'G3118': {'de longa duração': 'longo'},
   'G3119': {'maciez': '', 'inervação': ''},
   'G3121': {'anterior ao dilúvio': ''},
-  'G3122': {'mais ou particularmente': 'particularmente'},
+  'G3122': {
+    'mais ou particularmente': 'particularmente',
+    'acima de tudo': 'principalmente',
+  },
   'G3124': {'israelita': ''},
   'G3126': {'mammonas': 'riqueza', 'avareza': 'riqueza'},
   'G3127': {'manaen': 'Manaém', 'manaën': '', 'cristão': ''},
