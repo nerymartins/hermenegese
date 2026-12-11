@@ -16029,8 +16029,21 @@ const _reviewedGlosses = {
   },
   'H8393': {'rendimento': '', 'produto': ''},
   'H8396': {'montanha na palestina': '', 'também uma cidade adjacente': ''},
-  'H8414': {'coisa inútil': '', 'deserto': '', 'falta de forma': ''},
-  'H8415': {'profundo': '', 'fundo': ''},
+  'H8414': {
+    'coisa inútil': '',
+    'deserto': 'desolação',
+    'falta de forma': '',
+    'desolação': 'desolação',
+    'caos': 'vazio',
+    'nada': 'vazio',
+    'em vão': 'inutilidade',
+  },
+  'H8415': {
+    'profundo': 'abismo',
+    'fundo': 'abismo',
+    'vazio': 'abismo',
+    'grande diferença': '',
+  },
   'H8442': {'erro': '', 'impiedade': ''},
   'H8464': {
     'talvez uma coruja': '',
