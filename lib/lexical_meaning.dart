@@ -1518,6 +1518,16 @@ const _reviewedGlosses = {
     'venha': '',
     'desça': '',
     'bacia': '',
+    // Lote 151-200: sentidos sexuais/veiculares e truncados do
+    // homógrafo português "descer" fora; ficam descer e declinar.
+    'emigrar de israel': '',
+    'ou de outro paí': '',
+    'criticar': '',
+    'cordeiro': '',
+    'assado': '',
+    'assar': '',
+    'sair de um veículo': '',
+    'dar felação ou cunilingu': '',
   },
   'H4672': {
     'ser capaz de': 'achar',
@@ -2205,6 +2215,9 @@ const _reviewedGlosses = {
     'espirito': '',
     'demónio': 'demônio',
     'respiração ou uma brisa': 'respiração',
+    // Lote 151-200: sentidos linguísticos de "aspiração" fora.
+    'aspiração': '',
+    'sinal de aspiração': '',
   },
   'G4383': {
     'estar num lugar': 'estar presente',
@@ -2635,6 +2648,8 @@ const _reviewedGlosses = {
     'alguns dias depois': 'dias depois',
     'todo o 24 horas': '',
     'espaço de tempo entre o amanhecer ea escuridão': '',
+    // Lote 151-200: aniversário é γενέθλια, não ἡμέρα.
+    'aniversário': '',
   },
   'G4160': {
     'ao trabalho': 'trabalhar',
@@ -3096,6 +3111,15 @@ const _reviewedGlosses = {
     'individual ou coletiva': '',
     'incluir o ato': '',
     'incluir o direito ou privilégio de um participante': '',
+    // Lote 151-200: glosas definicionais com dois-pontos reduzidas ao
+    // núcleo e sentido matemático moderno do Wikcionário fora.
+    'julgamento: um processo judicial perante um tribunal': 'julgamento',
+    'lei: um corpo de lei ou mandamentos': 'lei',
+    'lei: um corpo de lei ou mandamentos, tomado coletivamente': 'lei',
+    'tomado coletivamente': '',
+    'tomado': '',
+    'decisão: a decisão de um tribunal': 'decisão',
+    'teorema: uma afirmação matemática que pode ser provada': '',
   },
   'H5203': {
     'deixar de': 'deixar',
@@ -3218,6 +3242,8 @@ const _reviewedGlosses = {
     'prestar atenção e obedecer': 'obedecer',
     'prestar uma audição legal': 'julgar',
     'ser lento para entender': 'tardar a entender',
+    // Lote 151-200: ἀκούω não significa "chamar-se".
+    'chamar-se': '',
   },
   'G1391': {
     'poder glorioso': 'glória',
@@ -3777,6 +3803,11 @@ const _reviewedGlosses = {
     'como': '',
     'muito ou muitos': 'muito',
     'como ou muitas vezes': 'muito',
+    // Lote 151-200: sentidos de "muito" como altura/força/distância
+    // não são de πολύς (quantidade).
+    'alto': '',
+    'forte': '',
+    'distante': '',
   },
   'G4912': {
     'para se aglomerar': 'aglomerar-se',
@@ -5774,7 +5805,14 @@ const _reviewedGlosses = {
     'riz': '',
     'clube': 'clava',
   },
-  'H7651': {'também sete vezes': '', 'número indefinido': '', 'seba': 'Sebá'},
+  'H7651': {
+    'também sete vezes': '',
+    'número indefinido': '',
+    // Lote 151-200: setenta (H7657) e o nome próprio Sebá não são
+    // שֶׁבַע "sete; sete vezes".
+    'seba': '',
+    'setenta': '',
+  },
   'H7656': {'shebah': '', 'poço na palestina': '', 'seba': 'Sebá'},
   'H7686': {
     'por extensão ao movimento cambaleante': '',
@@ -5786,7 +5824,7 @@ const _reviewedGlosses = {
     'desviem-se': '',
     'comete pecado de ignorância': '',
   },
-  'H7704': {'terra de': ''},
+  'H7704': {'terra de': '', 'demônio': '', 'ela-diabo': '', 'shadda': ''},
   'H7973': {'ramo': '', 'também uma parte de crescimento': ''},
   'H7974': {'patriarca pós-diluviano': '', 'shelach': ''},
   'H8027': {
@@ -5864,7 +5902,9 @@ const _reviewedGlosses = {
     'também para transmitir': 'transmitir',
   },
   'G4012': {
-    'por causa de': 'por',
+    'por causa de': 'por causa',
+    'sobre': 'a respeito de',
+    'respeito de': 'a respeito de',
     'de local': '',
     'ao redor': '',
     'bem': '',
@@ -9373,6 +9413,15 @@ const _reviewedGlosses = {
     'conselho': '',
     'inceptivamente': '',
     'induzir na realeza': '',
+    // Lote 151-200: sem barras de gênero nem "poderoso" genérico;
+    // ficam reinar / tornar-se rei / tornar rei / considerar.
+    'ser rei/rainha': 'reinar',
+    'tornar-se rei/rainha': 'reinar',
+    'tornar-se poderoso': 'tornar-se rei',
+    'subir ao poder': '',
+    'fazer rei/rainha': 'tornar rei',
+    'proclamar (alguém) rei/rainha': 'proclamar rei',
+    'proclamar rei/rainha': 'proclamar rei',
   },
   'H4429': {'melek': ''},
   'H4428': {'melek': ''},
@@ -10465,7 +10514,13 @@ const _reviewedGlosses = {
   },
   'H1116': {'lugar alto': '', 'montanha': '', 'elevação': ''},
   'H1117': {'lugar na palestina': '', 'bamah': 'Bamá'},
-  'H1129': {'compilação': ''},
+  'H1129': {
+    'compilação': '',
+    // Lote 151-200: fragmento do homógrafo ("seu filho") fora e
+    // "lançar o fundamento de" reduzido ao verbo simples.
+    'seu filho': '',
+    'lançar o fundamento de': 'fundamentar',
+  },
   'H1204': {'temer': ''},
   'H1208': {'inacessíveis': '', 'elevados': ''},
   'H1238': {
@@ -11878,7 +11933,7 @@ const _reviewedGlosses = {
   'H8666': {'recorrência': ''},
   'G37': {'purificar ou consagrar': '', 'venerar': ''},
   'G68': {'país': '', 'fazenda': ''},
-  'G80': {'irmão próximo ou remoto': ''},
+  'G80': {'irmão próximo ou remoto': '', 'irmã': ''},
   'G91': {'ser injusto': '', 'fazer o mal moral': ''},
   'G139': {'festa ou divisão': '', 'escolha': ''},
   'G190': {'ser da mesma maneira com': '', 'acompanhar': ''},
@@ -15306,6 +15361,13 @@ const _reviewedGlosses = {
     'prever': '',
     'elogiar': '',
     'dig': '',
+    // Lote 151-200: o Wikcionário deu os sentidos da preposição
+    // portuguesa "contra" ao verbo נָגַד; valem os sentidos verbais
+    // de Strong/UBS (anunciar, informar, relatar).
+    'contra': 'anunciar',
+    'oposto': '',
+    'oficial de mandado': '',
+    'opor-se': '',
   },
   'H5050': {'causa para brilhar': '', 'iluminar': ''},
   'H5057': {
@@ -15446,6 +15508,8 @@ const _reviewedGlosses = {
     'vizinho': '',
     'circuito': '',
     'cerca de': '',
+    // Lote 151-200: "em volta" e "em torno" são o mesmo sentido.
+    'em volta': 'em torno',
   },
   'H5459': {'riqueza': '', 'propriedade': '', 'posse': ''},
   'H5492': {'vento de tempestade': '', 'furacão': '', 'faz um fim': ''},
@@ -17885,7 +17949,7 @@ const _reviewedGlosses = {
   },
   'H173': {'mulher de esaú': '', 'oholibama': ''},
   'H174': {'madeira de aloé': '', 'paus': '', 'aloe': ''},
-  'H175': {'aaron': '', 'irmão de moisés': ''},
+  'H175': {'aaron': 'Aarão', 'irmão de moisés': ''},
   'H176': {'também se': ''},
   'H177': {'vontade de deus': '', 'uel e israelita': ''},
   'H179': {'ismaelita': '', 'piloto de camelos': ''},
@@ -18175,7 +18239,13 @@ const _reviewedGlosses = {
   'H585': {'gemer': '', 'suspirar': ''},
   'H588': {'lugar na palestina': '', 'anacharath': ''},
   'H589': {'i': '', 'ego': 'eu'},
-  'H595': {'i': ''},
+  'H595': {
+    'i': '',
+    'vertical': 'eu',
+    'perpendicular': '',
+    'puro': '',
+    'reto': '',
+  },
   'H592': {'gemer': ''},
   'H593': {'israelita': '', 'aniam': '', 'lamento das pessoas': ''},
   'H594': {'de acordo com a maioria de um prumo-linha': ''},
@@ -21530,6 +21600,19 @@ const _reviewedGlosses = {
     'também de uma condição': '',
     'postar': '',
     'escritório': '',
+    // Lote 151-200: sentidos modernos de "lugar" (correio, quarto,
+    // direção) e o epíteto teológico posterior ("Deus omnipresente")
+    // fora; sinônimos de lugar consolidados num só sentido.
+    'local': 'lugar',
+    'lugar em pé': 'lugar',
+    'lugar de morada humana': 'lugar',
+    'localidade': 'lugar',
+    'correio': '',
+    'distância': '',
+    'quarto': '',
+    'direção': '',
+    'omnipresente': '',
+    'deus': '',
   },
   'H4727': {'receber': '', 'recebendo': '', 'recepção': ''},
   'H4728': {'recebido': '', 'mercadoria': '', 'ware': ''},
@@ -22289,6 +22372,39 @@ const _reviewedGlosses = {
     'ponto de desaparecimento': '',
     'sempre': '',
     'escondido': '',
+    // Lote 151-200: o Wikcionário lista os sentidos modernos da palavra
+    // portuguesa "mundo"; עוֹלָם na Bíblia é só tempo (eternidade,
+    // antiguidade, tempo ilimitado; cf. UBS "para sempre, eternidade").
+    'mundo ou universo': '',
+    'toda a criação': '',
+    'especialmente a terra e tudo o que nela há': '',
+    'humanidade': '',
+    'sociedade humana coletivamente': '',
+    'sociedade humana': '',
+    'pessoa considerada coletivamente': '',
+    'público': '',
+    'audiência': '',
+    'ou uma multidão': '',
+    'multidão': '',
+    'esfera': '',
+    'domínio ou domínio distinto da existência': '',
+    'atividade ou experiência': '',
+    'ordem ou sistema social': '',
+    'ou o modo de vida a ela associado': '',
+    'modo de vida a ela associado': '',
+    'comunidade ou meio social': '',
+    'religioso ou definido por idade': '',
+    'parte geograficamente': '',
+    'política': '',
+    'histórica ou culturalmente distinta da terra': '',
+    'prazeres': '',
+    'os ben e as possibilidad da vida de uma pessoa': '',
+    'ben e as possibilidad da vida de uma pessoa': '',
+    'do lote mundano': '',
+    'pessoa ou coisa que é tudo para alguém': '',
+    'centro da vida de alguém': '',
+    'especialmente no futuro': '',
+    'no futuro': '',
   },
   'H5771': {
     'punição da iniqüidade': '',
@@ -23575,7 +23691,7 @@ const _reviewedGlosses = {
     'incluir seus acessórios e reclusos': '',
     'submundo': '',
   },
-  'H7586': {'shaul': ''},
+  'H7586': {'shaul': '', 'xeol': 'Saul'},
   'H7587': {'saulita ou descendente de shaul': ''},
   'H7589': {'desacato': '', 'apesar de': ''},
   'H7591': {'ruína': ''},
@@ -24744,6 +24860,36 @@ const _reviewedGlosses = {
     'mas apenas de um ser racional': '',
     'pela semelhança da respiração': '',
     'expiração sensível': 'expiração',
+    // Lote 151-200: o Wikcionário traz os sentidos modernos de "vento"
+    // (direção cardeal, atmosfera, fantasma) e fragmentos metafóricos
+    // ("espírito de algo: seu núcleo"); ficam vento, respiração,
+    // espírito e disposição/mente.
+    'um vento: movimento do ar atmosférico': '',
+    'vento: movimento do ar atmosférico': '',
+    'ar': 'vento',
+    'atmosfera': '',
+    'direção': '',
+    'uma direção cardeal: qualquer um de norte': '',
+    'direção cardeal: qualquer um de norte': '',
+    'sul': '',
+    'leste': '',
+    'ou oeste': '',
+    'oeste': '',
+    'a alma': '',
+    'alma': '',
+    'espírito de uma pessoa': 'espírito',
+    'mente de uma pessoa: seu desejos': 'disposição',
+    'emoções': '',
+    'personalidade': '',
+    'e assim por diante': '',
+    'tomado coletivamente': '',
+    'tomado': '',
+    'espírito de algo: seu núcleo': '',
+    'espírito de algo: sua maneira ou estilo': '',
+    'sua essência': '',
+    'seu propósito': '',
+    'um fantasma: uma criatura sobrenatural': '',
+    'fantasma: uma criatura sobrenatural': '',
   },
   'A2298': {'como ordinal': 'sexto', 'como cartão. um': ''},
   'H6471': {
@@ -36544,6 +36690,34 @@ const _reviewedGlosses = {
   'G3364': {'dupla negativa fortalecendo a negação': ''},
   'G2590': {'chegou a hora da colheita': ''},
   'G1498': {'pode': 'ser', 'poderia ou deveria ser': ''},
+  // Auditoria por frequência, lote 4 (ranks 151-200).
+  'H7969': {'trê': 'três'},
+  'H8269': {'ministro do gabinete': '', 'anjo da guarda': ''},
+  'H2719': {
+    'ser destruído': '',
+    'colapso': '',
+    'queda à destruição': '',
+    'desidratar': 'seca',
+    'secar': 'seca',
+  },
+  'H3701': {'ouriveseiro': ''},
+  'H4994': {'por favor': 'por favor', 'mal cozida': ''},
+  'H168': {
+    'armar uma tenda': 'tenda',
+    'aloe': '',
+    'planta que foi usada para lavar roupa': '',
+  },
+  'H6240': {'teen': 'dez'},
+  'H2568': {'cinquenta': ''},
+  'H5002': {'diz': ''},
+  'H8179': {
+    'gateway': 'portão',
+    'valor de mercado': '',
+    'página de rosto': '',
+    'primeira página': '',
+    'objetivo': '',
+    'golo marcado': '',
+  },
 };
 
 const _reviewedCompoundGlosses = {
@@ -36888,6 +37062,11 @@ List<String> _withoutWrongPosGlosses(
         .toList();
     if (toks.isEmpty) return false;
     if (toks.first == 'para' && toks.length > 1) {
+      return infinitiveToken(toks[1]) || verbStarts.contains(toks[1]);
+    }
+    // "por favor" (נָא) is a noun phrase, not the verb "por" + object:
+    // only "por" alone or before an infinitive is a verb gloss.
+    if (toks.first == 'por' && toks.length > 1) {
       return infinitiveToken(toks[1]) || verbStarts.contains(toks[1]);
     }
     if (verbStarts.contains(toks.first)) return true;
