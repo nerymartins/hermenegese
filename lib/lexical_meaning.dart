@@ -4799,7 +4799,14 @@ const _reviewedGlosses = {
     'habitação mais ou menos extensa': '',
     'família mais ou menos relacionada': '',
   },
-  'G3772': {'felicidade': '', 'eternidade': '', 'evangelho': ''},
+  'G3772': {
+    'felicidade': '',
+    'eternidade': '',
+    'evangelho': '',
+    'morada dos deus': 'céu',
+    'morada de Deus': 'céu',
+    'teto': 'abóbada',
+  },
   'G3880': {
     'trazer junto': '',
     'de boas-vindas': 'boas-vindas',
