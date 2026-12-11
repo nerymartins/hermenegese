@@ -2622,6 +2622,13 @@ const _reviewedGlosses = {
     'agir de forma agradável': '',
     'fazer em uma aplicação muito ampla': '',
     'mais ou menos direta': '',
+    'compor': '',
+    'considerar': '',
+    'demorar': '',
+    'sacrificar': '',
+    'preparar': '',
+    'representar': '',
+    'fingir': '',
   },
   'G4561': {
     'inconveniência grave': '',
