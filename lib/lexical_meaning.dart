@@ -5022,7 +5022,13 @@ const _reviewedGlosses = {
     'recolha de uvas': 'colheita',
     'colhedor': '',
   },
-  'H1254': {'forma': 'formar', 'cortar': '', 'moda': ''},
+  'H1254': {
+    'forma': 'formar',
+    'cortar': '',
+    'moda': '',
+    'filho': '',
+    'criança': '',
+  },
   'H1288': {
     'por em abençoar deus': '',
     'como traição': '',
