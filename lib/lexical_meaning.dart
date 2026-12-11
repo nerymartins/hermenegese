@@ -3671,6 +3671,13 @@ const _reviewedGlosses = {
     'lugar': '',
     'tempo': '',
     'chefe em várias aplicações de ordem': '',
+    'ponto de partida': '',
+    'fundamento': '',
+    'mandamento': '',
+    'comar': '',
+    'poder': 'autoridade',
+    'encargo': '',
+    'magistratura': '',
   },
   'G991': {
     'para se tornar consciente de': 'tornar-se consciente de',
