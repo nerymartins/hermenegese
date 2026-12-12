@@ -2418,7 +2418,11 @@ const _reviewedGlosses = {
     'para coletar: para encontrar alguém': '',
     'e dirigir ou levá-lo para longe': '',
   },
-  'H1119': {'eu estou tão': '', 'parte igual': 'igualmente'},
+  'H1119': {
+    'eu estou tão': '',
+    'parte igual': 'igualmente',
+    'em todo': 'por meio de',
+  },
   'H3427': {
     'assentar-se no trono': '',
     'assentar no trono': '',
@@ -4413,6 +4417,11 @@ const _reviewedGlosses = {
     'para se afastarem de': '',
     'para se afastar': 'afastar-se',
     'desviar-se ou recuar': 'desviar-se',
+    'colocar para voar': 'voltar',
+    'dobrar para trá': 'torcer para trás',
+    'lembre-se': 'trazer de volta',
+    'desviai-vos': 'desviar-se',
+    'desviai-vos!': 'desviar-se',
   },
   'G746': {
     'limite da sua regra': 'limite',
@@ -8076,7 +8085,12 @@ const _reviewedGlosses = {
     'no egito': '',
     'sinônimo desprezoso de três lugares': '',
   },
-  'H213': {'fazer pressa': '', 'estar perto': '', 'retirar': ''},
+  'H213': {
+    'fazer pressa': '',
+    'estar perto': '',
+    'retirar': '',
+    'ser pequeno demais': 'apressar-se',
+  },
   'H217': {'leste': '', 'região de luz': ''},
   'H224': {'leste': '', 'região de luz': ''},
   'H218A': {'leste': '', 'região de luz': ''},
@@ -9225,7 +9239,12 @@ const _reviewedGlosses = {
   },
   'G624': {'apolonia': 'Apolônia', 'lugar na macedônia': '', 'apollonia': ''},
   'G625': {'israelita': ''},
-  'G626': {'dar conta de si mesmo': '', 'exculpar': ''},
+  'G626': {
+    'dar conta de si mesmo': '',
+    'exculpar': '',
+    'recompensar': 'defender-se',
+    'corresponder a': 'defender-se',
+  },
   'G628': {'fazer com que seja pura': '', 'lavar completamente': ''},
   'G629': {
     'entregar': 'redenção',
@@ -13963,7 +13982,14 @@ const _reviewedGlosses = {
   },
   'H56': {'choro': '', 'lamento': ''},
   'H80': {'partículas leves': ''},
-  'H119': {'rubor ou tornar rosado': '', 'avermelhar': '', 'avermelhado': ''},
+  'H119': {
+    'rubor ou tornar rosado': '',
+    'avermelhar': '',
+    'avermelhado': '',
+    'adão': 'ser vermelho',
+    'segundo a bíblia': 'ser vermelho',
+    'foi o primeiro homem criado por deus': 'ser vermelho',
+  },
   'H120': {
     'ser humano um indivíduo ou a espécie': '',
     'homem': '',
@@ -13973,6 +13999,8 @@ const _reviewedGlosses = {
   'H121': {
     'adão nome do primeiro homem': '',
     'também de um lugar na palestina': '',
+    'segundo a bíblia': 'adão',
+    'foi o primeiro homem criado por deus': 'adão',
   },
   'H178': {
     'por isso um necromante ventríloquo': '',
@@ -14275,6 +14303,9 @@ const _reviewedGlosses = {
     'parede dentro ou ao redor': '',
     'parede desligada': '',
     'construir uma parede': '',
+    'cerca': 'murar',
+    'parede': 'murar',
+    'limite': 'murar',
   },
   'H1449': {'lugar na palestina': '', 'gederah': ''},
   'H1460': {'parte de trás': '', 'voltar': '', 'meio': ''},
@@ -14482,10 +14513,15 @@ const _reviewedGlosses = {
   'H2302': {'alegrar': '', 'alegre-se': ''},
   'H2315': {'apartamento': '', 'vaguear': 'quarto', 'implorar': 'quarto'},
   'H2318': {
-    'ser novo': '',
+    'ser novo': 'ser novo',
     'fazer de novo': '',
     'reconstruir': '',
     'reparação': '',
+    'novo': 'ser novo',
+    'recentemente feito': 'renovar',
+    'atual': 'ser novo',
+    'recente': 'ser novo',
+    'grão de uma nova cultura': 'renovar',
   },
   'H2336': {
     'cardo de ouro': 'espinho',
@@ -16322,7 +16358,13 @@ const _reviewedGlosses = {
     'depravação': 'fraqueza',
     'fraqueza moral': 'fraqueza',
   },
-  'G873': {'limite': '', 'definir por limite': ''},
+  'G873': {
+    'limite': '',
+    'definir por limite': '',
+    'na fronteira com': 'separar',
+    'conceder como um dom especial': 'nomear',
+    'terminar': 'determinar',
+  },
   'G907': {
     'baptizados': '',
     'lavagem': '',
@@ -19026,7 +19068,11 @@ const _reviewedGlosses = {
     'bem como a sua causa': '',
     'vergonha o sentimento e a condição': '',
   },
-  'H1331': {'sinais do mesmo': ''},
+  'H1331': {
+    'sinais do mesmo': '',
+    'juventude': 'virgindade',
+    'dia de salada': 'virgindade',
+  },
   'H1338': {'lugar a leste do jordão': '', 'bithron': ''},
   'H1346': {
     'subir': '',
@@ -19332,7 +19378,12 @@ const _reviewedGlosses = {
   },
   'H1591': {'aquilo que foi roubado': '', 'coisa roubada': '', 'roubar': ''},
   'H1595': {'cofre': '', 'peitorais': ''},
-  'H1602': {'falhar em fecundar': '', 'detestar': '', 'abominar': ''},
+  'H1602': {
+    'falhar em fecundar': '',
+    'detestar': 'detestar',
+    'abominar': '',
+    'amarelo': 'detestar',
+  },
   'H1607': {'agitar-se': '', 'sacudir-se': '', 'agitar violentamente': ''},
   'H1612': {'vinha silvestre': ''},
   'H1887': {'ver': '', 'lo': ''},
@@ -25299,7 +25350,16 @@ const _reviewedGlosses = {
     'tornar-se assim': '',
   },
   'G5320': {'ou publicamente': ''},
-  'G5339': {'ser caridoso de': '', 'abster-se ou tratar': ''},
+  'G5339': {
+    'ser caridoso de': '',
+    'abster-se ou tratar': '',
+    'tende piedade': 'poupar',
+    'use com moderação': 'se abster de usar',
+    'ser frutífero': 'ser poupado',
+    'viver frutíferamente': 'ser poupado',
+    'frutíferamente': 'ser poupado',
+    'encolher de': 'encolher-se',
+  },
   'G5346': {
     'falar ou dizer': '',
     'mostrar ou tornar conhecidos os pensamentos': '',
@@ -25452,7 +25512,17 @@ const _reviewedGlosses = {
   },
   'G5544': {'utilidade': '', 'excelência': ''},
   'G5549': {'levar tempo': '', 'demorar': ''},
-  'G5557': {'como ornamento ou moeda': '', 'artigo de ouro': ''},
+  'G5557': {
+    'como ornamento ou moeda': '',
+    'artigo de ouro': '',
+    'dourado': 'de ouro',
+    'áureo': 'de ouro',
+    'bom': 'valioso',
+    'bondoso': 'valioso',
+    'algo valioso': 'ouro',
+    'algo querido ou precioso': 'ouro',
+    'querido ou precioso': 'ouro',
+  },
   'G5565': {
     'num espaço': '',
     'separado de': '',
@@ -27424,7 +27494,7 @@ const _reviewedGlosses = {
   'H2125': {'israelita': '', 'zizah': ''},
   'H2126': {'israelita': ''},
   'H2127': {'israelita': ''},
-  'H2128': {'também de um israelita': ''},
+  'H2128': {'também de um israelita': '', 'cerda': 'Zife', 'cordel': 'Zife'},
   'H2129': {'israelita': '', 'zipa': ''},
   'H2130': {'zipita ou habitante de ziph': ''},
   'H2131': {
@@ -39249,7 +39319,12 @@ const _reviewedGlosses = {
   'G5061': {'tertulus': 'Tértulo', 'tertulo': 'Tértulo', 'romano': ''},
   'G5062A': {'muito tempo': 'quarenta'},
   'G5066': {'relativo ao quarto dia': 'no quarto dia'},
-  'G5067': {'quarta parte': 'quarto'},
+  'G5067': {
+    'quarta parte': 'quarto',
+    'medida líquida': 'quarto',
+    'rei espartano tinham um de milho': 'quarto',
+    'e um de vinho no dia 1 e 7 do mês': 'quarto',
+  },
   'G5068': {'de quatro cantos': 'quadrado'},
   'G5069': {
     'pelotão': 'grupo de quatro soldados',
@@ -39558,6 +39633,7 @@ const _reviewedGlosses = {
     'sua': 'vosso',
     'seu': 'vosso',
     'pertencente a você': 'vosso',
+    'seu povo ou pos': 'vosso',
   },
   'G5214': {
     'cantar uma canção de louvor': 'cantar um hino',
@@ -48734,6 +48810,27 @@ const _reviewedGlosses = {
     'fantasma: uma criatura sobrenatural': 'fantasma',
   },
   'H8487': {'sul': 'Temã'},
+  // Auditoria por frequência, lote 70 (ranks 3451-3500).
+  'G851': {'prevenir alguém': 'tirar', 'reivindicar': 'tirar'},
+  'H1558': {
+    'rolar': 'circunstância',
+    'para desdobrar': 'circunstância',
+    'desdobrar': 'circunstância',
+  },
+  'H1642': {'arrastar': 'Gerar', 'rebocar': 'Gerar'},
+  'H1855': {
+    'inspecionar': 'esmagar',
+    'a moderadar': 'esmagar',
+    'moderadar': 'esmagar',
+    'observar': 'esmagar',
+  },
+  'H2048': {'agir': 'enganar'},
+  'H2213': {
+    'estrangeiro': 'moldura',
+    'alienígena': 'moldura',
+    'groselha': 'moldura',
+    'bouquet': 'moldura',
+  },
 };
 
 const _reviewedCompoundGlosses = {
