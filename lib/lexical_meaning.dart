@@ -14431,7 +14431,15 @@ const _reviewedGlosses = {
     'primavera': 'abibe',
   },
   'H56': {'choro': '', 'lamento': ''},
-  'H80': {'partículas leves': ''},
+  'H80': {
+    'partículas leves': '',
+    'dica de': 'pó',
+    'buraco no pano para a inserção do fio': 'pó',
+    'furo nas borda de algum produto atravé do qual um prego': 'pó',
+    'um parafuso ou um fio pode ir para consertá-lo firmemente': 'pó',
+    'um parafuso ou um fio pode ir para consertá-lo': 'pó',
+    'parafuso ou um fio pode ir para consertá-lo': 'pó',
+  },
   'H119': {
     'rubor ou tornar rosado': '',
     'avermelhar': '',
@@ -16737,7 +16745,16 @@ const _reviewedGlosses = {
   'H8499': {'lugar': '', 'arranjado ou fixo': ''},
   'H8503': {'conclusão': ''},
   'H8511': {'ser incerto': '', 'por em habituar': '', 'suspender': ''},
-  'H8545': {'compensação': ''},
+  'H8545': {
+    'compensação': '',
+    'recompensa': 'troca',
+    'mudança': 'troca',
+    'transformação': 'troca',
+    'aposição': 'troca',
+    'permutação': 'troca',
+    'consideração': 'troca',
+    'temurah': 'troca',
+  },
   'H8581': {'detestar': '', 'abominar-se': ''},
   'H8582': {
     'vaguear por aí': '',
@@ -20066,7 +20083,8 @@ const _reviewedGlosses = {
   'H827': {
     'filhos da aljava': 'flechas',
     'caixa de alvéolos ou setas': '',
-    'tremedeira': '',
+    'tremedeira': 'aljava',
+    'lixo': 'aljava',
   },
   'H830': {
     'porta da estrumeira': '',
@@ -23260,7 +23278,15 @@ const _reviewedGlosses = {
   },
   'H7855': {'oposição': ''},
   'H7856': {'sitnah': '', 'hostilidade': ''},
-  'H7858': {'dilúvio': ''},
+  'H7858': {
+    'dilúvio': '',
+    'torrent': 'inundação',
+    'gush': 'inundação',
+    'lavar': 'inundação',
+    'enxaguar': 'inundação',
+    'corroer': 'inundação',
+    'para lavar': 'inundação',
+  },
   'H7870': {'retorno': '', 'restauração': ''},
   'H7871': {'residência': '', 'permaneça': ''},
   'H7873': {
@@ -23418,6 +23444,8 @@ const _reviewedGlosses = {
     'obter domínio': '',
     'exercício': '',
     'governado sobre isr': '',
+    'ser verdade': 'governar',
+    'ter certeza': 'governar',
   },
   'H8356': {
     'ficar': '',
@@ -23576,7 +23604,7 @@ const _reviewedGlosses = {
     'laranja': '',
     'macieira-árvore': '',
   },
-  'H8599': {'tapuach': '', 'também de um israelita': ''},
+  'H8599': {'tapuach': '', 'também de um israelita': '', 'maçã': 'Tapua'},
   'H8608': {'tocar no tamborim': '', 'tambor': '', 'chilreio': ''},
   'H8611': {'desprezo': '', 'golpe': ''},
   'H8612': {'lugar perto de jerusalém': ''},
@@ -34292,7 +34320,7 @@ const _reviewedGlosses = {
     'gota': '',
     'remissioning': '',
   },
-  'H8060': {'shammai': ''},
+  'H8060': {'shammai': '', 'em nome': 'Samai'},
   'H8061': {'israelita': '', 'nome sabe': ''},
   'H8062': {'shemidaita ou descendentes de semida': ''},
   'H8063': {'corrida': '', 'cobertor grosso': ''},
@@ -34436,6 +34464,7 @@ const _reviewedGlosses = {
     'ser': '',
     'fazer em forma de amêndoa': '',
     'copos em forma de amêndoa': '',
+    'amêndoa': 'ter forma de amêndoa',
   },
   'H8254': {
     'pesar para fora': '',
@@ -34582,14 +34611,14 @@ const _reviewedGlosses = {
   'H8424': {'dor': '', 'depressão': ''},
   'H8425': {'filho de gomer e da sua posteridade': ''},
   'H8430': {'israelita': '', 'toach': ''},
-  'H8431': {'expectativa': ''},
+  'H8431': {'expectativa': '', 'valor esperado': 'esperança'},
   'H8433b': {},
   'H8434': {'lugar na palestina': '', 'tolad': ''},
   'H8436': {'israelita': '', 'tulon': ''},
   'H8437': {'causar uivar': ''},
   'H8438a': {},
   'H8438b': {},
-  'H8439': {},
+  'H8439': {'tola': 'Tolá', 'vermelho': 'Tolá', 'escarlate': 'Tolá'},
   'H8440': {'tolaita ou descendentes de tola': ''},
   'H8445': {'israelita': '', 'tocaate': ''},
   'H8453': {
@@ -48456,7 +48485,13 @@ const _reviewedGlosses = {
   'H8466': {'acampamento': 'acampamento'},
   'A8517': {'neve': 'neve'},
   'A8523': {'terceiro': 'terceiro'},
-  'H8526': {'Talmai': 'Talmai', 'nome de um cananeu e um sírio': 'Talmai'},
+  'H8526': {
+    'Talmai': 'Talmai',
+    'nome de um cananeu e um sírio': 'Talmai',
+    'das vária figura bíblica': 'Talmai',
+    'talmai': 'Talmai',
+    'ptolomeu': 'Talmai',
+  },
   'H8555': {'Timna': 'Timna', 'nome de dois edomitas': 'Timna'},
   'H8556A': {
     'Timnate-Serah': 'Timnate-Serah',
@@ -51725,6 +51760,32 @@ const _reviewedGlosses = {
   },
   'H7461': {'tremer': 'tremor'},
   'H7034': {'brindar': 'desprezar'},
+  // Auditoria por frequência, lote 99 (ranks 4901-4950).
+  'H7654': {'sete': 'saciedade'},
+  'H7793': {'saltar': 'Sur', 'para saltar': 'Sur'},
+  'H7838': {'alvorecer': 'enegrecido'},
+  'H7853': {'satã': 'acusar', 'diabo': 'acusar', 'demônio': 'acusar'},
+  'H826': {
+    'alguém que seja um especialista ou uma pessoa extremamente talentosa/conhecível em um determinado campo':
+        'mago',
+    'programa de computador ou script usado para simplificar operação complexas':
+        'mago',
+    'muita vez para um usuário inexperiente': 'mago',
+    'membro do gênero': 'mago',
+    'um tipo de': 'mago',
+    'tipo de': 'mago',
+  },
+  'H8266': {'falsidade': 'mentir'},
+  'H8480': {
+    'abaixo': 'Tacate',
+    'por baixo': 'Tacate',
+    'em substituição de': 'Tacate',
+    'em vez de': 'Tacate',
+    'como sucessor de': 'Tacate',
+    'fundo': 'Tacate',
+    'parte inferior': 'Tacate',
+    'bunda': 'Tacate',
+  },
 };
 
 const _reviewedCompoundGlosses = {
