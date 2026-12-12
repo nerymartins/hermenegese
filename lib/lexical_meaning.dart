@@ -8470,7 +8470,21 @@ const _reviewedGlosses = {
     'alegrar': 'alegrar-se',
   },
   'G22': {'não-casado': 'solteiro'},
-  'G23': {'ser grandemente afligido': '', 'indignado': ''},
+  'G23': {
+    'ser grandemente afligido': '',
+    'indignado': '',
+    'sentir uma irritação violenta': 'irritar-se',
+    'fermentar': 'irritar-se',
+    'desgostoso': 'irritar-se',
+    'aborrecido': 'irritar-se',
+    'irado ou descontente': 'irritar-se',
+    'para mostrar sinal exterior de pesar': 'irritar-se',
+    'mostrar sinal exterior de pesar': 'irritar-se',
+    'ser vexado': 'irritar-se',
+    'ser incomodado com ou com': 'irritar-se',
+    'ser irritado com': 'irritar-se',
+    'a ser irritado com': 'irritar-se',
+  },
   'G27': {
     'querida': '',
     'apenas': 'único',
@@ -10423,6 +10437,9 @@ const _reviewedGlosses = {
     'realmente ou freqüentemente não traduzido': '',
     'de ênfase ou explicitação': '',
     'agora': '',
+    'de toda as pessoa': 'na verdade',
+    'mas': 'na verdade',
+    'e': 'na verdade',
   },
   'G1214': {'cristão': ''},
   'G1215': {
@@ -10795,7 +10812,12 @@ const _reviewedGlosses = {
     'inovação': '',
   },
   'G1457': {'pôr em vigor': '', 'renovar': ''},
-  'G1458': {'acusar': 'acusar', 'trazer à conta carga': '', 'cremação': ''},
+  'G1458': {
+    'acusar': 'acusar',
+    'trazer à conta carga': '',
+    'cremação': '',
+    'trazer como uma carga': 'acusar',
+  },
   'G1460': {
     'viver entre': 'viver',
     'habitar entre': '',
@@ -11643,7 +11665,7 @@ const _reviewedGlosses = {
     'investir com influência preternatural': '',
   },
   'G1986': {'desenhar': '', 'apagar a marca da circuncisão': ''},
-  'G1988': {'comandante': '', 'nomeado': ''},
+  'G1988': {'comandante': '', 'nomeado': '', 'suppliant': 'chefe'},
   'G1989': {
     'enviar uma carta para': '',
     'escrever uma carta': 'escrever',
@@ -12018,7 +12040,12 @@ const _reviewedGlosses = {
     'transporte': '',
     'relatório': '',
   },
-  'G1326': {'causar': '', 'despertar': '', 'acordar completamente': ''},
+  'G1326': {
+    'causar': '',
+    'despertar': '',
+    'acordar completamente': '',
+    'se virar contra alguém sexualmente': 'estimular',
+  },
   'G1343': {
     'dar à direita com': 'relacionar corretamente com',
     'causar estar em uma relação correta com': '',
@@ -16870,6 +16897,7 @@ const _reviewedGlosses = {
     'à ruína': '',
     'decadência totalmente': '',
     'pervertido': '',
+    'corrupto': 'conduzir desencaminhado',
   },
   'G1339': {
     'seguir em frente': '',
@@ -16923,12 +16951,13 @@ const _reviewedGlosses = {
   },
   'G1382': {
     'tentar determinar a autenticidade de': '',
-    'teste': '',
+    'teste': 'teste',
     'prova de autenticidade': '',
     'prova do fato de que': '',
     'vale a pena': '',
     'prova': '',
     'confiança': '',
+    'morte de um julgamento': 'teste',
   },
   'G1384': {'respeitada': '', 'aceitável': '', 'aprovado': ''},
   'G1398': {
@@ -17028,7 +17057,7 @@ const _reviewedGlosses = {
     'para se desviar depois': '',
     'virar e seguir': '',
   },
-  'G1627': {'trazer adiante': '', 'suportar': ''},
+  'G1627': {'trazer adiante': '', 'suportar': '', 'trair': 'revelar'},
   'G1640': {
     'idade ou qualidade': '',
     'quantidade': '',
@@ -17096,7 +17125,14 @@ const _reviewedGlosses = {
     'guardar rancor': '',
     'apanhar numa armadilha': 'prender',
   },
-  'G1764': {'ser instantâneo': '', 'colocar à mão': '', 'impend': ''},
+  'G1764': {
+    'ser instantâneo': '',
+    'colocar à mão': '',
+    'impend': '',
+    'começar': 'estar presente',
+    'ser': 'estar presente',
+    'ser sobre': 'estar presente',
+  },
   'G1777': {
     'culpados e puníveis por': '',
     'sob o controle de': '',
@@ -23209,7 +23245,7 @@ const _reviewedGlosses = {
     'que não se mostra tal como deveria': 'reprovado',
   },
   'G102': {'fraco': ''},
-  'G109': {'régua': ''},
+  'G109': {'régua': '', 'vento': 'ar', 'espaço': 'ar', 'neblina': 'ar'},
   'G111': {'ilegal': ''},
   'G114': {
     'colocar de lado': '',
@@ -23235,7 +23271,10 @@ const _reviewedGlosses = {
         '',
   },
   'G172': {'nada mal': '', 'inocente ou insuspeita': ''},
-  'G175': {'estéril': ''},
+  'G175': {
+    'estéril': 'estéril',
+    'em um sentido ativo: tornando estéril': 'estéril',
+  },
   'G203': {
     'estado ou pessoa incircuncidado': '',
     'prepúcio': '',
@@ -23788,7 +23827,16 @@ const _reviewedGlosses = {
   },
   'G1408': {'corrida': '', 'carreira': ''},
   'G1427': {'dois e dez': '', 'dúzia': '', 'doze discípulos': 'doze'},
-  'G1430': {'edifício': ''},
+  'G1430': {
+    'edifício': '',
+    'sala principal': 'terraço',
+    'salão': 'terraço',
+    'única casa': 'terraço',
+    'salão dos deus': 'terraço',
+    'teba': 'terraço',
+    'housetop': 'terraço',
+    'família': 'terraço',
+  },
   'G1438': {
     'ele- ela-': '',
     'ele-': '',
@@ -23890,12 +23938,18 @@ const _reviewedGlosses = {
     'ouvir atentamente': '',
     'pendurar sobre os lábios de um alto-falante': '',
   },
-  'G1589': {'selecção': '', 'seleção': ''},
+  'G1589': {'selecção': '', 'seleção': '', 'extrair': 'escolha'},
   'G1590': {'relaxar': ''},
   'G1596': {'voluntariamente': ''},
   'G1597': {'por muito tempo': '', 'há muito tempo': ''},
   'G1607': {'partir': '', 'dispensar-se': '', 'prosseguir': '', 'projeto': ''},
-  'G1611': {'deslocamento da mente': '', 'perplexidade': '', 'ecstasia': ''},
+  'G1611': {
+    'deslocamento da mente': '',
+    'perplexidade': 'espanto',
+    'ecstasia': '',
+    'deslocamento do local adequado': 'transe',
+    'deslocamento da mente: espanto': 'espanto',
+  },
   'G1614': {
     'prolongar': 'esticar',
     'extrair': 'esticar',
@@ -23966,7 +24020,11 @@ const _reviewedGlosses = {
     'considerar': 'olhar',
   },
   'G1696': {'ficar no mesmo lugar': '', 'perseverar': ''},
-  'G1706': {'ser aprisionado por': '', 'ser oprimido com': ''},
+  'G1706': {
+    'ser aprisionado por': '',
+    'ser oprimido com': '',
+    'cobrar': 'cair em',
+  },
   'G1710': {'para o comércio': '', 'viajar em': ''},
   'G1717': {'aparente em si próprio': ''},
   'G1725': {'na frente': '', 'presença de': ''},
@@ -24106,7 +24164,7 @@ const _reviewedGlosses = {
   'G1894': {'desde agora': '', 'depois': 'porque'},
   'G1901': {'para se esticar para frente em cima': ''},
   'G1910': {'andar sobre': '', 'subir': ''},
-  'G1919': {'mundana': ''},
+  'G1919': {'mundana': '', 'na terra ou na terra': 'terrestre'},
   'G1925': {'exibir': ''},
   'G1926': {'admitir mestre': '', 'admitir': ''},
   'G1929': {
@@ -24198,7 +24256,7 @@ const _reviewedGlosses = {
   'G1995': {'reversão': '', 'revolução': ''},
   'G1996': {'recolher no mesmo lugar': ''},
   'G1997': {'coleção completa': '', 'reunião cristã': ''},
-  'G2003': {'mandamento ou decreto': ''},
+  'G2003': {'mandamento ou decreto': '', 'imposição': 'decreto'},
   'G2008': {
     'tributar': '',
     'censura ou admoestação': '',
@@ -24262,7 +24320,13 @@ const _reviewedGlosses = {
     'desejo': '',
     'expresso como uma petição a deus': '',
   },
-  'G2172': {'orar a deus': ''},
+  'G2172': {
+    'orar a deus': '',
+    'jurar ou prometer fazer': 'rezar',
+    'desejar por': 'desejar',
+    'por muito tempo': 'desejar',
+    'vangloriar-me': 'professar em voz alta',
+  },
   'G2180': {'efésio ou habitante de éfeso': ''},
   'G2191': {'víbora ou outra cobra venenosa': ''},
   'G2208': {'partidário para a independência política judaica': ''},
@@ -24284,7 +24348,12 @@ const _reviewedGlosses = {
   'G2264': {'Heróico, Herododes, ou seja, partidários de Herodes': ''},
   'G2265': {'Herodianos, ou seja, partidários de Herodes': ''},
 
-  'G2214': {'ato': '', 'busca': '', 'disputa ou seu tema': ''},
+  'G2214': {
+    'ato': '',
+    'busca': '',
+    'disputa ou seu tema': '',
+    'ato de buscar': 'pesquisa',
+  },
   'G2215': {'Erva-da-índia': ''},
   'G2216': {'Zorobabel': ''},
   'G2217': {'Zofos': ''},
@@ -26337,7 +26406,12 @@ const _reviewedGlosses = {
   },
   'H88': {'lugar no deserto': '', 'oboth': '', 'peles de água': ''},
   'H89': {'israelita': '', 'idade': '', 'fugitivo': ''},
-  'H90': {'violento': '', 'agag': '', 'título de reis amalequistas': ''},
+  'H90': {
+    'violento': '',
+    'agag': '',
+    'título de reis amalequistas': '',
+    'rei de amaleque': 'Agague',
+  },
   'H91': {'agagita ou descendente de agag': ''},
   'H93': {'noz': '', 'castanhas': ''},
   'H94': {
@@ -27103,7 +27177,12 @@ const _reviewedGlosses = {
     'confundir': '',
   },
   'H946': {'israelita': '', 'buná': '', 'inteligência': ''},
-  'H948': {'algodão': '', 'bisso': ''},
+  'H948': {
+    'algodão': '',
+    'bisso': '',
+    'lama': 'linho fino',
+    'bísso': 'linho fino',
+  },
   'H949': {'rocha perto de michmash': '', 'botsets': ''},
   'H951': {'pastor': ''},
   'H957': {
@@ -42975,7 +43054,13 @@ const _reviewedGlosses = {
     'meu Deus!': 'meu Deus',
     'Meu Deus': 'meu Deus',
   },
-  'G2251': {'nosso': 'nosso', 'de nós': 'nosso', 'nossa': 'nosso'},
+  'G2251': {
+    'nosso': 'nosso',
+    'de nós': 'nosso',
+    'nossa': 'nosso',
+    'nosso amigo ou família': 'nosso',
+    'nosso ben': 'nosso',
+  },
   'G2255': {'metade': 'metade', '(como substantivo) metade': 'metade'},
   'G2256': {'meia hora': 'meia hora'},
   'G2273': {
@@ -42998,7 +43083,13 @@ const _reviewedGlosses = {
     'para se perguntar': 'espantar-se',
     'por implicação, admirar': 'espantar-se',
   },
-  'G2303': {'enxofre': 'enxofre', 'brimstone': 'enxofre'},
+  'G2303': {
+    'enxofre': 'enxofre',
+    'brimstone': 'enxofre',
+    'divindade': 'enxofre',
+    'ato dos deus': 'enxofre',
+    'ato dos deuses': 'enxofre',
+  },
   'G2324': {'servo': 'servo', 'um servo (como se acariciasse)': 'servo'},
   'G2329': {'calor': 'calor'},
   'G2335': {
@@ -50187,6 +50278,21 @@ const _reviewedGlosses = {
     'ser temperado': 'Tubal',
     'a ser aromatizado': 'Tubal',
     'ser aromatizado': 'Tubal',
+  },
+  // Auditoria por frequência, lote 84 (ranks 4151-4200).
+  'H870': {
+    'site: a localização de um objeto, pessoa, evento ou similar': 'local',
+    'site: a localização de um objeto': 'local',
+    'pessoa': 'local',
+    'evento ou similar': 'local',
+    'æther': 'local',
+    'ou mais modernamente': 'local',
+    'éter': 'local',
+  },
+  'G2207': {
+    'emulador': 'zelote',
+    'admirador zeloso ou seguidor': 'zelote',
+    'zealot': 'zelote',
   },
 };
 
