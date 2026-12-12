@@ -8044,6 +8044,9 @@ const _reviewedGlosses = {
     'debate': 'debater',
     'considerar': '',
     'conversar': '',
+    'enfrentar ou enfrentar uns contra os outro': 'enfrentar',
+    'participar na batalha': 'participar',
+    'reconhecer': 'conferir',
   },
   'G4921': {
     'dar a conhecer por ação': '',
@@ -9144,7 +9147,13 @@ const _reviewedGlosses = {
   'G449': {'sem abluição': ''},
   'G451': {'anna': 'Ana', 'israelita': ''},
   'G452': {'annas': '', 'israelita': '', 'anás': 'Anás', 'g367': ''},
-  'G453': {'sem compreensão': '', 'ininteligente': '', 'sensual': ''},
+  'G453': {
+    'sem compreensão': '',
+    'ininteligente': '',
+    'sensual': '',
+    'não pensado em': 'tolo',
+    'não compreensivo': 'tolo',
+  },
   'G457': {'completar': '', 'endereço': '', 'começar a falar': ''},
   'G458': {
     'vida sem lei': '',
@@ -9427,8 +9436,14 @@ const _reviewedGlosses = {
   },
   'G605': {'causar novamente a ser': '', 'restaurar': '', 'reconstituição': ''},
   'G608': {'fechar completamente': ''},
-  'G609': {'amputar': '', 'mutilar': ''},
-  'G613': {'ocultar': ''},
+  'G609': {
+    'amputar': '',
+    'mutilar': '',
+    'bater o peito em luto': 'cortar',
+    'para lamentar': 'cortar',
+    'lamentar': 'cortar',
+  },
+  'G613': {'ocultar': '', 'obscurecer': 'esconder'},
   'G614': {'não pode ser conhecido': '', 'valorizada': ''},
   'G617': {
     'causar a rolar': 'rolar',
@@ -12888,7 +12903,12 @@ const _reviewedGlosses = {
     'estar querendo': 'faltar',
     'querendo': 'faltar',
   },
-  'G5311': {'céu': 'céu', 'elevação': '', 'altitude': ''},
+  'G5311': {
+    'céu': 'céu',
+    'elevação': '',
+    'altitude': '',
+    'posição elevada: grandeza': 'grandeza',
+  },
   'G5316': {
     'de dar a conhecer': '',
     'ouvir': '',
@@ -14254,6 +14274,11 @@ const _reviewedGlosses = {
     'inflamar-se': '',
     'refinar-se': '',
     'luxúria': '',
+    'queimar numa pira': 'queimar',
+    'assar': 'queimar',
+    'grelhar': 'queimar',
+    'sofrer de azia': 'queimar',
+    'ser refinado no fogo': 'queimar',
   },
   'G4486': {
     'como g3089 ou rompimento': '',
@@ -14284,7 +14309,7 @@ const _reviewedGlosses = {
     'atirar para baixo': 'lançar',
   },
   'G4642': {'seca': '', 'dura': '', 'severa': ''},
-  'G4648': {'ter em conta': ''},
+  'G4648': {'ter em conta': '', 'procurar': 'olhar'},
   'G4655': {
     'sombra': '',
     'obscuridade': '',
@@ -16822,7 +16847,13 @@ const _reviewedGlosses = {
     'voltar': '',
     'aposentar-se': '',
   },
-  'G650': {'despojar': '', 'de privar de': 'privar de'},
+  'G650': {
+    'despojar': '',
+    'de privar de': 'privar de',
+    'defraudar ou desfraudar': 'defraudar',
+    'desacoplar': 'defraudar',
+    'retirar-se': 'defraudar',
+  },
   'G657': {'dizer adieu': '', 'renunciar': ''},
   'G694': {
     'de prata': '',
@@ -19010,6 +19041,13 @@ const _reviewedGlosses = {
     'devoção': '',
     'esperar ansiosamente': '',
     'impulso em': '',
+    'adquirir rapidamente': 'apressar',
+    'prepare-se': 'apressar',
+    'procurar ansiosamente': 'apressar',
+    'esforçar-se após': 'apressar',
+    'continuar': 'apressar',
+    'estar ansioso para': 'apressar',
+    'ser incomodado em mente': 'apressar',
   },
   'G4704': {
     'fazer rapidamente': '',
@@ -19397,6 +19435,11 @@ const _reviewedGlosses = {
     'ser': '',
     'ter um fardo': '',
     'usar como roupa ou um acompanhamento constante': '',
+    'suportar repetidamente ou habitualmente': 'usar',
+    'ser carregados': 'usar',
+    'ser tormentado': 'usar',
+    'buscar para si mesmo': 'usar',
+    'buscar regularmente': 'usar',
   },
   'G5420': {
     'causar o fim': '',
@@ -19452,6 +19495,9 @@ const _reviewedGlosses = {
     'do g4152': '',
     'do g5446': '',
     'animado em distinção': '',
+    'ou relacionada com a vida ou com a alma': 'natural',
+    'preocupado apena com as qualidad de vida ou animal': 'natural',
+    'em oposição às preocupação espiritual': 'natural',
   },
   'G5610': {
     'neste momento': 'agora',
@@ -26175,6 +26221,12 @@ const _reviewedGlosses = {
     'ser harmonioso': '',
     'concordar ser adequado': '',
     'concordar ou estipular': '',
+    'concordar consigo mesmo': 'chegar a acordo em conjunto',
+    'concordar com um em fazer uma pechincha': 'chegar a acordo em conjunto',
+    'para fazer um acordo': 'chegar a acordo em conjunto',
+    'fazer um acordo': 'chegar a acordo em conjunto',
+    'para negociar': 'chegar a acordo em conjunto',
+    'negociar': 'chegar a acordo em conjunto',
   },
   'G4862': {
     'por companhia': '',
@@ -26252,7 +26304,13 @@ const _reviewedGlosses = {
   },
   'G4987': {'acumular': ''},
   'G4991': {'resgate ou segurança': ''},
-  'G4993': {'ser de mente sã': '', 'sã': '', 'moderada': ''},
+  'G4993': {
+    'ser de mente sã': '',
+    'sã': '',
+    'moderada': '',
+    'vir a si': 'ser sadio de mente',
+    'aprender a moderação': 'ser sadio de mente',
+  },
   'G4995': {'disciplina': '', 'autocontrole': ''},
   'G4997': {'solidez da mente': '', 'sanidade ou autocontrole': ''},
   'G5009': {'local para a reforma': '', 'dispensário ou uma revista': ''},
@@ -26442,6 +26500,8 @@ const _reviewedGlosses = {
     'exemplificar instruir': '',
     'advertir': '',
     'admoestar': '',
+    'íntimo': 'mostrar',
+    'fingir': 'mostrar',
   },
   'G5279': {
     'sua própria memória': '',
@@ -26627,6 +26687,11 @@ const _reviewedGlosses = {
   'G5494': {
     'semelhante à base de 5490 através da ideia de um canal': '',
     'estação chuvosa': '',
+    'geada': 'inverno',
+    'fria': 'inverno',
+    'calamidade': 'tempestade',
+    'angústia': 'tempestade',
+    'sofrimento': 'tempestade',
   },
   'G5500': {'ser um espião de mão ou eleitor': '', 'selecionar ou nomear': ''},
   'G5509': {
@@ -38796,6 +38861,8 @@ const _reviewedGlosses = {
     'decidir com antecedência': 'predeterminar',
     'determinar com antecedência': 'predeterminar',
     'limitar com antecedência': 'predeterminar',
+    'preordain': 'predeterminar',
+    'predestine': 'predeterminar',
   },
   'G4310': {
     'para já sofrer': 'sofrer antes',
@@ -39199,6 +39266,7 @@ const _reviewedGlosses = {
     'inflamado': 'febre',
     'febril como': 'febre',
     'febril': 'febre',
+    'calor': 'febre',
   },
   'G4447': {'flamejante': 'vermelho ardente'},
   'G4449': {
@@ -39245,6 +39313,7 @@ const _reviewedGlosses = {
     'em algum momento': 'alguma vez',
     'nunca': 'alguma vez',
     'em nenhum momento': 'alguma vez',
+    'nunca ainda': 'nunca',
   },
   'G4456': {
     'fazer a mente fechar': 'endurecer',
@@ -39684,6 +39753,8 @@ const _reviewedGlosses = {
   'G4616': {
     'linho descolorado': 'tecido de linho',
     'b byssos': 'tecido de linho',
+    'muslina': 'tecido de linho',
+    'vestuário': 'tecido de linho',
   },
   'G4617': {'ao enigma': 'peneirar'},
   'G4619': {
@@ -39935,6 +40006,14 @@ const _reviewedGlosses = {
     'corrida-curso': 'estádio',
     'curso de corrida': 'estádio',
     'estádio ou corrida-curso': 'estádio',
+    'pista de 600 pés para corrida de pé e o estádio circundante': 'estádio',
+    'corrida de 600 pés': 'estádio',
+    'stade': 'estádio',
+    'unidade de distância com base no comprimento de uma pista de corrida':
+        'estádio',
+    'uma unidade de distância com base no comprimento de uma pista de corrida':
+        'estádio',
+    'igual a 600 pés grego': 'estádio',
   },
   'G4713': {
     'jar': 'jarro',
@@ -40456,6 +40535,12 @@ const _reviewedGlosses = {
     'para se encontrar com': 'encontrar com',
     'se encontrar com': 'encontrar com',
     'ocorrer': 'encontrar com',
+    'encontrar cara a cara': 'encontrar',
+    'se reunirem': 'encontrar',
+    'reunir': 'encontrar',
+    'contador': 'encontrar',
+    'cair com': 'encontrar',
+    'entrar em contacto com': 'encontrar',
   },
   'G4878': {
     'participar em ajudar': 'ajudar',
@@ -40664,7 +40749,15 @@ const _reviewedGlosses = {
     'organizar conjuntamente': 'ordenar',
     'instruir': 'ordenar',
   },
-  'G4930': {'total conclusão': 'fim', 'consumação': 'fim'},
+  'G4930': {
+    'total conclusão': 'fim',
+    'consumação': 'fim',
+    'contribuição conjunta para os encargo público': 'consumação',
+    'fornecimento obrigatório de recruta': 'consumação',
+    'corpo de cidadão que contribuíram em conjunto para suportar encargo público':
+        'consumação',
+    'união de comunidad agrupada ou unida a um estado maior': 'consumação',
+  },
   'G4932': {
     'acabar com isso': 'encurtar',
     'fazer concisamente': 'encurtar',
@@ -41258,12 +41351,24 @@ const _reviewedGlosses = {
     'mulher cristã': '',
     'luxuriante': '',
   },
-  'G5174': {'trôades': 'Trôade', 'lugar na ásia menor': '', 'estrada': ''},
+  'G5174': {
+    'trôades': 'Trôade',
+    'lugar na ásia menor': '',
+    'estrada': '',
+    'troad': 'Trôade',
+    'mulher habitante de tróia ou da trânsito': 'Trôade',
+    'troiano feminino': 'Trôade',
+  },
   'G5176': {
     'roer ou mastigar': 'comer',
     'ou talvez melhor de uma base de g5167 e g5149 através da idéia de um som craunching':
         'comer',
     'base de g5167 e g5149 através da idéia de um som craunching': 'comer',
+    'mordiscar': 'comer',
+    'mastigar': 'comer',
+    'engolir': 'comer',
+    'comer legumes': 'comer',
+    'fruta ou sobremesa': 'comer',
   },
   'G5178': {
     'atormentar': 'torturar',
@@ -41328,7 +41433,7 @@ const _reviewedGlosses = {
     'ser um bebedor de água': 'beber água',
     'abster-se de bebidas vinosas': 'beber água',
   },
-  'G5205': {'chuveiro': 'chuva', 'água da chuva': 'chuva'},
+  'G5205': {'chuveiro': 'chuva', 'água da chuva': 'chuva', 'pesado': 'chuva'},
   'G5206': {
     'adotar': 'adoção',
     'adopção': 'adoção',
@@ -42077,6 +42182,13 @@ const _reviewedGlosses = {
     'tarefa ou serviço': 'carga',
     'factura': 'carga',
     'carga (a partir de um navio)': 'carga',
+    'mercadorias': 'carga',
+    'mercadoria': 'carga',
+    'cultura': 'carga',
+    'estrutura interna': 'carga',
+    'instalação': 'carga',
+    'criança no útero': 'carga',
+    'causa da preocupação': 'carga',
   },
   'G5415': {'fortunatus': 'Fortunato', 'feliz': '', 'cristão': ''},
   'G5416': {'açoite romano como punição pública': 'chicote'},
@@ -44977,6 +45089,17 @@ const _reviewedGlosses = {
     'deixar claro': 'indicar',
     'para indicar claramente': 'indicar',
     'para deixar claro': 'indicar',
+    'assinar': 'sinalizar',
+    'portend': 'prediz',
+    'aparecer': 'indicar',
+    'sinalizar alguém para fazer alguma coisa': 'sinalizar',
+    'licitar': 'sinalizar',
+    'média': 'significar',
+    'concluir a partir de sinais': 'significar',
+    'conjectura': 'significar',
+    'fornecer um sinal': 'sinalizar',
+    'marca ou selo': 'sinalizar',
+    'marcar para si mesmo': 'significar',
   },
   'G4596A': {
     'de seda': 'de seda',
@@ -51168,6 +51291,7 @@ const _reviewedGlosses = {
     'procurar, depois': 'procurar',
     'depois': 'procurar',
   },
+  // Auditoria por frequência, lote 93 (ranks 4601-4650).
 };
 
 const _reviewedCompoundGlosses = {
