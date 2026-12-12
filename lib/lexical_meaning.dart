@@ -2851,7 +2851,7 @@ const _reviewedGlosses = {
   'H5869A': {'prova de inocência': '', 'aim': 'Ai', 'ajin': ''},
   'H5869B': {'prova de inocência': '', 'aim': 'Ai', 'ajin': ''},
   'A5870': {'prova de inocência': '', 'aim': 'Ai', 'ajin': ''},
-  'H5871': {'prova de inocência': '', 'aim': 'Ai', 'ajin': ''},
+  'H5871': {'prova de inocência': '', 'aim': 'Ai', 'ajin': '', 'olho': 'Ain'},
   'H6030': {
     'humilhar-se por jejuar': 'humilhar-se',
     'forçar a ter relação sexual': 'estuprar',
@@ -5457,7 +5457,7 @@ const _reviewedGlosses = {
     'desfavorável ou favorável': '',
     'descer': 'descida',
   },
-  'H5184': {'descida': '', 'nacate': 'Naate'},
+  'H5184': {'descida': '', 'nacate': 'Naate', 'descer': 'Naate'},
   'H5286': {'sacudir de si': 'sacudir-se', 'sacudir de mãos': ''},
   'H5287': {
     'sacudir de si': 'sacudir-se',
@@ -16142,7 +16142,7 @@ const _reviewedGlosses = {
     'chato': '',
     'peck': 'furar',
   },
-  'H5367': {'prender': '', 'striketh para baixo': ''},
+  'H5367': {'prender': '', 'striketh para baixo': '', 'bater': 'enredar'},
   'A5368': {'bater': ''},
   'H5394': {
     'arrancar': 'arrancar',
@@ -19981,10 +19981,16 @@ const _reviewedGlosses = {
     'estabelecido': '',
     'fidedigno': '',
     'também confiança': '',
+    'amun': 'fidelidade',
   },
   'H533': {'poderoso': ''},
   'H541': {'tomar a estrada à direita': ''},
-  'H570': {'noite passada': '', 'ontem à noite': ''},
+  'H570': {
+    'noite passada': '',
+    'ontem à noite': '',
+    'escuridão': 'ontem',
+    'noite': 'ontem',
+  },
   'H575': {
     'para onde': '',
     'portanto': '',
@@ -22390,7 +22396,7 @@ const _reviewedGlosses = {
     'proporção': '',
     'proporção em tamanho': '',
   },
-  'H4985': {'sugar': '', 'saborear': ''},
+  'H4985': {'sugar': '', 'saborear': '', 'doçura': 'ser doce'},
   'H4988': {'tornar-se doce': '', 'alimento delicado': '', 'chupar': ''},
   'H4998': {
     'ser agradável': '',
@@ -22751,7 +22757,12 @@ const _reviewedGlosses = {
   'H5748': {'reed-instrument de música': ''},
   'H5759': {'jovem rapaz': '', 'bebê': ''},
   'H5760': {'perverso': '', 'injusto': ''},
-  'H5763': {'dar leite': '', 'dar uma chupada': '', 'mamar': ''},
+  'H5763': {
+    'dar leite': '',
+    'dar uma chupada': '',
+    'mamar': '',
+    'ao mal': 'amamentar',
+  },
   'H5779': {'plano': '', 'conselho': '', 'consultar': ''},
   'H5781': {'causa cambaleante': '', 'acondicionar': '', 'cambalear': ''},
   'H5785': {'esconder': ''},
@@ -32035,7 +32046,13 @@ const _reviewedGlosses = {
     'configurações': '',
   },
   'H4866': {'local de violação': '', 'abertura do útero': ''},
-  'H4867': {'destruidor': '', 'disjuntor': ''},
+  'H4867': {
+    'destruidor': '',
+    'disjuntor': '',
+    'crise': 'vagalhão',
+    'vagina': 'vagalhão',
+    'cadeira de nascimento': 'vagalhão',
+  },
   'H4868': {'cessação': '', 'aniquilação': ''},
   'H4869': {
     'lugar em moabe': '',
@@ -32100,13 +32117,18 @@ const _reviewedGlosses = {
   'H4969': {'esticar': '', 'espalhar': ''},
   'H4970': {'extensão': '', 'mateu': 'quando'},
   'H4974': {'saúde': '', 'também completamente': '', 'solidez': ''},
-  'H4976': {'s': ''},
+  'H4976': {'s': '', 'dar': 'presente'},
   'H4979': {'oferta de sacrifício': '', 'suborno': ''},
   'H4981': {'habitante de meteno': ''},
   'H4989': {'lugar no deserto': '', 'mithkah': ''},
   'H4990': {'mitredath': ''},
   'H4992': {'israelita': '', 'mattattah': ''},
-  'H4996': {'não': '', 'capital do alto egito': ''},
+  'H4996': {
+    'não': '',
+    'capital do alto egito': '',
+    'por favor': 'Nô',
+    'mal cozida': 'Nô',
+  },
   'H4997': {'garrafa de pele': '', 'pele': '', 'saco': ''},
   'H5001': {
     'falar como profeta': '',
@@ -32323,7 +32345,16 @@ const _reviewedGlosses = {
   'H5219': {'golpe': '', 'goma aromática': '', 'especiaria': ''},
   'H5220': {'descendência': '', 'progênie': ''},
   'H5224': {'rei egípcio': '', 'neko': ''},
-  'H5233': {'tesouro': '', 'tesouros': ''},
+  'H5233': {
+    'tesouro': '',
+    'tesouros': '',
+    'pedaço de propriedade: um objeto que pertence a alguém': 'riqueza',
+    'especialmente aquele que é de valor financeiro significativo': 'riqueza',
+    'algo de valor e importância': 'riqueza',
+    'comprar uma propriedade': 'riqueza',
+    'matar': 'riqueza',
+    'massacrar': 'riqueza',
+  },
   'H5238': {'tesouro': '', 'especiarias': '', 'objetos de valor': ''},
   'H5239': {'completar': ''},
   'H5242': {'descendente de nemuel': ''},
@@ -32605,7 +32636,12 @@ const _reviewedGlosses = {
   'H5562': {'samgar-nebo': '', 'general da babilônia': ''},
   'H5563': {'flor de videira': '', 'flor': '', 'florido': ''},
   'H5565': {'israelita': '', 'tem sustentado': '', 'semakjah': ''},
-  'H5566': {'semelhança': '', 'estátua': ''},
+  'H5566': {
+    'semelhança': '',
+    'estátua': '',
+    'brasão': 'símbolo',
+    'sargento': 'símbolo',
+  },
   'H5567': {
     'porção determinada': '',
     'designar': '',
@@ -32649,6 +32685,7 @@ const _reviewedGlosses = {
     'cultura própria': '',
     'frescor': '',
     'efusão': '',
+    'pós-crescimento': 'rebento espontâneo',
   },
   'H5600': {'coberta em': '', 'sobrepostos': ''},
   'H5601': {
@@ -48215,7 +48252,11 @@ const _reviewedGlosses = {
     'nome de quatro israelitas': 'Netanias',
   },
   'A5443': {'lira': 'lira', 'alaúde': 'lira', 'trigon': 'lira'},
-  'H5456': {'prostrar-se': 'prostrar-se', 'inclinar-se': 'prostrar-se'},
+  'H5456': {
+    'prostrar-se': 'prostrar-se',
+    'inclinar-se': 'prostrar-se',
+    'adoração': 'prostrar-se',
+  },
   'A5457': {
     'prostrar-se': 'prostrar-se',
     'inclinar-se': 'prostrar-se',
@@ -52685,6 +52726,31 @@ const _reviewedGlosses = {
     'alojar': 'estes',
   },
   'H4785': {'amargura': 'Mara'},
+  // Auditoria por frequência, lote 108 (ranks 5351-5400).
+  'H5168': {
+    'forma de sujeito do pronome pessoal plural em primeira pessoa': 'nós',
+  },
+  'H5433': {'homem velho': 'embriagar-se', 'avô': 'embriagar-se'},
+  'H5449': {
+    'sofrer': 'carregador',
+    'para tolerar': 'carregador',
+    'tolerar': 'carregador',
+    'sofrimento': 'carregador',
+  },
+  'H5460': {
+    'vice': 'deputado',
+    'tenente': 'deputado',
+    'um primeiro tenente: uma pessoa que detém o posto militar de tenente ou primeiro tenente':
+        'deputado',
+    'segundo-em-comando': 'deputado',
+    'primeiro tenente': 'deputado',
+  },
+  'H5490': {'junco': 'fim', 'papiro': 'fim'},
+  'H5491': {'junco': 'fim', 'papiro': 'fim'},
+  'H5609': {'barbear': 'livro', 'narrar': 'livro'},
+  'H5730': {'tempo': 'Éden', 'duração': 'Éden', 'ano': 'Éden'},
+  'H5767': {'ao mal': 'mal'},
+  'H5786': {'pele': 'cegar'},
 };
 
 const _reviewedCompoundGlosses = {
