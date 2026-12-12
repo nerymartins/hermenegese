@@ -12630,7 +12630,12 @@ const _reviewedGlosses = {
   'H3835': {'ser branco': '', 'fazer tijolo': '', 'branco': 'embranquecer'},
   'H3851': {'lâmina ou ponto de arma bem polido': ''},
   'H3867': {'ser unidas a': '', 'ao fio': '', 'permanecer': ''},
-  'H3868': {'ser perverso': '', 'partir': '', 'afasta-te dos teus olhos': ''},
+  'H3868': {
+    'ser perverso': '',
+    'partir': '',
+    'afasta-te dos teus olhos': '',
+    'noz': 'desviar-se',
+  },
   'H3905': {
     'ao sofrimento': '',
     'espremer': '',
@@ -21330,6 +21335,8 @@ const _reviewedGlosses = {
     'para o trabalho das tuas mãos que desejarás': '',
     'tornar-se pálido': '',
     'também para temer': '',
+    'dinheiro': 'ansiar',
+    'ouriveseiro': 'ansiar',
   },
   'H3707': {
     'raiva': '',
@@ -21372,7 +21379,15 @@ const _reviewedGlosses = {
     'também um astrólogo como se proverbial desse povo': '',
     'kasdim': '',
   },
-  'H3784': {'sussurrar um feitiço': '', 'encantar ou praticar magia': ''},
+  'H3784': {
+    'sussurrar um feitiço': '',
+    'encantar ou praticar magia': '',
+    'mago': 'praticar feitiçaria',
+    'feiticeiro': 'praticar feitiçaria',
+    'magia': 'praticar feitiçaria',
+    'feitiçaria': 'praticar feitiçaria',
+    'bruxaria': 'praticar feitiçaria',
+  },
   'H3788': {'vantagem': ''},
   'H3805': {
     'coroação': '',
@@ -30462,7 +30477,11 @@ const _reviewedGlosses = {
     'novo': '',
     'frescos': '',
     'não utilizados ou não secos': '',
-    'húmido': '',
+    'húmido': 'fresco',
+    'humidade': 'fresco',
+    'saliva': 'fresco',
+    'frescura': 'fresco',
+    'vitalidade': 'fresco',
   },
   'H3894': {
     'corpo': '',
@@ -30479,7 +30498,7 @@ const _reviewedGlosses = {
   'A3916': {'lael um israelita': ''},
   'H3917': {'noite-hag': '', 'espectro noturno': '', 'lilith': ''},
   'H3918': {},
-  'H3919': {'laish': ''},
+  'H3919': {'laish': '', 'leão': 'Laís'},
   'H3922': {'lugar na palestina': '', 'lekah': ''},
   'H3923': {'lugar na palestina': '', 'lakish': ''},
   'H3924': {'loop': ''},
@@ -30744,7 +30763,13 @@ const _reviewedGlosses = {
     'inundação': '',
     'poço aquoso': '',
   },
-  'H4114': {'derrubar': '', 'destruição': ''},
+  'H4114': {
+    'derrubar': '',
+    'destruição': 'destruição',
+    'revolução': 'destruição',
+    'sublevação': 'destruição',
+    'retirada de um governo do poder pela força': 'destruição',
+  },
   'H4121': {'israelita': '', 'maharai': ''},
   'H4122': {
     'nome simbólico do filho de isaías': '',
@@ -30954,7 +30979,7 @@ const _reviewedGlosses = {
   'H4312': {'israelita': ''},
   'H4313': {'lugar na palestina': '', 'me-haj-jarkon': ''},
   'H4314': {'edomita': '', 'me-zahab': ''},
-  'H4315': {'melhor parte': ''},
+  'H4315': {'melhor parte': '', 'ótimo': 'o melhor'},
   'H4320': {'micajah': ''},
   'H4323': {'fluxo': '', 'recipiente': '', 'streamlet': ''},
   'H4324': {
@@ -31028,7 +31053,13 @@ const _reviewedGlosses = {
   },
   'H4373': {'enumeração': '', 'avaliação': '', 'número': ''},
   'H4374': {'vestuário': '', 'colcha': '', 'também o omento': ''},
-  'H4375': {'lugar na palestina': '', 'makpelah': ''},
+  'H4375': {
+    'lugar na palestina': '',
+    'makpelah': '',
+    'produto': 'Macpela',
+    'machpelahstar name': 'Macpela',
+    'caverna dos patriarca': 'Macpela',
+  },
   'H4379': {'cova': '', 'poço': ''},
   'H4380': {},
   'H4381': {'israelita': '', 'mikri': ''},
@@ -46885,7 +46916,7 @@ const _reviewedGlosses = {
   'H3521': {'Cabul': 'Cabul', 'nome de dois lugares na Palestina': 'Cabul'},
   'A3546': {'poder': 'poder', 'ser capaz de': 'poder', 'ser capaz': 'poder'},
   'H3550': {'sacerdócio': 'sacerdócio'},
-  'H3553': {'capacete': 'capacete'},
+  'H3553': {'capacete': 'capacete', 'chapéu': 'capacete'},
   'H3628': {'prisão': 'prisão'},
   'A3660': {
     'assim': 'assim',
@@ -51481,6 +51512,32 @@ const _reviewedGlosses = {
   'H317': {'atrás': 'depois', 'depois de mim': 'depois'},
   'H345': {'em que': 'Aja', 'abutre de mel': 'Aja'},
   'H3511': {'doer': 'dor'},
+  // Auditoria por frequência, lote 96 (ranks 4751-4800).
+  'H362': {
+    'mudo': 'Elim',
+    'silencioso': 'Elim',
+    'em pacote': 'Elim',
+    'ligar': 'Elim',
+  },
+  'H3785': {
+    'mago': 'magia',
+    'feiticeiro': 'magia',
+    'feitiçaria': 'magia',
+    'bruxaria': 'magia',
+  },
+  'H46': {
+    'cavaleiro': 'poderoso',
+    'grande cavalo': 'poderoso',
+    'boi ou um touro trabalhador forte': 'poderoso',
+    'um boi ou um touro trabalhador forte': 'poderoso',
+    'nome poético para deus': 'poderoso',
+    'um nome poético para deus': 'poderoso',
+  },
+  'H483': {
+    'silêncio': 'mudo',
+    'falta de fala': 'mudo',
+    'pessoa forte e violenta': 'mudo',
+  },
 };
 
 const _reviewedCompoundGlosses = {
