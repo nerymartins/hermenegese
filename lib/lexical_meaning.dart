@@ -12288,7 +12288,12 @@ const _reviewedGlosses = {
     'crescer maduro': '',
     'cozinhe': '',
   },
-  'H1379': {'ligar': '', 'ligado': '', 'torcer como corda': ''},
+  'H1379': {
+    'ligar': '',
+    'ligado': '',
+    'torcer como corda': '',
+    'fronteira': 'delimitar',
+  },
   'H1419A': {'por isso': '', 'também insolente': 'insolente'},
   'H1397': {
     'pessoa simplesmente': '',
@@ -12334,7 +12339,14 @@ const _reviewedGlosses = {
     'urso maduro': '',
     'camelo': 'desmamar',
   },
-  'H1584': {'completo': ''},
+  'H1584': {
+    'completo': 'terminar',
+    'gozar': 'terminar',
+    'ejacular': 'terminar',
+    'ter um orgasmo': 'terminar',
+    'ser atravessado ou feito': 'terminar',
+    'finale': 'terminar',
+  },
   'A1585': {'completo': ''},
   'H1637': {
     'qualquer área aberta': '',
@@ -14941,7 +14953,15 @@ const _reviewedGlosses = {
     'puxar': 'expulsar',
     'arrastar': 'expulsar',
   },
-  'H1660': {'vinho-prensa': '', 'lagarta de vinho': ''},
+  'H1660': {
+    'vinho-prensa': '',
+    'lagarta de vinho': '',
+    'gate': 'lagar-de-vinho',
+    'das cidad da pentápoli filistéia': 'lagar-de-vinho',
+    'uma das cidad da pentápoli filistéia': 'lagar-de-vinho',
+    'lar de golia': 'lagar-de-vinho',
+    'khat': 'lagar-de-vinho',
+  },
   'H1661': {
     'cidade filisteia': '',
     'vinho-prensa': '',
@@ -15154,7 +15174,13 @@ const _reviewedGlosses = {
   },
   'H2355': {'linho branco': '', 'material branco': ''},
   'H2377': {'revelação': ''},
-  'H2380': {'olhar': '', 'revelação': '', 'conspicuidade': ''},
+  'H2380': {
+    'olhar': '',
+    'revelação': '',
+    'conspicuidade': '',
+    'habitus': 'visão',
+    'atitude': 'visão',
+  },
   'H2384': {'revelação': '', 'expectativa por sonho': ''},
   'H2449': {
     'ser': '',
@@ -20667,6 +20693,9 @@ const _reviewedGlosses = {
     'peso': '',
     'gerah': '',
     'gara ou um pequeno peso': '',
+    'fêmea convertida ao judaísmo': 'gerá',
+    'cud': 'gerá',
+    'vigésimo de um shekel': 'gerá',
   },
   'H1633': {
     'ao osso': '',
@@ -20676,7 +20705,14 @@ const _reviewedGlosses = {
     'despir por extenso': '',
     'craunch os ossos': '',
   },
-  'H1634': {'muito': '', 'portanto': '', 'eu': '', 'dosagem': ''},
+  'H1634': {
+    'muito': '',
+    'portanto': '',
+    'eu': '',
+    'dosagem': '',
+    'causar': 'osso',
+    'obter': 'osso',
+  },
   'H1638': {'em vez de': '', 'esmagar': '', 'também para dissolver': ''},
   'H1647': {'geressom': ''},
   'H1651': {'gesurite': '', 'gesurita ou habitantes de gesur': ''},
@@ -27534,7 +27570,7 @@ const _reviewedGlosses = {
   },
   'H200': {'tolices': ''},
   'H201': {'neto de esaú': '', 'eloquente': ''},
-  'H207': {'lugar na palestina': '', 'vigoroso': ''},
+  'H207': {'lugar na palestina': '', 'vigoroso': '', 'um': 'Ono'},
   'H209': {
     'filho de judá': '',
     'vigoroso': '',
@@ -28937,6 +28973,7 @@ const _reviewedGlosses = {
     'caroço': '',
     'pressionado': '',
     'fig-': '',
+    'bola de figo comprimido': 'bolo de figo',
   },
   'H1691': {'nome simbólico': '', 'diblajim': ''},
   'H1702': {'flutuadores': '', 'jangadas': ''},
@@ -49336,7 +49373,7 @@ const _reviewedGlosses = {
     'existência': '',
     'entidade': '',
   },
-  'H1891': {'tornou-se vaidoso': 'tornar-se vaidoso'},
+  'H1891': {'tornou-se vaidoso': 'tornar-se vaidoso', 'abel': 'ser fútil'},
   'H4294': {
     'seja para a punição': '',
     'por exemplo pão': '',
@@ -52469,6 +52506,47 @@ const _reviewedGlosses = {
   'H1087': {'desgastar': 'gasto'},
   'H1198': {'urso': 'bruto'},
   'H1221': {'tornar-se falta': 'Bézer', 'ser diminuído': 'Bézer'},
+  // Auditoria por frequência, lote 105 (ranks 5201-5250).
+  'H1252': {'fora': 'pureza', 'excepto': 'pureza'},
+  'H126': {'terra': 'Admá'},
+  'H1289': {'joelho': 'ajoelhar-se'},
+  'H1655': {'chuva': 'corpo'},
+  'H1780': {
+    'ainda': 'julgamento',
+    'mas': 'julgamento',
+    'no entanto': 'julgamento',
+  },
+  'H2027': {
+    'matar': 'matança',
+    'produzir sentimento de insatisfação ou repulsa em': 'matança',
+  },
+  'H218': {
+    'luz visível: radiação eletromagnética de uma frequência perceptível ao olho':
+        'Ur',
+    'luz: radiação eletromagnética': 'Ur',
+    'fonte de luz': 'Ur',
+    'fogo': 'Ur',
+    'compreensão': 'Ur',
+    'brilhar': 'Ur',
+    'ser iluminado': 'Ur',
+    'luz': 'Ur',
+  },
+  'H2259': {
+    'aos danos': 'marinheiro',
+    'danos': 'marinheiro',
+    'aos ferimentos': 'marinheiro',
+    'ferimentos': 'marinheiro',
+    'à destruição': 'marinheiro',
+    'destruição': 'marinheiro',
+  },
+  'H2392': {
+    'forte': 'força',
+    'alto': 'alto',
+    'ser forte': 'força',
+    'manter-se firme': 'força',
+    'estar seguro': 'força',
+    'reforçar': 'força',
+  },
 };
 
 const _reviewedCompoundGlosses = {
