@@ -3029,6 +3029,10 @@ const _reviewedGlosses = {
     'equipado com': 'equipado',
     'envolvido em': 'envolvido',
     'portanto': '',
+    'belzebu': 'Baal-Zebube',
+    'senhor das moscas': 'Baal-Zebube',
+    'deus filisteu às vez identificado por judeu e cristão com sataná':
+        'Baal-Zebube',
   },
   'H1180': {
     'equipado com': 'equipado',
@@ -12155,7 +12159,16 @@ const _reviewedGlosses = {
     'aqui é': '',
     'olha': '',
   },
-  'H2135': {'ser claro': '', 'estar limpo': '', 'puro': ''},
+  'H2135': {
+    'ser claro': '',
+    'estar limpo': '',
+    'puro': '',
+    'ganhar': 'ser puro',
+    'alcançar': 'ser puro',
+    'para obter': 'ser puro',
+    'obter': 'ser puro',
+    'ser absolvido': 'ser puro',
+  },
   'H2146': {'dia ou escrita': '', 'lembrança ou coisa memorável': ''},
   'H2185': {
     'de relações sexuais impróprias com nações estrangeiras': '',
@@ -14171,6 +14184,7 @@ const _reviewedGlosses = {
     'verde': '',
     'espiga de grão jovem': '',
     'orelhas jovens': '',
+    'primavera': 'abibe',
   },
   'H56': {'choro': '', 'lamento': ''},
   'H80': {'partículas leves': ''},
@@ -14576,11 +14590,17 @@ const _reviewedGlosses = {
     'balançar': '',
     'baixar o abucket': '',
   },
-  'H1803': {'fio solto ou cabelo': '', 'pendurado': '', 'indigente': ''},
+  'H1803': {
+    'fio solto ou cabelo': '',
+    'pendurado': '',
+    'indigente': '',
+    'tirar': 'fio solto',
+  },
   'H1865': {
     'portanto': '',
     'espontaneidade da saída': '',
     'mirra de fluir': '',
+    'engolir': 'liberdade',
   },
   'H1866': {'rápido': '', 'espécie de andorinha': '', 'engolir': ''},
   'H1902': {
@@ -14809,6 +14829,10 @@ const _reviewedGlosses = {
     'tratar violentamente': '',
     'errar': '',
     'errado': '',
+    'roubo': 'oprimir',
+    'violência': 'oprimir',
+    'maldade': 'oprimir',
+    'injustiça': 'oprimir',
   },
   'H2555': {
     'por meton. ganho injusto': '',
@@ -19720,6 +19744,10 @@ const _reviewedGlosses = {
     'figura ou pessoa': '',
     'também um encerramento': '',
     'separação': '',
+    'predestinação': 'forma',
+    'comar sem explicação lógica óbvia': 'forma',
+    'decreto': 'área',
+    'comando': 'área',
   },
   'H1509': {'terra solitária': '', 'deserto': '', 'separação': ''},
   'H1518A': {'fluir com força': ''},
@@ -19818,7 +19846,7 @@ const _reviewedGlosses = {
     'príncipe midianita': '',
     'vinho-vat de zeeb': '',
   },
-  'H2066': {'zabad': ''},
+  'H2066': {'zabad': '', 'presente': 'Zabade', 'dote': 'Zabade'},
   'H2071': {'zacur': '', 'israelita': '', 'dado': '', 'concedido': ''},
   'H2072': {'zabude': '', 'israelita': '', 'zabbud': ''},
   'H2073': {'zebul': '', 'altura': '', 'residência': ''},
@@ -20420,6 +20448,11 @@ const _reviewedGlosses = {
     'como por roubo': '',
     'linha': '',
     'forçar uma passagem': '',
+    'scull': 'remar',
+    'para scull': 'remar',
+    'corroer': 'cavar',
+    'para minar': 'cavar',
+    'minar': 'cavar',
   },
   'H2872': {'parte mais alta': '', 'acumulado': '', 'cume': '', 'centro': ''},
   'H2878': {
@@ -20446,6 +20479,7 @@ const _reviewedGlosses = {
     'manchar': '',
     'manchado': '',
     'variegado': '',
+    'orvalho': 'remendar',
   },
   'H2926': {
     'passar por cima': '',
@@ -26335,7 +26369,14 @@ const _reviewedGlosses = {
   'H200': {'tolices': ''},
   'H201': {'neto de esaú': '', 'eloquente': ''},
   'H207': {'lugar na palestina': '', 'vigoroso': ''},
-  'H209': {'filho de judá': '', 'vigoroso': ''},
+  'H209': {
+    'filho de judá': '',
+    'vigoroso': '',
+    'se masturbar': 'Onã',
+    'ser preguiçoso': 'Onã',
+    'masturbador': 'Onã',
+    'onanista': 'Onã',
+  },
   'H210': {'uphaz': '', 'região de ouro famosa': ''},
   'H223': {'chama do senhor': '', 'minha luz é o senhor': ''},
   'A228': {'ao calor': '', 'acender': ''},
@@ -27080,7 +27121,13 @@ const _reviewedGlosses = {
     'local de dispersão': '',
     'bete-patstsets': '',
   },
-  'H1049': {'lugar na palestina': '', 'casa de rocha': '', 'bete-tsur': ''},
+  'H1049': {
+    'lugar na palestina': '',
+    'casa de rocha': '',
+    'bete-tsur': '',
+    'antiga cidade israelita pertencente ao localizado nos dia moderno perto das cidad de e gedor':
+        'Bete-Zur',
+  },
   'H1050': {
     'lugar na palestina': '',
     'local de rua': '',
@@ -27133,7 +27180,12 @@ const _reviewedGlosses = {
     'figo precoce': '',
   },
   'H1074': {'israelita': '', 'bokeru': ''},
-  'H1075': {'israelita': '', 'bikri': '', 'bichritos': ''},
+  'H1075': {
+    'israelita': '',
+    'bikri': '',
+    'bichritos': '',
+    'descendente de becher/&lrm': 'Bicri',
+  },
   'H1076': {'bakrite ou descendentes de beker': ''},
   'H1077': {
     'de forma alguma': '',
@@ -27173,6 +27225,7 @@ const _reviewedGlosses = {
     'Beltessazar': 'Beltessazar',
     'beltessazar': 'Beltessazar',
     'nome da Babilônia dado por': 'Beltessazar',
+    'nome babilônico dado por': 'Beltessazar',
   },
   'A1096': {
     'nome da babilônia de daniel': '',
@@ -27595,7 +27648,7 @@ const _reviewedGlosses = {
   'H1587': {'gemarjah': ''},
   'H1592': {'genubath': '', 'príncipe edomita': ''},
   'H1593': {'pomar': ''},
-  'H1598': {'cercar': ''},
+  'H1598': {'cercar': '', 'habitar': 'defender'},
   'H1599': {'israelita': '', 'ginnethon ou ginnetho': ''},
   'H1600': {'baixo': '', 'arroz': ''},
   'H1601': {'lugar perto de jerusalém': '', 'goah': ''},
@@ -28615,6 +28668,7 @@ const _reviewedGlosses = {
     'corrimão ou uma haste que liga os postes ou pilares': '',
     'filete': '',
     'ligação': '',
+    'entusiasmo': 'vara',
   },
   'H2839': {
     'conjuntamente': '',
@@ -44551,7 +44605,7 @@ const _reviewedGlosses = {
     'qualquer um dos vário poema adicionado em dia de letra vermelha para o serviço de oração matinal na passagem':
         '',
   },
-  'H221': {'Uri': 'Uri', 'nome de três israelitas': 'Uri'},
+  'H221': {'Uri': 'Uri', 'nome de três israelitas': 'Uri', 'minha luz': 'Uri'},
   'H222': {'Uriel': 'Uriel', 'nome de dois israelitas': 'Uriel'},
   'H231': {'hissopo': 'hissopo'},
   'H256A': {
@@ -49880,6 +49934,20 @@ const _reviewedGlosses = {
     'frank': 'aberto',
     'em face da': 'direto',
   },
+  // Auditoria por frequência, lote 80 (ranks 3951-4000).
+  'H1247': {'fora': 'filho', 'excepto': 'filho'},
+  'H1251': {'fora': 'campo', 'excepto': 'campo'},
+  'H1343': {'gay': 'orgulhoso', 'fluir': 'orgulhoso', 'subir': 'orgulhoso'},
+  'H2720': {
+    'espada': 'árido',
+    'sabre': 'árido',
+    'ser destruído': 'assolado',
+    'colapso': 'assolado',
+    'queda à destruição': 'assolado',
+    'desidratar': 'árido',
+    'secar': 'árido',
+  },
+  'H2805': {'pensar': 'cinto'},
 };
 
 const _reviewedCompoundGlosses = {
