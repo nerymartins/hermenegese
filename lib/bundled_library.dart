@@ -64,18 +64,19 @@ const _corpora = [
 /// desktop, where the individual assets are loaded directly.
 const _startupArchive = String.fromEnvironment('STUDY_STARTUP_ARCHIVE');
 
-/// Retries [action] a few times. The hosting CDN intermittently
-/// answers asset requests with HTTP 429, which must not abort the
-/// whole library load.
+/// Retries [action] with growing waits. The hosting CDN
+/// intermittently answers asset requests with HTTP 429 for up to
+/// about a minute, which must not abort the whole library load.
 Future<T> _withRetry<T>(Future<T> Function() action) async {
+  const waits = [1, 3, 6, 12, 24];
   Object? lastError;
-  for (var attempt = 0; attempt < 4; attempt++) {
+  for (var attempt = 0; attempt <= waits.length; attempt++) {
     try {
       return await action();
     } catch (error) {
       lastError = error;
-      if (attempt < 3) {
-        await Future<void>.delayed(Duration(milliseconds: 400 * (attempt + 1)));
+      if (attempt < waits.length) {
+        await Future<void>.delayed(Duration(seconds: waits[attempt]));
       }
     }
   }

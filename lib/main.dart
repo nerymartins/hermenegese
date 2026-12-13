@@ -2869,7 +2869,16 @@ class _StudyScreenState extends State<StudyScreen>
             );
           }
           if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text('Carregando a biblioteca…'),
+                ],
+              ),
+            );
           }
           return SafeArea(
             child: CallbackShortcuts(
