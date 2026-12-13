@@ -2041,6 +2041,8 @@ class GreekFormLemmatizer {
     'λευιτου\u0000N1M-GSM': 'G3019', // manual batch9
     'κατοικουντοσ\u0000V2-PAPGSM': 'G2730', // manual batch10
     'εξηγαγεσ\u0000VBI-AAI2S': 'G1806', // manual batch10
+    'εξελευσομαι\u0000VF-FMI1S': 'G1831', // manual batch11
+    'εξαπεστειλα\u0000VAI-AAI1S': 'G1821', // manual batch11
     // Batch 6: exact NT form matches.
     'α\u0000I': 'G3739', // batch6 NT exact
     'αγαπησει\u0000N3I-DSF': 'G25', // batch6 NT exact
