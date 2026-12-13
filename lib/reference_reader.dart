@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'run_isolated.dart';
 import 'library.dart';
 import 'script_typography.dart';
 
@@ -15,7 +15,7 @@ Future<List<String>> loadCommentary(Verse verse, {String? citation}) async {
   final data = await rootBundle.load(path);
   final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
   final address = (citation ?? verse.reference).split(' ').last;
-  return Isolate.run(() {
+  return runIsolated(() {
     final decoded =
         jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
     final index = (decoded['index'] as Map)[address] as int?;

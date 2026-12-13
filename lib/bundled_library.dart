@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/services.dart';
+
+import 'run_isolated.dart';
 
 import 'apparatus.dart';
 import 'book_names.dart';
@@ -90,7 +91,7 @@ loadBundledLibrary() async {
           .asUint8List(),
   };
   final sample = await rootBundle.loadString('assets/biblioteca.json');
-  return Isolate.run(() {
+  return runIsolated(() {
     Object? read(String id) => jsonDecode(utf8.decode(gzip.decode(files[id]!)));
     final lexicon = read('strongs') as Map<String, dynamic>;
     final hebrewLexicon = read('hebrew_strongs') as Map<String, dynamic>;

@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'run_isolated.dart';
 import 'book_names.dart';
 import 'greek_transliteration.dart';
 import 'library.dart';
@@ -233,7 +233,7 @@ Future<(String, List<List<String>>)> loadInterlinear(String citation) async {
   if (!assets.listAssets().contains(path)) return ('', <List<String>>[]);
   final data = await rootBundle.load(path);
   final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-  return Isolate.run(() {
+  return runIsolated(() {
     final verses =
         jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
     final verse = verses[address] as List?;

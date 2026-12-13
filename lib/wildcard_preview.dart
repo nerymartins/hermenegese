@@ -1,6 +1,6 @@
-import 'dart:isolate';
-
 import 'package:material_ui/material_ui.dart';
+
+import 'run_isolated.dart';
 
 import 'library.dart';
 import 'search_limits.dart';
@@ -57,7 +57,7 @@ class _WildcardPreviewState extends State<WildcardPreview> {
             (widget.limits?.contains(verse) ?? true))
           verse.text,
     ];
-    return Isolate.run(() => expandWildcard(texts, pattern));
+    return runIsolated(() => expandWildcard(texts, pattern));
   }
 
   void showAll(List<WildcardForm> items) {

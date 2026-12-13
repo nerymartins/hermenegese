@@ -1,7 +1,6 @@
 import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:file_selector/file_selector.dart';
@@ -10,6 +9,7 @@ import 'package:flutter/foundation.dart'
     show LicenseEntryWithLineBreaks, LicenseRegistry, compute, kIsWeb;
 import 'package:path_provider/path_provider.dart';
 
+import 'run_isolated.dart';
 import 'apparatus.dart';
 import 'atlas.dart';
 import 'book_names.dart';
@@ -801,7 +801,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   Future<Map<String, Verse>> buildBgt(Map<String, Verse> oldTestament) {
     final newTestament = library.editions[rp2005Edition]!;
-    return Isolate.run(
+    return runIsolated(
       () => transliteratedBible(oldTestament.values, newTestament.values),
     );
   }
