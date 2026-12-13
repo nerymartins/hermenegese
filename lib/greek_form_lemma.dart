@@ -2865,6 +2865,8 @@ class GreekFormLemmatizer {
     'εξολεθρευθητε\u0000VC-APS2P': 'G1842',
     'εξολεθρευοντεσ\u0000V1-PAPNPM': 'G1842',
     'εξολεθρευθη\u0000VC-APS3S': 'G1842',
+    // Lote LXX sem significado (19)
+    'εγενηθημεν\u0000VCI-API1P': 'G1096',
   };
 
   /// Lemmas verified in external lexica (Wiktionary/LSJ) for forms
