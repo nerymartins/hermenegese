@@ -4797,14 +4797,13 @@ class _StudyScreenState extends State<StudyScreen>
     // and "à" would be dropped by the gloss cleaner as fragments, so
     // the article is injected through the synthesized-preposition
     // bypass in lexicalStemGroups (marker below).
-    final occurrenceGender = RegExp(
-      r'[SP]([MFN])$',
-    ).firstMatch(morphologyClassOfWord)?.group(1);
+    final occurrenceGender = RegExp(r'[SP]([MFN])$')
+        .firstMatch(morphologyClassOfWord)
+        ?.group(1);
     String? greekArticleGloss() {
       if (pronounCode != 'G3588') return null;
-      final m = RegExp(
-        r'([NAGDV])([SP])([MFN])$',
-      ).firstMatch(morphologyClassOfWord);
+      final m = RegExp(r'([NAGDV])([SP])([MFN])$')
+          .firstMatch(morphologyClassOfWord);
       if (m == null) return null;
       final caseLetter = m.group(1)!;
       final number = m.group(2)!;
@@ -4862,8 +4861,7 @@ class _StudyScreenState extends State<StudyScreen>
       ];
     }
 
-    final wiktionarySensesForWord =
-        articleGloss != null
+    final wiktionarySensesForWord = articleGloss != null
         ? [
             [articleGloss],
           ]
