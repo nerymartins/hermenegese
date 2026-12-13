@@ -4748,8 +4748,7 @@ class _StudyScreenState extends State<StudyScreen>
                 (morphologyClassOfWord.isEmpty ||
                     morphologyClassOfWord.startsWith('V') ||
                     morphologyClassOfWord.startsWith('N') ||
-                    morphologyClassOfWord.startsWith('A') ||
-                    morphologyClassOfWord.startsWith('ADV'))));
+                    morphologyClassOfWord.startsWith('A'))));
     // Greek adverbs are tagged ADV; Hebrew/Aramaic ones are D (bare
     // HD/AD, or a /D segment after prefixes, e.g. HC/D, HR/D).
     final morphologySegments = wordMorphology.split('/');
@@ -4790,16 +4789,94 @@ class _StudyScreenState extends State<StudyScreen>
         (morphologyClassOfWord.contains('3fs') ||
             morphologyClassOfWord.contains('3fp') ||
             RegExp(r'3f[sp]').hasMatch(wordMorphology));
+    // Greek gendered articles/pronouns: the dictionary entry does not
+    // split by gender, but the occurrence does (e.g. T-NSF = feminine
+    // nominative singular). The feminine of ὁ is ἡ = "a" (not "o");
+    // αὐτός/αὐτή = ele/ela, οὗτος/αὕτη = este/esta, ἐκεῖνος/ἐκείνη =
+    // aquele/aquela, ὅδε/ἥδε = este/esta. Lone forms like "a", "da"
+    // and "à" would be dropped by the gloss cleaner as fragments, so
+    // the article is injected through the synthesized-preposition
+    // bypass in lexicalStemGroups (marker below).
+    final occurrenceGender = RegExp(
+      r'[SP]([MFN])$',
+    ).firstMatch(morphologyClassOfWord)?.group(1);
+    String? greekArticleGloss() {
+      if (pronounCode != 'G3588') return null;
+      final m = RegExp(
+        r'([NAGDV])([SP])([MFN])$',
+      ).firstMatch(morphologyClassOfWord);
+      if (m == null) return null;
+      final caseLetter = m.group(1)!;
+      final number = m.group(2)!;
+      final gender = m.group(3)!;
+      if (number == 'P') {
+        return switch (caseLetter) {
+          'G' => gender == 'F' ? 'das' : 'dos',
+          'D' => gender == 'F' ? 'às' : 'aos',
+          _ => gender == 'F' ? 'as' : 'os',
+        };
+      }
+      return switch (caseLetter) {
+        'G' => gender == 'F' ? 'da' : 'do',
+        'D' => gender == 'F' ? 'à' : 'ao',
+        _ => gender == 'F' ? 'a' : 'o',
+      };
+    }
+
+    final articleGloss = greekArticleGloss();
+    List<List<String>>? genderedGreekSenses() {
+      if (wiktionarySenses == null || occurrenceGender == null) return null;
+      final Map<String, String> replacements;
+      final gender = occurrenceGender;
+      if (pronounCode == 'G846') {
+        replacements = gender == 'F'
+            ? {'ele': 'ela', 'ele mesmo': 'ela mesma'}
+            : {'ela': 'ele', 'ela mesma': 'ele mesmo'};
+      } else if (pronounCode == 'G3778' || pronounCode == 'G3592') {
+        replacements = switch (gender) {
+          'F' => {'este': 'esta', 'isto': 'esta'},
+          'N' => {'este': 'isto', 'esta': 'isto'},
+          _ => {'esta': 'este', 'isto': 'este'},
+        };
+      } else if (pronounCode == 'G1565') {
+        replacements = switch (gender) {
+          'F' => {'aquele': 'aquela'},
+          'N' => {'aquele': 'aquilo', 'aquela': 'aquilo'},
+          _ => {'aquela': 'aquele'},
+        };
+      } else {
+        return null;
+      }
+      return [
+        for (final sense in wiktionarySenses)
+          [
+            for (final gloss in sense)
+              gloss
+                  .split(',')
+                  .map((part) {
+                    final trimmed = part.trim();
+                    return replacements[trimmed.toLowerCase()] ?? part;
+                  })
+                  .join(', '),
+          ],
+      ];
+    }
+
     final wiktionarySensesForWord =
-        isFemininePronounOccurrence && wiktionarySenses != null
+        articleGloss != null
         ? [
-            for (final sense in wiktionarySenses)
-              [
-                for (final gloss in sense)
-                  gloss.trim().toLowerCase() == 'ele' ? 'ela' : gloss,
-              ],
+            [articleGloss],
           ]
-        : wiktionarySenses;
+        : genderedGreekSenses() ??
+              (isFemininePronounOccurrence && wiktionarySenses != null
+                  ? [
+                      for (final sense in wiktionarySenses)
+                        [
+                          for (final gloss in sense)
+                            gloss.trim().toLowerCase() == 'ele' ? 'ela' : gloss,
+                        ],
+                    ]
+                  : wiktionarySenses);
     // Palavras gregas do NT: Morfologia da forma e Significado vêm primeiro
     // do léxico personalizado (lib/custom_lexicon.dart), quando ele tem a
     // entrada; sem entrada nesse léxico, vale o comportamento normal
@@ -4836,7 +4913,10 @@ class _StudyScreenState extends State<StudyScreen>
                 if (!isExpressionSense(sense.definition)) sense.glosses,
           ],
       wiktionarySensesForWord != null
-          ? [for (final _ in wiktionarySensesForWord) '']
+          ? [
+              for (final _ in wiktionarySensesForWord)
+                articleGloss != null ? 'preposição (Wikcionário)' : '',
+            ]
           : [
               for (final entry in ubsEntries)
                 for (final sense in entry.senses)
@@ -4877,7 +4957,7 @@ class _StudyScreenState extends State<StudyScreen>
             !isAramaic &&
             lexicalWord != null &&
             lexicalWord.lemma.isNotEmpty
-        ? isGreekVerbLemma(lexicalWord.lemma)
+        ? isVerbWord
               ? selectedTransliteration
                     ? 'Infinitivo: ${transliterateGreek(lexicalWord.lemma)}'
                     : 'Infinitivo ${lexicalSpelling(lexicalWord.lemma, vocalized: lexicalWord.transliteration)}'
