@@ -5071,6 +5071,24 @@ class _StudyScreenState extends State<StudyScreen>
         showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
         ? wiktionaryGlosses[strongKey(lexicalWord?.strong ?? '')]
         : null;
+    // ἀκατασκεύαστος (LXX Gen 1:2) has no Strong lemma in the SWORD
+    // module (token without `lemma`), so no source above carries its
+    // meaning. The German Wiktionary (senses: "nicht vollendet;
+    // unbearbeitet, roh"; LSJ: "not prepared") defines it as an
+    // adjective; inject that single sense for this exact form only
+    // (Greek script in the LXX, Latin script in the transliteration).
+    final selectedFormKey = normalize(
+      [
+        lexicalWord?.form ?? '',
+        lexicalWord?.lemma ?? '',
+        word?.form ?? '',
+        word?.lemma ?? '',
+      ].join(' '),
+    );
+    // NB: normalize() folds final sigma ς to σ, so match on the stem.
+    final isAkataskeuastos =
+        selectedFormKey.contains('ακατασκευαστ') ||
+        selectedFormKey.contains('akataskeuast');
     // Gendered personal pronouns: the dictionary entry (Strong) does
     // not split by gender, but the occurrence does (MorphHB Pp3ms /
     // Pp3fs, Pp3mp / Pp3fp, …). For הוּא/הִוא (H1931/H1932) the
@@ -5160,6 +5178,10 @@ class _StudyScreenState extends State<StudyScreen>
     final wiktionarySensesForWord = articleGloss != null
         ? [
             [articleGloss],
+          ]
+        : (isAkataskeuastos && wiktionarySenses == null)
+        ? [
+            ['não preparado'],
           ]
         : genderedGreekSenses() ??
               (isFemininePronounOccurrence && wiktionarySenses != null
@@ -5258,6 +5280,10 @@ class _StudyScreenState extends State<StudyScreen>
               : selectedTransliteration
               ? 'Nominativo: ${transliterateGreek(lexicalWord.lemma)}'
               : 'Nominativo ${lexicalSpelling(lexicalWord.lemma)}'
+        : isAkataskeuastos
+        ? (selectedTransliteration
+              ? 'Nominativo: ${transliterateGreek('ἀκατασκεύαστος')}'
+              : 'Nominativo ἀκατασκεύαστος')
         : '';
 
     final usage = word == null ? null : hebrewExamples[word.strong];
