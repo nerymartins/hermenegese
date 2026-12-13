@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart'
-    show LicenseEntryWithLineBreaks, LicenseRegistry, compute;
+    show LicenseEntryWithLineBreaks, LicenseRegistry, compute, kIsWeb;
 import 'package:path_provider/path_provider.dart';
 
 import 'apparatus.dart';
@@ -432,99 +432,103 @@ class _StudyScreenState extends State<StudyScreen>
     hebrewExamples = bundled.hebrewExamples;
     edition = library.editions.keys.first;
     updateSelection();
-    final support = await getApplicationSupportDirectory();
-    // Windows derives this folder from the product name in the executable.
-    final legacy = Directory(
-      '${support.parent.path}${Platform.pathSeparator}scripture_forge',
-    );
-    final directory = Platform.isWindows && await legacy.exists()
-        ? legacy
-        : support;
-    await directory.create(recursive: true);
-    stateFile = File('${directory.path}${Platform.pathSeparator}estudo.json');
-    preferencesFile = File(
-      '${directory.path}${Platform.pathSeparator}preferencias.json',
-    );
-    westminsterFile = File(
-      '${directory.path}${Platform.pathSeparator}westminster.wts',
-    );
-    if (await westminsterFile.exists()) {
-      try {
-        westminster = await compute(
-          WestminsterMorphology.parse,
-          await westminsterFile.readAsString(),
-        );
-      } on FormatException {
-        // A damaged optional module must not prevent opening the library.
-      } on FileSystemException {
-        // The file may have been moved while the library was starting.
+    if (!kIsWeb) {
+      final support = await getApplicationSupportDirectory();
+      // Windows derives this folder from the product name in the executable.
+      final legacy = Directory(
+        '${support.parent.path}${Platform.pathSeparator}scripture_forge',
+      );
+      final directory = Platform.isWindows && await legacy.exists()
+          ? legacy
+          : support;
+      await directory.create(recursive: true);
+      stateFile = File('${directory.path}${Platform.pathSeparator}estudo.json');
+      preferencesFile = File(
+        '${directory.path}${Platform.pathSeparator}preferencias.json',
+      );
+      westminsterFile = File(
+        '${directory.path}${Platform.pathSeparator}westminster.wts',
+      );
+      if (await westminsterFile.exists()) {
+        try {
+          westminster = await compute(
+            WestminsterMorphology.parse,
+            await westminsterFile.readAsString(),
+          );
+        } on FormatException {
+          // A damaged optional module must not prevent opening the library.
+        } on FileSystemException {
+          // The file may have been moved while the library was starting.
+        }
       }
-    }
-    lxtFile = File('${directory.path}${Platform.pathSeparator}lxt.json.gz');
-    if (await lxtFile.exists()) {
-      try {
-        final bytes = await lxtFile.readAsBytes();
-        final verses = await compute(parseLxt, (
-          bytes: bytes,
-          lexicon: greekLexicon,
-        ));
-        registerLxt(verses, await buildBgt(verses));
-      } on FormatException {
-        // A damaged optional edition can be reimported from Arquivo.
-      } on FileSystemException {
-        // The optional edition may have been removed during startup.
+      lxtFile = File('${directory.path}${Platform.pathSeparator}lxt.json.gz');
+      if (await lxtFile.exists()) {
+        try {
+          final bytes = await lxtFile.readAsBytes();
+          final verses = await compute(parseLxt, (
+            bytes: bytes,
+            lexicon: greekLexicon,
+          ));
+          registerLxt(verses, await buildBgt(verses));
+        } on FormatException {
+          // A damaged optional edition can be reimported from Arquivo.
+        } on FileSystemException {
+          // The optional edition may have been removed during startup.
+        }
       }
     }
     if (!library.editions.containsKey(bgtEdition)) {
       library.editions[bgtEdition] = await buildBgt(const {});
       library.sources[bgtEdition] = 'Transliteração grega em alfabeto latino · NT: Robinson–Pierpont 2005 (NTB)';
     }
-    if (await stateFile.exists()) {
-      final saved = jsonDecode(
-        await stateFile.readAsString(encoding: utf8),
-      ) as Map<String, dynamic>;
-      imports.addAll(List<String>.from(saved['imports'] as List));
-      for (final source in (saved['localResources'] as List? ?? [])) {
-        localResources.add(
-          LocalResource.fromJson(Map<String, dynamic>.from(source as Map)),
-        );
-      }
-      notes.addAll(Map<String, String>.from(saved['notes'] as Map));
-      chapterNotes.addAll(
-        Map<String, String>.from((saved['chapterNotes'] ?? {}) as Map),
-      );
-      final savedCards = (saved['cards'] ?? {}) as Map;
-      for (final entry in savedCards.entries) {
-        cards[entry.key as String] = VocabularyCard.fromJson(
-          Map<String, dynamic>.from(entry.value as Map),
-        );
-      }
-      bookmarks.addAll(
-        Map<String, String>.from((saved['bookmarks'] ?? {}) as Map),
-      );
-      glossary.addAll(
-        Map<String, String>.from((saved['glossary'] ?? {}) as Map),
-      );
-      syntaxSource = (saved['syntaxSource'] as String?) ?? '';
-      final savedLists = (saved['verseLists'] ?? {}) as Map;
-      for (final entry in savedLists.entries) {
-        verseLists[entry.key as String] = List<String>.from(
-          entry.value as List,
-        );
-      }
-      for (final source in imports) {
-        library.importEdition(source);
-      }
-      final session = saved['workspaceSession'];
-      if (session is Map<String, dynamic>) loadWorkspaceSession(session);
-      if (saved['savedStudies'] case final Map<String, dynamic> stored) {
-        for (final entry in stored.entries) {
-          if (entry.value case final Map<String, dynamic> data) {
-            savedStudies[entry.key] = data;
-          }
+    if (!kIsWeb) {
+      if (await stateFile.exists()) {
+        final saved = jsonDecode(
+          await stateFile.readAsString(encoding: utf8),
+        ) as Map<String, dynamic>;
+        imports.addAll(List<String>.from(saved['imports'] as List));
+        for (final source in (saved['localResources'] as List? ?? [])) {
+          localResources.add(
+            LocalResource.fromJson(Map<String, dynamic>.from(source as Map)),
+          );
         }
-      } else if (session is Map<String, dynamic>) {
-        savedStudies['Sessão anterior'] = session;
+        notes.addAll(Map<String, String>.from(saved['notes'] as Map));
+        chapterNotes.addAll(
+          Map<String, String>.from((saved['chapterNotes'] ?? {}) as Map),
+        );
+        final savedCards = (saved['cards'] ?? {}) as Map;
+        for (final entry in savedCards.entries) {
+          cards[entry.key as String] = VocabularyCard.fromJson(
+            Map<String, dynamic>.from(entry.value as Map),
+          );
+        }
+        bookmarks.addAll(
+          Map<String, String>.from((saved['bookmarks'] ?? {}) as Map),
+        );
+        glossary.addAll(
+          Map<String, String>.from((saved['glossary'] ?? {}) as Map),
+        );
+        syntaxSource = (saved['syntaxSource'] as String?) ?? '';
+        final savedLists = (saved['verseLists'] ?? {}) as Map;
+        for (final entry in savedLists.entries) {
+          verseLists[entry.key as String] = List<String>.from(
+            entry.value as List,
+          );
+        }
+        for (final source in imports) {
+          library.importEdition(source);
+        }
+        final session = saved['workspaceSession'];
+        if (session is Map<String, dynamic>) loadWorkspaceSession(session);
+        if (saved['savedStudies'] case final Map<String, dynamic> stored) {
+          for (final entry in stored.entries) {
+            if (entry.value case final Map<String, dynamic> data) {
+              savedStudies[entry.key] = data;
+            }
+          }
+        } else if (session is Map<String, dynamic>) {
+          savedStudies['Sessão anterior'] = session;
+        }
       }
     }
     await loadPreferences();
@@ -541,6 +545,7 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Future<void> loadPreferences() async {
+    if (kIsWeb) return;
     try {
       if (await preferencesFile.exists()) {
         final data = jsonDecode(
@@ -656,6 +661,7 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   void savePreferences({bool confirm = false}) {
+    if (kIsWeb) return;
     final data = jsonEncode({
       'lastSearch': lastSearchSnapshot,
       'fontFamily': fontFamily,
@@ -708,6 +714,10 @@ class _StudyScreenState extends State<StudyScreen>
     List<LocalResource>? savedResources,
   }) async {
     if (saving) return;
+    if (kIsWeb) {
+      if (mounted) setState(apply);
+      return;
+    }
     setState(() => saving = true);
     try {
       final temporary = File('${stateFile.path}.tmp');
@@ -831,6 +841,10 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Future<void> importLxt() async {
+    if (kIsWeb) {
+      message('A Septuaginta LXT local não pode ser instalada na versão web.');
+      return;
+    }
     setState(() => importingLxt = true);
     try {
       final file = await openFile(
@@ -1030,7 +1044,7 @@ class _StudyScreenState extends State<StudyScreen>
         (name, text, compression),
       );
       if (!mounted) return;
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
         final saved = await const MethodChannel('scripture_forge/export')
             .invokeMethod<bool>('save', {'name': fileName, 'bytes': bytes});
         if (saved != true) return;
