@@ -217,7 +217,7 @@ equivalentes incluem [Cambridge inglês–português](https://dictionary.cambrid
 
 ## Significados do Wikcionário (grego e hebraico/aramaico)
 
-As glosas de `wiktionary_pt.json.gz` vêm das definições dos verbetes
+As glosas de `dicionario_pt.json.gz` vêm das definições dos verbetes
 de grego antigo e de hebraico/aramaico bíblico do [Wikcionário](https://www.wiktionary.org/) (inglês e
 português, CC BY-SA 4.0), traduzidas para o português: verbos sempre no
 infinitivo, substantivos e adjetivos no singular, sem anglicismos nem

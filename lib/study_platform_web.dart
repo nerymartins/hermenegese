@@ -12,6 +12,7 @@ extension type _Storage(JSObject _) implements JSObject {
   external void download(JSString name, JSUint8Array bytes);
   external JSPromise<JSString> version();
   external JSPromise<JSString> bible(JSString query);
+  external JSPromise<JSUint8Array> fetchBytes(JSString path);
   external void trackBible(JSString token, JSString legacyId);
 }
 
@@ -25,6 +26,9 @@ Future<String> loadWebVersion() async =>
 
 Future<String> requestOnlineBible(String query) =>
     _storage.bible(query.toJS).toDart.then((value) => value.toDart);
+
+Future<Uint8List> fetchStudyBytes(String path) async =>
+    (await _storage.fetchBytes(path.toJS).toDart).toDart;
 
 void trackOnlineBible(String token, String legacyId) =>
     _storage.trackBible(token.toJS, legacyId.toJS);

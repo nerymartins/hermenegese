@@ -15,4 +15,7 @@ void downloadStudyFile(String filename, Uint8List bytes) =>
 
 Future<String> requestOnlineBible(String query) async => '{}';
 
+Future<Uint8List> fetchStudyBytes(String path) =>
+    throw UnsupportedError('O arquivo único de inicialização é da web.');
+
 void trackOnlineBible(String token, String legacyId) {}

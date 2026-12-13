@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera assets/corpora/wiktionary_pt.json.gz a partir das glosas traduzidas.
+"""Gera assets/corpora/dicionario_pt.json.gz a partir das glosas traduzidas.
 
 Uso:
     python tools/prepare_wiktionary_pt.py <traducoes.json> [saida]
@@ -23,7 +23,7 @@ def main() -> None:
     destino = (
         pathlib.Path(sys.argv[2])
         if len(sys.argv) > 2
-        else pathlib.Path("assets/corpora/wiktionary_pt.json.gz")
+        else pathlib.Path("assets/corpora/dicionario_pt.json.gz")
     )
     data = json.loads(source.read_text(encoding="utf-8"))
     out = {}

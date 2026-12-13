@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:archive/archive.dart' show ZipDecoder;
 import 'package:flutter/services.dart';
 
 import 'inflate.dart';
 import 'run_isolated.dart';
+import 'study_platform.dart' show fetchStudyBytes;
 
 import 'apparatus.dart';
 import 'book_names.dart';
@@ -56,6 +59,61 @@ const _corpora = [
   ),
 ];
 
+/// Name of the single-file startup archive built for the web
+/// (`library-<hash>.zip`, passed by `tools/build-study.sh`). Empty on
+/// desktop, where the individual assets are loaded directly.
+const _startupArchive = String.fromEnvironment('STUDY_STARTUP_ARCHIVE');
+
+/// Retries [action] a few times. The hosting CDN intermittently
+/// answers asset requests with HTTP 429, which must not abort the
+/// whole library load.
+Future<T> _withRetry<T>(Future<T> Function() action) async {
+  Object? lastError;
+  for (var attempt = 0; attempt < 4; attempt++) {
+    try {
+      return await action();
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) {
+        await Future<void>.delayed(Duration(milliseconds: 400 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastError!;
+}
+
+/// Loads every startup corpus from the single archive built for the
+/// web build, reducing the initial load to one request. Returns null
+/// when the archive cannot be used, so callers fall back to the
+/// individual asset files.
+Future<({Map<String, Uint8List> files, String sample})?> _tryStartupArchive(
+  String name,
+) async {
+  try {
+    final bytes = await _withRetry(
+      () => fetchStudyBytes('assets/assets/corpora/$name'),
+    );
+    final archive = ZipDecoder().decodeBytes(bytes);
+    final files = <String, Uint8List>{};
+    String? sample;
+    for (final entry in archive.files) {
+      if (!entry.isFile) continue;
+      final content = Uint8List.fromList((entry.content as List).cast<int>());
+      if (entry.name == 'assets/biblioteca.json') {
+        sample = utf8.decode(content);
+      } else if (entry.name.startsWith('assets/corpora/') &&
+          entry.name.endsWith('.json.gz')) {
+        final base = entry.name.substring('assets/corpora/'.length);
+        files[base.substring(0, base.length - '.json.gz'.length)] = content;
+      }
+    }
+    if (sample == null || files.isEmpty) return null;
+    return (files: files, sample: sample);
+  } catch (_) {
+    return null;
+  }
+}
+
 Future<
   ({
     Library library,
@@ -70,27 +128,43 @@ Future<
   })
 >
 loadBundledLibrary() async {
-  final files = {
-    for (final id in [
-      ..._corpora.map((corpus) => corpus.id),
-      'strongs',
-      'hebrew_strongs',
-      'uhal',
-      'ubs_pt',
-      'glossario_pt',
-      'wiktionary_pt',
-      'bdb',
-      'hebrew_morphology',
-      'cross_references',
-      'tsk_references',
-      'wlc_versification',
-      'lxx_versification',
-      'greek_apparatus',
-    ])
-      id: (await rootBundle.load('assets/corpora/$id.json.gz')).buffer
-          .asUint8List(),
-  };
-  final sample = await rootBundle.loadString('assets/biblioteca.json');
+  final ids = [
+    ..._corpora.map((corpus) => corpus.id),
+    'strongs',
+    'hebrew_strongs',
+    'uhal',
+    'ubs_pt',
+    'glossario_pt',
+    'dicionario_pt',
+    'bdb',
+    'hebrew_morphology',
+    'cross_references',
+    'tsk_references',
+    'wlc_versification',
+    'lxx_versification',
+    'greek_apparatus',
+  ];
+  final startup = _startupArchive.isEmpty
+      ? null
+      : await _tryStartupArchive(_startupArchive);
+  final Map<String, Uint8List> files;
+  final String sample;
+  if (startup != null && ids.every(startup.files.containsKey)) {
+    files = {for (final id in ids) id: startup.files[id]!};
+    sample = startup.sample;
+  } else {
+    files = {
+      for (final id in ids)
+        id: await _withRetry(
+          () async =>
+              (await rootBundle.load('assets/corpora/$id.json.gz')).buffer
+                  .asUint8List(),
+        ),
+    };
+    sample = await _withRetry(
+      () => rootBundle.loadString('assets/biblioteca.json'),
+    );
+  }
   return runIsolated(() {
     Object? read(String id) => jsonDecode(utf8.decode(gunzipBytes(files[id]!)));
     final lexicon = read('strongs') as Map<String, dynamic>;
@@ -155,7 +229,7 @@ loadBundledLibrary() async {
       apparatus: GreekApparatus(
         read('greek_apparatus') as Map<String, dynamic>,
       ),
-      wiktionaryGlosses: (read('wiktionary_pt') as Map<String, dynamic>).map(
+      wiktionaryGlosses: (read('dicionario_pt') as Map<String, dynamic>).map(
         (code, senses) => MapEntry(code, [
           for (final sense in (senses as List).cast<List>())
             sense.cast<String>(),
