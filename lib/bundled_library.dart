@@ -91,8 +91,10 @@ Future<({Map<String, Uint8List> files, String sample})?> _tryStartupArchive(
   String name,
 ) async {
   try {
+    // Streamed by api.php: the static CDN path intermittently
+    // answers these objects with HTTP 429.
     final bytes = await _withRetry(
-      () => fetchStudyBytes('assets/assets/corpora/$name'),
+      () => fetchStudyBytes('../api.php?action=asset&name=$name'),
     );
     final archive = ZipDecoder().decodeBytes(bytes);
     final files = <String, Uint8List>{};
