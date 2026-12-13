@@ -1681,7 +1681,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'διέρχομαι',
     ),
-    'διελθῃσ': (
+    'διελθησ': (
       [
         ['atravessar'],
       ],
@@ -1945,7 +1945,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'τιτρώσκω',
     ),
-    'τρωσῃ': (
+    'τρωση': (
       [
         ['ferir'],
       ],
@@ -2366,7 +2366,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'διαρρήγνυμι',
     ),
-    'διεῤῥηξεν': (
+    'διερρηξεν': (
       [
         ['rasgar'],
       ],
@@ -2774,7 +2774,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'Χωρήβ',
     ),
-    'ιαϊρ': (
+    'ιαιρ': (
       [
         ['Jair'],
       ],
@@ -3104,7 +3104,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'χωνευτός',
     ),
-    'προσχες': (
+    'προσχεσ': (
       [
         ['advertir'],
       ],
@@ -3122,7 +3122,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'λέγω',
     ),
-    'οἰμμοι': (
+    'οιμμοι': (
       [
         ['ai'],
       ],
@@ -3585,7 +3585,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'στίχος',
     ),
-    'αμναδας': (
+    'αμναδασ': (
       [
         ['cordeira'],
       ],
@@ -3741,7 +3741,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'Ὤρήβ',
     ),
-    'χους': (
+    'χουσ': (
       [
         ['Cuxe'],
       ],
