@@ -68,7 +68,7 @@ def main():
         if parts
     }
     data = json.dumps(index, ensure_ascii=False, separators=(",", ":")).encode()
-    (CORPORA / "lexical_glosses_pt.json.gz").write_bytes(gzip.compress(data, mtime=0))
+    (CORPORA / "glossario_pt.json.gz").write_bytes(gzip.compress(data, mtime=0))
 
 
 if __name__ == "__main__":
