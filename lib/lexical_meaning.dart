@@ -8959,7 +8959,11 @@ const _reviewedGlosses = {
     'purificação': 'purificação',
     'expiação': 'purificação',
   },
-  'G51': {'pecar através da ignorância': 'pecado por ignorância'},
+  'G51': {
+    'pecar através da ignorância': 'pecado por ignorância',
+    'falta de ignorância': '',
+    'de supervisão': '',
+  },
   'G52': {
     'ser ignorante de': '',
     'para ser ignorante de': '',
@@ -10577,7 +10581,11 @@ const _reviewedGlosses = {
     'dreno': 'tirar água',
     'escape': 'tirar água',
   },
-  'G502': {'navio': '', 'recipiente de enfardar': ''},
+  'G502': {
+    'navio': '',
+    'recipiente de enfardar': 'recipiente',
+    'recipiente': 'recipiente',
+  },
   'G503': {
     'vento': '',
     'enfrentar por exemplo': 'enfrentar',
@@ -10585,7 +10593,17 @@ const _reviewedGlosses = {
   },
   'G504': {'seca': ''},
   'G505': {'não desmontado': ''},
-  'G510': {'interior': '', 'terras altas': '', 'mais remoto': ''},
+  'G510': {
+    'interior': '',
+    'terras altas': '',
+    'mais remoto': 'superior',
+    'superior': 'superior',
+    'alto': 'superior',
+    'administrado pela boca': '',
+    'medicamento que produz efeito para cima': '',
+    'emético': '',
+    'upland': '',
+  },
   'G513': {
     'comparar G4486': '',
     'comparar g4486': '',
@@ -61130,6 +61148,12 @@ const _reviewedGlosses = {
     'lamentar': 'ser miserável',
     'ser infeliz': 'ser miserável',
     'perceber a própria miséria': 'ser miserável',
+    'passar por trabalho forçados': 'sofrer',
+    'sofrer dificuldad ou angústia': 'sofrer',
+    'cansar': 'sofrer',
+    'desgastar': 'sofrer',
+    'ficar muito angustiado': 'sofrer',
+    'sofrer': 'sofrer',
   },
   'G5004': {
     'dificuldade': 'sofrimento',
@@ -61196,7 +61220,11 @@ const _reviewedGlosses = {
   },
   'G5022': {'boi': 'touro'},
   'G5023': {'estas coisas': 'este', 'ou seja': 'este'},
-  'G5027': {'local de enterro': 'sepultamento', 'sepultamento': 'sepultamento'},
+  'G5027': {
+    'local de enterro': 'sepultamento',
+    'sepultamento': 'sepultamento',
+    'enterramento': 'sepultamento',
+  },
   'G5029': {
     'possivelmente': 'talvez',
     'em breve': 'talvez',
@@ -61222,6 +61250,9 @@ const _reviewedGlosses = {
     'símbolo': 'prova',
     'critério de certeza': 'prova',
     'prova convincente': 'prova',
+    'sinal certo': 'prova',
+    'prova': 'prova',
+    'prova demonstrativa': 'prova',
   },
   'G5040': {
     'meu querido amigo': 'meu filho',
@@ -61263,6 +61294,7 @@ const _reviewedGlosses = {
     'totalmente': 'completamente',
     'inteiramente': 'completamente',
     'sem vacilar': 'completamente',
+    'completamente': 'completamente',
   },
   'G5051': {
     'perfeito': 'consumador',
@@ -61281,7 +61313,14 @@ const _reviewedGlosses = {
     'terminar a vida por': 'morrer',
     'expirar': 'morrer',
   },
-  'G5054': {'falecimento': 'morte', 'decease': 'morte'},
+  'G5054': {
+    'falecimento': 'morte',
+    'decease': 'morte',
+    'fim': '',
+    'rescisão': '',
+    'ponta': '',
+    'extremidade': '',
+  },
   'G5057': {
     'administração': 'cobrador de impostos',
     'administração fiscal': 'cobrador de impostos',
@@ -61316,11 +61355,19 @@ const _reviewedGlosses = {
     'rei espartano tinham um de milho': 'quarto',
     'e um de vinho no dia 1 e 7 do mês': 'quarto',
   },
-  'G5068': {'de quatro cantos': 'quadrado'},
+  'G5068': {
+    'de quatro cantos': 'quadrado',
+    'quadrilátero': 'quadrado',
+    'quadrangular': 'quadrado',
+    'quadrado': 'quadrado',
+  },
   'G5069': {
     'pelotão': 'grupo de quatro soldados',
     'quaternião ou pelotão de quatro soldados romanos':
         'grupo de quatro soldados',
+    'guarda de soldado': 'grupo de quatro soldados',
+    'número de quatro': 'grupo de quatro soldados',
+    'quaternião': 'grupo de quatro soldados',
   },
   'G5070': {'quatro vezes mil': 'quatro mil'},
   'G5071': {'400': 'quatrocentos'},
@@ -61344,13 +61391,23 @@ const _reviewedGlosses = {
     'astúcia': 'arte',
   },
   'G5079': {'fundador': 'artesão', 'trapaceiro': 'artesão'},
-  'G5080': {'ficar líquido': 'derreter', 'liquefação': 'derreter'},
+  'G5080': {
+    'ficar líquido': 'derreter',
+    'liquefação': 'derreter',
+    'derreter': 'derreter',
+    'dissolver': 'derreter',
+    'causar o desperdício ou o desmaio': '',
+  },
   'G5081': {
     'claramente': 'com clareza',
     'distintamente': 'com clareza',
     'de uma forma muito brilhante': 'com clareza',
   },
-  'G5086': {'pertencente ao rio tiberis ou tiber': '', 'imperador romano': ''},
+  'G5086': {
+    'pertencente ao rio tiberis ou tiber': '',
+    'imperador romano': '',
+    'tibério': 'Tibério',
+  },
   'G5089': {
     'escolher': 'arrancar',
     'puxar': 'arrancar',
@@ -61377,7 +61434,7 @@ const _reviewedGlosses = {
     'querido a deus': '',
     'cristão': '',
   },
-  'G5096': {'valioso': '', 'cristão': ''},
+  'G5096': {'valioso': '', 'cristão': '', 'timão': 'Timão'},
   'G5097': {
     'punição': 'punir',
     'proteger a honra da pessoa': 'punir',
@@ -61388,12 +61445,22 @@ const _reviewedGlosses = {
     'aliviar': 'vingar',
     'prestar assistência médica': 'vingar',
   },
-  'G5098': {'punir': 'punição', 'vindicação': 'punição', 'sanção': 'punição'},
+  'G5098': {
+    'punir': 'punição',
+    'vindicação': 'punição',
+    'sanção': 'punição',
+    'vingança': 'punição',
+    'pena': 'punição',
+    'punição': 'punição',
+    'tortura': '',
+    'ajuda': '',
+  },
   'G5099': {
     'sofrer': 'pagar penalidade',
     'experiência de retribuição': 'pagar penalidade',
     'pagar um preço': 'pagar penalidade',
     'penalidade': 'pagar penalidade',
+    'ser punido com': 'pagar penalidade',
   },
   'G5103': {'titus': 'Tito', 'cristão': ''},
   'G5105': {
@@ -61420,8 +61487,18 @@ const _reviewedGlosses = {
     'distintivo': 'de tal tipo',
     'tal-como então': 'de tal tipo',
     'tão grande': 'de tal tipo',
+    'tal': 'de tal tipo',
+    'seguinte': 'de tal tipo',
+    'deste tipo ou tipo': 'de tal tipo',
+    'tão mau': '',
   },
-  'G5109': {'impostor': 'hipócrita'},
+  'G5109': {
+    'impostor': '',
+    'parede': 'parede',
+    'partição': 'parede',
+    'hipócrita': '',
+    'lado de um navio': '',
+  },
   'G5110': {
     'juros sobre o dinheiro emprestado': 'juros',
     'parto': 'juro',
@@ -61438,10 +61515,16 @@ const _reviewedGlosses = {
   'G5112': {
     'com maior confiança do que o contrário': 'ousadamente',
     'mais ousadamente': 'ousadamente',
+    'ousadamente': 'ousadamente',
   },
-  'G5113': {'homem ousado': 'pessoa ousada'},
+  'G5113': {
+    'homem ousado': 'pessoa ousada',
+    'ousado': 'pessoa ousada',
+    'aventureiro': 'pessoa ousada',
+    'pessoa ousada': 'pessoa ousada',
+  },
   'G5114': {'corte': 'afiado', 'mais aguçado': 'afiado'},
-  'G5116': {'jóia': 'topázio', 'crisolita': 'topázio'},
+  'G5116': {'jóia': 'topázio', 'crisolita': 'topázio', 'topaz': 'topázio'},
   'G5119': {
     'momento em que': 'então',
     'no momento em que': 'então',
@@ -61461,7 +61544,11 @@ const _reviewedGlosses = {
     'parte da orelha': 'bode',
     'tragu': 'bode',
   },
-  'G5133': {'corretor de dinheiro ou banqueiro': 'banqueiro'},
+  'G5133': {
+    'corretor de dinheiro ou banqueiro': 'banqueiro',
+    'banqueiro': 'banqueiro',
+    'cambista de dinheiro': 'banqueiro',
+  },
   'G5135': {'ferida': 'ferir', 'infligir uma ferida': 'ferir'},
   'G5136': {
     'para expor': 'expor',
@@ -61504,6 +61591,10 @@ const _reviewedGlosses = {
   'G5149': {
     'raspar os dentes': 'ranger os dentes',
     'ranger': 'ranger os dentes',
+    'gritar': '',
+    'chorar': '',
+    'quebrar': '',
+    'ao twang': '',
   },
   'G5150': {'espaço de três meses': 'durante três meses'},
   'G5152': {
@@ -66854,8 +66945,17 @@ const _reviewedGlosses = {
   'G5115': {
     'arco': 'arco',
     'um arco (aparentemente como o tecido mais simples)': 'arco',
+    'arco- íri': '',
+    'tudo o que é curvado ou arqueado': '',
   },
-  'G5134': {'ferida': 'ferida', 'uma ferida': 'ferida'},
+  'G5134': {
+    'ferida': 'ferida',
+    'uma ferida': 'ferida',
+    'dor': '',
+    'golpe pesado': '',
+    'derrota': '',
+    'acusação por ferimento': '',
+  },
   'G5140': {'três': 'três', '"três"': 'três', 'trê': 'três'},
   'G5144': {'trinta': 'trinta'},
   'G5145': {'trezentos': 'trezentos'},
@@ -76793,6 +76893,18 @@ const _reviewedGlosses = {
     'reconciliação': 'conciliar',
   },
   'G4955': {'rebelde': 'rebelde', 'insurrectionist': 'rebelde'},
+  'G5033': {
+    'mais rápido': 'mais rapidamente',
+    'logo que': 'mais rapidamente',
+    'mais rapidamente': 'mais rapidamente',
+  },
+  'G5036': {
+    'rápido': 'rápido',
+    'em pouco tempo': 'rápido',
+    'em breve': 'rápido',
+    'em pouco tempo: em breve': 'rápido',
+  },
+  'G5122': {'nome': 'nome'},
 };
 
 const _reviewedCompoundGlosses = {
