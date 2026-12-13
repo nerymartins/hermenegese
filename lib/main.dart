@@ -396,6 +396,78 @@ class _StudyScreenState extends State<StudyScreen>
   List<OnlineBible> get orderedOnlineBibles =>
       orderOnlineBibles(visibleOnlineBibles);
 
+  /// Senses for LXX-only forms that have no Strong number at all (so
+  /// no Wiktionary/UBS entry can be keyed by code), researched in
+  /// Wiktionary PT → DE → EN. Key: normalized form stem (final sigma
+  /// folds to σ). Value: (senses, citation lemma). One simple
+  /// Portuguese equivalent per sense, no compound paraphrases.
+  static const _lxxOnlyFormGlosses = <String, (List<List<String>>, String)>{
+    'ακατασκευαστ': (
+      [
+        ['despreparado'],
+      ],
+      'ἀκατασκεύαστος',
+    ),
+    'akataskeuast': (
+      [
+        ['despreparado'],
+      ],
+      'ἀκατασκεύαστος',
+    ),
+    'στεαρ': (
+      [
+        ['gordura'],
+      ],
+      'στέαρ',
+    ),
+    'στεατο': (
+      [
+        ['gordura'],
+      ],
+      'στέαρ',
+    ),
+    'προσταγματ': (
+      [
+        ['decreto'],
+      ],
+      'πρόσταγμα',
+    ),
+    'διαψαλμα': (
+      [
+        ['interlúdio'],
+      ],
+      'διάψαλμα',
+    ),
+    'κριον': (
+      [
+        ['carneiro'],
+        ['aríete'],
+      ],
+      'κριός',
+    ),
+    'κριοι': (
+      [
+        ['carneiro'],
+        ['aríete'],
+      ],
+      'κριός',
+    ),
+    'κριου': (
+      [
+        ['carneiro'],
+        ['aríete'],
+      ],
+      'κριός',
+    ),
+    'κριων': (
+      [
+        ['carneiro'],
+        ['aríete'],
+      ],
+      'κριός',
+    ),
+  };
+
   late final UbsLexicon ubs;
   late final Map<String, List<String>> portugueseGlosses;
   late final Map<String, List<List<String>>> wiktionaryGlosses;
@@ -5071,12 +5143,12 @@ class _StudyScreenState extends State<StudyScreen>
         showLexicalSource((isHebrew || isAramaic) ? 'ubsHebrew' : 'ubsGreek')
         ? wiktionaryGlosses[strongKey(lexicalWord?.strong ?? '')]
         : null;
-    // ἀκατασκεύαστος (LXX Gen 1:2) has no Strong lemma in the SWORD
-    // module (token without `lemma`), so no source above carries its
-    // meaning. The German Wiktionary (senses: "nicht vollendet;
-    // unbearbeitet, roh"; LSJ: "not prepared") defines it as an
-    // adjective; inject that single sense for this exact form only
-    // (Greek script in the LXX, Latin script in the transliteration).
+    // Forms whose lemma exists only in the Septuagint (no Strong
+    // number in the SWORD module, so no source above carries their
+    // meaning) get their researched senses from _lxxOnlyFormGlosses
+    // (Wiktionary PT → DE → EN), matched on the normalized stem
+    // (normalize() folds final sigma ς to σ). E.g. ἀκατασκεύαστος
+    // (DE: "nicht vollendet; unbearbeitet, roh") = "despreparado".
     final selectedFormKey = normalize(
       [
         lexicalWord?.form ?? '',
@@ -5085,10 +5157,10 @@ class _StudyScreenState extends State<StudyScreen>
         word?.lemma ?? '',
       ].join(' '),
     );
-    // NB: normalize() folds final sigma ς to σ, so match on the stem.
-    final isAkataskeuastos =
-        selectedFormKey.contains('ακατασκευαστ') ||
-        selectedFormKey.contains('akataskeuast');
+    final lxxOnlyGloss = _lxxOnlyFormGlosses.entries
+        .where((entry) => selectedFormKey.contains(entry.key))
+        .firstOrNull
+        ?.value;
     // Gendered personal pronouns: the dictionary entry (Strong) does
     // not split by gender, but the occurrence does (MorphHB Pp3ms /
     // Pp3fs, Pp3mp / Pp3fp, …). For הוּא/הִוא (H1931/H1932) the
@@ -5179,10 +5251,8 @@ class _StudyScreenState extends State<StudyScreen>
         ? [
             [articleGloss],
           ]
-        : (isAkataskeuastos && wiktionarySenses == null)
-        ? [
-            ['não preparado'],
-          ]
+        : (lxxOnlyGloss != null && wiktionarySenses == null)
+        ? lxxOnlyGloss.$1
         : genderedGreekSenses() ??
               (isFemininePronounOccurrence && wiktionarySenses != null
                   ? [
@@ -5280,10 +5350,10 @@ class _StudyScreenState extends State<StudyScreen>
               : selectedTransliteration
               ? 'Nominativo: ${transliterateGreek(lexicalWord.lemma)}'
               : 'Nominativo ${lexicalSpelling(lexicalWord.lemma)}'
-        : isAkataskeuastos
+        : lxxOnlyGloss != null
         ? (selectedTransliteration
-              ? 'Nominativo: ${transliterateGreek('ἀκατασκεύαστος')}'
-              : 'Nominativo ἀκατασκεύαστος')
+              ? '${isVerbWord ? 'Infinitivo' : 'Nominativo'}: ${transliterateGreek(lxxOnlyGloss.$2)}'
+              : '${isVerbWord ? 'Infinitivo' : 'Nominativo'} ${lexicalSpelling(lxxOnlyGloss.$2)}')
         : '';
 
     final usage = word == null ? null : hebrewExamples[word.strong];
