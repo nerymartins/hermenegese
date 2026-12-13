@@ -2036,6 +2036,9 @@ class GreekFormLemmatizer {
     'εισηνεγκεν\u0000VAI-AAI3S': 'G1533', // manual batch7
     'επεταξεν\u0000VAI-AAI3S': 'G2004', // manual batch7
     'καταβησεται\u0000VF-FMI3S': 'G2597', // manual batch7
+    'εξελευση\u0000VF-FMI2S': 'G1831', // manual batch9
+    'εισηλθοσαν\u0000VBI-AAI3P': 'G1525', // manual batch9
+    'λευιτου\u0000N1M-GSM': 'G3019', // manual batch9
     // Batch 6: exact NT form matches.
     'α\u0000I': 'G3739', // batch6 NT exact
     'αγαπησει\u0000N3I-DSF': 'G25', // batch6 NT exact
