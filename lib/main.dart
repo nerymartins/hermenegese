@@ -420,7 +420,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'στέαρ',
     ),
-    'στεατο': (
+    'στεατ': (
       [
         ['gordura'],
       ],
@@ -465,6 +465,303 @@ class _StudyScreenState extends State<StudyScreen>
         ['aríete'],
       ],
       'κριός',
+    ),
+    'τε': (
+      [
+        ['e'],
+      ],
+      'τέ',
+    ),
+    'ενθεν': (
+      [
+        ['daí'],
+      ],
+      'ἔνθεν',
+    ),
+    'αιγων': (
+      [
+        ['cabra'],
+      ],
+      'αἴξ',
+    ),
+    'αιγας': (
+      [
+        ['cabra'],
+      ],
+      'αἴξ',
+    ),
+    'αιγα': (
+      [
+        ['cabra'],
+      ],
+      'αἴξ',
+    ),
+    'αιγεσ': (
+      [
+        ['cabra'],
+      ],
+      'αἴξ',
+    ),
+    'πεδιον': (
+      [
+        ['planície'],
+      ],
+      'πεδίον',
+    ),
+    'πεδιω': (
+      [
+        ['planície'],
+      ],
+      'πεδίον',
+    ),
+    'πεδιου': (
+      [
+        ['planície'],
+      ],
+      'πεδίον',
+    ),
+    'πεδια': (
+      [
+        ['planície'],
+      ],
+      'πεδίον',
+    ),
+    'λακκον': (
+      [
+        ['cisterna'],
+      ],
+      'λάκκος',
+    ),
+    'λακκοσ': (
+      [
+        ['cisterna'],
+      ],
+      'λάκκος',
+    ),
+    'λακκου': (
+      [
+        ['cisterna'],
+      ],
+      'λάκκος',
+    ),
+    'λακκω': (
+      [
+        ['cisterna'],
+      ],
+      'λάκκος',
+    ),
+    'λακκοι': (
+      [
+        ['cisterna'],
+      ],
+      'λάκκος',
+    ),
+    'λακκων': (
+      [
+        ['cisterna'],
+      ],
+      'λάκκος',
+    ),
+    // Biblical proper names without a Strong number: the simple
+    // Portuguese name is the equivalent (Wiktionary PT → DE → EN
+    // order verified where an entry exists).
+    'ιωναθ': (
+      [
+        ['Jônatas'],
+      ],
+      'Ἰωνάθαν',
+    ),
+    'μωαβ': (
+      [
+        ['Moabe'],
+      ],
+      'Μωάβ',
+    ),
+    'μωαβιτ': (
+      [
+        ['moabita'],
+      ],
+      'Μωαβίτης',
+    ),
+    'γαλααδ': (
+      [
+        ['Gileade'],
+      ],
+      'Γαλαάδ',
+    ),
+    'γαλααδιτ': (
+      [
+        ['gileadita'],
+      ],
+      'Γαλααδίτης',
+    ),
+    'σιωνα': (
+      [
+        ['Sião'],
+      ],
+      'Σιών',
+    ),
+    'σιων': (
+      [
+        ['Sião'],
+      ],
+      'Σιών',
+    ),
+    'αβιμελεχ': (
+      [
+        ['Abimeleque'],
+      ],
+      'Ἀβιμέλεχ',
+    ),
+    'αμμωνιτ': (
+      [
+        ['amonita'],
+      ],
+      'Ἀμμωνίτης',
+    ),
+    'αμμων': (
+      [
+        ['Amom'],
+      ],
+      'Ἀμμών',
+    ),
+    'ιωαβ': (
+      [
+        ['Joabe'],
+      ],
+      'Ἰωάβ',
+    ),
+    'ναβουχοδονοσορ': (
+      [
+        ['Nabucodonosor'],
+      ],
+      'Ναβουχοδονοσορ',
+    ),
+    'γεδεων': (
+      [
+        ['Gideão'],
+      ],
+      'Γεδεών',
+    ),
+    'δαν': (
+      [
+        ['Dã'],
+      ],
+      'Δάν',
+    ),
+    'αβεσσαλωμ': (
+      [
+        ['Absalão'],
+      ],
+      'Ἀβεσσαλώμ',
+    ),
+    'ασσυρι': (
+      [
+        ['assírio'],
+      ],
+      'Ἀσσύριος',
+    ),
+    'ησαυ': (
+      [
+        ['Esaú'],
+      ],
+      'Ἠσαῦ',
+    ),
+    'ιεροβοαμ': (
+      [
+        ['Jeroboão'],
+      ],
+      'Ἱεροβοάμ',
+    ),
+    'ελισαι': (
+      [
+        ['Eliseu'],
+      ],
+      'Ἐλισαῖος',
+    ),
+    'αχααβ': (
+      [
+        ['Acabe'],
+      ],
+      'Ἀχαάβ',
+    ),
+    'ιωας': (
+      [
+        ['Joás'],
+      ],
+      'Ἰωάς',
+    ),
+    'χεβρων': (
+      [
+        ['Hebrom'],
+      ],
+      'Χεβρών',
+    ),
+    'ηλιου': (
+      [
+        ['Elias'],
+      ],
+      'Ἠλίας',
+    ),
+    'ηλιαν': (
+      [
+        ['Elias'],
+      ],
+      'Ἠλίας',
+    ),
+    'ηλιασ': (
+      [
+        ['Elias'],
+      ],
+      'Ἠλίας',
+    ),
+    'ηλια': (
+      [
+        ['Elias'],
+      ],
+      'Ἠλίας',
+    ),
+    'ηλι': (
+      [
+        ['Elias'],
+      ],
+      'Ἠλίας',
+    ),
+    'βαιθηλ': (
+      [
+        ['Betel'],
+      ],
+      'Βαιθήλ',
+    ),
+    'γαβαα': (
+      [
+        ['Gibeá'],
+      ],
+      'Γαβαά',
+    ),
+    'ραγουηλ': (
+      [
+        ['Reuel'],
+      ],
+      'Ῥαγουήλ',
+    ),
+    'ιωακιμ': (
+      [
+        ['Joaquim'],
+      ],
+      'Ἰωακείμ',
+    ),
+    'συμεων': (
+      [
+        ['Simeão'],
+      ],
+      'Συμεών',
+    ),
+    'αιλαμ': (
+      [
+        ['Elão'],
+      ],
+      'Αἰλάμ',
     ),
   };
 
@@ -5157,10 +5454,19 @@ class _StudyScreenState extends State<StudyScreen>
         word?.lemma ?? '',
       ].join(' '),
     );
-    final lxxOnlyGloss = _lxxOnlyFormGlosses.entries
-        .where((entry) => selectedFormKey.contains(entry.key))
-        .firstOrNull
-        ?.value;
+    final formTokens = selectedFormKey.split(' ');
+    final lxxOnlyGloss =
+        (_lxxOnlyFormGlosses.entries.toList()
+              ..sort((a, b) => b.key.length.compareTo(a.key.length)))
+            .where(
+              (entry) => formTokens.any(
+                (token) =>
+                    token == entry.key ||
+                    (entry.key.length >= 5 && token.startsWith(entry.key)),
+              ),
+            )
+            .firstOrNull
+            ?.value;
     // Gendered personal pronouns: the dictionary entry (Strong) does
     // not split by gender, but the occurrence does (MorphHB Pp3ms /
     // Pp3fs, Pp3mp / Pp3fp, …). For הוּא/הִוא (H1931/H1932) the
