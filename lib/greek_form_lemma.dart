@@ -2017,6 +2017,11 @@ class GreekFormLemmatizer {
     'απεστειλαν\u0000VAI-AAI3P': 'G649', // manual batch4
     'ειπασ\u0000VA-AAPNSM': 'G2036', // manual batch4
     'προσεκυνησαν\u0000VAI-AAI3P': 'G4352', // manual batch4
+    'κατοικουντων\u0000V2-PAPGPM': 'G2730', // manual batch5
+    'κατοικουντα\u0000V2-PAPASM': 'G2730', // manual batch5
+    'κατοικουντα\u0000V2-PAPAPN': 'G2730', // manual batch5
+    'ενετειλαμην\u0000VAI-AMI1S': 'G1781', // manual batch5
+    'ενετειλαμην\u0000VBI-AMI1S': 'G1781', // manual batch5
     'ειπασ\u0000VAI-AAI2S': 'G2036', // manual batch4
     'εισηγαγεν\u0000VBI-AAI3S': 'G1521', // manual batch4
     'εισηκουσεν\u0000VAI-AAI3S': 'G1522', // manual batch4
