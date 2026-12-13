@@ -8934,7 +8934,12 @@ const _reviewedGlosses = {
     'ter filho': 'ventre',
     'conceber': 'ventre',
   },
-  'H991': {'beten. um lugar na palestina': ''},
+  'H991': {
+    'beten. um lugar na palestina': '',
+    'beten': 'Beten',
+    'conceber': '',
+    'ter filho': '',
+  },
   'H1101': {'misturar com': '', 'às forragens': ''},
   'H1157': {
     'favor de': '',
@@ -27083,7 +27088,18 @@ const _reviewedGlosses = {
     'separar': 'dividir',
     'arrastar pelas águas': 'dividir',
   },
-  'H988': {'deixar de trabalhar': '', 'cessar': '', 'desistir do trabalho': ''},
+  'H988': {
+    'deixar de trabalhar': 'deixar de trabalhar',
+    'cessar': '',
+    'desistir do trabalho': '',
+    'ficar ocioso': 'deixar de trabalhar',
+    'de cessar': '',
+    'ser inválido': '',
+    'fazer cessar': '',
+    'parar': '',
+    'cancelar': '',
+    'fazer (alguém ou alguma atividade) parar': '',
+  },
   'A1001': {'palácio': ''},
   'H1353': {
     'relação': '',
@@ -41943,7 +41959,13 @@ const _reviewedGlosses = {
     'palavras precipitadas': 'tagarelar',
   },
   'H985': {'confiar': '', 'confiança': 'confiança'},
-  'H992': {'pistácio-noz': '', 'pistácio': ''},
+  'H992': {
+    'pistácio-noz': '',
+    'pistácio': '',
+    'nozes de pistache': 'pistache',
+    'conceber': '',
+    'ter filho': '',
+  },
   'H994': {'com licença': '', 'isso': '', 'eu rezo': '', 'oh': ''},
   'H998': {
     'ato': '',
@@ -86682,6 +86704,20 @@ const _reviewedGlosses = {
     'contar com': '',
     'ter fé': '',
     'depender de': '',
+  },
+  'H99': {
+    'abatido': 'abatido',
+    'entristecido': 'abatido',
+    'lago': '',
+    'lagoa': '',
+  },
+  'H993': {'betonim': 'Betonim'},
+  'H999': {
+    'compreensão': 'compreensão',
+    'boa observação': 'compreensão',
+    'derivação inteligente': 'compreensão',
+    'perspicácia': 'compreensão',
+    'inteligência': 'compreensão',
   },
 };
 
