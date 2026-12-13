@@ -59,18 +59,22 @@ class InteractiveVerse extends StatefulWidget {
     required this.verse,
     required this.rtl,
     required this.style,
-    required this.onWord,
+    this.onWord,
     required this.editionCode,
     this.hits = const [],
     required this.onSearch,
     this.originalHebrew,
+    this.quotation,
+    this.keywordSearchOnly = false,
   });
 
   final Verse verse;
   final bool rtl;
   final String editionCode;
   final TextStyle style;
-  final void Function(Word word, {required bool tapped}) onWord;
+  final void Function(Word word, {required bool tapped})? onWord;
+  final VerseQuotation? quotation;
+  final bool keywordSearchOnly;
   final List<HitRange> hits;
   final ValueChanged<String> onSearch;
   final Verse? originalHebrew;
@@ -132,10 +136,10 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
         ..onTap = () {
           inspectTimer?.cancel();
           inspectTimer = Timer(kDoubleTapTimeout, () {
-            if (mounted) widget.onWord(word, tapped: true);
+            if (mounted) widget.onWord?.call(word, tapped: true);
           });
         };
-      enters[word] = (_) => widget.onWord(word, tapped: false);
+      enters[word] = (_) => widget.onWord?.call(word, tapped: false);
     }
   }
 
@@ -232,7 +236,10 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
     }
     spans.addAll(highlightSpans(text, cursor, text.length, widget.hits));
     return QuotationSelection(
-      quotation: VerseQuotation([widget.verse], widget.editionCode),
+      quotation:
+          widget.quotation ??
+          VerseQuotation([widget.verse], widget.editionCode),
+      keywordSearchOnly: widget.keywordSearchOnly,
       onSearch: widget.onSearch,
       builder: (onSelectionChanged, contextMenuBuilder) => Builder(
         builder: (context) => Listener(

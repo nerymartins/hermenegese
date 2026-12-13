@@ -7,9 +7,16 @@ import 'library.dart';
 import 'word_matching.dart';
 
 class VerseQuotation {
-  VerseQuotation(this.verses, this.edition);
+  VerseQuotation(
+    this.verses,
+    this.edition, {
+    this.referenceOverride,
+    this.credit,
+  });
   final List<Verse> verses;
   final String edition;
+  final String? referenceOverride;
+  final String? credit;
   late final String text = verses.map((verse) => verse.text).join(' ');
   late final List<({int start, int end, Verse verse})> _spans = _verseSpans();
 
@@ -62,7 +69,8 @@ class VerseQuotation {
         end >= included.last.end && part.endsWith('.') && !part.endsWith('..')
         ? part.substring(0, part.length - 1)
         : part;
-    return '“$quote” ($reference $edition)';
+    final citation = '“$quote” (${referenceOverride ?? reference} $edition)';
+    return credit == null || credit!.isEmpty ? citation : '$citation\n$credit';
   }
 
   Future<void> copy([TextSelection? selection]) async {
@@ -78,9 +86,11 @@ class QuotationSelection extends StatefulWidget {
     required this.quotation,
     required this.builder,
     this.onSearch,
+    this.keywordSearchOnly = false,
   });
   final VerseQuotation quotation;
   final ValueChanged<String>? onSearch;
+  final bool keywordSearchOnly;
   final Widget Function(
     SelectionChangedCallback,
     EditableTextContextMenuBuilder,
@@ -146,8 +156,12 @@ class _QuotationSelectionState extends State<QuotationSelection> {
       await quotation.copy(selected);
       return;
     }
-    if (words.length == 1) {
-      search?.call(wordCommand(words.single));
+    if (words.length == 1 || widget.keywordSearchOnly) {
+      search?.call(
+        widget.keywordSearchOnly
+            ? '.${words.join(' ')}'
+            : wordCommand(words.single),
+      );
       return;
     }
     final prefix = await showMenu<String>(
@@ -261,14 +275,20 @@ class _QuotationSelectionState extends State<QuotationSelection> {
                     TextSelectionToolbarTextButton(
                       padding: padding,
                       onPressed: () {
-                        if (words.length > 1) {
+                        if (words.length > 1 && !widget.keywordSearchOnly) {
                           update(() => showOptions = true);
                         } else {
-                          submit(RegExp(r'^\d+$').hasMatch(query) ? '/' : '.');
+                          submit(
+                            widget.keywordSearchOnly
+                                ? '.'
+                                : (RegExp(r'^\d+$').hasMatch(query)
+                                      ? '/'
+                                      : '.'),
+                          );
                         }
                       },
                       child: Text(
-                        words.length > 1
+                        words.length > 1 && !widget.keywordSearchOnly
                             ? 'Pesquisar na linha de comando ›'
                             : 'Pesquisar na linha de comando',
                       ),

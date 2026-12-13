@@ -22,6 +22,7 @@ import 'library.dart';
 import 'script_typography.dart';
 import 'interactive_verse.dart';
 import 'local_resource.dart';
+import 'online_bible.dart';
 import 'passage_tools.dart';
 import 'reference_reader.dart';
 import 'resource_formats.dart';
@@ -340,6 +341,23 @@ class _StudyScreenState extends State<StudyScreen>
   bool editionEnabled(String? name) =>
       library.editions.containsKey(name) && !disabledEditions.contains(name);
 
+  // Online-only translations (API.Bible via api.php), available in the
+  // web edition. The catalog is empty offline, so the desktop library
+  // and search are unaffected.
+  List<OnlineBible> onlineBibles = const [];
+  String? onlineEditionId;
+  bool onlineReading = false;
+  Set<String>? visibleOnlineIds;
+  OnlineBible? onlineBibleById(String id) =>
+      onlineBibles.where((bible) => bible.id == id).firstOrNull;
+  OnlineBible? get selectedOnlineBible =>
+      onlineBibleById(onlineEditionId ?? '') ?? onlineBibles.firstOrNull;
+  List<OnlineBible> get visibleOnlineBibles => [
+    for (final bible in onlineBibles)
+      if (visibleOnlineIds == null || visibleOnlineIds!.contains(bible.id))
+        bible,
+  ];
+
   late final UbsLexicon ubs;
   late final Map<String, List<String>> portugueseGlosses;
   late final Map<String, List<List<String>>> wiktionaryGlosses;
@@ -432,6 +450,21 @@ class _StudyScreenState extends State<StudyScreen>
     hebrewExamples = bundled.hebrewExamples;
     edition = library.editions.keys.first;
     updateSelection();
+    if (kIsWeb) {
+      // Fetch the online-only translations without blocking the local
+      // library; the first catalog entry becomes the default online
+      // translation, as in the simple web reader.
+      OnlineBible.catalog().then((catalog) {
+        if (!mounted || catalog.isEmpty) return;
+        setState(() {
+          onlineBibles = catalog;
+          if (onlineEditionId == null ||
+              !catalog.any((bible) => bible.id == onlineEditionId)) {
+            onlineEditionId = catalog.first.id;
+          }
+        });
+      });
+    }
     if (!kIsWeb) {
       final support = await getApplicationSupportDirectory();
       // Windows derives this folder from the product name in the executable.
@@ -3565,6 +3598,9 @@ class _StudyScreenState extends State<StudyScreen>
 
   Future<void> configureReadingEditions() async {
     final chosen = (readingEditions ?? defaultEditionOrder).toSet();
+    final onlineChosen = {
+      ...(visibleOnlineIds ?? onlineBibles.map((bible) => bible.id).toSet()),
+    };
     final selection = await showDialog<List<String>>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -3592,6 +3628,28 @@ class _StudyScreenState extends State<StudyScreen>
                       }
                     }),
                   ),
+                if (onlineBibles.isNotEmpty) ...[
+                  const Divider(),
+                  const ListTile(
+                    title: Text(
+                      'Versões online (API.Bible)',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  for (final bible in onlineBibles)
+                    CheckboxListTile(
+                      title: Text(bible.name),
+                      subtitle: Text(bible.code),
+                      value: onlineChosen.contains(bible.id),
+                      onChanged: (value) => refresh(() {
+                        if (value == true) {
+                          onlineChosen.add(bible.id);
+                        } else {
+                          onlineChosen.remove(bible.id);
+                        }
+                      }),
+                    ),
+                ],
               ],
             ),
           ),
@@ -3609,7 +3667,10 @@ class _StudyScreenState extends State<StudyScreen>
       ),
     );
     if (mounted && selection != null) {
-      setState(() => readingEditions = selection);
+      setState(() {
+        readingEditions = selection;
+        visibleOnlineIds = onlineChosen;
+      });
       savePreferences();
     }
   }
@@ -3722,6 +3783,7 @@ class _StudyScreenState extends State<StudyScreen>
         : library.equivalentVerse(current, readingEdition, version);
     setState(() {
       edition = version;
+      onlineReading = false;
       book = null;
       limits = null;
       updateSelection();
@@ -3748,6 +3810,23 @@ class _StudyScreenState extends State<StudyScreen>
       );
     }
   }
+
+  void selectOnlineEdition(String id) {
+    if (!onlineBibles.any((bible) => bible.id == id)) return;
+    setState(() {
+      onlineEditionId = id;
+      onlineReading = true;
+    });
+    savePreferences();
+  }
+
+  TextStyle onlineReadingStyle({double size = 23}) => TextStyle(
+    fontSize: size * fontSize / 14,
+    height: 1.55,
+    fontFamily: fontFamily == 'system' ? 'serif' : fontFamily,
+    fontFamilyFallback: readingFontFallback,
+    color: ink,
+  );
 
   Widget readingSelector<T>({
     required String label,
@@ -3839,12 +3918,28 @@ class _StudyScreenState extends State<StudyScreen>
                 selectedIcon: const Icon(Icons.menu_book),
               ),
               readingSelector<String>(
-                label: editionCode(edition),
-                tooltip: 'Versão de pesquisa · $edition',
-                options: {...visibleEditions, ...enabledEditions},
-                selected: edition,
-                text: (name) => '${editionCode(name)} · $name',
-                onSelected: changeReadingEdition,
+                label: onlineReading && selectedOnlineBible != null
+                    ? selectedOnlineBible!.code
+                    : editionCode(edition),
+                tooltip: onlineReading && selectedOnlineBible != null
+                    ? 'Tradução online · ${selectedOnlineBible!.name}'
+                    : 'Versão de pesquisa · $edition',
+                options: {
+                  ...visibleEditions,
+                  ...enabledEditions,
+                  for (final bible in onlineBibles) 'online:${bible.id}',
+                },
+                selected: onlineReading ? 'online:$onlineEditionId' : edition,
+                text: (name) {
+                  if (!name.startsWith('online:')) {
+                    return '${editionCode(name)} · $name';
+                  }
+                  final bible = onlineBibleById(name.substring(7));
+                  return bible == null ? name : '${bible.code} · ${bible.name}';
+                },
+                onSelected: (name) => name.startsWith('online:')
+                    ? selectOnlineEdition(name.substring(7))
+                    : changeReadingEdition(name),
               ),
               readingSelector<String>(
                 label: bookName ?? 'Livro',
@@ -4123,6 +4218,11 @@ class _StudyScreenState extends State<StudyScreen>
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
     final highlight = activeHighlight();
     final versions = visibleEditions;
+    final online = onlineReading ? selectedOnlineBible : null;
+    final onlineChapterPassage = online == null
+        ? null
+        : OnlineBible.passageId(verse, chapter: true);
+    final onlineVersePassage = OnlineBible.passageId(verse);
     final greekReadings = {
       for (final entry in library.editions.entries)
         if (entry.key == rp2005Edition ||
@@ -4162,7 +4262,30 @@ class _StudyScreenState extends State<StudyScreen>
           ],
         ),
         const SizedBox(height: 10),
-        if (chapterView && verse.chapter.isNotEmpty) ...[
+        if (chapterView &&
+            verse.chapter.isNotEmpty &&
+            online != null &&
+            onlineChapterPassage != null) ...[
+          heading(verse.chapter),
+          const SizedBox(height: 8),
+          Text(
+            online.name,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: accent,
+            ),
+          ),
+          const SizedBox(height: 8),
+          OnlineBibleReading(
+            edition: online,
+            passage: onlineChapterPassage,
+            style: onlineReadingStyle(size: 20),
+            reference: verse.chapter,
+            onSearch: (query) => searchReadingText(edition, query),
+            onCopied: () => message('Passagem copiada.'),
+          ),
+        ] else if (chapterView && verse.chapter.isNotEmpty) ...[
           heading(verse.chapter),
           const SizedBox(height: 8),
           readingEditionTitle(readingEdition),
@@ -4258,6 +4381,48 @@ class _StudyScreenState extends State<StudyScreen>
                             ],
                           ),
                       ],
+                    ],
+                  ),
+                ),
+              ),
+          if (onlineVersePassage != null)
+            for (final bible in visibleOnlineBibles)
+              Card(
+                elevation: 0,
+                color: Colors.white,
+                margin: const EdgeInsets.only(bottom: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Color(0xffdfded7)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${bible.name} · ${bible.code}',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: accent,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      OnlineBibleReading(
+                        edition: bible,
+                        passage: onlineVersePassage,
+                        style: onlineReadingStyle(),
+                        reference: verse.reference,
+                        onSearch: (query) => searchReadingText(edition, query),
+                        onCopied: () => message('Passagem copiada.'),
+                      ),
                     ],
                   ),
                 ),
