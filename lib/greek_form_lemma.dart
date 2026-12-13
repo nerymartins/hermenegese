@@ -2022,6 +2022,20 @@ class GreekFormLemmatizer {
     'κατοικουντα\u0000V2-PAPAPN': 'G2730', // manual batch5
     'ενετειλαμην\u0000VAI-AMI1S': 'G1781', // manual batch5
     'ενετειλαμην\u0000VBI-AMI1S': 'G1781', // manual batch5
+    'εξαποστειλον\u0000VA-AAD2S': 'G1821', // manual batch7
+    'εξαποστειλον\u0000VB-AAD2S': 'G1821', // manual batch7
+    'απεστειλα\u0000VAI-AAI1S': 'G649', // manual batch7
+    'απεσταλκεν\u0000VX-XAI3S': 'G649', // manual batch7
+    'απεσταλκεν\u0000VXI-XAI3S': 'G649', // manual batch7
+    'απελθειν\u0000VB-AAN': 'G565', // manual batch7
+    'εισελευσομαι\u0000VF-FMI1S': 'G1525', // manual batch7
+    'εισελευςονται\u0000VF-FMI3P': 'G1525', // manual batch7
+    'εξαποστειλαι\u0000VA-AAN': 'G1821', // manual batch7
+    'αποστειλον\u0000VA-AAD2S': 'G649', // manual batch7
+    'αποστειλον\u0000VB-AAD2S': 'G649', // manual batch7
+    'εισηνεγκεν\u0000VAI-AAI3S': 'G1533', // manual batch7
+    'επεταξεν\u0000VAI-AAI3S': 'G2004', // manual batch7
+    'καταβησεται\u0000VF-FMI3S': 'G2597', // manual batch7
     // Batch 6: exact NT form matches.
     'α\u0000I': 'G3739', // batch6 NT exact
     'αγαπησει\u0000N3I-DSF': 'G25', // batch6 NT exact
@@ -2095,17 +2109,13 @@ class GreekFormLemmatizer {
     'απεδοτο\u0000VOI-AMI3S': 'G591', // batch6 NT exact
     'απελευσομαι\u0000VF-FMI1S': 'G565', // batch6 NT exact
     'απελευσονται\u0000VF-FMI3P': 'G565', // batch6 NT exact
-    'απελθειν\u0000VB-AAN': 'G565', // batch6 NT exact
     'απελθωσιν\u0000VB-AAS3P': 'G565', // batch6 NT exact
     'απεσταλην\u0000VDI-API1S': 'G649', // batch6 NT exact
     'απεσταλκα\u0000VX-XAI1S': 'G649', // batch6 NT exact
     'απεσταλκα\u0000VXI-XAI1S': 'G649', // batch6 NT exact
     'απεσταλκαμεν\u0000VX-XAI1P': 'G649', // batch6 NT exact
     'απεσταλκασιν\u0000VX-XAI3P': 'G649', // batch6 NT exact
-    'απεσταλκεν\u0000VX-XAI3S': 'G649', // batch6 NT exact
-    'απεσταλκεν\u0000VXI-XAI3S': 'G649', // batch6 NT exact
     'απεσταλμενοι\u0000VM-XMPNPM': 'G649', // batch6 NT exact
-    'απεστειλα\u0000VAI-AAI1S': 'G649', // batch6 NT exact
     'απεστειλασ\u0000VAI-AAI2S': 'G649', // batch6 NT exact
     'απεχει\u0000V1-PAI3S': 'G568', // batch6 NT exact
     'απηνεγκεν\u0000VAI-AAI3S': 'G667', // batch6 NT exact
@@ -2138,8 +2148,6 @@ class GreekFormLemmatizer {
     'αποστειλαντεσ\u0000VA-AAPNPM': 'G649', // batch6 NT exact
     'αποστειλασ\u0000VA-AAPNSM': 'G649', // batch6 NT exact
     'αποστειλη\u0000VA-AAS3S': 'G649', // batch6 NT exact
-    'αποστειλον\u0000VA-AAD2S': 'G649', // batch6 NT exact
-    'αποστειλον\u0000VB-AAD2S': 'G649', // batch6 NT exact
     'αποστη\u0000VH-AAS3S': 'G868', // batch6 NT exact
     'απωλοντο\u0000VBI-AMI3P': 'G622', // batch6 NT exact
     'απωσαμενοι\u0000VA-AMPNPM': 'G683', // batch6 NT exact
@@ -2276,7 +2284,6 @@ class GreekFormLemmatizer {
     'ειπωσιν\u0000VBI-AAS3P': 'G3004', // batch6 NT exact
     'ειρηκα\u0000VX-XAI1S': 'G2046', // batch6 NT exact
     'ειρηκεν\u0000VX-XAI3S': 'G2046', // batch6 NT exact
-    'εισελευσομαι\u0000VF-FMI1S': 'G1525', // batch6 NT exact
     'εισελευσονται\u0000VF-FMI3P': 'G1525', // batch6 NT exact
     'εισελθωσιν\u0000VB-AAS3P': 'G1525', // batch6 NT exact
     'εισενεγκειν\u0000VB-AAN': 'G1533', // batch6 NT exact
@@ -2368,7 +2375,6 @@ class GreekFormLemmatizer {
     'επελευσεται\u0000VF-FMI3S': 'G1904', // batch6 NT exact
     'επελθη\u0000VB-AAS3S': 'G1904', // batch6 NT exact
     'επεσκεψατο\u0000VAI-AMI3S': 'G1980', // batch6 NT exact
-    'επεταξεν\u0000VAI-AAI3S': 'G2004', // batch6 NT exact
     'επεχειρουν\u0000V2I-IAI3P': 'G2021', // batch6 NT exact
     'επηγγειλατο\u0000VAI-AMI3S': 'G1861', // batch6 NT exact
     'επηραν\u0000VAI-AAI3P': 'G1869', // batch6 NT exact
@@ -2518,7 +2524,6 @@ class GreekFormLemmatizer {
     'καταβηθι\u0000VC-APD2S': 'G2597', // batch6 NT exact
     'καταβηθι\u0000VZ-AAD2S': 'G2597', // batch6 NT exact
     'καταβηθι\u0000VZ-APD2S': 'G2597', // batch6 NT exact
-    'καταβησεται\u0000VF-FMI3S': 'G2597', // batch6 NT exact
     'καταισχυνθωσιν\u0000VC-APS3P': 'G2617', // batch6 NT exact
     'καταλελειμμενοσ\u0000VP-XMPNSM': 'G2641', // batch6 NT exact
     'κατανοησασ\u0000VA-AAPNSM': 'G2657', // batch6 NT exact
