@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'inflate.dart';
 import 'run_isolated.dart';
 import 'book_names.dart';
 import 'greek_transliteration.dart';
@@ -235,7 +235,7 @@ Future<(String, List<List<String>>)> loadInterlinear(String citation) async {
   final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
   return runIsolated(() {
     final verses =
-        jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
+        jsonDecode(utf8.decode(gunzipBytes(bytes))) as Map<String, dynamic>;
     final verse = verses[address] as List?;
     if (verse == null) return ('', <List<String>>[]);
     return (

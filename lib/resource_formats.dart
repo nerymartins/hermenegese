@@ -1,10 +1,10 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:xml/xml.dart';
 
+import 'inflate.dart';
 import 'book_names.dart';
 import 'library.dart';
 import 'local_resource.dart';
@@ -55,7 +55,7 @@ String importResourceFile(
   final (kind: kind, name: name, bytes: bytes) = request;
   final outer = _extension(name);
   try {
-    if (outer == 'gz') return _readText(kind, _stem(name), gzip.decode(bytes));
+    if (outer == 'gz') return _readText(kind, _stem(name), gunzipBytes(bytes));
     if (outer != 'zip') return _readText(kind, name, bytes);
     final archive = ZipDecoder().decodeBytes(bytes, verify: true);
     final files = archive.files
@@ -427,7 +427,7 @@ Uint8List encodeResourceFile(
   final bytes = utf8.encode(text);
   return switch (compression) {
     TextCompression.none => bytes,
-    TextCompression.gzip => Uint8List.fromList(gzip.encode(bytes)),
+    TextCompression.gzip => gzipEncodeBytes(bytes),
     TextCompression.zip => Uint8List.fromList(
       ZipEncoder().encode(
         Archive()..addFile(ArchiveFile(name, bytes.length, bytes)),

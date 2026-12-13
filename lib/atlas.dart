@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'inflate.dart';
 import 'library.dart';
 
 class BiblePlace {
@@ -55,7 +55,7 @@ Future<AtlasData> loadAtlas() async {
   final bytes = await rootBundle.load('assets/corpora/atlas.json.gz');
   final decoded = jsonDecode(
     utf8.decode(
-      gzip.decode(
+      gunzipBytes(
         bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
       ),
     ),

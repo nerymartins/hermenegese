@@ -1,8 +1,8 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'inflate.dart';
 import 'local_resource.dart';
 import 'resource_formats.dart';
 
@@ -19,7 +19,7 @@ Future<LocalResource> loadBuiltInExport(TextKind kind, String title) async {
       data.offsetInBytes,
       data.lengthInBytes,
     );
-    return jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
+    return jsonDecode(utf8.decode(gunzipBytes(bytes))) as Map<String, dynamic>;
   }
 
   final document = <String, dynamic>{

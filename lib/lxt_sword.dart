@@ -1,9 +1,10 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:xml/xml.dart';
+
+import 'inflate.dart';
 
 /// Converts the official CrossWire LXX 3.2 ZIP without extracting any files.
 List<int> convertSwordLxt(List<int> bytes, String canon) {
@@ -56,7 +57,9 @@ List<int> convertSwordLxt(List<int> bytes, String canon) {
     if (block != bufferedBlock) {
       final start = blockTable.getUint32(block * 12, little);
       final size = blockTable.getUint32(block * 12 + 4, little);
-      buffer = zlib.decode(Uint8List.sublistView(module, start, start + size));
+      buffer = zlibDecodeBytes(
+        Uint8List.sublistView(module, start, start + size),
+      );
       bufferedBlock = block;
     }
     return utf8.decode(buffer.sublist(start, start + length));
@@ -84,7 +87,7 @@ List<int> convertSwordLxt(List<int> bytes, String canon) {
 
   if (rows.isEmpty)
     throw const FormatException('O ZIP não contém versículos LXT.');
-  return gzip.encode(
+  return gzipEncodeBytes(
     utf8.encode(jsonEncode({'format': 'scripture-forge-lxt-v1', 'rows': rows})),
   );
 }

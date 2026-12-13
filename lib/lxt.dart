@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
 
+import 'inflate.dart';
 import 'book_names.dart';
 import 'library.dart';
 import 'lxt_sword.dart';
@@ -32,7 +32,7 @@ Map<String, Verse> parseLxt(
   ({List<int> bytes, Map<String, dynamic> lexicon}) input,
 ) {
   try {
-    final data = jsonDecode(utf8.decode(gzip.decode(input.bytes)));
+    final data = jsonDecode(utf8.decode(gunzipBytes(input.bytes)));
     if (data is! Map || data['format'] != 'scripture-forge-lxt-v1') {
       throw const FormatException('Formato de módulo LXT desconhecido.');
     }
