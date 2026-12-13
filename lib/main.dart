@@ -2366,12 +2366,6 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'διαρρήγνυμι',
     ),
-    'διερρηξεν': (
-      [
-        ['rasgar'],
-      ],
-      'διαρρήγνυμι',
-    ),
     'σαρραν': (
       [
         ['Sara'],
@@ -3404,12 +3398,6 @@ class _StudyScreenState extends State<StudyScreen>
         ['abandonar'],
       ],
       'ἐγκαταλείπω',
-    ),
-    'οιμμοι': (
-      [
-        ['ai'],
-      ],
-      'οἴμμοι',
     ),
     'επαγω': (
       [
