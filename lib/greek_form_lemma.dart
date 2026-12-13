@@ -2012,6 +2012,22 @@ class GreekFormLemmatizer {
     'εισηλθον\u0000VBI-AAI1S': 'G1525',
     'λευιτασ\u0000N1M-APM': 'G3019',
     'αποκτειναι\u0000VA-AAN': 'G615',
+    // Batch 4 (LXX scan, cont.):
+    'ανηνεγκεν\u0000VAI-AAI3S': 'G399', // manual batch4
+    'απεστειλαν\u0000VAI-AAI3P': 'G649', // manual batch4
+    'ειπασ\u0000VA-AAPNSM': 'G2036', // manual batch4
+    'προσεκυνησαν\u0000VAI-AAI3P': 'G4352', // manual batch4
+    'ειπασ\u0000VAI-AAI2S': 'G2036', // manual batch4
+    'εισηγαγεν\u0000VBI-AAI3S': 'G1521', // manual batch4
+    'εισηκουσεν\u0000VAI-AAI3S': 'G1522', // manual batch4
+    'εξελιπεν\u0000VBI-AAI3S': 'G1587', // manual batch4
+    'εξηγαγεν\u0000VBI-AAI3S': 'G1806', // manual batch4
+    'κατωκησαν\u0000VAI-AAI3P': 'G2730', // manual batch4
+    'κατωκησεν\u0000VAI-AAI3S': 'G2730', // manual batch4
+    'παρεγενοντο\u0000VBI-AMI3P': 'G3854', // manual batch4
+    'παρελευσεται\u0000VF-FMI3S': 'G3928', // manual batch4
+    'προσεταξεν\u0000VAI-AAI3S': 'G4367', // manual batch4
+    'συνηγαγεν\u0000VBI-AAI3S': 'G4863', // manual batch4
   };
 
   /// Lemmas verified in external lexica (Wiktionary/LSJ) for forms
