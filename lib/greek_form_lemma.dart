@@ -2043,6 +2043,7 @@ class GreekFormLemmatizer {
     'εξηγαγεσ\u0000VBI-AAI2S': 'G1806', // manual batch10
     'εξελευσομαι\u0000VF-FMI1S': 'G1831', // manual batch11
     'εξαπεστειλα\u0000VAI-AAI1S': 'G1821', // manual batch11
+    'εισελευση\u0000VF-FMI2S': 'G1525', // manual batch12
     // Batch 6: exact NT form matches.
     'α\u0000I': 'G3739', // batch6 NT exact
     'αγαπησει\u0000N3I-DSF': 'G25', // batch6 NT exact

@@ -4833,6 +4833,24 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'ἐξαίρω',
     ),
+    'αναβατασ': (
+      [
+        ['cavaleiro'],
+      ],
+      'ἀναβάτης',
+    ),
+    'δορατι': (
+      [
+        ['lança'],
+      ],
+      'δόρυ',
+    ),
+    'ανανιασ': (
+      [
+        ['Ananias'],
+      ],
+      'Ἀνανίας',
+    ),
   };
 
   late final UbsLexicon ubs;
