@@ -544,8 +544,30 @@ class _StudyScreenState extends State<StudyScreen>
     savePreferences();
   }
 
+  /// Ensures an enabled edition is selected and a verse is available for
+  /// the reading panel when no saved position exists (for example, the
+  /// first web visit, where there is no local preferences file).
+  void ensureReadingSelection() {
+    if (!editionEnabled(edition) && enabledEditions.firstOrNull != null) {
+      final previousReading = readingEdition;
+      edition = enabledEditions.first;
+      if (editionEnabled(previousReading)) readingSource = previousReading;
+      book = null;
+    }
+    if (currentVerse == null) {
+      readingSource = null;
+      reference = editionEnabled(edition)
+          ? library.editions[edition]!.keys.firstOrNull ?? ''
+          : '';
+    }
+  }
+
   Future<void> loadPreferences() async {
-    if (kIsWeb) return;
+    if (kIsWeb) {
+      ensureReadingSelection();
+      updateSelection(preserveReading: true);
+      return;
+    }
     try {
       if (await preferencesFile.exists()) {
         final data = jsonDecode(
@@ -642,18 +664,7 @@ class _StudyScreenState extends State<StudyScreen>
     } on FileSystemException {
       // Missing preferences do not prevent access to the library.
     }
-    if (!editionEnabled(edition) && enabledEditions.firstOrNull != null) {
-      final previousReading = readingEdition;
-      edition = enabledEditions.first;
-      if (editionEnabled(previousReading)) readingSource = previousReading;
-      book = null;
-    }
-    if (currentVerse == null) {
-      readingSource = null;
-      reference = editionEnabled(edition)
-          ? library.editions[edition]!.keys.firstOrNull ?? ''
-          : '';
-    }
+    ensureReadingSelection();
     updateSelection(preserveReading: true);
     if (lastSearchSnapshot == null && hasActiveSearch) {
       lastSearchSnapshot = encodeWorkspace(captureWorkspace());
