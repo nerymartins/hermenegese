@@ -358,6 +358,31 @@ class _StudyScreenState extends State<StudyScreen>
         bible,
   ];
 
+  /// Order of the online translations restored from the pre-fix web
+  /// edition: the selected online translation first, then NAA and
+  /// NASB20 in that order, then any remaining catalog entries. The
+  /// online block precedes the local editions in the reading column.
+  List<OnlineBible> orderOnlineBibles(List<OnlineBible> source) {
+    final result = <OnlineBible>[];
+    void add(OnlineBible? bible) {
+      if (bible != null && source.contains(bible) && !result.contains(bible)) {
+        result.add(bible);
+      }
+    }
+
+    if (onlineReading) add(selectedOnlineBible);
+    for (final code in ['NAA', 'NASB20']) {
+      add(source.where((bible) => bible.code == code).firstOrNull);
+    }
+    for (final bible in source) {
+      add(bible);
+    }
+    return result;
+  }
+
+  List<OnlineBible> get orderedOnlineBibles =>
+      orderOnlineBibles(visibleOnlineBibles);
+
   late final UbsLexicon ubs;
   late final Map<String, List<String>> portugueseGlosses;
   late final Map<String, List<List<String>>> wiktionaryGlosses;
@@ -3934,9 +3959,10 @@ class _StudyScreenState extends State<StudyScreen>
                     ? 'Tradução online · ${selectedOnlineBible!.name}'
                     : 'Versão de pesquisa · $edition',
                 options: {
+                  for (final bible in orderOnlineBibles(onlineBibles))
+                    'online:${bible.id}',
                   ...visibleEditions,
                   ...enabledEditions,
-                  for (final bible in onlineBibles) 'online:${bible.id}',
                 },
                 selected: onlineReading ? 'online:$onlineEditionId' : edition,
                 text: (name) {
@@ -4332,6 +4358,48 @@ class _StudyScreenState extends State<StudyScreen>
               ),
             ),
         ] else ...[
+          if (onlineVersePassage != null)
+            for (final bible in orderedOnlineBibles)
+              Card(
+                elevation: 0,
+                color: Colors.white,
+                margin: const EdgeInsets.only(bottom: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Color(0xffdfded7)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${bible.name} · ${bible.code}',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: accent,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      OnlineBibleReading(
+                        edition: bible,
+                        passage: onlineVersePassage,
+                        style: onlineReadingStyle(),
+                        reference: verse.reference,
+                        onSearch: (query) => searchReadingText(edition, query),
+                        onCopied: () => message('Passagem copiada.'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           for (final name in versions)
             for (final parallel in library.equivalentVerses(
               verse,
@@ -4390,48 +4458,6 @@ class _StudyScreenState extends State<StudyScreen>
                             ],
                           ),
                       ],
-                    ],
-                  ),
-                ),
-              ),
-          if (onlineVersePassage != null)
-            for (final bible in visibleOnlineBibles)
-              Card(
-                elevation: 0,
-                color: Colors.white,
-                margin: const EdgeInsets.only(bottom: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  side: const BorderSide(color: Color(0xffdfded7)),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              '${bible.name} · ${bible.code}',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: accent,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      OnlineBibleReading(
-                        edition: bible,
-                        passage: onlineVersePassage,
-                        style: onlineReadingStyle(),
-                        reference: verse.reference,
-                        onSearch: (query) => searchReadingText(edition, query),
-                        onCopied: () => message('Passagem copiada.'),
-                      ),
                     ],
                   ),
                 ),
