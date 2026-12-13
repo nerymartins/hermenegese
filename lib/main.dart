@@ -2564,12 +2564,6 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'Σηλώ',
     ),
-    'αζαηλ': (
-      [
-        ['Hazael'],
-      ],
-      'Ἀζαήλ',
-    ),
     'παραταξασθαι': (
       [
         ['combater'],
