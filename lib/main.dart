@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart'
 import 'package:path_provider/path_provider.dart';
 
 import 'run_isolated.dart';
+import 'study_platform.dart' show fetchStudyBytes;
 import 'apparatus.dart';
 import 'atlas.dart';
 import 'book_names.dart';
@@ -352,11 +353,23 @@ class _StudyScreenState extends State<StudyScreen>
       onlineBibles.where((bible) => bible.id == id).firstOrNull;
   OnlineBible? get selectedOnlineBible =>
       onlineBibleById(onlineEditionId ?? '') ?? onlineBibles.firstOrNull;
-  List<OnlineBible> get visibleOnlineBibles => [
-    for (final bible in onlineBibles)
-      if (visibleOnlineIds == null || visibleOnlineIds!.contains(bible.id))
-        bible,
-  ];
+  List<OnlineBible> get visibleOnlineBibles {
+    final ids = visibleOnlineIds;
+    if (ids != null) {
+      return [
+        for (final bible in onlineBibles)
+          if (ids.contains(bible.id)) bible,
+      ];
+    }
+    // Default pattern from the pre-fix web edition: only NAA and
+    // NASB20 are shown; other online translations remain selectable
+    // in the version selector and the display dialog.
+    final priority = [
+      for (final code in ['NAA', 'NASB20'])
+        ?onlineBibles.where((bible) => bible.code == code).firstOrNull,
+    ];
+    return priority.isNotEmpty ? priority : onlineBibles;
+  }
 
   /// Order of the online translations restored from the pre-fix web
   /// edition: the selected online translation first, then NAA and
@@ -538,6 +551,9 @@ class _StudyScreenState extends State<StudyScreen>
     if (!library.editions.containsKey(bgtEdition)) {
       library.editions[bgtEdition] = await buildBgt(const {});
       library.sources[bgtEdition] = 'Transliteração grega em alfabeto latino · NT: Robinson–Pierpont 2005 (NTB)';
+    }
+    if (kIsWeb && !library.editions.containsKey(lxtEdition)) {
+      await registerBundledLxt();
     }
     if (!kIsWeb) {
       if (await stateFile.exists()) {
@@ -873,6 +889,49 @@ class _StudyScreenState extends State<StudyScreen>
     return runIsolated(
       () => transliteratedBible(oldTestament.values, newTestament.values),
     );
+  }
+
+  /// Fetches a bundled web asset streamed by `api.php`, with retries
+  /// for the CDN's intermittent HTTP 429 responses.
+  Future<List<int>> fetchBundledAsset(String name) async {
+    const waits = [1, 3, 6, 12];
+    Object? lastError;
+    for (var attempt = 0; attempt <= waits.length; attempt++) {
+      try {
+        return await fetchStudyBytes('../api.php?action=asset&name=$name');
+      } catch (error) {
+        lastError = error;
+        if (attempt < waits.length) {
+          await Future<void>.delayed(Duration(seconds: waits[attempt]));
+        }
+      }
+    }
+    throw lastError!;
+  }
+
+  /// Registers the bundled Septuaginta (CrossWire LXX 3.2) on the web
+  /// so the Old Testament reading order includes it, as it did before
+  /// the web fixes. Failure only leaves the edition unavailable.
+  Future<void> registerBundledLxt() async {
+    try {
+      final zipBytes = await fetchBundledAsset('LXX-3.2.zip');
+      final canonBytes = await fetchBundledAsset('lxt_sword_canon.json');
+      final module = await runIsolated(
+        () => prepareLxtImport((
+          bytes: zipBytes,
+          lexicon: greekLexicon,
+          canon: utf8.decode(canonBytes),
+        )),
+      );
+      registerLxt(module.verses, await buildBgt(module.verses));
+    } catch (_) {
+      // The Septuaginta is optional; the library still opens without it.
+    }
+  }
+
+  bool isNewTestamentVerse(Verse verse) {
+    final index = canonicalBibleBooks.indexOf(verse.book);
+    return index >= 39 && index < 66;
   }
 
   void registerLxt(
@@ -3633,7 +3692,8 @@ class _StudyScreenState extends State<StudyScreen>
   Future<void> configureReadingEditions() async {
     final chosen = (readingEditions ?? defaultEditionOrder).toSet();
     final onlineChosen = {
-      ...(visibleOnlineIds ?? onlineBibles.map((bible) => bible.id).toSet()),
+      ...(visibleOnlineIds ??
+          visibleOnlineBibles.map((bible) => bible.id).toSet()),
     };
     final selection = await showDialog<List<String>>(
       context: context,
@@ -4252,7 +4312,18 @@ class _StudyScreenState extends State<StudyScreen>
     if (verse == null)
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
     final highlight = activeHighlight();
-    final versions = visibleEditions;
+    // Default order restored from the pre-fix web edition: after the
+    // online translations, the local editions follow the testament —
+    // AT: WLC, BHT, Septuaginta, Bíblia Grega Transliterada;
+    // NT: Novo Testamento Bizantino, Bíblia Grega Transliterada.
+    // A customized selection (readingEditions) keeps its own order.
+    final versions = readingEditions == null && onlineBibles.isNotEmpty
+        ? (isNewTestamentVerse(verse)
+                  ? [rp2005Edition, bgtEdition]
+                  : [wlcEdition, bhtEdition, lxtEdition, bgtEdition])
+              .where(editionEnabled)
+              .toList()
+        : visibleEditions;
     final online = onlineReading ? selectedOnlineBible : null;
     final onlineChapterPassage = online == null
         ? null
