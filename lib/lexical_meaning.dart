@@ -20431,8 +20431,19 @@ const _reviewedGlosses = {
     'também para secar ou murchar': '',
   },
   'H3013': {'para o luto': '', 'entristecer': '', 'entristecido': ''},
-  'H3014': {'empurrar para longe': '', 'empurrado para longe': ''},
-  'H3057': {'jeudijah': '', 'judia': ''},
+  'H3014': {
+    'empurrar para longe': '',
+    'empurrado para longe': '',
+    'afastar': 'afastar',
+  },
+  'H3057': {
+    'jeudijah': '',
+    'judia': 'judia',
+    'judaico': '',
+    'hebraico': '',
+    'judeu': 'judia',
+    'jeudi': 'judia',
+  },
   'H3064': {'descendente de jeudá': '', 'jeudita': ''},
   'H3065': {'israelita': '', 'jeúdi': 'Jeúdi', 'judeu': 'Jeúdi'},
   'H3066': {
@@ -27992,7 +28003,14 @@ const _reviewedGlosses = {
     'jezanias': 'Jazanias',
   },
   'H2976': {'desanimar': '', 'desespero': ''},
-  'H2980': {'chorar estridente': '', 'berrar': ''},
+  'H2980': {
+    'chorar estridente': '',
+    'berrar': '',
+    'olhar com apreensão': 'lamentar',
+    'ficar olhando': 'lamentar',
+    'lamentar': 'lamentar',
+    'exclamar': 'lamentar',
+  },
   'H2988': {
     'fluxo': '',
     'curso de água': '',
@@ -28002,7 +28020,7 @@ const _reviewedGlosses = {
     'riacho': 'riacho',
     'jabal': '',
   },
-  'H2989': {'anterior ao dilúvio': ''},
+  'H2989': {'anterior ao dilúvio': '', 'jabal': 'Jabal'},
   'H3018': {
     'portanto': '',
     'propriedade': '',
@@ -28021,7 +28039,12 @@ const _reviewedGlosses = {
     'labutar': '',
     'labuta': '',
   },
-  'H3055': {'lugar na palestina': '', 'jehud': ''},
+  'H3055': {
+    'lugar na palestina': '',
+    'jehud': '',
+    'jeúde': 'Jeúde',
+    'judá': '',
+  },
   'H3061': {'portanto': '', 'judéia': 'Judeia', 'judah': ''},
   'H3076': {'jeochanan': ''},
   'H3079': {
@@ -28042,7 +28065,7 @@ const _reviewedGlosses = {
     'chifre de carneiro': 'jubileu',
     'corneto': '',
   },
-  'H3105': {'fluxo': ''},
+  'H3105': {'fluxo': '', 'carneiro': '', 'ribeirão': 'ribeirão'},
   'H3106': {'anterior ao dilúvio': ''},
   'H3108': {'israelita': '', 'lembrou-se': ''},
   'H3120': {
@@ -39066,7 +39089,11 @@ const _reviewedGlosses = {
     'abida': 'Abida',
   },
   'H30': {'filho de arão': '', 'ele é o pai': ''},
-  'H31': {'meu pai é majestade': ''},
+  'H31': {
+    'meu pai é majestade': '',
+    'nome de vária figura na': '',
+    'abiúde': 'Abiúde',
+  },
   'H33': {'abiezrita ou descendente de abiezer': ''},
   'H34': {
     'destituído': '',
@@ -39555,7 +39582,13 @@ const _reviewedGlosses = {
     'jaspe (?)': '',
     'jaspe': '',
   },
-  'H307': {'achmetha': '', 'capital de verão da pérsia': ''},
+  'H307': {
+    'achmetha': '',
+    'capital de verão da pérsia': '',
+    'antiga capital de': '',
+    'identificada com a moderna cidade de': '',
+    'ecbatana': 'Ecbatana',
+  },
   'H308': {'israelita': '', 'achasbai': ''},
   'H315': {'israelita': '', 'acraque': ''},
   'H316': {'israelita': '', 'acharchel': ''},
@@ -44445,11 +44478,23 @@ const _reviewedGlosses = {
     'alimento que não é kosher': 'presa',
   },
   'A2967': {'lugar na assíria': '', 'tarpelita ou habitantes de tarpel': ''},
-  'H2968': {'desejo': '', 'longo': ''},
-  'H2969': {'ser condizente': ''},
+  'H2968': {
+    'desejo': '',
+    'longo': '',
+    'desejar': 'desejar',
+    'ansiar por': 'desejar',
+  },
+  'H2969': {
+    'ser condizente': '',
+    'condizer': 'convir',
+    'tornando-se': '',
+    'adequado': '',
+    'digno': '',
+    'convir': 'convir',
+  },
   'H2971': {'quatro israelitas': ''},
   'H2972': {'jairita ou descendente de jair': ''},
-  'H2978': {'entrada': ''},
+  'H2978': {'entrada': 'entrada', 'externo': 'entrada'},
   'H2979': {'israelita': ''},
   'H2981': {'cultura ou riqueza': ''},
   'H2982': {
@@ -44472,6 +44517,8 @@ const _reviewedGlosses = {
     'em execução': '',
     'com feridas em funcionamento': '',
     'supurar': '',
+    'úlcera': 'úlcera',
+    'verruga': 'úlcera',
   },
   'H2991': {
     'lugar na palestina': '',
@@ -44490,8 +44537,20 @@ const _reviewedGlosses = {
     'marido': '',
   },
   'H2993': {'irmão do marido': 'cunhado', 'cunhado': 'cunhado'},
-  'H2996': {'lugar na palestina': '', 'ele faz construir': '', 'jabneh': ''},
-  'H2997': {'israelita': '', 'jibnéia': '', 'yah edifica-se': ''},
+  'H2996': {
+    'lugar na palestina': '',
+    'ele faz construir': '',
+    'jabneh': '',
+    'jabne': 'Jabne',
+    'jâmnia': 'Jabne',
+  },
+  'H2997': {
+    'israelita': '',
+    'jibnéia': '',
+    'yah edifica-se': '',
+    'mencionada em': '',
+    'ibnéias': 'Ibnéias',
+  },
   'H2999': {'rio a leste do jordão': ''},
   'H3000': {'israelita': ''},
   'H3004': {'terras secas': ''},
@@ -44514,7 +44573,12 @@ const _reviewedGlosses = {
   },
   'H3017': {'lugar na palestina': ''},
   'H3020': {'israelita': '', 'levado ao exílio': ''},
-  'H3024': {'fadiga': '', 'cansação': ''},
+  'H3024': {
+    'fadiga': '',
+    'cansação': '',
+    'cansaço': 'cansaço',
+    'desgaste': 'cansaço',
+  },
   'H3025': {'medo': ''},
   'H3026': {
     'testemunho': '',
@@ -44557,7 +44621,12 @@ const _reviewedGlosses = {
     'dos nom de deus e um elemento teofórico comum em nom hebraico': 'Jah',
     'jah': 'Jah',
   },
-  'H3054': {'judaizar': '', 'tornar-se um judeu': ''},
+  'H3054': {
+    'judaizar': '',
+    'tornar-se um judeu': '',
+    'tornar-se judeu': 'tornar-se judeu',
+    'fazer-se judeu': 'tornar-se judeu',
+  },
   'H3056': {'israelita': '', 'jedai': ''},
   'H3060': {'dois reis israelitas': ''},
   'H3063': {
@@ -44567,7 +44636,15 @@ const _reviewedGlosses = {
     'tribo': '',
     'jeúda': '',
   },
-  'H3067': {'jeúdite': '', 'cananéia': ''},
+  'H3067': {
+    'jeúdite': '',
+    'cananéia': '',
+    'hebraico': '',
+    'yiddish': '',
+    'ladino e qualquer uma das língua europeia ocidental misturada com palavra hebraica falada pela diáspora':
+        '',
+    'judite': 'Judite',
+  },
   'H3068': {'nome nacional judeu de deus': '', 'jeová': ''},
   'H3071': {
     'nome simbólico de um altar no deserto': '',
@@ -44617,7 +44694,7 @@ const _reviewedGlosses = {
   },
   'H3096': {'lugar a leste do jordão': '', 'jahats ou jahtsah': ''},
   'H3098': {'joaque': ''},
-  'H3102': {'israelita': ''},
+  'H3102': {'israelita': '', 'jó': 'Jó', 'jasube': ''},
   'H3109': {'jocha': '', 'joá': 'Joá'},
   'H3115': {
     'brincadeira': '',
@@ -80293,6 +80370,22 @@ const _reviewedGlosses = {
     'broto': 'fresco',
     'fresco': 'fresco',
   },
+  'H2967': {'tarpelita': 'tarpelita'},
+  'H2998': {'mencionada em': '', 'ibnijas': 'Ibnijas'},
+  'H3007': {
+    'continente': '',
+    'terra seca': 'terra seca',
+    'secura': '',
+    'secagem': '',
+  },
+  'H3009': {'lavrar': 'lavrar'},
+  'H3010': {'campos': 'campo', 'terras': 'campo', 'campo': 'campo'},
+  'H3019': {'exausto': 'cansado', 'esgotado': 'cansado', 'cansado': 'cansado'},
+  'H3022': {
+    'fruto do trabalho': 'fruto do trabalho',
+    'aquilo por que trabalhou': 'fruto do trabalho',
+  },
+  'H3053': {'dar': '', 'fardo': 'fardo'},
 };
 
 const _reviewedCompoundGlosses = {
