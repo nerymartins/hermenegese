@@ -2990,7 +2990,6 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'Ἐλιφάς',
     ),
-    'ιαζηρ': (
       [
         ['Jazer'],
       ],
