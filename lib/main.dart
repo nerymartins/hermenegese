@@ -5745,6 +5745,18 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'ἐνδύω',
     ),
+    'περιεκαθισεν': (
+      [
+        ['cercar'],
+      ],
+      'περικαθίζω',
+    ),
+    'αλληλοισ': (
+      [
+        ['mútuo'],
+      ],
+      'ἀλλήλων',
+    ),
   };
 
   late final UbsLexicon ubs;
