@@ -101319,6 +101319,19 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'Χασβί',
     ),
+    'κθ#': (
+      [
+        ['vinte e nove'],
+      ],
+      'κθʹ',
+    ),
+    'χεττι': (
+      [
+        ['Queretita'],
+        ['Geteu'],
+      ],
+      'Χεττί',
+    ),
   };
 
   late final UbsLexicon ubs;
