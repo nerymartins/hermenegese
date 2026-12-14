@@ -32843,7 +32843,7 @@ const _reviewedGlosses = {
     'desolação': 'desolação',
     'caos': 'vazio',
     'nada': 'vazio',
-    'em vão': 'inútil',
+    'em vão': 'inutilidade',
   },
   'H8415': {
     'profundo': 'abismo',
