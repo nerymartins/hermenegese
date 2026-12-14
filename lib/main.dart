@@ -101304,6 +101304,14 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'ἔνατος',
     ),
+    'ιαμιν': (
+      [
+        ['Jamim'],
+        ['fontes de águas quentes'],
+        ['pás'],
+      ],
+      'Ἰαμίν',
+    ),
   };
 
   late final UbsLexicon ubs;
