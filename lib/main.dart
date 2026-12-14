@@ -10,7 +10,7 @@ import 'package:flutter/foundation.dart'
 import 'package:path_provider/path_provider.dart';
 
 import 'run_isolated.dart';
-import 'study_platform.dart' show fetchStudyBytes;
+import 'study_platform.dart' show fetchStudyBytes, loadWebVersion;
 import 'apparatus.dart';
 import 'atlas.dart';
 import 'book_names.dart';
@@ -312,7 +312,14 @@ class _StudyScreenState extends State<StudyScreen>
   final localResources = <LocalResource>[];
   late final Future<String> versionLabel = rootBundle
       .loadString('version.json')
-      .then((source) => (jsonDecode(source) as Map)['version'] as String);
+      .then(
+        (source) => (jsonDecode(source) as Map)['version'] as String,
+        onError: (_) async {
+          final source = await loadWebVersion();
+          return (jsonDecode(source) as Map)['version'] as String;
+        },
+      )
+      .catchError((_) => '');
   final bookmarks = <String, String>{};
   final glossary = <String, String>{};
   String syntaxSource = '';
@@ -103192,7 +103199,14 @@ class _StudyScreenState extends State<StudyScreen>
   );
 
   Future<void> copyText(String value, String feedback) async {
-    await Clipboard.setData(ClipboardData(text: value));
+    try {
+      await Clipboard.setData(ClipboardData(text: value));
+    } catch (_) {
+      if (mounted) {
+        message('Não foi possível copiar para a área de transferência.');
+      }
+      return;
+    }
     if (mounted) message(feedback);
   }
 
