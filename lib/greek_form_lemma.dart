@@ -2450,6 +2450,9 @@ class GreekFormLemmatizer {
     'ηλια\u0000N-VSM': 'G2243', // batch6 NT exact
     'ηλιαν\u0000N1T-ASM': 'G2243', // batch6 NT exact
     'ημιν\u0000RP-DP': 'G1473', // batch6 NT exact
+    'ην\u0000V9-IAI3S': 'G1510', // ἦν, imperfeito de εἰμί
+    'ην\u0000V9I-IAI3S': 'G1510',
+    'ην\u0000V-IAI-3S': 'G1510',
     'ηρωτων\u0000N3T-GPM': 'G2065', // batch6 NT exact
     'ησαν\u0000V9-IAI3P': 'G1510', // batch6 NT exact
     'θεε\u0000N-APN': 'G2316', // batch6 NT exact
