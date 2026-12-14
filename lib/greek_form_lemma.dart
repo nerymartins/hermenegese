@@ -2453,6 +2453,20 @@ class GreekFormLemmatizer {
     'ην\u0000V9-IAI3S': 'G1510', // ἦν, imperfeito de εἰμί
     'ην\u0000V9I-IAI3S': 'G1510',
     'ην\u0000V-IAI-3S': 'G1510',
+    'ησθα\u0000V9-IAI2S': 'G1510', // εἰμί: demais formas irregulares
+    'ησθα\u0000V-IAI-2S': 'G1510',
+    'ητε\u0000V9-IAI2P': 'G1510',
+    'ητε\u0000V-IAI-2P': 'G1510',
+    'ημεν\u0000V9-IAI1P': 'G1510',
+    'ημεν\u0000V-IAI-1P': 'G1510',
+    'εσμεν\u0000V9-PAI1P': 'G1510',
+    'εσμεν\u0000V-PAI-1P': 'G1510',
+    'εστε\u0000V9-PAI2P': 'G1510',
+    'εστε\u0000V-PAI-2P': 'G1510',
+    'εσται\u0000VF-FMI3S': 'G1510',
+    'εσται\u0000V9-FMI3S': 'G1510',
+    'εσται\u0000VF-FAI3S': 'G1510',
+    'εσται\u0000V-FMI-3S': 'G1510',
     'ηρωτων\u0000N3T-GPM': 'G2065', // batch6 NT exact
     'ησαν\u0000V9-IAI3P': 'G1510', // batch6 NT exact
     'θεε\u0000N-APN': 'G2316', // batch6 NT exact
