@@ -310,15 +310,10 @@ class _StudyScreenState extends State<StudyScreen>
   bool chapterNoteSelected = false;
   final imports = <String>[];
   final localResources = <LocalResource>[];
-  late final Future<String> versionLabel = rootBundle
-      .loadString('version.json')
-      .then(
-        (source) => (jsonDecode(source) as Map)['version'] as String,
-        onError: (_) async {
-          final source = await loadWebVersion();
-          return (jsonDecode(source) as Map)['version'] as String;
-        },
-      )
+  late final Future<String> versionLabel = (kIsWeb
+          ? loadWebVersion()
+          : rootBundle.loadString('version.json'))
+      .then((source) => (jsonDecode(source) as Map)['version'] as String)
       .catchError((_) => '');
   final bookmarks = <String, String>{};
   final glossary = <String, String>{};
