@@ -101307,7 +101307,7 @@ class _StudyScreenState extends State<StudyScreen>
     'ιαμιν': (
       [
         ['Jamim'],
-        ['fontes de águas quentes'],
+        ['fonte termal'],
         ['pás'],
       ],
       'Ἰαμίν',
