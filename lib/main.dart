@@ -30033,12 +30033,6 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'ἐντείνω',
     ),
-    'ενατου': (
-      [
-        ['nono'],
-      ],
-      'ἔνατος',
-    ),
     'ενετειναν': (
       [
         ['estender'],
@@ -31018,6 +31012,7 @@ class _StudyScreenState extends State<StudyScreen>
       ],
       'Σελμών',
     ),
+    // Lote LXX sem significado (48)
   };
 
   late final UbsLexicon ubs;
