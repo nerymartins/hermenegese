@@ -101827,6 +101827,8 @@ class _StudyScreenState extends State<StudyScreen>
       await installLocalJson(source);
     } on FormatException catch (error) {
       if (mounted) message('Falha na importação. ${error.message}');
+    } catch (error) {
+      if (mounted) message('Falha na importação. $error');
     }
   }
 
@@ -102016,6 +102018,8 @@ class _StudyScreenState extends State<StudyScreen>
         message(
           error.message ?? 'Não foi possível abrir o seletor de arquivos.',
         );
+    } catch (error) {
+      if (mounted) message('Falha na importação. $error');
     }
   }
 
