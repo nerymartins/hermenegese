@@ -14,12 +14,26 @@ const builtInExports = {
 
 Future<LocalResource> loadBuiltInExport(TextKind kind, String title) async {
   Future<Map<String, dynamic>> read(String path) async {
-    final data = await rootBundle.load(path);
-    final bytes = data.buffer.asUint8List(
-      data.offsetInBytes,
-      data.lengthInBytes,
-    );
-    return jsonDecode(utf8.decode(gunzipBytes(bytes))) as Map<String, dynamic>;
+    // The CDN intermittently answers asset bursts with HTTP 429; retry
+    // with backoff before giving up (mirrors fetchBundledAsset).
+    const waits = [1, 3, 6, 12];
+    Object? lastError;
+    for (var attempt = 0; attempt <= waits.length; attempt++) {
+      try {
+        final data = await rootBundle.load(path);
+        final bytes = data.buffer.asUint8List(
+          data.offsetInBytes,
+          data.lengthInBytes,
+        );
+        return jsonDecode(utf8.decode(gunzipBytes(bytes)))
+            as Map<String, dynamic>;
+      } catch (error) {
+        lastError = error;
+        if (attempt == waits.length) rethrow;
+        await Future<void>.delayed(Duration(seconds: waits[attempt]));
+      }
+    }
+    throw lastError!;
   }
 
   final document = <String, dynamic>{

@@ -102134,6 +102134,8 @@ class _StudyScreenState extends State<StudyScreen>
       if (mounted) message('Falha ao salvar. ${error.message}');
     } on PlatformException catch (error) {
       if (mounted) message(error.message ?? 'Falha ao salvar o arquivo.');
+    } catch (error) {
+      if (mounted) message('Falha na exportação. $error');
     }
   }
 
