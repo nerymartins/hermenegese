@@ -105244,15 +105244,6 @@ class _StudyScreenState extends State<StudyScreen>
                 onPressed: () => Navigator.pop(dialogContext),
                 child: const Text('Fechar'),
               ),
-              FilledButton.icon(
-                onPressed: () async {
-                  await quotation.copy();
-                  if (dialogContext.mounted) Navigator.pop(dialogContext);
-                  if (mounted) message('Citação copiada.');
-                },
-                icon: const Icon(Icons.copy),
-                label: const Text('Copiar tudo'),
-              ),
             ],
           );
         },
@@ -105348,7 +105339,6 @@ class _StudyScreenState extends State<StudyScreen>
             style: onlineReadingStyle(size: 20),
             reference: verse.chapter,
             onSearch: (query) => searchReadingText(edition, query),
-            onCopied: () => message('Passagem copiada.'),
           ),
         ] else if (chapterView && verse.chapter.isNotEmpty) ...[
           heading(verse.chapter),
@@ -105424,7 +105414,6 @@ class _StudyScreenState extends State<StudyScreen>
                         style: onlineReadingStyle(),
                         reference: verse.reference,
                         onSearch: (query) => searchReadingText(edition, query),
-                        onCopied: () => message('Passagem copiada.'),
                       ),
                     ],
                   ),

@@ -101,7 +101,6 @@ class OnlineBibleReading extends StatefulWidget {
     required this.style,
     required this.reference,
     required this.onSearch,
-    this.onCopied,
   });
 
   final OnlineBible edition;
@@ -109,7 +108,6 @@ class OnlineBibleReading extends StatefulWidget {
   final TextStyle style;
   final String reference;
   final ValueChanged<String> onSearch;
-  final VoidCallback? onCopied;
 
   @override
   State<OnlineBibleReading> createState() => _OnlineBibleReadingState();
@@ -178,18 +176,6 @@ class _OnlineBibleReadingState extends State<OnlineBibleReading> {
             const SizedBox(height: 8),
             Text(copyright, style: Theme.of(context).textTheme.bodySmall),
           ],
-          if (widget.onCopied != null && text.isNotEmpty)
-            Align(
-              alignment: Alignment.centerRight,
-              child: FilledButton.icon(
-                onPressed: () async {
-                  await quotation.copy();
-                  if (mounted) widget.onCopied!();
-                },
-                icon: const Icon(Icons.copy),
-                label: const Text('Copiar tudo'),
-              ),
-            ),
         ],
       );
     },
