@@ -105251,12 +105251,6 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  Widget copyPassageButton(Verse verse, String source) => IconButton(
-    tooltip: 'Copiar versículo ou intervalo',
-    icon: const Icon(Icons.content_copy_outlined, size: 18),
-    onPressed: () => showPassageQuotation(verse, source),
-  );
-
   Widget readingContent() {
     final verse = currentVerse;
     if (verse == null)
@@ -105301,7 +105295,6 @@ class _StudyScreenState extends State<StudyScreen>
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            if (chapterView) copyPassageButton(verse, readingEdition),
             if (apparatus.covers(verse.reference))
               IconButton(
                 tooltip: 'Aparato crítico',
@@ -105453,7 +105446,6 @@ class _StudyScreenState extends State<StudyScreen>
                                 ),
                               ),
                             ),
-                          copyPassageButton(parallel, name),
                         ],
                       ),
                       verseText(parallel, name, highlight),
