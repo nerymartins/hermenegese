@@ -65,6 +65,12 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
     '2': '2ª declinação',
     '3': '3ª declinação',
   };
+  // Case → reto/oblíquo specification for personal pronouns
+  final caseSpec = cases.map((code, name) {
+    // Nominativo (N) is "reto"; all others (genitivo, dativo, acusativo, vocativo) are "oblíquo"
+    final isReto = code == 'N';
+    return MapEntry(code, '${name} ${isReto ? '(reto)' : '(oblíquo)'}');
+  });
 
   final features = <String>[];
   void add(String? value) {
@@ -80,7 +86,15 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
     if (inflection[1] != null) {
       add(declensions[inflection[1]]);
     }
-    add(cases[inflection[2]]);
+    // Add reto/oblíquo specification APENAS para pronomes pessoais
+    // A presença do dígito de pessoa (1, 2, 3) indica pronome pessoal
+    // Nominativo (N) → reto; todos os outros casos (G, D, A, V) → oblíquo
+    if (inflection[1] != null) {
+      final caseName = caseSpec[inflection[2]] ?? cases[inflection[2]]!;
+      add(caseName);
+    } else {
+      add(cases[inflection[2]]);
+    }
     add(numbers[inflection[3]]);
     add(genders[inflection[4]]);
   }
