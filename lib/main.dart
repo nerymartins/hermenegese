@@ -105100,6 +105100,9 @@ class _StudyScreenState extends State<StudyScreen>
 
   void inspectEdition(String name, {bool reveal = false}) {
     if (hiddenAnalysisPages.contains(AnalysisPage.word)) return;
+    // Hovering an edition title must not pull the user out of the
+    // analysis tab they selected (mirrors the inspectWord guard).
+    if (!reveal && analysisPage != AnalysisPage.word) return;
     if (inspectedEdition == name &&
         analysisPage == AnalysisPage.word &&
         !reveal)
