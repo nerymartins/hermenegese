@@ -60,6 +60,11 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
     'S': 'superlativo',
     'ATT': 'ático',
   };
+  const declensions = {
+    '1': '1ª declinação',
+    '2': '2ª declinação',
+    '3': '3ª declinação',
+  };
 
   final features = <String>[];
   void add(String? value) {
@@ -71,6 +76,10 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
         .firstMatch(value);
     if (inflection == null) return;
     add(persons[inflection[1]]);
+    // Add declension (1ª/2ª/3ª declinação) for nouns and adjectives
+    if (inflection[1] != null) {
+      add(declensions[inflection[1]]);
+    }
     add(cases[inflection[2]]);
     add(numbers[inflection[3]]);
     add(genders[inflection[4]]);
