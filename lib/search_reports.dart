@@ -358,16 +358,14 @@ Map<({String form, String morphology}), int> inflections(
   return counts;
 }
 
-void showInflections(
-  BuildContext context,
-  Iterable<Verse> verses,
+String describeInflectionMorphology(
+  String form,
+  String code,
   Word selected, {
   bool hebrew = false,
   bool septuagint = false,
 }) {
-  final counts = inflections(verses, selected).entries.toList()
-    ..sort((a, b) => b.value.compareTo(a.value));
-  String morphologyText(String form, String code) => hebrew
+  return hebrew
       ? hebrewMorphologyLine(form, code)
       : describeGreekParsing(
               code,
@@ -376,47 +374,4 @@ void showInflections(
               septuagint: septuagint,
             ) ??
             code;
-  showDialog<void>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(
-        'Formas · ${selected.lemma.isEmpty ? selected.form : selected.lemma}',
-      ),
-      content: SizedBox(
-        width: 460,
-        height: 420,
-        child: ListView.builder(
-          itemCount: counts.length,
-          itemBuilder: (context, index) {
-            final entry = counts[index];
-            return ListTile(
-              title: Text(entry.key.form),
-              subtitle: Text(
-                morphologyText(entry.key.form, entry.key.morphology),
-              ),
-              trailing: Text('${entry.value}'),
-            );
-          },
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Clipboard.setData(
-            ClipboardData(
-              text: [
-                'Forma\tMorfologia\tOcorrências',
-                for (final entry in counts)
-                  '${entry.key.form}\t${morphologyText(entry.key.form, entry.key.morphology)}\t${entry.value}',
-              ].join('\n'),
-            ),
-          ),
-          child: const Text('Copiar TSV'),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Fechar'),
-        ),
-      ],
-    ),
-  );
 }

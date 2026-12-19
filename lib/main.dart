@@ -114,6 +114,7 @@ enum StudyTool {
 
 enum AnalysisPage {
   word('Léxico'),
+  inflections('Formas'),
   references('Referências'),
   notes('Notas'),
   interlinear('Interlinear reverso'),
@@ -105848,6 +105849,73 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
+  Widget inflectionsContent() {
+    final word = selectedWord;
+    final sourceName = selectedWordEdition;
+    if (word == null || sourceName == null) {
+      return const Text('Selecione uma palavra para consultar suas formas.');
+    }
+    final source = library.editions[sourceName];
+    if (source == null) return const Text('Esta fonte não está disponível.');
+    final entries = inflections(source.values, word).entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final hebrew =
+        word.strong.startsWith('H') ||
+        library.rightToLeft.contains(sourceName) ||
+        word.strong.startsWith('A');
+    final septuagint =
+        sourceName == lxtEdition ||
+        (sourceName == bgtEdition &&
+            library.editions[lxtEdition]?.containsKey(
+                  normalize(selectedWordReference ?? ''),
+                ) ==
+                true);
+    final title = word.lemma.isEmpty ? word.form : word.lemma;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        heading('Formas · $title', size: 20),
+        const SizedBox(height: 10),
+        if (entries.isEmpty)
+          const Text('Nenhuma ocorrência encontrada nesta fonte.')
+        else
+          for (final entry in entries)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(entry.key.form),
+              subtitle: Text(
+                describeInflectionMorphology(
+                  entry.key.form,
+                  entry.key.morphology,
+                  word,
+                  hebrew: hebrew,
+                  septuagint: septuagint,
+                ),
+              ),
+              trailing: Text('${entry.value}'),
+            ),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: entries.isEmpty
+                ? null
+                : () => Clipboard.setData(
+                    ClipboardData(
+                      text: [
+                        'Forma\tMorfologia\tOcorrências',
+                        for (final entry in entries)
+                          '${entry.key.form}\t${describeInflectionMorphology(entry.key.form, entry.key.morphology, word, hebrew: hebrew, septuagint: septuagint)}\t${entry.value}',
+                      ].join('\n'),
+                    ),
+                  ),
+            child: const Text('Copiar TSV'),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget analysisContent(BuildContext context) {
     if (visibleAnalysisPages.isEmpty) {
       return const Center(
@@ -106362,6 +106430,8 @@ class _StudyScreenState extends State<StudyScreen>
                     const GrammarPanel()
                   else
                     const Text('Esta fonte está desabilitada.'),
+                if (analysisPage == AnalysisPage.inflections)
+                  inflectionsContent(),
                 if (analysisPage == AnalysisPage.word) ...[
                   Tooltip(
                     message: lexicalSourcesDescription,
@@ -106595,24 +106665,9 @@ class _StudyScreenState extends State<StudyScreen>
                     const SizedBox(height: 10),
                     if (word.strong.isNotEmpty || word.lemma.isNotEmpty)
                       TextButton.icon(
-                        onPressed: () {
-                          final source = library.editions[selectedWordEdition]!;
-                          showInflections(
-                            context,
-                            source.values,
-                            word,
-                            hebrew: isHebrew || isAramaic,
-                            septuagint:
-                                selectedWordEdition == lxtEdition ||
-                                (selectedWordEdition == bgtEdition &&
-                                    library.editions[lxtEdition]?.containsKey(
-                                          normalize(
-                                            selectedWordReference ?? '',
-                                          ),
-                                        ) ==
-                                        true),
-                          );
-                        },
+                        onPressed: () => setState(
+                          () => analysisPage = AnalysisPage.inflections,
+                        ),
                         icon: const Icon(Icons.list_alt_outlined),
                         label: const Text('Formas e frequência'),
                       ),
