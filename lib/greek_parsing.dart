@@ -7,8 +7,10 @@ import 'library.dart' show normalize;
 /// digit, so the declension is derived from the lemma's nominative
 /// ending, with a per-Strong exception table for the frequent lemmas
 /// whose ending is misleading (e.g. τέλος, ἔθνος: genitive in -ους,
-/// third declension). CATSS codes that do encode it (`N1-`, `A2-`, …)
-/// take precedence.
+/// third declension). CATSS noun codes that encode it (`N1-`…`N3-`)
+/// and the `A3` adjective class take precedence; `A1` thematic
+/// adjectives follow the form's gender (1st declension feminine,
+/// 2nd masculine/neuter).
 String? describeGreekParsing(
   String code, {
   required bool septuagint,
@@ -116,12 +118,18 @@ String? describeGreekParsing(
     return MapEntry(code, '${name} ${isReto ? '(reto)' : '(oblíquo)'}');
   });
 
-  // CATSS codes may carry the declension in the category (`N1-`, `A3-`);
-  // the base letter drives the class lookup either way.
-  final categoryDeclension = RegExp(r'^[NA]([123])').firstMatch(category);
-  // Only digit-suffixed noun/adjective categories (`N1T`, `A3H`, …)
-  // collapse to their base letter; `ADV`, `ARAM` etc. stay whole.
-  final baseCategory = categoryDeclension != null ? category[0] : category;
+  // CATSS noun categories carry the declension (`N1-`, `N2-`, `N3-`).
+  // Adjective categories do not: `A1` is the thematic class (feminine
+  // forms follow the 1st declension, masculine/neuter the 2nd) and
+  // `A3` is the third-declension class. The base letter drives the
+  // class lookup for digit-suffixed categories (`N1T`, `A3H`, …);
+  // `ADV`, `ARAM` etc. stay whole.
+  final nounDeclension = RegExp(r'^N([123])').firstMatch(category);
+  final digitCategory = RegExp(r'^[NA][123]').hasMatch(category);
+  final baseCategory = digitCategory ? category[0] : category;
+  final formGender = RegExp(r'[NGDAV][SPD]([MFN])$')
+      .firstMatch(parts.skip(1).join())
+      ?[1];
   final isPersonalPronoun = category == 'P' || category == 'RP';
   final indeclinable = parts.any(
     (part) => const {'PRI', 'NUI', 'LI', 'OI'}.contains(part),
@@ -233,10 +241,13 @@ String? describeGreekParsing(
     if (!indeclinable && (baseCategory == 'N' || baseCategory == 'A')) {
       add(
         _declensionLabel(
-          categoryDeclension?[1],
+          nounDeclension?[1] ??
+              (baseCategory == 'A' && category.startsWith('A3') ? '3' : null),
           lemma,
           strong,
           adjective: baseCategory == 'A',
+          thematicAdjective: category.startsWith('A1'),
+          formGender: formGender,
         ),
       );
     }
@@ -309,6 +320,8 @@ String? _declensionLabel(
   String lemma,
   String strong, {
   required bool adjective,
+  bool thematicAdjective = false,
+  String? formGender,
 }) {
   const labels = {
     '1': '1ª declinação',
@@ -316,15 +329,20 @@ String? _declensionLabel(
     '3': '3ª declinação',
   };
   if (encoded != null) return labels[encoded];
-  if (lemma.trim().isEmpty) return null;
-  // Dictionary-form proper names (capitalized lemma) are indeclinable
-  // in the corpus tagging; showing a guessed declension would mislead.
-  if (RegExp(r'^\p{Lu}', unicode: true).hasMatch(lemma.trim())) return null;
+  // Thematic (A1) adjectives follow the 1st declension in the
+  // feminine and the 2nd in the masculine/neuter, by the form itself.
+  if (thematicAdjective && formGender != null && lemma.trim().isEmpty) {
+    return labels[formGender == 'F' ? '1' : '2'];
+  }
   final number = strong
       .replaceAll(RegExp(r'\D'), '')
       .replaceFirst(RegExp(r'^0+'), '');
   final exception = _declensionExceptions[number];
   if (exception != null) return labels[exception];
+  if (lemma.trim().isEmpty) return null;
+  // Dictionary-form proper names (capitalized lemma) are indeclinable
+  // in the corpus tagging; showing a guessed declension would mislead.
+  if (RegExp(r'^\p{Lu}', unicode: true).hasMatch(lemma.trim())) return null;
   final folded = normalize(lemma);
   // Neuters in -μα and abstracts in -ότης are third declension even
   // though the nominative ends in -α / -ης.

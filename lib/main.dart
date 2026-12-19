@@ -106432,7 +106432,11 @@ class _StudyScreenState extends State<StudyScreen>
                         SelectableText(
                           describeGreekParsing(
                                 word.morphology,
-                                lemma: lexicalWord?.lemma ?? word.lemma,
+                                lemma:
+                                    lexicalWord != null &&
+                                        lexicalWord.lemma.isNotEmpty
+                                    ? lexicalWord.lemma
+                                    : (lxxOnlyGloss?.$2 ?? word.lemma),
                                 strong: word.strong,
                                 septuagint:
                                     selectedWordEdition == lxtEdition ||
