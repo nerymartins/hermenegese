@@ -3,8 +3,9 @@
 # This script mirrors lib/ and assets/ into the online study/ tree so
 # every web build uses exactly the desktop code. The only online-only
 # content is runtime data (the API.Bible catalog NAA/ARC/NASB20, gated
-# by `browserStudy` in shared code), plus study_compression.dart and
-# corpora/LXX-3.2.zip, which live only in study/ and are preserved.
+# by `browserStudy` in shared code), plus corpora/LXX-3.2.zip and the
+# web wording of corpora/SOURCES.md, which live only in study/ and
+# are preserved.
 #
 # Safety: if study/ carries an edit that is neither in the desktop
 # working tree nor at the last-synced revision (.upstream-revision),
@@ -31,7 +32,6 @@ upstream_rev=''
 diverged=()
 while IFS= read -r -d '' file; do
     rel=${file#"$STUDY"/}
-    [[ $rel == lib/study_compression.dart ]] && continue
     # Online-only by design: bundled LXX archive and the web-edition
     # wording of the sources file.
     [[ $rel == assets/corpora/LXX-3.2.zip ]] && continue
@@ -65,11 +65,7 @@ if (( ${#diverged[@]} )); then
 fi
 
 # --- Mirror desktop -> study ---
-rsync -a --delete \
-    --exclude='study_compression.dart' \
-    --exclude='greek_parcing.dart' \
-    --exclude='greek_parsing_backup*.dart' \
-    "$DESK/lib/" "$STUDY/lib/"
+rsync -a --delete "$DESK/lib/" "$STUDY/lib/"
 
 rsync -a --delete \
     --exclude='corpora/LXX-3.2.zip' \
