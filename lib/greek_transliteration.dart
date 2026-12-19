@@ -235,6 +235,15 @@ List<_Token> _tokens(String word) {
 String _transliterateWord(String word) {
   final tokens = _tokens(word);
   if (tokens.isEmpty || !_latin.containsKey(tokens.first.base)) return word;
+  // Rough breathing of an initial diphthong is written on its second
+  // vowel (οὗτος, αὕτη, εὗρον) but belongs to the whole syllable.
+  final initialRough =
+      tokens.first.flags.contains('R') ||
+      (tokens.length > 1 &&
+          !tokens.first.flags.contains('S') &&
+          tokens[1].flags.contains('R') &&
+          'αεηιουω'.contains(tokens.first.base) &&
+          'ιυ'.contains(tokens[1].base));
   final latin = StringBuffer();
   for (var i = 0; i < tokens.length; i++) {
     final token = tokens[i];
@@ -242,7 +251,7 @@ String _transliterateWord(String word) {
     final next = i + 1 < tokens.length ? tokens[i + 1].base : '';
     final prev = i > 0 ? tokens[i - 1].base : '';
     final rough = flags.contains('R');
-    if (i == 0 && rough && token.base != 'ρ') latin.write('h');
+    if (i == 0 && initialRough && token.base != 'ρ') latin.write('h');
     final diphthongU = token.base == 'υ' && i > 0 && 'αεηο'.contains(prev);
     if (flags.contains('Y')) {
       var emit =
