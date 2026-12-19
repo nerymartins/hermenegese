@@ -104269,8 +104269,13 @@ class _StudyScreenState extends State<StudyScreen>
     // moving. A click/tap still selects explicitly.
     final kb = HardwareKeyboard.instance;
     if (!tapped && (shiftHeld || kb.isShiftPressed)) return;
+    final followsWord = const {
+      AnalysisPage.word,
+      AnalysisPage.inflections,
+      AnalysisPage.references,
+    }.contains(analysisPage);
     if (hiddenAnalysisPages.contains(AnalysisPage.word) ||
-        !tapped && analysisPage != AnalysisPage.word)
+        !tapped && !followsWord)
       return;
     if (inspectedEdition == null &&
         identical(selectedWord, word) &&
@@ -104287,7 +104292,7 @@ class _StudyScreenState extends State<StudyScreen>
       selectedLatinForm = latinForm;
       selectedTransliteration = transliterated;
       selectedWordReference = verse.reference;
-      analysisPage = AnalysisPage.word;
+      if (tapped || !followsWord) analysisPage = AnalysisPage.word;
       if (tapped) {
         showAnalysisPanel = true;
         tabs.animateTo(2);
