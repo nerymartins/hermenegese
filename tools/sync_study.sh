@@ -51,32 +51,17 @@ if (( ${#diverged[@]} )); then
     exit 1
 fi
 
-# --- Mirror desktop -> study (no rsync on this machine) ---
-# $3/$4: relative globs kept destination-only (never copied over,
-# never deleted). $5/$6: relative globs ignored in the source.
-mirror_tree() {
-    local src=$1 dst=$2 keep1=$3 keep2=$4 skip1=$5 skip2=$6 rel
-    mkdir -p "$dst"
-    while IFS= read -r -d '' rel; do
-        [[ $rel == $keep1 || $rel == $keep2 ]] && continue
-        [[ $rel == $skip1 || $rel == $skip2 ]] && continue
-        mkdir -p "$dst/$(dirname -- "$rel")"
-        cp -p -- "$src/$rel" "$dst/$rel"
-    done < <(cd "$src" && find . \( -type f -o -type l \) -printf '%P\0')
-    while IFS= read -r -d '' rel; do
-        [[ $rel == $keep1 || $rel == $keep2 ]] && continue
-        [[ -e $src/$rel ]] || rm -f -- "$dst/$rel"
-    done < <(cd "$dst" && find . \( -type f -o -type l \) -printf '%P\0')
-    find "$dst" -type d -empty -delete 2>/dev/null || true
-}
+# --- Mirror desktop -> study ---
+rsync -a --delete \
+    --exclude='study_compression.dart' \
+    --exclude='greek_parcing.dart' \
+    --exclude='greek_parsing_backup*.dart' \
+    "$DESK/lib/" "$STUDY/lib/"
 
-mirror_tree "$DESK/lib" "$STUDY/lib" \
-    'study_compression.dart' '' \
-    'greek_parcing.dart' 'greek_parsing_backup*.dart'
-
-mirror_tree "$DESK/assets" "$STUDY/assets" \
-    'corpora/LXX-3.2.zip' 'corpora/SOURCES.md' \
-    '' ''
+rsync -a --delete \
+    --exclude='corpora/LXX-3.2.zip' \
+    --exclude='corpora/SOURCES.md' \
+    "$DESK/assets/" "$STUDY/assets/"
 
 cp -- "$DESK/pubspec.yaml" "$STUDY/pubspec.yaml"
 cp -- "$DESK/pubspec.lock" "$STUDY/pubspec.lock" 2>/dev/null || true
