@@ -105884,6 +105884,7 @@ class _StudyScreenState extends State<StudyScreen>
     final entries = inflections(
       source.values,
       word,
+      formLabel: hebrew ? inflectionFormKey : null,
       morphologyLabel: morphologyText,
     ).entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final title = word.lemma.isEmpty ? word.form : word.lemma;

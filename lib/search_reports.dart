@@ -6,6 +6,11 @@ import 'hebrew_parsing.dart';
 import 'library.dart';
 import 'verse_lists.dart';
 
+final _hebrewCantillation = RegExp(r'[\u0591-\u05af\u05bd]');
+
+String inflectionFormKey(String form) =>
+    form.replaceAll(_hebrewCantillation, '');
+
 enum ReportGrouping {
   book('Livro'),
   chapter('Capítulo'),
@@ -343,6 +348,7 @@ class _VocabularyDialogState extends State<VocabularyDialog> {
 Map<({String form, String morphology}), int> inflections(
   Iterable<Verse> verses,
   Word selected, {
+  String Function(String form)? formLabel,
   String Function(String form, String code)? morphologyLabel,
 }) {
   final counts = <({String form, String morphology}), int>{};
@@ -353,7 +359,7 @@ Map<({String form, String morphology}), int> inflections(
           : selected.lemmaKey.isNotEmpty && selected.lemmaKey == word.lemmaKey;
       if (!matches) continue;
       final key = (
-        form: word.form,
+        form: formLabel?.call(word.form) ?? word.form,
         morphology:
             morphologyLabel?.call(word.form, word.morphology) ??
             word.morphology,
