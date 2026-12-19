@@ -310,11 +310,10 @@ class _StudyScreenState extends State<StudyScreen>
   bool chapterNoteSelected = false;
   final imports = <String>[];
   final localResources = <LocalResource>[];
-  late final Future<String> versionLabel = (kIsWeb
-          ? loadWebVersion()
-          : rootBundle.loadString('version.json'))
-      .then((source) => (jsonDecode(source) as Map)['version'] as String)
-      .catchError((_) => '');
+  late final Future<String> versionLabel =
+      (kIsWeb ? loadWebVersion() : rootBundle.loadString('version.json'))
+          .then((source) => (jsonDecode(source) as Map)['version'] as String)
+          .catchError((_) => '');
   final bookmarks = <String, String>{};
   final glossary = <String, String>{};
   String syntaxSource = '';
@@ -106598,7 +106597,21 @@ class _StudyScreenState extends State<StudyScreen>
                       TextButton.icon(
                         onPressed: () {
                           final source = library.editions[selectedWordEdition]!;
-                          showInflections(context, source.values, word);
+                          showInflections(
+                            context,
+                            source.values,
+                            word,
+                            hebrew: isHebrew || isAramaic,
+                            septuagint:
+                                selectedWordEdition == lxtEdition ||
+                                (selectedWordEdition == bgtEdition &&
+                                    library.editions[lxtEdition]?.containsKey(
+                                          normalize(
+                                            selectedWordReference ?? '',
+                                          ),
+                                        ) ==
+                                        true),
+                          );
                         },
                         icon: const Icon(Icons.list_alt_outlined),
                         label: const Text('Formas e frequência'),
@@ -106720,5 +106733,3 @@ class _LexicalSearchLinkState extends State<_LexicalSearchLink> {
     ),
   );
 }
-
-

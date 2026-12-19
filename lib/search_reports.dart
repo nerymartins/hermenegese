@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'greek_parsing.dart';
+import 'hebrew_parsing.dart';
 import 'library.dart';
 import 'verse_lists.dart';
 
@@ -359,10 +361,21 @@ Map<({String form, String morphology}), int> inflections(
 void showInflections(
   BuildContext context,
   Iterable<Verse> verses,
-  Word selected,
-) {
+  Word selected, {
+  bool hebrew = false,
+  bool septuagint = false,
+}) {
   final counts = inflections(verses, selected).entries.toList()
     ..sort((a, b) => b.value.compareTo(a.value));
+  String morphologyText(String form, String code) => hebrew
+      ? hebrewMorphologyLine(form, code)
+      : describeGreekParsing(
+              code,
+              lemma: selected.lemma,
+              strong: selected.strong,
+              septuagint: septuagint,
+            ) ??
+            code;
   showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
@@ -378,7 +391,9 @@ void showInflections(
             final entry = counts[index];
             return ListTile(
               title: Text(entry.key.form),
-              subtitle: Text(entry.key.morphology),
+              subtitle: Text(
+                morphologyText(entry.key.form, entry.key.morphology),
+              ),
               trailing: Text('${entry.value}'),
             );
           },
@@ -391,7 +406,7 @@ void showInflections(
               text: [
                 'Forma\tMorfologia\tOcorrências',
                 for (final entry in counts)
-                  '${entry.key.form}\t${entry.key.morphology}\t${entry.value}',
+                  '${entry.key.form}\t${morphologyText(entry.key.form, entry.key.morphology)}\t${entry.value}',
               ].join('\n'),
             ),
           ),
