@@ -1,5 +1,20 @@
+import 'library.dart' show normalize;
+
 /// Describes Robinson–Pierpont and CATSS morphology in Brazilian Portuguese.
-String? describeGreekParsing(String code, {required bool septuagint}) {
+///
+/// [lemma] and [strong] feed the declension label: the RP/CATSS codes
+/// in the bundled corpora (`N-NSF`, `A-ASN`) do not carry a declension
+/// digit, so the declension is derived from the lemma's nominative
+/// ending, with a per-Strong exception table for the frequent lemmas
+/// whose ending is misleading (e.g. τέλος, ἔθνος: genitive in -ους,
+/// third declension). CATSS codes that do encode it (`N1-`, `A2-`, …)
+/// take precedence.
+String? describeGreekParsing(
+  String code, {
+  required bool septuagint,
+  String lemma = '',
+  String strong = '',
+}) {
   final parts = code.split('-');
   final category = parts.first;
   final classes = septuagint
@@ -60,17 +75,24 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
     'S': 'superlativo',
     'ATT': 'ático',
   };
-  const declensions = {
-    '1': '1ª declinação',
-    '2': '2ª declinação',
-    '3': '3ª declinação',
-  };
   // Case → reto/oblíquo specification for personal pronouns
   final caseSpec = cases.map((code, name) {
     // Nominativo (N) is "reto"; all others (genitivo, dativo, acusativo, vocativo) are "oblíquo"
     final isReto = code == 'N';
     return MapEntry(code, '${name} ${isReto ? '(reto)' : '(oblíquo)'}');
   });
+
+  // CATSS codes may carry the declension in the category (`N1-`, `A3-`);
+  // the base letter drives the class lookup either way.
+  final categoryDeclension = RegExp(r'^[NA]([123])').firstMatch(category);
+  final baseCategory =
+      (category.startsWith('N') || category.startsWith('A'))
+      ? category[0]
+      : category;
+  final isPersonalPronoun = category == 'P' || category == 'RP';
+  final indeclinable = parts.any(
+    (part) => const {'PRI', 'NUI', 'LI', 'OI'}.contains(part),
+  );
 
   final features = <String>[];
   void add(String? value) {
@@ -82,16 +104,11 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
         .firstMatch(value);
     if (inflection == null) return;
     add(persons[inflection[1]]);
-    // Add declension (1ª/2ª/3ª declinação) for nouns and adjectives
-    if (inflection[1] != null) {
-      add(declensions[inflection[1]]);
-    }
-    // Add reto/oblíquo specification APENAS para pronomes pessoais
-    // A presença do dígito de pessoa (1, 2, 3) indica pronome pessoal
-    // Nominativo (N) → reto; todos os outros casos (G, D, A, V) → oblíquo
-    if (inflection[1] != null) {
-      final caseName = caseSpec[inflection[2]] ?? cases[inflection[2]]!;
-      add(caseName);
+    // Reto/oblíquo specification only for personal pronouns (P/RP):
+    // nominativo (N) → reto; genitivo/dativo/acusativo/vocativo → oblíquo.
+    // The leading digit here is the pronoun's person, never a declension.
+    if (isPersonalPronoun) {
+      add(caseSpec[inflection[2]] ?? cases[inflection[2]]);
     } else {
       add(cases[inflection[2]]);
     }
@@ -149,7 +166,7 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
     }
   } else {
     add(
-      classes[category] ??
+      classes[baseCategory] ??
           (septuagint
               ? (category.startsWith('N')
                     ? 'Substantivo'
@@ -160,6 +177,18 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
                     : null)
               : null),
     );
+    // Declension for nouns and adjectives comes from the category
+    // digit (CATSS), the Strong exception table, or the lemma ending.
+    if (!indeclinable && (baseCategory == 'N' || baseCategory == 'A')) {
+      add(
+        _declensionLabel(
+          categoryDeclension?[1],
+          lemma,
+          strong,
+          adjective: baseCategory == 'A',
+        ),
+      );
+    }
     for (final part in parts.skip(1)) {
       nominal(part);
       if (category == 'PRT' && part == 'N') {
@@ -170,4 +199,82 @@ String? describeGreekParsing(String code, {required bool septuagint}) {
     }
   }
   return features.isEmpty ? null : features.join(' · ');
+}
+
+/// Per-Strong declensions whose nominative ending misleads the general
+/// rule below (e.g. τέλος/ἔθνος: third declension despite ending -ος).
+/// Derived from the genitive singular forms in the RP2005 corpus.
+const _declensionExceptions = <String, String>{
+  '899': '3', // βάθος
+  '1025': '3', // βρέφος
+  '1051': '3', // γάλα
+  '1085': '3', // γένος
+  '1098': '3', // γλεῦκος
+  '1135': '3', // γυνή
+  '1484': '3', // ἔθνος
+  '1491': '3', // εἶδος
+  '1656': '3', // ἔλεος
+  '2118': '3', // εὐθύτης
+  '2285': '3', // θάμβος
+  '2771': '3', // κέρδος
+  '2785': '3', // κῆτος
+  '2904': '3', // κράτος
+  '3064': '2', // λοιπόν
+  '3313': '3', // μέρος
+  '3617': '2', // οἰκοδεσπότης
+  '3690': '3', // ὄξος
+  '3735': '3', // ὄρος
+  '3827': '2', // πάμπολυς
+  '4128': '3', // πλῆθος
+  '4144': '3', // πλόος
+  '4183': '2', // πολύς
+  '4210': '2', // πορφυροῦς
+  '4240': '3', // πραΰτης
+  '4470': '3', // ῥάκος
+  '4636': '3', // σκῆνος
+  '4655': '3', // σκότος
+  '4764': '3', // στρῆνος
+  '5038': '3', // τεῖχος
+  '5056': '3', // τέλος
+  '5311': '3', // ὕψος
+  '5579': '3', // ψεῦδος
+};
+
+String? _declensionLabel(
+  String? encoded,
+  String lemma,
+  String strong, {
+  required bool adjective,
+}) {
+  const labels = {
+    '1': '1ª declinação',
+    '2': '2ª declinação',
+    '3': '3ª declinação',
+  };
+  if (encoded != null) return labels[encoded];
+  if (lemma.trim().isEmpty) return null;
+  // Dictionary-form proper names (capitalized lemma) are indeclinable
+  // in the corpus tagging; showing a guessed declension would mislead.
+  if (RegExp(r'^\p{Lu}', unicode: true).hasMatch(lemma.trim())) return null;
+  final number = strong
+      .replaceAll(RegExp(r'\D'), '')
+      .replaceFirst(RegExp(r'^0+'), '');
+  final exception = _declensionExceptions[number];
+  if (exception != null) return labels[exception];
+  final folded = normalize(lemma);
+  // Neuters in -μα and abstracts in -ότης are third declension even
+  // though the nominative ends in -α / -ης.
+  if (folded.endsWith('μα') || folded.endsWith('οτησ')) {
+    return labels['3'];
+  }
+  if (folded.endsWith('α') ||
+      folded.endsWith('η') ||
+      folded.endsWith('ασ') ||
+      (folded.endsWith('ησ') && !adjective)) {
+    return labels['1'];
+  }
+  if (folded.endsWith('οσ') || folded.endsWith('ον')) {
+    return labels['2'];
+  }
+  return labels['3'];
 }

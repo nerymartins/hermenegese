@@ -106432,6 +106432,8 @@ class _StudyScreenState extends State<StudyScreen>
                         SelectableText(
                           describeGreekParsing(
                                 word.morphology,
+                                lemma: lexicalWord?.lemma ?? word.lemma,
+                                strong: word.strong,
                                 septuagint:
                                     selectedWordEdition == lxtEdition ||
                                     (selectedWordEdition == bgtEdition &&
@@ -106690,3 +106692,5 @@ class _LexicalSearchLinkState extends State<_LexicalSearchLink> {
     ),
   );
 }
+
+
