@@ -229,8 +229,9 @@ List<_Token> _tokens(String word) {
 /// Academic transliteration preserving the diacritics carried by the
 /// source text: rough breathing (`h-`, `rh-`), acute and circumflex
 /// accents, diaeresis (`ï`, `ÿ`/`ü`), vowel length (`ē`, `ō` and
-/// macrons from circumflex/macron marks), and iota subscript as a
-/// long vowel plus `i` (`ᾳ` -> `āi`, `ῃ` -> `ēi`, `ῳ` -> `ōi`).
+/// macrons from circumflex/macron marks), and iota subscript as the
+/// combining Greek ypogegrammeni (`ͅ`) rather than an added Latin `i`
+/// (`ᾳ` -> `aͅ`, `ῃ` -> `ēͅ`, `ῳ` -> `ōͅ`).
 /// The grave accent is not marked, following scholarly practice.
 String _transliterateWord(String word) {
   final tokens = _tokens(word);
@@ -255,15 +256,13 @@ String _transliterateWord(String word) {
     final diphthongU = token.base == 'υ' && i > 0 && 'αεηο'.contains(prev);
     if (flags.contains('Y')) {
       var emit =
-          const {'α': 'āi', 'η': 'ēi', 'ω': 'ōi'}[token.base] ??
-          '${_latin[token.base] ?? token.base}i';
+          const {'α': 'a', 'η': 'ē', 'ω': 'ō'}[token.base] ??
+          (_latin[token.base] ?? token.base);
       if (flags.contains('A') || flags.contains('C')) {
         final mark = flags.contains('A') ? '\u0301' : '\u0302';
-        emit =
-            '${emit.substring(0, emit.length - 1)}$mark'
-            'i';
+        emit = '$emit$mark';
       }
-      latin.write(emit);
+      latin.write('$emit\u0345');
       continue;
     }
     final String emit;
