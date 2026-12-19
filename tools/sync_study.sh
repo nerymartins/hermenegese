@@ -6,9 +6,11 @@
 # by `browserStudy` in shared code), plus study_compression.dart and
 # corpora/LXX-3.2.zip, which live only in study/ and are preserved.
 #
-# Safety: if study/lib/ carries an edit that is neither in the desktop
-# working tree nor in desktop HEAD, the sync aborts instead of
-# silently overwriting it. Move such edits to the desktop tree first.
+# Safety: if study/ carries an edit that is neither in the desktop
+# working tree nor at the last-synced revision (.upstream-revision),
+# the sync aborts instead of silently overwriting it. Move such
+# edits to the desktop tree first. A study file still matching the
+# last-synced revision is merely stale and is refreshed normally.
 set -euo pipefail
 
 DESK=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
@@ -20,6 +22,12 @@ if [[ ! -d $STUDY/lib ]]; then
 fi
 
 # --- Divergence guard (study-only edits must not be clobbered) ---
+# A study file only diverges when it differs from the desktop working
+# tree AND from the last-synced revision recorded in
+# study/.upstream-revision. Matching that revision means it is merely
+# stale (desk has moved ahead) and the mirror below may refresh it.
+upstream_rev=''
+[[ -r $STUDY/.upstream-revision ]] && upstream_rev=$(<"$STUDY/.upstream-revision")
 diverged=()
 while IFS= read -r -d '' file; do
     rel=${file#"$STUDY"/}
@@ -36,9 +44,14 @@ while IFS= read -r -d '' file; do
     if cmp -s "$desk_file" "$file"; then
         continue
     fi
-    # Desk working tree differs from study: fine if desk is ahead of
-    # HEAD (uncommitted desktop work). If desk matches HEAD, study
-    # carries a divergent edit.
+    # Desk differs from study: fine when study still matches the
+    # last-synced revision (stale, desk moved ahead) or when the
+    # desktop working tree is ahead of HEAD (uncommitted desk work).
+    if [[ -n $upstream_rev ]] &&
+        git -C "$DESK" cat-file -e "$upstream_rev:$rel" 2>/dev/null &&
+        git -C "$DESK" show "$upstream_rev:$rel" | cmp -s - "$file"; then
+        continue
+    fi
     if git -C "$DESK" cat-file -e "HEAD:$rel" 2>/dev/null &&
         git -C "$DESK" show "HEAD:$rel" | cmp -s - "$desk_file"; then
         diverged+=("$rel")
