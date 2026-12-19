@@ -101418,6 +101418,11 @@ class _StudyScreenState extends State<StudyScreen>
   @override
   void initState() {
     super.initState();
+    if (kIsWeb) {
+      // The app supplies Flutter selection/context menus. Prevent the browser
+      // menu from appearing over them after a right-click or text selection.
+      BrowserContextMenu.disableContextMenu();
+    }
     FocusManager.instance.addEarlyKeyEventHandler(handleShiftKey);
     FocusManager.instance.addEarlyKeyEventHandler(handleCommandKey);
     tabs = TabController(length: 3, vsync: this);
