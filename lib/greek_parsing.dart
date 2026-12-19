@@ -15,6 +15,40 @@ String? describeGreekParsing(
   String lemma = '',
   String strong = '',
 }) {
+  // Compound/crasis codes (`C+RPNS`, `RA+AASN`) join two tagged
+  // fragments; describe each fragment and join with '+'.
+  if (code.contains('+')) {
+    const prefixes = [
+      'RP', 'RD', 'RA', 'RR', 'RI', 'RX', 'N1', 'N2', 'N3', 'A1', 'A2', 'A3',
+      'C', 'P', 'X', 'D', 'I', 'M', 'N', 'A', 'R', 'T', 'S', 'F', 'K', 'Q',
+    ];
+    final described = <String>[];
+    for (final fragment in code.split('+')) {
+      String? text;
+      for (final prefix in prefixes) {
+        if (fragment == prefix) {
+          text = describeGreekParsing(
+            prefix,
+            septuagint: septuagint,
+            lemma: lemma,
+            strong: strong,
+          );
+          break;
+        }
+        if (fragment.startsWith(prefix) && fragment.length > prefix.length) {
+          text = describeGreekParsing(
+            '${prefix}-${fragment.substring(prefix.length)}',
+            septuagint: septuagint,
+            lemma: lemma,
+            strong: strong,
+          );
+          break;
+        }
+      }
+      if (text != null) described.add(text);
+    }
+    return described.isEmpty ? null : described.join(' + ');
+  }
   final parts = code.split('-');
   final category = parts.first;
   final classes = septuagint
@@ -85,10 +119,9 @@ String? describeGreekParsing(
   // CATSS codes may carry the declension in the category (`N1-`, `A3-`);
   // the base letter drives the class lookup either way.
   final categoryDeclension = RegExp(r'^[NA]([123])').firstMatch(category);
-  final baseCategory =
-      (category.startsWith('N') || category.startsWith('A'))
-      ? category[0]
-      : category;
+  // Only digit-suffixed noun/adjective categories (`N1T`, `A3H`, …)
+  // collapse to their base letter; `ADV`, `ARAM` etc. stay whole.
+  final baseCategory = categoryDeclension != null ? category[0] : category;
   final isPersonalPronoun = category == 'P' || category == 'RP';
   final indeclinable = parts.any(
     (part) => const {'PRI', 'NUI', 'LI', 'OI'}.contains(part),
@@ -100,6 +133,18 @@ String? describeGreekParsing(
   }
 
   void nominal(String value) {
+    // Possessive pronouns pack person before the case and repeat the
+    // number (`S-1SASN` = 1ª pessoa, acusativo, singular, masculino);
+    // the first number is the owner's, already implied by the person.
+    final possessive = RegExp(r'^([123])[SPD]([NGDAV])([SPD])([MFN])?$')
+        .firstMatch(value);
+    if (possessive != null) {
+      add(persons[possessive[1]]);
+      add(cases[possessive[2]]);
+      add(numbers[possessive[3]]);
+      add(genders[possessive[4]]);
+      return;
+    }
     final inflection = RegExp(r'^([123])?([NGDAV])([SPD])([MFN])?$')
         .firstMatch(value);
     if (inflection == null) return;
@@ -119,8 +164,11 @@ String? describeGreekParsing(
   if (category == 'V' || (septuagint && category.startsWith('V'))) {
     features.add('Verbo');
     final encoded = parts.skip(1).join();
-    final verb = RegExp(r'^(2?)([PIFARXL])([AMPEODNQ])([ISOMNPR])([A-Z0-9]*)$')
-        .firstMatch(encoded);
+    // CATSS (LXX modules) encodes the imperative mood as D and the
+    // perfect/pluperfect tenses as X/Y; RP uses M, R and L instead.
+    final verb = RegExp(
+      r'^(2?)([PIFARXLY])([AMPEODNQ])([ISOMNPRD])([A-Z0-9]*)$',
+    ).firstMatch(encoded);
     if (verb != null) {
       add(
         const {
@@ -129,7 +177,9 @@ String? describeGreekParsing(
           'F': 'futuro',
           'A': 'aoristo',
           'R': 'perfeito',
+          'X': 'perfeito',
           'L': 'mais-que-perfeito',
+          'Y': 'mais-que-perfeito',
         }[verb[2]],
       );
       if (verb[1] == '2') features.add('segunda formação');
@@ -151,6 +201,7 @@ String? describeGreekParsing(
           'S': 'subjuntivo',
           'O': 'optativo',
           'M': 'imperativo',
+          'D': 'imperativo',
           'N': 'infinitivo',
           'P': 'particípio',
           'R': 'particípio imperativo',
@@ -191,6 +242,19 @@ String? describeGreekParsing(
     }
     for (final part in parts.skip(1)) {
       nominal(part);
+      // Truncated LXX tags carry only part of the inflection
+      // (`N-G` case only, `N-SF` number+gender only).
+      if ((baseCategory == 'N' || baseCategory == 'A') &&
+          !RegExp(r'^([123])?[NGDAV][SPD][MFN]?$').hasMatch(part)) {
+        final caseOnly = RegExp(r'^([NGDAV])$').firstMatch(part);
+        final numberGender = RegExp(r'^([SPD])([MFN])$').firstMatch(part);
+        if (caseOnly != null) {
+          add(cases[caseOnly[1]]);
+        } else if (numberGender != null) {
+          add(numbers[numberGender[1]]);
+          add(genders[numberGender[2]]);
+        }
+      }
       if (category == 'PRT' && part == 'N') {
         features.add('negativa');
       } else {
