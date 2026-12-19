@@ -105913,19 +105913,26 @@ class _StudyScreenState extends State<StudyScreen>
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(
-                    tooltip: expandedInflections.contains(entry.key)
+                  Tooltip(
+                    message: expandedInflections.contains(entry.key)
                         ? 'Ocultar ocorrências'
                         : 'Mostrar ocorrências',
-                    onPressed: () => setState(
-                      () => expandedInflections.contains(entry.key)
-                          ? expandedInflections.remove(entry.key)
-                          : expandedInflections.add(entry.key),
-                    ),
-                    icon: Icon(
-                      expandedInflections.contains(entry.key)
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down,
+                    child: InkWell(
+                      onTap: () => setState(
+                        () => expandedInflections.contains(entry.key)
+                            ? expandedInflections.remove(entry.key)
+                            : expandedInflections.add(entry.key),
+                      ),
+                      child: SizedBox(
+                        width: 26,
+                        height: 40,
+                        child: Center(
+                          child: Text(
+                            expandedInflections.contains(entry.key) ? '▲' : '▼',
+                            style: const TextStyle(color: accent, fontSize: 14),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   Text('${entry.value.length}'),
