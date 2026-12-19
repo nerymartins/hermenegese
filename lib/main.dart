@@ -101414,6 +101414,7 @@ class _StudyScreenState extends State<StudyScreen>
   final patriarchalAnnotations = <String, Verse>{};
   String? inspectedEdition;
   String? selectedWordReference;
+  final expandedInflections = <({String form, String morphology})>{};
 
   @override
   void initState() {
@@ -105854,6 +105855,12 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
+  String _shortVerseReference(Verse verse) {
+    final address = verse.address;
+    if (address == null) return verse.reference;
+    return '${citationBookCode(verse.book)} ${address[2]}:${address[3]}';
+  }
+
   Widget inflectionsContent() {
     final word = selectedWord;
     final sourceName = selectedWordEdition;
@@ -105881,12 +105888,14 @@ class _StudyScreenState extends State<StudyScreen>
           hebrew: hebrew,
           septuagint: septuagint,
         );
-    final entries = inflections(
-      source.values,
-      word,
-      formLabel: hebrew ? inflectionFormKey : null,
-      morphologyLabel: morphologyText,
-    ).entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final entries =
+        inflectionOccurrences(
+            source.values,
+            word,
+            formLabel: hebrew ? inflectionFormKey : null,
+            morphologyLabel: morphologyText,
+          ).entries.toList()
+          ..sort((a, b) => b.value.length.compareTo(a.value.length));
     final title = word.lemma.isEmpty ? word.form : word.lemma;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -105896,13 +105905,58 @@ class _StudyScreenState extends State<StudyScreen>
         if (entries.isEmpty)
           const Text('Nenhuma ocorrência encontrada nesta fonte.')
         else
-          for (final entry in entries)
+          for (final entry in entries) ...[
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(entry.key.form),
               subtitle: Text(entry.key.morphology),
-              trailing: Text('${entry.value}'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: expandedInflections.contains(entry.key)
+                        ? 'Ocultar ocorrências'
+                        : 'Mostrar ocorrências',
+                    onPressed: () => setState(
+                      () => expandedInflections.contains(entry.key)
+                          ? expandedInflections.remove(entry.key)
+                          : expandedInflections.add(entry.key),
+                    ),
+                    icon: Icon(
+                      expandedInflections.contains(entry.key)
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                    ),
+                  ),
+                  Text('${entry.value.length}'),
+                ],
+              ),
             ),
+            if (expandedInflections.contains(entry.key))
+              Padding(
+                padding: const EdgeInsets.only(left: 16, bottom: 8),
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 4,
+                  children: [
+                    for (final occurrence in entry.value)
+                      GestureDetector(
+                        onDoubleTap: () => navigateReading(
+                          occurrence.verse,
+                          version: sourceName,
+                        ),
+                        child: Text(
+                          _shortVerseReference(occurrence.verse),
+                          style: const TextStyle(
+                            color: accent,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ],
         const SizedBox(height: 8),
         Align(
           alignment: Alignment.centerLeft,
@@ -105914,7 +105968,7 @@ class _StudyScreenState extends State<StudyScreen>
                       text: [
                         'Forma\tMorfologia\tOcorrências',
                         for (final entry in entries)
-                          '${entry.key.form}\t${entry.key.morphology}\t${entry.value}',
+                          '${entry.key.form}\t${entry.key.morphology}\t${entry.value.length}',
                       ].join('\n'),
                     ),
                   ),

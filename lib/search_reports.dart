@@ -351,7 +351,24 @@ Map<({String form, String morphology}), int> inflections(
   String Function(String form)? formLabel,
   String Function(String form, String code)? morphologyLabel,
 }) {
-  final counts = <({String form, String morphology}), int>{};
+  final groups = inflectionOccurrences(
+    verses,
+    selected,
+    formLabel: formLabel,
+    morphologyLabel: morphologyLabel,
+  );
+  return {for (final entry in groups.entries) entry.key: entry.value.length};
+}
+
+Map<({String form, String morphology}), List<({Verse verse, Word word})>>
+inflectionOccurrences(
+  Iterable<Verse> verses,
+  Word selected, {
+  String Function(String form)? formLabel,
+  String Function(String form, String code)? morphologyLabel,
+}) {
+  final groups =
+      <({String form, String morphology}), List<({Verse verse, Word word})>>{};
   for (final verse in verses) {
     for (final word in verse.words) {
       final matches = selected.strong.isNotEmpty
@@ -364,10 +381,10 @@ Map<({String form, String morphology}), int> inflections(
             morphologyLabel?.call(word.form, word.morphology) ??
             word.morphology,
       );
-      counts.update(key, (count) => count + 1, ifAbsent: () => 1);
+      groups.putIfAbsent(key, () => []).add((verse: verse, word: word));
     }
   }
-  return counts;
+  return groups;
 }
 
 String describeInflectionMorphology(
