@@ -105862,8 +105862,6 @@ class _StudyScreenState extends State<StudyScreen>
     }
     final source = library.editions[sourceName];
     if (source == null) return const Text('Esta fonte não está disponível.');
-    final entries = inflections(source.values, word).entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
     final hebrew =
         word.strong.startsWith('H') ||
         library.rightToLeft.contains(sourceName) ||
@@ -105875,6 +105873,19 @@ class _StudyScreenState extends State<StudyScreen>
                   normalize(selectedWordReference ?? ''),
                 ) ==
                 true);
+    String morphologyText(String form, String code) =>
+        describeInflectionMorphology(
+          form,
+          code,
+          word,
+          hebrew: hebrew,
+          septuagint: septuagint,
+        );
+    final entries = inflections(
+      source.values,
+      word,
+      morphologyLabel: morphologyText,
+    ).entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final title = word.lemma.isEmpty ? word.form : word.lemma;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -105888,15 +105899,7 @@ class _StudyScreenState extends State<StudyScreen>
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(entry.key.form),
-              subtitle: Text(
-                describeInflectionMorphology(
-                  entry.key.form,
-                  entry.key.morphology,
-                  word,
-                  hebrew: hebrew,
-                  septuagint: septuagint,
-                ),
-              ),
+              subtitle: Text(entry.key.morphology),
               trailing: Text('${entry.value}'),
             ),
         const SizedBox(height: 8),
@@ -105910,7 +105913,7 @@ class _StudyScreenState extends State<StudyScreen>
                       text: [
                         'Forma\tMorfologia\tOcorrências',
                         for (final entry in entries)
-                          '${entry.key.form}\t${describeInflectionMorphology(entry.key.form, entry.key.morphology, word, hebrew: hebrew, septuagint: septuagint)}\t${entry.value}',
+                          '${entry.key.form}\t${entry.key.morphology}\t${entry.value}',
                       ].join('\n'),
                     ),
                   ),

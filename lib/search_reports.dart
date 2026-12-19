@@ -342,8 +342,9 @@ class _VocabularyDialogState extends State<VocabularyDialog> {
 
 Map<({String form, String morphology}), int> inflections(
   Iterable<Verse> verses,
-  Word selected,
-) {
+  Word selected, {
+  String Function(String form, String code)? morphologyLabel,
+}) {
   final counts = <({String form, String morphology}), int>{};
   for (final verse in verses) {
     for (final word in verse.words) {
@@ -351,7 +352,12 @@ Map<({String form, String morphology}), int> inflections(
           ? selected.strong == word.strong
           : selected.lemmaKey.isNotEmpty && selected.lemmaKey == word.lemmaKey;
       if (!matches) continue;
-      final key = (form: word.form, morphology: word.morphology);
+      final key = (
+        form: word.form,
+        morphology:
+            morphologyLabel?.call(word.form, word.morphology) ??
+            word.morphology,
+      );
       counts.update(key, (count) => count + 1, ifAbsent: () => 1);
     }
   }
