@@ -191,6 +191,7 @@ String _describePart(
             'o': 'ordinal',
             'g': 'gentílico',
           }[part[1]],
+          'S' => const {'p': 'possessivo'}[part[1]],
           'T' ||
           'P' when westminster && part.startsWith('Pa') => 'artigo definido',
           _ => null,
