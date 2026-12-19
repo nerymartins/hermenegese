@@ -101407,6 +101407,10 @@ class _StudyScreenState extends State<StudyScreen>
   String? selectedWordEdition;
   String? selectedLatinForm;
   bool selectedTransliteration = false;
+  // HardwareKeyboard can lag behind a browser key event while the pointer
+  // moves over a SelectableText. Keep the modifier state from the event
+  // stream as well, so Shift also freezes hover in transliterated editions.
+  bool shiftHeld = false;
   final patriarchalAnnotations = <String, Verse>{};
   String? inspectedEdition;
   String? selectedWordReference;
@@ -101414,6 +101418,7 @@ class _StudyScreenState extends State<StudyScreen>
   @override
   void initState() {
     super.initState();
+    FocusManager.instance.addEarlyKeyEventHandler(handleShiftKey);
     FocusManager.instance.addEarlyKeyEventHandler(handleCommandKey);
     tabs = TabController(length: 3, vsync: this);
     loading = load();
@@ -103400,6 +103405,7 @@ class _StudyScreenState extends State<StudyScreen>
 
   @override
   void dispose() {
+    FocusManager.instance.removeEarlyKeyEventHandler(handleShiftKey);
     FocusManager.instance.removeEarlyKeyEventHandler(handleCommandKey);
     search.dispose();
     commandInput.dispose();
@@ -104058,6 +104064,19 @@ class _StudyScreenState extends State<StudyScreen>
     });
   }
 
+  KeyEventResult handleShiftKey(KeyEvent event) {
+    if (event.logicalKey != LogicalKeyboardKey.shiftLeft &&
+        event.logicalKey != LogicalKeyboardKey.shiftRight) {
+      return KeyEventResult.ignored;
+    }
+    if (event is KeyDownEvent || event is KeyRepeatEvent) {
+      shiftHeld = true;
+    } else if (event is KeyUpEvent) {
+      shiftHeld = false;
+    }
+    return KeyEventResult.ignored;
+  }
+
   KeyEventResult handleCommandKey(KeyEvent event) {
     if (!commandFocus.hasFocus || event is! KeyDownEvent) {
       return KeyEventResult.ignored;
@@ -104244,7 +104263,7 @@ class _StudyScreenState extends State<StudyScreen>
     // hover (tapped=false) must not change it while the mouse keeps
     // moving. A click/tap still selects explicitly.
     final kb = HardwareKeyboard.instance;
-    if (!tapped && kb.isShiftPressed) return;
+    if (!tapped && (shiftHeld || kb.isShiftPressed)) return;
     if (hiddenAnalysisPages.contains(AnalysisPage.word) ||
         !tapped && analysisPage != AnalysisPage.word)
       return;
