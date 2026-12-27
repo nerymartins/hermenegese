@@ -119,7 +119,8 @@ enum AnalysisPage {
   notes('Notas'),
   interlinear('Interlinear reverso'),
   commentary('Comentário bíblico'),
-  grammar('Gramática');
+  grammar('Gramática'),
+  apparatus('Aparato crítico');
 
   const AnalysisPage(this.label);
   final String label;
@@ -103559,7 +103560,7 @@ class _StudyScreenState extends State<StudyScreen>
       case StudyTool.commentary:
         openAnalysisPage(AnalysisPage.commentary);
       case StudyTool.criticalApparatus:
-        if (currentVerse case final verse?) apparatus.show(context, verse);
+        openAnalysisPage(AnalysisPage.apparatus);
       case StudyTool.copyResults:
         copySearchResults();
       case StudyTool.toggleSearchPanel:
@@ -105332,7 +105333,7 @@ class _StudyScreenState extends State<StudyScreen>
             if (apparatus.covers(verse.reference))
               IconButton(
                 tooltip: 'Aparato crítico',
-                onPressed: () => apparatus.show(context, verse),
+                onPressed: () => openAnalysisPage(AnalysisPage.apparatus),
                 icon: const Icon(Icons.receipt_long_outlined),
               ),
             if (greekReadings.length == 2)
@@ -106500,6 +106501,23 @@ class _StudyScreenState extends State<StudyScreen>
                     const GrammarPanel()
                   else
                     const Text('Esta fonte está desabilitada.'),
+                if (analysisPage == AnalysisPage.apparatus) ...[
+                  heading('Aparato crítico', size: 20),
+                  const SizedBox(height: 10),
+                  if (current == null)
+                    const Text(
+                      'Selecione um versículo para consultar o aparato.',
+                    )
+                  else if (!apparatus.covers(current.reference))
+                    const Text(
+                      'Não há aparato crítico disponível para este versículo.',
+                    )
+                  else ...[
+                    Text(current.reference),
+                    const SizedBox(height: 8),
+                    ...apparatus.build(context, current),
+                  ],
+                ],
                 if (analysisPage == AnalysisPage.inflections)
                   inflectionsContent(),
                 if (analysisPage == AnalysisPage.word) ...[

@@ -131,9 +131,102 @@ class GreekApparatus {
     );
   }
 
-  void show(BuildContext context, Verse verse) {
+  /// Renders the Dodson & Green apparatus for one verse. Shared by the
+  /// analysis panel and the legacy dialog entry point.
+  List<Widget> build(BuildContext context, Verse verse) {
     final notes = notesFor(verse.reference);
     final variants = variantsFor(verse.reference);
+    return [
+      const Text(
+        'Dodson e Green · The Greek New Testament According to the Byzantine Text (2026)',
+      ),
+      if (variants.isNotEmpty) ...[
+        const SizedBox(height: 16),
+        Text(
+          'Testemunhos manuscritos',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        for (final variant in variants)
+          ExpansionTile(
+            title: Text('${variant['citation']} · p. ${variant['page']}'),
+            subtitle: Text(variant['summary'] as String),
+            children: [
+              for (final item
+                  in (variant['readings'] as List).cast<Map<String, dynamic>>())
+                ListTile(
+                  title: originalScriptSelectable(
+                    (item['text'] as String).isEmpty
+                        ? item['label'] as String
+                        : item['text'] as String,
+                  ),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(item['label'] as String),
+                      if (item['status'] == 'unreadable')
+                        const Text('Trecho ilegível'),
+                      if (item['status'] == 'inaccessible')
+                        const Text('Trecho inacessível'),
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final witness
+                              in (item['witnesses'] as List).cast<List>())
+                            ActionChip(
+                              label: Text(
+                                '${witnessLabel(witness[0] as String)}${witness[1] == '' ? '' : ' ${witness[1]}'}',
+                              ),
+                              onPressed: () =>
+                                  showWitness(context, witness[0] as String),
+                            ),
+                        ],
+                      ),
+                      for (final note in (item['notes'] as List).cast<List>())
+                        Text('${note[0]} · ${note[1]}'),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+      ],
+      if (notes.isNotEmpty) ...[
+        const SizedBox(height: 16),
+        Text(
+          'Leituras em edições impressas',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        for (final note in notes)
+          ExpansionTile(
+            title: originalScriptText(note[3] as String),
+            subtitle: Text('${note[0]} · p. ${note[1]}, nota ${note[2]}'),
+            children: [
+              for (final reading in (note[4] as List).cast<List>())
+                ListTile(
+                  dense: true,
+                  title: originalScriptSelectable(
+                    (reading[2] as String).isNotEmpty
+                        ? reading[2] as String
+                        : switch (reading[1]) {
+                            'txt' => 'Texto-base',
+                            'om.' => 'Omissão',
+                            final String text => text,
+                            _ => '',
+                          },
+                  ),
+                  subtitle: Text(reading[0] as String),
+                ),
+              if (note[5] as bool)
+                const ListTile(
+                  dense: true,
+                  title: Text('ECM† indica leitura dividida.'),
+                ),
+            ],
+          ),
+      ],
+    ];
+  }
+
+  void show(BuildContext context, Verse verse) {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -141,105 +234,7 @@ class GreekApparatus {
         content: SizedBox(
           width: 660,
           height: 470,
-          child: ListView(
-            children: [
-              const Text(
-                'Dodson e Green · The Greek New Testament According to the Byzantine Text (2026)',
-              ),
-              if (variants.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Text(
-                  'Testemunhos manuscritos',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                for (final variant in variants)
-                  ExpansionTile(
-                    title: Text(
-                      '${variant['citation']} · p. ${variant['page']}',
-                    ),
-                    subtitle: Text(variant['summary'] as String),
-                    children: [
-                      for (final item
-                          in (variant['readings'] as List)
-                              .cast<Map<String, dynamic>>())
-                        ListTile(
-                          title: originalScriptSelectable(
-                            (item['text'] as String).isEmpty
-                                ? item['label'] as String
-                                : item['text'] as String,
-                          ),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(item['label'] as String),
-                              if (item['status'] == 'unreadable')
-                                const Text('Trecho ilegível'),
-                              if (item['status'] == 'inaccessible')
-                                const Text('Trecho inacessível'),
-                              Wrap(
-                                spacing: 6,
-                                children: [
-                                  for (final witness
-                                      in (item['witnesses'] as List)
-                                          .cast<List>())
-                                    ActionChip(
-                                      label: Text(
-                                        '${witnessLabel(witness[0] as String)}${witness[1] == '' ? '' : ' ${witness[1]}'}',
-                                      ),
-                                      onPressed: () => showWitness(
-                                        context,
-                                        witness[0] as String,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                              for (final note
-                                  in (item['notes'] as List).cast<List>())
-                                Text('${note[0]} · ${note[1]}'),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-              ],
-              if (notes.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                Text(
-                  'Leituras em edições impressas',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                for (final note in notes)
-                  ExpansionTile(
-                    title: originalScriptText(note[3] as String),
-                    subtitle: Text(
-                      '${note[0]} · p. ${note[1]}, nota ${note[2]}',
-                    ),
-                    children: [
-                      for (final reading in (note[4] as List).cast<List>())
-                        ListTile(
-                          dense: true,
-                          title: originalScriptSelectable(
-                            (reading[2] as String).isNotEmpty
-                                ? reading[2] as String
-                                : switch (reading[1]) {
-                                    'txt' => 'Texto-base',
-                                    'om.' => 'Omissão',
-                                    final String text => text,
-                                    _ => '',
-                                  },
-                          ),
-                          subtitle: Text(reading[0] as String),
-                        ),
-                      if (note[5] as bool)
-                        const ListTile(
-                          dense: true,
-                          title: Text('ECM† indica leitura dividida.'),
-                        ),
-                    ],
-                  ),
-              ],
-            ],
-          ),
+          child: ListView(children: build(context, verse)),
         ),
         actions: [
           TextButton(
