@@ -8,8 +8,20 @@ import 'run_isolated.dart';
 import 'library.dart';
 import 'script_typography.dart';
 
-Future<List<String>> loadCommentary(Verse verse, {String? citation}) async {
-  final path = 'assets/reference/${verse.book}.json.gz';
+const commentaryEditions = {
+  'jfb': 'Jamieson, Fausset e Brown (1871) · inglês · versificação KJV',
+  'henry': 'Matthew Henry (1706–1721) · inglês · versificação KJV',
+};
+
+Future<List<String>> loadCommentary(
+  Verse verse, {
+  String? citation,
+  String edition = 'jfb',
+}) async {
+  final dir = edition == 'henry'
+      ? 'assets/reference_mhenry'
+      : 'assets/reference';
+  final path = '$dir/${verse.book}.json.gz';
   final assets = await AssetManifest.loadFromAssetBundle(rootBundle);
   if (!assets.listAssets().contains(path)) return [];
   final data = await rootBundle.load(path);
@@ -35,10 +47,18 @@ class CommentaryPanel extends StatefulWidget {
 }
 
 class _CommentaryPanelState extends State<CommentaryPanel> {
-  late final paragraphs = loadCommentary(
-    widget.verse,
-    citation: widget.citation,
-  );
+  String edition = 'jfb';
+  late Future<List<String>> paragraphs;
+
+  @override
+  void initState() {
+    super.initState();
+    paragraphs = _load();
+  }
+
+  Future<List<String>> _load() =>
+      loadCommentary(widget.verse, citation: widget.citation, edition: edition);
+
   String query = '';
 
   @override
@@ -46,8 +66,21 @@ class _CommentaryPanelState extends State<CommentaryPanel> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(widget.citation ?? widget.verse.reference),
-      const Text(
-        'Jamieson, Fausset e Brown (1871) · inglês · versificação KJV',
+      DropdownButton<String>(
+        value: edition,
+        isExpanded: true,
+        items: [
+          for (final entry in commentaryEditions.entries)
+            DropdownMenuItem(value: entry.key, child: Text(entry.value)),
+        ],
+        onChanged: (value) {
+          if (value != null) {
+            setState(() {
+              edition = value;
+              paragraphs = _load();
+            });
+          }
+        },
       ),
       const SizedBox(height: 12),
       TextField(

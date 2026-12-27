@@ -23,6 +23,7 @@ flutter:
     - assets/custom/
     - assets/interlinear/pt/
     - assets/reference/
+    - assets/reference_mhenry/
     - assets/fonts/tinos/OFL.txt
   fonts:
     - family: Tinos
