@@ -146,6 +146,7 @@ loadBundledLibrary() async {
     'wlc_versification',
     'lxx_versification',
     'greek_apparatus',
+    'greek_apparatus_swete_v1',
   ];
   final startup = _startupArchive.isEmpty
       ? null
@@ -229,16 +230,17 @@ loadBundledLibrary() async {
       ),
       ubs: UbsLexicon(read('ubs_pt') as Map<String, dynamic>),
       uhal: UhalLexicon(read('uhal') as Map<String, dynamic>),
-      // Only Dodson & Green has extracted data so far; the other
-      // editions are registered (with no data) so the selector can
-      // show them as unavailable instead of inventing notes.
+      // Dodson & Green (complete) and Swete vol. II (partial OCR
+      // extraction, see tools/extract_apparatus_swete.py) have data;
+      // the other editions are registered (with no data) so the
+      // selector can show them as unavailable instead of inventing notes.
       apparatus: GreekApparatus.multi({
         'dodson_green': read('greek_apparatus') as Map<String, dynamic>,
         'tischendorf': {},
         'kennicott': {},
         'derossi': {},
         'brooke_mclean': {},
-        'swete': {},
+        'swete': read('greek_apparatus_swete_v1') as Map<String, dynamic>,
       }, 'dodson_green'),
       wiktionaryGlosses: (read('dicionario_pt') as Map<String, dynamic>).map(
         (code, senses) => MapEntry(code, [

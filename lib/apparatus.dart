@@ -65,7 +65,7 @@ class GreekApparatus {
     'kennicott': 'Kennicott · Vetus Testamentum Hebraicum (1776–1780)',
     'derossi': 'De Rossi · Variae Lectiones Veteris Testamenti (1784–1788)',
     'brooke_mclean': 'Brooke e McLean · The Old Testament in Greek (1906–1940)',
-    'swete': 'Swete · The Old Testament in Greek According to the Septuagint (1887–1894)',
+    'swete': 'Swete · The Old Testament in Greek According to the Septuagint (vol. II, extração OCR parcial)',
   };
 
   String editionLabel(String editionId) =>
