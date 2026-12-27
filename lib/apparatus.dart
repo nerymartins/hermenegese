@@ -4,21 +4,72 @@ import 'book_names.dart';
 import 'library.dart';
 import 'script_typography.dart';
 
-class GreekApparatus {
-  GreekApparatus(Map<String, dynamic> data)
-    : _notes = data['notes'] as List,
-      _index = _byReference(data['index'] as Map<String, dynamic>),
-      _variants = _byReference(data['variants'] as Map<String, dynamic>),
-      _witnesses = data['witnesses'] as Map<String, dynamic>;
+class _EditionData {
+  _EditionData(Map<String, dynamic> data)
+    : _notes = (data['notes'] as List?) ?? const [],
+      _index = GreekApparatus._byReference(
+        (data['index'] as Map<String, dynamic>?) ?? const {},
+      ),
+      _variants = GreekApparatus._byReference(
+        (data['variants'] as Map<String, dynamic>?) ?? const {},
+      ),
+      _witnesses = (data['witnesses'] as Map<String, dynamic>?) ?? const {};
 
   final List _notes;
   final Map<String, dynamic> _index, _variants, _witnesses;
 
-  late final List<String> _orderedReferences = () {
+  bool get hasData => _notes.isNotEmpty || _variants.isNotEmpty;
+
+  late final List<String> orderedReferences = () {
     final keys = <String>{..._index.keys, ..._variants.keys}.toList();
-    keys.sort(_compareReferences);
+    keys.sort(GreekApparatus._compareReferences);
     return List<String>.unmodifiable(keys);
   }();
+}
+
+class GreekApparatus {
+  GreekApparatus(Map<String, dynamic> data)
+    : this.multi({'dodson_green': data}, 'dodson_green');
+
+  GreekApparatus.multi(
+    Map<String, Map<String, dynamic>> editionsData,
+    this._activeEdition,
+  ) : _editions = {
+        for (final entry in editionsData.entries)
+          entry.key: _EditionData(entry.value),
+      } {
+    if (!_editions.containsKey(_activeEdition)) {
+      throw ArgumentError('Edição de aparato desconhecida: $_activeEdition');
+    }
+  }
+
+  final Map<String, _EditionData> _editions;
+  String _activeEdition;
+
+  _EditionData get _current => _editions[_activeEdition]!;
+
+  List<String> get editionIds => List.unmodifiable(_editions.keys);
+  String get activeEdition => _activeEdition;
+  bool hasData(String editionId) => _editions[editionId]?.hasData ?? false;
+
+  void selectEdition(String editionId) {
+    if (!_editions.containsKey(editionId)) {
+      throw ArgumentError('Edição de aparato desconhecida: $editionId');
+    }
+    _activeEdition = editionId;
+  }
+
+  static const editionLabels = <String, String>{
+    'dodson_green': 'Dodson e Green · The Greek New Testament According to the Byzantine Text (2026)',
+    'tischendorf': 'Tischendorf · Novum Testamentum Graece (século XIX)',
+    'kennicott': 'Kennicott · Vetus Testamentum Hebraicum (1776–1780)',
+    'derossi': 'De Rossi · Variae Lectiones Veteris Testamenti (1784–1788)',
+    'brooke_mclean': 'Brooke e McLean · The Old Testament in Greek (1906–1940)',
+    'swete': 'Swete · The Old Testament in Greek According to the Septuagint (1887–1894)',
+  };
+
+  String editionLabel(String editionId) =>
+      editionLabels[editionId] ?? editionId;
 
   static int _compareReferences(String a, String b) {
     final matchA = _referenceAddress.firstMatch(a);
@@ -36,12 +87,11 @@ class GreekApparatus {
 
   /// Nearest verses (in canonical order) that have apparatus data.
   ({String? previous, String? next}) neighboursOf(String reference) {
-    final index = _orderedReferences.indexOf(normalize(reference));
+    final ordered = _current.orderedReferences;
+    final index = ordered.indexOf(normalize(reference));
     if (index < 0) return (previous: null, next: null);
-    final previous = index > 0 ? _orderedReferences[index - 1] : null;
-    final next = index + 1 < _orderedReferences.length
-        ? _orderedReferences[index + 1]
-        : null;
+    final previous = index > 0 ? ordered[index - 1] : null;
+    final next = index + 1 < ordered.length ? ordered[index + 1] : null;
     return (
       previous: previous == null ? null : canonicalCitation(previous),
       next: next == null ? null : canonicalCitation(next),
@@ -53,26 +103,26 @@ class GreekApparatus {
   };
 
   List<List> notesFor(String reference) => [
-    for (final number in (_index[normalize(reference)] as List?) ?? [])
-      _notes[number as int] as List,
+    for (final number in (_current._index[normalize(reference)] as List?) ?? [])
+      _current._notes[number as int] as List,
   ];
 
   List<Map<String, dynamic>> variantsFor(String reference) =>
-      ((_variants[normalize(reference)] as List?) ?? [])
+      ((_current._variants[normalize(reference)] as List?) ?? [])
           .cast<Map<String, dynamic>>();
 
   bool covers(String reference) =>
-      _index.containsKey(normalize(reference)) ||
-      _variants.containsKey(normalize(reference));
+      _current._index.containsKey(normalize(reference)) ||
+      _current._variants.containsKey(normalize(reference));
 
   String witnessLabel(String ga) {
-    final info = _witnesses[ga] as List?;
+    final info = _current._witnesses[ga] as List?;
     final siglum = info?.first as String? ?? '';
     return siglum.isEmpty ? ga : '$siglum ($ga)';
   }
 
   void showWitness(BuildContext context, String ga) {
-    final info = _witnesses[ga] as List?;
+    final info = _current._witnesses[ga] as List?;
     if (info == null) return;
     final [
       _,
@@ -108,7 +158,8 @@ class GreekApparatus {
   }
 
   void showCatalogue(BuildContext context) {
-    final ids = _witnesses.keys.toList();
+    final ids = _current._witnesses.keys.toList();
+    if (ids.isEmpty) return;
     showDialog<void>(
       context: context,
       builder: (context) {
@@ -118,7 +169,7 @@ class GreekApparatus {
             final results = ids
                 .where(
                   (ga) => normalize(
-                    '${witnessLabel(ga)} ${(_witnesses[ga] as List).skip(1).join(' ')}',
+                    '${witnessLabel(ga)} ${(_current._witnesses[ga] as List).skip(1).join(' ')}',
                   ).contains(normalize(filter)),
                 )
                 .toList();
@@ -141,7 +192,7 @@ class GreekApparatus {
                         itemCount: results.length,
                         itemBuilder: (context, index) {
                           final ga = results[index];
-                          final info = _witnesses[ga] as List;
+                          final info = _current._witnesses[ga] as List;
                           return ListTile(
                             title: Text(witnessLabel(ga)),
                             subtitle: Text('${info[1]} · ${info[2]}'),
@@ -166,15 +217,13 @@ class GreekApparatus {
     );
   }
 
-  /// Renders the Dodson & Green apparatus for one verse. Shared by the
+  /// Renders the active edition's apparatus for one verse. Shared by the
   /// analysis panel and the legacy dialog entry point.
   List<Widget> build(BuildContext context, Verse verse) {
     final notes = notesFor(verse.reference);
     final variants = variantsFor(verse.reference);
     return [
-      const Text(
-        'Dodson e Green · The Greek New Testament According to the Byzantine Text (2026)',
-      ),
+      Text(editionLabel(_activeEdition)),
       if (variants.isNotEmpty) ...[
         const SizedBox(height: 16),
         Text(

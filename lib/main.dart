@@ -106514,7 +106514,30 @@ class _StudyScreenState extends State<StudyScreen>
                     const Text('Esta fonte está desabilitada.'),
                 if (analysisPage == AnalysisPage.apparatus) ...[
                   heading('Aparato crítico', size: 20),
-                  const SizedBox(height: 10),
+                  // Seletor de edição do aparato crítico. Edições sem
+                  // dados extraídos aparecem desabilitadas.
+                  DropdownButton<String>(
+                    value: apparatus.activeEdition,
+                    hint: const Text('Selecionar edição'),
+                    items: [
+                      for (final editionId in apparatus.editionIds)
+                        DropdownMenuItem<String>(
+                          value: editionId,
+                          enabled: apparatus.hasData(editionId),
+                          child: Text(
+                            apparatus.hasData(editionId)
+                                ? apparatus.editionLabel(editionId)
+                                : '${apparatus.editionLabel(editionId)} (sem dados)',
+                          ),
+                        ),
+                    ],
+                    onChanged: (String? valor) {
+                      if (valor != null) {
+                        setState(() => apparatus.selectEdition(valor));
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 6),
                   Builder(
                     builder: (context) {
                       final apparatusReference = selectedWord != null

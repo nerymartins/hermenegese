@@ -229,9 +229,17 @@ loadBundledLibrary() async {
       ),
       ubs: UbsLexicon(read('ubs_pt') as Map<String, dynamic>),
       uhal: UhalLexicon(read('uhal') as Map<String, dynamic>),
-      apparatus: GreekApparatus(
-        read('greek_apparatus') as Map<String, dynamic>,
-      ),
+      // Only Dodson & Green has extracted data so far; the other
+      // editions are registered (with no data) so the selector can
+      // show them as unavailable instead of inventing notes.
+      apparatus: GreekApparatus.multi({
+        'dodson_green': read('greek_apparatus') as Map<String, dynamic>,
+        'tischendorf': {},
+        'kennicott': {},
+        'derossi': {},
+        'brooke_mclean': {},
+        'swete': {},
+      }, 'dodson_green'),
       wiktionaryGlosses: (read('dicionario_pt') as Map<String, dynamic>).map(
         (code, senses) => MapEntry(code, [
           for (final sense in (senses as List).cast<List>())
