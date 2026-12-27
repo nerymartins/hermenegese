@@ -103166,6 +103166,7 @@ class _StudyScreenState extends State<StudyScreen>
     String citation, {
     String? preferredEdition,
     bool fromReading = false,
+    bool switchToReading = true,
   }) {
     citation = canonicalCitation(citation);
     final key = normalize(citation);
@@ -103193,9 +103194,18 @@ class _StudyScreenState extends State<StudyScreen>
       inspectedEdition = null;
       lastReadVerse = currentVerse;
       if (!fromReading) chapterView = false;
-      tabs.animateTo(1);
+      if (switchToReading) tabs.animateTo(1);
     });
     savePreferences();
+  }
+
+  void openApparatusReference(String reference) {
+    openReference(
+      reference,
+      preferredEdition: readingEdition,
+      fromReading: true,
+      switchToReading: false,
+    );
   }
 
   void showSynopsis() {
@@ -104275,9 +104285,10 @@ class _StudyScreenState extends State<StudyScreen>
       AnalysisPage.word,
       AnalysisPage.inflections,
       AnalysisPage.references,
+      AnalysisPage.apparatus,
     }.contains(analysisPage);
-    if (hiddenAnalysisPages.contains(AnalysisPage.word) ||
-        !tapped && !followsWord)
+    if (!followsWord &&
+        (hiddenAnalysisPages.contains(AnalysisPage.word) || !tapped))
       return;
     if (inspectedEdition == null &&
         identical(selectedWord, word) &&
@@ -104294,7 +104305,7 @@ class _StudyScreenState extends State<StudyScreen>
       selectedLatinForm = latinForm;
       selectedTransliteration = transliterated;
       selectedWordReference = verse.reference;
-      if (tapped || !followsWord) analysisPage = AnalysisPage.word;
+      if (!followsWord) analysisPage = AnalysisPage.word;
       if (tapped) {
         showAnalysisPanel = true;
         tabs.animateTo(2);
@@ -106504,19 +106515,107 @@ class _StudyScreenState extends State<StudyScreen>
                 if (analysisPage == AnalysisPage.apparatus) ...[
                   heading('Aparato crítico', size: 20),
                   const SizedBox(height: 10),
-                  if (current == null)
-                    const Text(
-                      'Selecione um versículo para consultar o aparato.',
-                    )
-                  else if (!apparatus.covers(current.reference))
-                    const Text(
-                      'Não há aparato crítico disponível para este versículo.',
-                    )
-                  else ...[
-                    Text(current.reference),
-                    const SizedBox(height: 8),
-                    ...apparatus.build(context, current),
-                  ],
+                  Builder(
+                    builder: (context) {
+                      final apparatusReference = selectedWord != null
+                          ? selectedWordReference ?? current?.reference
+                          : current?.reference;
+                      if (apparatusReference == null)
+                        return const Text(
+                          'Selecione um versículo para consultar o aparato.',
+                        );
+                      if (!apparatus.covers(apparatusReference))
+                        return const Text(
+                          'Não há aparato crítico disponível para este versículo.',
+                        );
+                      final notes = apparatus.notesFor(apparatusReference);
+                      final variants = apparatus.variantsFor(
+                        apparatusReference,
+                      );
+                      final neighbours = apparatus.neighboursOf(
+                        apparatusReference,
+                      );
+                      String shortReference(String reference) {
+                        final verse = Verse(canonicalCitation(reference), '');
+                        final address = verse.address;
+                        return address == null
+                            ? reference
+                            : '${citationBookCode(verse.book)} ${address[2]}:${address[3]}';
+                      }
+
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            canonicalCitation(apparatusReference),
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            children: [
+                              Chip(
+                                visualDensity: VisualDensity.compact,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                label: Text(
+                                  '${notes.length} ${notes.length == 1 ? 'nota' : 'notas'}',
+                                ),
+                              ),
+                              Chip(
+                                visualDensity: VisualDensity.compact,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                label: Text(
+                                  '${variants.length} ${variants.length == 1 ? 'variante' : 'variantes'}',
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 4,
+                            runSpacing: 2,
+                            children: [
+                              if (neighbours.previous case final previous?)
+                                Tooltip(
+                                  message: 'Versículo anterior com aparato',
+                                  child: TextButton.icon(
+                                    onPressed: () =>
+                                        openApparatusReference(previous),
+                                    icon: const Icon(
+                                      Icons.chevron_left,
+                                      size: 18,
+                                    ),
+                                    label: Text(shortReference(previous)),
+                                  ),
+                                ),
+                              if (neighbours.next case final next?)
+                                Tooltip(
+                                  message: 'Próximo versículo com aparato',
+                                  child: TextButton.icon(
+                                    onPressed: () =>
+                                        openApparatusReference(next),
+                                    icon: const Icon(
+                                      Icons.chevron_right,
+                                      size: 18,
+                                    ),
+                                    label: Text(shortReference(next)),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          ...apparatus.build(
+                            context,
+                            Verse(apparatusReference, ''),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                 ],
                 if (analysisPage == AnalysisPage.inflections)
                   inflectionsContent(),

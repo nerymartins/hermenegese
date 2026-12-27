@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'book_names.dart';
 import 'library.dart';
 import 'script_typography.dart';
 
@@ -12,6 +13,40 @@ class GreekApparatus {
 
   final List _notes;
   final Map<String, dynamic> _index, _variants, _witnesses;
+
+  late final List<String> _orderedReferences = () {
+    final keys = <String>{..._index.keys, ..._variants.keys}.toList();
+    keys.sort(_compareReferences);
+    return List<String>.unmodifiable(keys);
+  }();
+
+  static int _compareReferences(String a, String b) {
+    final matchA = _referenceAddress.firstMatch(a);
+    final matchB = _referenceAddress.firstMatch(b);
+    if (matchA == null || matchB == null) return a.compareTo(b);
+    final bookA = _apparatusBookOrder[normalize(matchA.group(1)!)] ?? 9999;
+    final bookB = _apparatusBookOrder[normalize(matchB.group(1)!)] ?? 9999;
+    final book = bookA.compareTo(bookB);
+    if (book != 0) return book;
+    final chapter = int.parse(matchA.group(2)!)
+        .compareTo(int.parse(matchB.group(2)!));
+    if (chapter != 0) return chapter;
+    return int.parse(matchA.group(3)!).compareTo(int.parse(matchB.group(3)!));
+  }
+
+  /// Nearest verses (in canonical order) that have apparatus data.
+  ({String? previous, String? next}) neighboursOf(String reference) {
+    final index = _orderedReferences.indexOf(normalize(reference));
+    if (index < 0) return (previous: null, next: null);
+    final previous = index > 0 ? _orderedReferences[index - 1] : null;
+    final next = index + 1 < _orderedReferences.length
+        ? _orderedReferences[index + 1]
+        : null;
+    return (
+      previous: previous == null ? null : canonicalCitation(previous),
+      next: next == null ? null : canonicalCitation(next),
+    );
+  }
 
   static Map<String, dynamic> _byReference(Map<String, dynamic> entries) => {
     for (final entry in entries.entries) normalize(entry.key): entry.value,
@@ -246,3 +281,9 @@ class GreekApparatus {
     );
   }
 }
+
+final _referenceAddress = RegExp(r'^(.+?)\s+(\d+):(\d+)$');
+final _apparatusBookOrder = {
+  for (final (index, name) in canonicalBibleBooks.indexed)
+    normalize(name): index,
+};
