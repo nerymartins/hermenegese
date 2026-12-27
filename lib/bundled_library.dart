@@ -148,6 +148,8 @@ loadBundledLibrary() async {
     'greek_apparatus',
     'greek_apparatus_swete_v1',
     'greek_apparatus_tischendorf_v1',
+    'greek_apparatus_derossi_v1',
+    'greek_apparatus_brooke_v1',
   ];
   final startup = _startupArchive.isEmpty
       ? null
@@ -232,18 +234,21 @@ loadBundledLibrary() async {
       ubs: UbsLexicon(read('ubs_pt') as Map<String, dynamic>),
       uhal: UhalLexicon(read('uhal') as Map<String, dynamic>),
       // Dodson & Green (complete), Tischendorf (extracted from the
-      // BibleWorks tisch.chm, see tools/extract_apparatus_tischendorf.py)
-      // and Swete vol. II (partial OCR extraction, see
-      // tools/extract_apparatus_swete.py) have data; the other editions
-      // are registered (with no data) so the selector can show them as
-      // unavailable instead of inventing notes.
+      // BibleWorks tisch.chm, see tools/extract_apparatus_tischendorf.py),
+      // De Rossi (archive.org OCR, see tools/extract_apparatus_derossi.py),
+      // Brooke-McLean Kingdoms/Chronicles (archive.org OCR, see
+      // tools/extract_apparatus_brooke.py) and Swete vol. II (partial OCR
+      // extraction, see tools/extract_apparatus_swete.py) have data;
+      // Kennicott is registered (with no data) so the selector can show
+      // it as unavailable instead of inventing notes.
       apparatus: GreekApparatus.multi({
         'dodson_green': read('greek_apparatus') as Map<String, dynamic>,
         'tischendorf':
             read('greek_apparatus_tischendorf_v1') as Map<String, dynamic>,
         'kennicott': {},
-        'derossi': {},
-        'brooke_mclean': {},
+        'derossi': read('greek_apparatus_derossi_v1') as Map<String, dynamic>,
+        'brooke_mclean':
+            read('greek_apparatus_brooke_v1') as Map<String, dynamic>,
         'swete': read('greek_apparatus_swete_v1') as Map<String, dynamic>,
       }, 'dodson_green'),
       wiktionaryGlosses: (read('dicionario_pt') as Map<String, dynamic>).map(
