@@ -101391,6 +101391,7 @@ class _StudyScreenState extends State<StudyScreen>
   bool highlightResults = true;
   String _searchTerm = '';
   String? selectedBook;
+  List<String> _searchHistory = [];
   Set<String> resultKeys = {};
   static const fontFamilies = {
     'system': 'Do sistema',
@@ -101429,6 +101430,9 @@ class _StudyScreenState extends State<StudyScreen>
   final patriarchalAnnotations = <String, Verse>{};
   String? inspectedEdition;
   String? selectedWordReference;
+  String? selectedWordMorphology;
+  // Histórico simples de morfologias vistas (máx 5 por referência de versículo)
+  final Map<String, List<String>> _qmMorphHistory = {};
   final expandedInflections = <({String form, String morphology})>{};
 
   @override
@@ -103215,6 +103219,8 @@ class _StudyScreenState extends State<StudyScreen>
       command = SearchCommand.parse(cmd);
       highlightResults = true;
     });
+    _searchHistory.add('${mode.name}:$term2|${selectedBook ?? ''}');
+    if (_searchHistory.length > 5) _searchHistory.removeAt(0);
     updateSelection();
   }
 
@@ -104403,7 +104409,42 @@ class _StudyScreenState extends State<StudyScreen>
       selectedLatinForm = latinForm;
       selectedTransliteration = transliterated;
       selectedWordReference = verse.reference;
+      // Quando o word vem do Qumran, tenta trazer a morfologia do WLC
+      if (source == qumranEdition) {
+        final wlcVerse = library.editions[wlcEdition]?[verse.reference];
+        if (wlcVerse != null && wlcVerse.words.isNotEmpty) {
+          //Remove até 3 prefixos hebraicos para tentar corresponder
+          var core = word.form;
+          for (var i = 0; i < 3 && core.length > 2 && 'ובלהמשsk'.contains(core[0]); i++) {
+            core = core.substring(1);
+          }
+          final matching = wlcVerse.words.firstWhere(
+            (w) => w.form == word.form || w.form == core,
+            orElse: () => wlcVerse.words.first,
+          );
+          selectedWordMorphology = matching.morphology;
+        } else {
+          selectedWordMorphology = '';
+        }
+      }
+      // Registra no histórico (máx 5 itens por referência)
+      if (selectedWordMorphology != null &&
+          selectedWordMorphology != '' &&
+          selectedWordEdition == qumranEdition &&
+          selectedWordReference != null) {
+        final key = selectedWordReference!;
+        final list = _qmMorphHistory[key] ??= [];
+        if (!list.contains(selectedWordMorphology)) {
+          list.add(selectedWordMorphology!);
+          if (list.length > 5) list.removeAt(0);
+        }
+      }
       if (!followsWord) analysisPage = AnalysisPage.word;
+      if (selectedWordMorphology != null && selectedWordMorphology != '' && selectedWordEdition == qumranEdition) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Morfologia (WLC): ${selectedWordMorphology ?? ''}')),
+        );
+      }
       if (tapped) {
         showAnalysisPanel = true;
         tabs.animateTo(2);
