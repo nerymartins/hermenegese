@@ -101390,6 +101390,7 @@ class _StudyScreenState extends State<StudyScreen>
   bool reverseResults = false;
   bool highlightResults = true;
   String _searchTerm = '';
+  String? selectedBook;
   Set<String> resultKeys = {};
   static const fontFamilies = {
     'system': 'Do sistema',
@@ -103189,24 +103190,25 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   void _executeSearch() {
-    final term = _searchTerm.trim();
-    if (term.isEmpty) return;
+    book = selectedBook ?? null;
+    final term2 = _searchTerm.trim();
+    if (term2.isEmpty) return;
     String cmd;
     switch (mode) {
       case SearchMode.lemma:
-        cmd = 'lema:$term';
+        cmd = 'lema:$term2';
         break;
       case SearchMode.morphology:
-        cmd = 'morf:$term*';
+        cmd = 'morf:$term2*';
         break;
       case SearchMode.strong:
-        cmd = 'strong:$term';
+        cmd = 'strong:$term2';
         break;
       case SearchMode.boolean:
-        cmd = term;
+        cmd = term2;
         break;
       default:
-        cmd = term;
+        cmd = term2;
     }
     setState(() {
       commandInput.text = cmd;
@@ -104628,6 +104630,27 @@ class _StudyScreenState extends State<StudyScreen>
                           onChanged: (value) =>
                               setState(() => _searchTerm = value),
                         ),
+                      ),
+                      const SizedBox(width: 8),
+                      DropdownButtonFormField<String>(
+                        initialValue: selectedBook ?? '',
+                        decoration: const InputDecoration(
+                          labelText: 'Livro',
+                        ),
+                        items: [
+                          const DropdownMenuItem<String>(
+                            value: '',
+                            child: Text('Todos os livros'),
+                          ),
+                          for (final name in searchBooks)
+                            DropdownMenuItem<String>(
+                              value: name,
+                              child: Text(name, overflow: TextOverflow.ellipsis),
+                            ),
+                        ],
+                        onChanged: (value) =>
+                            setState(() => selectedBook =
+                                value != null && value.isNotEmpty ? value : null),
                       ),
                       const SizedBox(width: 8),
                       ElevatedButton(
