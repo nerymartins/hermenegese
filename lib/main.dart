@@ -101389,6 +101389,7 @@ class _StudyScreenState extends State<StudyScreen>
   final readingAddresses = <String, Map<String, Map<int, Map<int, Verse>>>>{};
   bool reverseResults = false;
   bool highlightResults = true;
+  String _searchTerm = '';
   Set<String> resultKeys = {};
   static const fontFamilies = {
     'system': 'Do sistema',
@@ -103187,6 +103188,34 @@ class _StudyScreenState extends State<StudyScreen>
     inspectedEdition = null;
   }
 
+  void _executeSearch() {
+    final term = _searchTerm.trim();
+    if (term.isEmpty) return;
+    String cmd;
+    switch (mode) {
+      case SearchMode.lemma:
+        cmd = 'lema:$term';
+        break;
+      case SearchMode.morphology:
+        cmd = 'morf:$term*';
+        break;
+      case SearchMode.strong:
+        cmd = 'strong:$term';
+        break;
+      case SearchMode.boolean:
+        cmd = term;
+        break;
+      default:
+        cmd = term;
+    }
+    setState(() {
+      commandInput.text = cmd;
+      command = SearchCommand.parse(cmd);
+      highlightResults = true;
+    });
+    updateSelection();
+  }
+
   void findWord(
     String query,
     SearchMode searchMode,
@@ -104588,6 +104617,26 @@ class _StudyScreenState extends State<StudyScreen>
                     },
                   ),
                   const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          decoration: const InputDecoration(
+                            labelText: 'Termo',
+                            hintText: 'palavra-chave',
+                          ),
+                          onChanged: (value) =>
+                              setState(() => _searchTerm = value),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      ElevatedButton(
+                        onPressed: _executeSearch,
+                        child: const Text('Buscar'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
                   if (limits case final scope?)
                     Text('Limites · ${scope.source}'),
                   if (command?.source.isNotEmpty == true ||
