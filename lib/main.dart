@@ -101432,7 +101432,7 @@ class _StudyScreenState extends State<StudyScreen>
   String? selectedWordReference;
   String? selectedWordMorphology;
   // Histórico simples de morfologias vistas (máx 5 por referência de versículo)
-  final Map<String, List<String>> _qmMorphHistory = {};
+  Map<String, List<String>> _qmMorphHistory = {};
   final expandedInflections = <({String form, String morphology})>{};
 
   @override
@@ -101696,6 +101696,21 @@ class _StudyScreenState extends State<StudyScreen>
             chapterView = saved.chapterView;
           }
         }
+        // Recuperar histórico de morfologias do Qumran
+        if (data.containsKey('qmMorphHistory')) {
+          final saved = data['qmMorphHistory'] as Map<String, dynamic>?;
+          if (saved != null) {
+            _qmMorphHistory = Map.fromEntries(
+              saved.entries.map((e) => MapEntry(
+                e.key,
+                (e.value as List<dynamic>?)
+                    ?.whereType<String>()
+                    .toList() ??
+                [],
+              )),
+            );
+          }
+        }
         final savedEdition = currentEditionName(
           data['searchEdition'] as String?,
         );
@@ -101740,6 +101755,7 @@ class _StudyScreenState extends State<StudyScreen>
       'lastSearch': lastSearchSnapshot,
       'fontFamily': fontFamily,
       'fontSize': fontSize,
+      'qmMorphHistory': _qmMorphHistory,
       'analysisFontFamily': analysisFontFamily,
       'analysisFontSize': analysisFontSize,
       'navigationWidth': navigationWidth,
