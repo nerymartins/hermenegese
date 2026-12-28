@@ -101376,6 +101376,8 @@ class _StudyScreenState extends State<StudyScreen>
   String get readingEdition => readingSource ?? edition;
   SearchMode mode = SearchMode.passage;
   String? book;
+  // Escopo AT/NT da pesquisa (como o filtro de Testamento do BibleWorks).
+  String? testament;
   SearchLimits? limits;
   Verse? lastReadVerse;
   List<Verse> results = [];
@@ -103160,6 +103162,15 @@ class _StudyScreenState extends State<StudyScreen>
       final scope = limits!;
       results = results.where(scope.contains).toList();
     }
+    if (testament case final scope?) {
+      results = results
+          .where(
+            (verse) =>
+                (scope == 'NT') ==
+                isNewTestamentVerse(verse),
+          )
+          .toList();
+    }
     if (reverseResults) results = results.reversed.toList();
     resultKeys = {for (final verse in results) verse.key};
     if ((!preserveReading || currentVerse == null) &&
@@ -104521,6 +104532,25 @@ class _StudyScreenState extends State<StudyScreen>
                     ],
                     onChanged: (value) =>
                         setSearchBook(value == '' ? null : value),
+                  ),
+                  const SizedBox(height: 8),
+                  SegmentedButton<String>(
+                    segments: const [
+                      ButtonSegment(value: '', label: Text('Todas')),
+                      ButtonSegment(value: 'AT', label: Text('AT')),
+                      ButtonSegment(value: 'NT', label: Text('NT')),
+                    ],
+                    showSelectedIcon: false,
+                    selected: {testament ?? ''},
+                    onSelectionChanged: (selection) {
+                      setState(() {
+                        testament = selection.single.isEmpty
+                            ? null
+                            : selection.single;
+                        updateSelection(preserveReading: true);
+                      });
+                      saveSearchPreference();
+                    },
                   ),
                   const SizedBox(height: 12),
                   if (limits case final scope?)
