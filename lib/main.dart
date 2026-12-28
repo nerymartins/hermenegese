@@ -105218,6 +105218,23 @@ class _StudyScreenState extends State<StudyScreen>
       navigateReading(target);
       return KeyEventResult.handled;
     }
+    // Atalhos de preset de layout (Alt+1 = layout paralelo, Alt+2 = layout padrão)
+    if (key == LogicalKeyboardKey.digit1) {
+      setState(() {
+        readingEditions = [
+          'Bíblia Portuguesa Mundial',
+          wlcEdition,
+          'World English Bible',
+        ].where(editionEnabled).toList();
+      });
+      savePreferences();
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.digit2) {
+      setState(() => readingEditions = null);
+      savePreferences();
+      return KeyEventResult.handled;
+    }
     return KeyEventResult.ignored;
   }
 
