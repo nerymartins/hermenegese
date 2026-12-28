@@ -105033,6 +105033,23 @@ class _StudyScreenState extends State<StudyScreen>
         ? null
         : verses.keys.where((number) => number > verseNumber).firstOrNull;
     final nextVerse = verses[followingVerse] ?? nextChapter;
+    final precedingBook = bookName == null
+        ? null
+        : index.keys.takeWhile((name) => name != bookName).lastOrNull;
+    final precedingChapter = chapterNumber == null
+        ? null
+        : (chapters.keys.where((number) => number < chapterNumber).toList()
+              ..sort())
+            .lastOrNull;
+    final previousChapter = precedingChapter != null
+        ? chapters[precedingChapter]!.values.last
+        : index[precedingBook]?.values.last.values.last;
+    final precedingVerse = verseNumber == null
+        ? null
+        : (verses.keys.where((number) => number < verseNumber).toList()
+              ..sort())
+            .lastOrNull;
+    final previousVerse = verses[precedingVerse] ?? previousChapter;
     return Material(
       color: const Color(0xffedf2e8),
       child: SizedBox(
@@ -105101,6 +105118,13 @@ class _StudyScreenState extends State<StudyScreen>
                     navigateReading(chapters[number]!.values.first),
               ),
               resultTool(
+                'Capítulo anterior',
+                Icons.chevron_left,
+                previousChapter == null
+                    ? null
+                    : () => navigateReading(previousChapter),
+              ),
+              resultTool(
                 'Próximo capítulo',
                 Icons.chevron_right,
                 nextChapter == null ? null : () => navigateReading(nextChapter),
@@ -105112,6 +105136,13 @@ class _StudyScreenState extends State<StudyScreen>
                 selected: verseNumber,
                 text: (number) => number.toString(),
                 onSelected: (number) => navigateReading(verses[number]!),
+              ),
+              resultTool(
+                'Versículo anterior',
+                Icons.chevron_left,
+                previousVerse == null
+                    ? null
+                    : () => navigateReading(previousVerse),
               ),
               resultTool(
                 'Próximo versículo',
