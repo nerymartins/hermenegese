@@ -101514,6 +101514,7 @@ class _StudyScreenState extends State<StudyScreen>
     if (kIsWeb && !library.editions.containsKey(lxtEdition)) {
       await registerBundledLxt();
     }
+    if (kIsWeb) await registerBundledQumran();
     if (!kIsWeb) {
       if (await stateFile.exists()) {
         final saved = jsonDecode(
@@ -101897,6 +101898,23 @@ class _StudyScreenState extends State<StudyScreen>
       registerLxt(module.verses, await buildBgt(module.verses));
     } catch (_) {
       // The Septuaginta is optional; the library still opens without it.
+    }
+  }
+
+  /// Registra o corpus Qumran (ETCBC/DSS) como edição bíblica, só na
+  /// web: o corpus é online-only e não pode ser redistribuído nos
+  /// builds de desktop. Falha apenas deixa a edição indisponível.
+  Future<void> registerBundledQumran() async {
+    try {
+      final verses = await loadQumranEdition();
+      if (verses.isEmpty) return;
+      library.editions[qumranEdition] = verses;
+      library.sources[qumranEdition] =
+          'ETCBC/DSS · CC BY-NC 4.0 · corpus online';
+      library.rightToLeft.add(qumranEdition);
+      readingAddresses.remove(qumranEdition);
+    } catch (_) {
+      // Qumran é opcional; a biblioteca abre sem ele.
     }
   }
 
@@ -104629,6 +104647,7 @@ class _StudyScreenState extends State<StudyScreen>
   static const defaultEditionOrder = [
     'Bíblia Portuguesa Mundial',
     wlcEdition,
+    qumranEdition,
     bhtEdition,
     rp2005Edition,
     bgtEdition,
@@ -105323,7 +105342,7 @@ class _StudyScreenState extends State<StudyScreen>
     final versions = readingEditions == null && onlineBibles.isNotEmpty
         ? (isNewTestamentVerse(verse)
                   ? [rp2005Edition, bgtEdition]
-                  : [wlcEdition, bhtEdition, lxtEdition, bgtEdition])
+                  : [wlcEdition, qumranEdition, bhtEdition, lxtEdition, bgtEdition])
               .where(editionEnabled)
               .toList()
         : visibleEditions;

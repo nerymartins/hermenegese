@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'book_names.dart';
 import 'inflate.dart';
 import 'run_isolated.dart';
 import 'library.dart';
@@ -522,8 +523,13 @@ typedef _QumranRecord = ({
 
 Future<List<_QumranRecord>> _loadQumran() async {
   final bytes = await fetchStudyBytes('../api.php?action=qumran');
-  final decoded =
-      jsonDecode(utf8.decode(gunzipBytes(bytes))) as Map<String, dynamic>;
+  // api.php serve o arquivo .gz com Content-Encoding: gzip; o fetch do
+  // navegador descomprime a transferência e entrega o JSON puro.
+  // Aceitar os dois formatos (gzip ou texto) conforme a assinatura.
+  final text = bytes.length > 2 && bytes[0] == 0x1f && bytes[1] == 0x8b
+      ? utf8.decode(gunzipBytes(bytes))
+      : utf8.decode(bytes);
+  final decoded = jsonDecode(text) as Map<String, dynamic>;
   return [
     for (final item in decoded['manuscripts'] as List)
       (
@@ -533,6 +539,34 @@ Future<List<_QumranRecord>> _loadQumran() async {
         textoPreservado: (item['textoPreservado'] ?? '').toString(),
       ),
   ];
+}
+
+const qumranEdition = 'Textos de Qumran · ETCBC/DSS';
+
+/// Edição Qumran tratada como texto bíblico: linhas com referência
+/// bíblica (ex.: "Gen 1:28") agrupadas por versículo canônico em
+/// português, para aparecer no painel de leitura e na pesquisa como
+/// qualquer outra edição. Linhas sem referência ficam só no painel
+/// de navegação de manuscritos.
+Future<Map<String, Verse>> loadQumranEdition() async {
+  final records = await _loadQumran();
+  final grouped = <String, List<String>>{};
+  final canonicalRefs = <String, String>{};
+  final pattern = RegExp(r'^(\S+)\s+(\d+):(\d+)$');
+  for (final record in records) {
+    final match = pattern.firstMatch(record.referenciaBiblica.trim());
+    if (match == null) continue;
+    final book = biblicalBook(match.group(1)!);
+    if (book == null) continue;
+    final canonical = '$book ${match.group(2)}:${match.group(3)}';
+    final key = normalize(canonical);
+    (grouped[key] ??= []).add('${record.sigla} ${record.textoPreservado}');
+    canonicalRefs[key] = canonical;
+  }
+  return {
+    for (final entry in grouped.entries)
+      entry.key: Verse(canonicalRefs[entry.key]!, entry.value.take(12).join('\n')),
+  };
 }
 
 void showQumran(BuildContext context) => showDialog<void>(
