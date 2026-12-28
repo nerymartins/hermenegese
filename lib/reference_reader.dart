@@ -514,14 +514,14 @@ class _ReferenceReaderState extends State<ReferenceReader> {
 
 // Corpus Qumran (ETCBC/DSS), servido só na edição web por
 // api.php?action=qumran; fora dela a busca falha e o erro é exibido.
-typedef _QumranRecord = ({
+typedef QumranRecord = ({
   String sigla,
   String fragmentoLinha,
   String referenciaBiblica,
   String textoPreservado,
 });
 
-Future<List<_QumranRecord>> _loadQumran() async {
+Future<List<QumranRecord>> loadQumranRecords() async {
   final bytes = await fetchStudyBytes('../api.php?action=qumran');
   // api.php serve o arquivo .gz com Content-Encoding: gzip; o fetch do
   // navegador descomprime a transferência e entrega o JSON puro.
@@ -548,8 +548,10 @@ const qumranEdition = 'Textos de Qumran · ETCBC/DSS';
 /// português, para aparecer no painel de leitura e na pesquisa como
 /// qualquer outra edição. Linhas sem referência ficam só no painel
 /// de navegação de manuscritos.
-Future<Map<String, Verse>> loadQumranEdition() async {
-  final records = await _loadQumran();
+Future<Map<String, Verse>> loadQumranEdition() async =>
+    buildQumranEdition(await loadQumranRecords());
+
+Map<String, Verse> buildQumranEdition(List<QumranRecord> records) {
   // versículo -> manuscrito -> linhas, na ordem do corpus: cada
   // manuscrito vira um parágrafo corrido, como um texto no BibleWorks.
   final grouped = <String, Map<String, List<String>>>{};
@@ -590,7 +592,7 @@ class _QumranReader extends StatefulWidget {
 }
 
 class _QumranReaderState extends State<_QumranReader> {
-  late final loading = _loadQumran();
+  late final loading = loadQumranRecords();
   String query = '';
 
   @override
@@ -611,7 +613,7 @@ class _QumranReaderState extends State<_QumranReader> {
           ),
           const SizedBox(height: 10),
           Expanded(
-            child: FutureBuilder<List<_QumranRecord>>(
+            child: FutureBuilder<List<QumranRecord>>(
               future: loading,
               builder: (context, snapshot) {
                 if (snapshot.hasError) {

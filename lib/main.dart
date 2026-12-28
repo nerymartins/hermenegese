@@ -353,6 +353,12 @@ class _StudyScreenState extends State<StudyScreen>
   List<OnlineBible> onlineBibles = const [];
   String? onlineEditionId;
   bool onlineReading = false;
+  // Todos os registros do corpus Qumran (inclusive os sem referência
+  // bíblica), para leitura/análise por manuscrito no painel central.
+  List<QumranRecord>? qumranRecords;
+  String? qumranManuscript;
+  String qumranFilter = '';
+  final qumranFilterInput = TextEditingController();
   Set<String>? visibleOnlineIds;
   OnlineBible? onlineBibleById(String id) =>
       onlineBibles.where((bible) => bible.id == id).firstOrNull;
@@ -101906,7 +101912,8 @@ class _StudyScreenState extends State<StudyScreen>
   /// builds de desktop. Falha apenas deixa a edição indisponível.
   Future<void> registerBundledQumran() async {
     try {
-      final verses = await loadQumranEdition();
+      qumranRecords = await loadQumranRecords();
+      final verses = buildQumranEdition(qumranRecords!);
       if (verses.isEmpty) return;
       library.editions[qumranEdition] = verses;
       library.sources[qumranEdition] =
@@ -104914,6 +104921,11 @@ class _StudyScreenState extends State<StudyScreen>
       onlineReading = false;
       book = null;
       limits = null;
+      // Seleção anterior de versões exibidas pode ser anterior a esta
+      // edição (ex.: Qumran): incluí-la para o cartão aparecer.
+      if (readingEditions != null && !readingEditions!.contains(version)) {
+        readingEditions = [...readingEditions!, version];
+      }
       updateSelection();
     });
     if (sameVerse != null) {
@@ -105329,10 +105341,184 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
+  // Painel central quando a edição ativa é Qumran: todos os textos do
+  // corpus (inclusive os sem paralelo bíblico) lidos por manuscrito,
+  // com palavras clicáveis para o painel de análise lexical.
+  Widget qumranContent() {
+    final records = qumranRecords;
+    if (records == null) {
+      return const Center(child: Text('Carregando textos de Qumran…'));
+    }
+    if (qumranManuscript == null) {
+      final counts = <String, int>{};
+      for (final record in records) {
+        counts[record.sigla] = (counts[record.sigla] ?? 0) + 1;
+      }
+      final shown = counts.entries
+          .where(
+            (entry) =>
+                qumranFilter.isEmpty ||
+                normalize(entry.key).contains(qumranFilter),
+          )
+          .toList();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(24, 24, 24, 4),
+            child: Text(
+              'Textos de Qumran · ETCBC/DSS',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(24, 0, 24, 8),
+            child: Text(
+              'Selecione um manuscrito para ler e analisar o texto completo. '
+              'As linhas com referência bíblica também aparecem nos '
+              'versículos correspondentes das outras edições.',
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+            child: TextField(
+              controller: qumranFilterInput,
+              decoration: const InputDecoration(
+                prefixText: '• ',
+                labelText: 'Filtrar manuscritos',
+              ),
+              onChanged: (value) =>
+                  setState(() => qumranFilter = normalize(value)),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: shown.length,
+              itemBuilder: (context, index) {
+                final entry = shown[index];
+                return ListTile(
+                  title: Text(entry.key),
+                  subtitle: Text('${entry.value} linhas'),
+                  onTap: () =>
+                      setState(() => qumranManuscript = entry.key),
+                );
+              },
+            ),
+          ),
+        ],
+      );
+    }
+    final manuscript = records
+        .where((record) => record.sigla == qumranManuscript)
+        .toList();
+    String fragmentLabel(String fragmentoLinha) {
+      final fragment = fragmentoLinha.split(':').first;
+      if (fragment == '?') return 'frag. ?';
+      if (fragment.startsWith('f')) return 'frag. ${fragment.substring(1)}';
+      return 'col. $fragment';
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 16, 24, 4),
+          child: Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.arrow_back),
+                tooltip: 'Manuscritos',
+                onPressed: () => setState(() => qumranManuscript = null),
+              ),
+              Expanded(
+                child: Text(
+                  qumranManuscript!,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text('${manuscript.length} linhas'),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+            itemCount: manuscript.length,
+            itemBuilder: (context, index) {
+              final record = manuscript[index];
+              final showHeading =
+                  index == 0 ||
+                  manuscript[index - 1].fragmentoLinha.split(':').first !=
+                      record.fragmentoLinha.split(':').first;
+              final tokens = record.textoPreservado
+                  .split(RegExp(r'\s+'))
+                  .where((token) => token.isNotEmpty)
+                  .toList();
+              final verse = Verse(
+                '${record.sigla} ${record.fragmentoLinha}',
+                record.textoPreservado,
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (showHeading) ...[
+                    const SizedBox(height: 14),
+                    Text(
+                      fragmentLabel(record.fragmentoLinha) +
+                          (record.referenciaBiblica.isEmpty
+                              ? ''
+                              : ' · ${record.referenciaBiblica}'),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
+                  Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 2,
+                      alignment: WrapAlignment.start,
+                      children: [
+                        for (final token in tokens)
+                          InkWell(
+                            onTap: () => inspectWord(
+                              verse,
+                              qumranEdition,
+                              Word(token, token, '', ''),
+                              tapped: true,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 2,
+                                vertical: 2,
+                              ),
+                              child: originalScriptText(
+                                token,
+                                style: const TextStyle(fontSize: 18),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget readingContent() {
     final verse = currentVerse;
     if (verse == null)
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
+    if (readingEdition == qumranEdition) return qumranContent();
     final highlight = activeHighlight();
     // Default order restored from the pre-fix web edition: after the
     // online translations, the local editions follow the testament —
@@ -105490,7 +105676,37 @@ class _StudyScreenState extends State<StudyScreen>
                   ),
                 ),
               ),
-          for (final name in versions)
+          for (final name in versions) ...[
+            if (name == qumranEdition &&
+                library
+                    .equivalentVerses(verse, readingEdition, name)
+                    .isEmpty)
+              Card(
+                elevation: 0,
+                color: Colors.white,
+                margin: const EdgeInsets.only(bottom: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Color(0xffdfded7)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(child: draggableEditionTitle(name)),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Nenhum fragmento de Qumran preservado para esta referência.',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             for (final parallel in library.equivalentVerses(
               verse,
               readingEdition,
@@ -105551,6 +105767,7 @@ class _StudyScreenState extends State<StudyScreen>
                   ),
                 ),
               ),
+          ],
         ],
       ],
     );
