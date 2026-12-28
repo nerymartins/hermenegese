@@ -550,7 +550,9 @@ const qumranEdition = 'Textos de Qumran · ETCBC/DSS';
 /// de navegação de manuscritos.
 Future<Map<String, Verse>> loadQumranEdition() async {
   final records = await _loadQumran();
-  final grouped = <String, List<String>>{};
+  // versículo -> manuscrito -> linhas, na ordem do corpus: cada
+  // manuscrito vira um parágrafo corrido, como um texto no BibleWorks.
+  final grouped = <String, Map<String, List<String>>>{};
   final canonicalRefs = <String, String>{};
   final pattern = RegExp(r'^(\S+)\s+(\d+):(\d+)$');
   for (final record in records) {
@@ -560,12 +562,18 @@ Future<Map<String, Verse>> loadQumranEdition() async {
     if (book == null) continue;
     final canonical = '$book ${match.group(2)}:${match.group(3)}';
     final key = normalize(canonical);
-    (grouped[key] ??= []).add('${record.sigla} ${record.textoPreservado}');
+    (grouped[key] ??= {})[record.sigla] ??= [];
+    grouped[key]![record.sigla]!.add(record.textoPreservado);
     canonicalRefs[key] = canonical;
   }
   return {
     for (final entry in grouped.entries)
-      entry.key: Verse(canonicalRefs[entry.key]!, entry.value.take(12).join('\n')),
+      entry.key: Verse(
+        canonicalRefs[entry.key]!,
+        [
+          for (final ms in entry.value.entries) '${ms.key} ${ms.value.join(' ')}',
+        ].join('\n\n'),
+      ),
   };
 }
 
@@ -635,9 +643,12 @@ class _QumranReaderState extends State<_QumranReader> {
                         itemCount: shown.length,
                         itemBuilder: (context, index) {
                           final record = shown[index];
+                          final fragment = record.fragmentoLinha
+                              .split(':')
+                              .first;
                           return ListTile(
                             title: Text(
-                              '${record.sigla} · linha ${record.fragmentoLinha}',
+                              '${record.sigla} · ${fragment == '?' ? 'frag. ?' : fragment.startsWith('f') ? 'frag. ${fragment.substring(1)}' : 'col. $fragment'}',
                             ),
                             subtitle: Text(
                               '${record.textoPreservado}\n'
