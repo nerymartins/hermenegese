@@ -58,6 +58,8 @@ enum StudyTool {
   enabledEditions('Habilitar versões bíblicas'),
   textSources('Habilitar fontes de texto'),
   readingOrder('Ordem de exibição das versões'),
+  readingPreset('Layout paralelo (BPM · WLC · WEB)'),
+  readingDefault('Layout padrão (versões sugeridas)'),
   resultOrder('Inverter ordem dos resultados'),
   searchLimits('Definir limites da pesquisa'),
   clearHighlight('Limpar realce dos resultados'),
@@ -164,6 +166,8 @@ const studyMenus = [
     StudyTool.enabledEditions,
     StudyTool.textSources,
     StudyTool.readingOrder,
+    StudyTool.readingPreset,
+    StudyTool.readingDefault,
     StudyTool.resultOrder,
     MenuGroup('Abas da coluna direita', AnalysisPage.values),
     MenuGroup('Painel de leitura', [StudyTool.chapter]),
@@ -101435,6 +101439,7 @@ class _StudyScreenState extends State<StudyScreen>
     }
     FocusManager.instance.addEarlyKeyEventHandler(handleShiftKey);
     FocusManager.instance.addEarlyKeyEventHandler(handleCommandKey);
+    FocusManager.instance.addEarlyKeyEventHandler(handleNavigationKey);
     tabs = TabController(length: 3, vsync: this);
     loading = load();
   }
@@ -103471,6 +103476,7 @@ class _StudyScreenState extends State<StudyScreen>
   void dispose() {
     FocusManager.instance.removeEarlyKeyEventHandler(handleShiftKey);
     FocusManager.instance.removeEarlyKeyEventHandler(handleCommandKey);
+    FocusManager.instance.removeEarlyKeyEventHandler(handleNavigationKey);
     search.dispose();
     commandInput.dispose();
     commandFocus.dispose();
@@ -103655,6 +103661,18 @@ class _StudyScreenState extends State<StudyScreen>
         configureLexicalSources();
       case StudyTool.readingOrder:
         configureReadingOrder();
+      case StudyTool.readingPreset:
+        setState(() {
+          readingEditions = [
+            'Bíblia Portuguesa Mundial',
+            wlcEdition,
+            'World English Bible',
+          ].where(editionEnabled).toList();
+        });
+        savePreferences();
+      case StudyTool.readingDefault:
+        setState(() => readingEditions = null);
+        savePreferences();
       case StudyTool.synopsis:
         showSynopsis();
       case StudyTool.manuscripts:
@@ -105040,6 +105058,79 @@ class _StudyScreenState extends State<StudyScreen>
       ],
     ),
   );
+
+  /// Destino de navegação por passo (capítulo ou versículo), para as
+  /// setas do painel de leitura e os atalhos Alt+setas.
+  Verse? navigationStep({required bool chapter, required bool forward}) {
+    final verse = currentVerse;
+    if (verse == null) return null;
+    final index = editionEnabled(readingEdition)
+        ? addressesFor(readingEdition)
+        : const <String, Map<int, Map<int, Verse>>>{};
+    final bookName = verse.book;
+    final chapterNumber = int.tryParse(verse.address?[2] ?? '');
+    final verseNumber = int.tryParse(verse.address?[3] ?? '');
+    final chapters = index[bookName] ?? const <int, Map<int, Verse>>{};
+    final chapterKeys = chapters.keys.toList()..sort();
+    if (chapter) {
+      final position = chapterKeys.indexOf(chapterNumber ?? -1);
+      if (position < 0) return null;
+      final target = position + (forward ? 1 : -1);
+      if (target >= 0 && target < chapterKeys.length) {
+        final chapterVerses = chapters[chapterKeys[target]]!;
+        return forward
+            ? chapterVerses.values.first
+            : chapterVerses.values.last;
+      }
+      final bookNames = index.keys.toList();
+      final bookPosition = bookNames.indexOf(bookName);
+      if (bookPosition < 0) return null;
+      final nextBook = bookPosition + (forward ? 1 : -1);
+      if (nextBook < 0 || nextBook >= bookNames.length) return null;
+      final bookChapters = index[bookNames[nextBook]]!.values.toList();
+      return forward
+          ? bookChapters.first.values.first
+          : bookChapters.last.values.last;
+    }
+    final verses = chapters[chapterNumber] ?? const <int, Verse>{};
+    final verseKeys = verses.keys.toList()..sort();
+    final position = verseKeys.indexOf(verseNumber ?? -1);
+    if (position < 0) return null;
+    final target = position + (forward ? 1 : -1);
+    if (target >= 0 && target < verseKeys.length) {
+      return verses[verseKeys[target]];
+    }
+    return navigationStep(chapter: true, forward: forward);
+  }
+
+  KeyEventResult handleNavigationKey(KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final keyboard = HardwareKeyboard.instance;
+    if (!keyboard.isAltPressed ||
+        keyboard.isControlPressed ||
+        keyboard.isMetaPressed ||
+        keyboard.isShiftPressed) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    final chapter =
+        key == LogicalKeyboardKey.arrowLeft ||
+        key == LogicalKeyboardKey.arrowRight;
+    final forward =
+        key == LogicalKeyboardKey.arrowRight ||
+        key == LogicalKeyboardKey.arrowDown;
+    if (!chapter &&
+        key != LogicalKeyboardKey.arrowUp &&
+        key != LogicalKeyboardKey.arrowDown) {
+      return KeyEventResult.ignored;
+    }
+    final target = navigationStep(chapter: chapter, forward: forward);
+    if (target != null) {
+      navigateReading(target);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
 
   Widget readingNavigation(Verse? verse) {
     final index = editionEnabled(readingEdition)
