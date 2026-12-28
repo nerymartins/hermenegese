@@ -105354,13 +105354,49 @@ class _StudyScreenState extends State<StudyScreen>
       for (final record in records) {
         counts[record.sigla] = (counts[record.sigla] ?? 0) + 1;
       }
+      int hitsFor(String sigla) => qumranFilter.isEmpty
+          ? 0
+          : records
+                .where(
+                  (record) =>
+                      record.sigla == sigla &&
+                      normalize(record.textoPreservado).contains(qumranFilter),
+                )
+                .length;
       final shown = counts.entries
           .where(
             (entry) =>
                 qumranFilter.isEmpty ||
-                normalize(entry.key).contains(qumranFilter),
+                normalize(entry.key).contains(qumranFilter) ||
+                hitsFor(entry.key) > 0,
           )
           .toList();
+      // Ocorrências da busca em todo o corpus (janela de busca tipo
+      // BibleWorks): linha, manuscrito e referência col.:linha.
+      final hitIndexes = <int>[];
+      final hitLineNumbers = <int>[];
+      if (qumranFilter.isNotEmpty) {
+        final counters = <String, int>{};
+        for (var i = 0; i < records.length; i++) {
+          final record = records[i];
+          final key =
+              '${record.sigla}|${record.fragmentoLinha.split(':').first}';
+          counters[key] = (counters[key] ?? 0) + 1;
+          hitLineNumbers.add(counters[key]!);
+          if (normalize(
+            '${record.sigla} ${record.textoPreservado}',
+          ).contains(qumranFilter)) {
+            hitIndexes.add(i);
+          }
+        }
+      }
+      String fragmentLabel(String fragmentoLinha) {
+        final fragment = fragmentoLinha.split(':').first;
+        if (fragment == '?') return 'frag. ?';
+        if (fragment.startsWith('f')) return 'frag. ${fragment.substring(1)}';
+        return 'col. $fragment';
+      }
+
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -105385,21 +105421,57 @@ class _StudyScreenState extends State<StudyScreen>
               controller: qumranFilterInput,
               decoration: const InputDecoration(
                 prefixText: '• ',
-                labelText: 'Filtrar manuscritos',
+                labelText: 'Buscar em manuscritos e textos',
               ),
               onChanged: (value) =>
                   setState(() => qumranFilter = normalize(value)),
             ),
           ),
+          if (hitIndexes.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 4),
+              child: Text(
+                'Ocorrências (${hitIndexes.length})',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+            SizedBox(
+              height: 180,
+              child: ListView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: hitIndexes.length > 200 ? 200 : hitIndexes.length,
+                itemBuilder: (context, index) {
+                  final record = records[hitIndexes[index]];
+                  return ListTile(
+                    title: Text(
+                      '${record.sigla} · ${fragmentLabel(record.fragmentoLinha)}:${hitLineNumbers[hitIndexes[index]]}',
+                    ),
+                    subtitle: Text(
+                      record.textoPreservado,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () =>
+                        setState(() => qumranManuscript = record.sigla),
+                  );
+                },
+              ),
+            ),
+            const Divider(),
+          ],
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: shown.length,
               itemBuilder: (context, index) {
                 final entry = shown[index];
+                final hits = hitsFor(entry.key);
                 return ListTile(
                   title: Text(entry.key),
-                  subtitle: Text('${entry.value} linhas'),
+                  subtitle: Text(
+                    '${entry.value} linhas'
+                    '${hits > 0 ? ' · $hits com o termo buscado' : ''}',
+                  ),
                   onTap: () =>
                       setState(() => qumranManuscript = entry.key),
                 );
@@ -105412,6 +105484,16 @@ class _StudyScreenState extends State<StudyScreen>
     final manuscript = records
         .where((record) => record.sigla == qumranManuscript)
         .toList();
+    // Linha dentro da coluna/fragmento (referência tipo CD 1:1 do
+    // BibleWorks), contada na ordem dos registros do manuscrito.
+    final lineNumbers = <int>[];
+    final counters = <String, int>{};
+    for (final record in manuscript) {
+      final key =
+          '${record.sigla}|${record.fragmentoLinha.split(':').first}';
+      counters[key] = (counters[key] ?? 0) + 1;
+      lineNumbers.add(counters[key]!);
+    }
     String fragmentLabel(String fragmentoLinha) {
       final fragment = fragmentoLinha.split(':').first;
       if (fragment == '?') return 'frag. ?';
@@ -105483,14 +105565,33 @@ class _StudyScreenState extends State<StudyScreen>
                       runSpacing: 2,
                       alignment: WrapAlignment.start,
                       children: [
+                        Text(
+                          '${lineNumbers[index]}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Color(0xff8a8a7a),
+                          ),
+                        ),
                         for (final token in tokens)
                           InkWell(
-                            onTap: () => inspectWord(
-                              verse,
-                              qumranEdition,
-                              Word(token, token, '', ''),
-                              tapped: true,
-                            ),
+                            onTap: () {
+                              var core = token;
+                              for (
+                                var i = 0;
+                                i < 3 &&
+                                    core.length > 2 &&
+                                    'ובלהמשכ'.contains(core[0]);
+                                i++
+                              ) {
+                                core = core.substring(1);
+                              }
+                              inspectWord(
+                                verse,
+                                qumranEdition,
+                                Word(token, core, '', ''),
+                                tapped: true,
+                              );
+                            },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 2,
