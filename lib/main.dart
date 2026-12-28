@@ -104570,6 +104570,23 @@ class _StudyScreenState extends State<StudyScreen>
                       saveSearchPreference();
                     },
                   ),
+                  const SizedBox(height: 8),
+                  SegmentedButton<SearchMode>(
+                    segments: const [
+                      ButtonSegment(value: SearchMode.passage, label: Text('Passagem')),
+                      ButtonSegment(value: SearchMode.boolean, label: Text('Booleano')),
+                      ButtonSegment(value: SearchMode.lemma, label: Text('Leema')),
+                      ButtonSegment(value: SearchMode.morphology, label: Text('Morfologia')),
+                      ButtonSegment(value: SearchMode.strong, label: Text('Strong')),
+                    ],
+                    showSelectedIcon: false,
+                    selected: {mode},
+                    onSelectionChanged: (selection) {
+                      setState(() {
+                        mode = selection.single;
+                      });
+                    },
+                  ),
                   const SizedBox(height: 12),
                   if (limits case final scope?)
                     Text('Limites · ${scope.source}'),
