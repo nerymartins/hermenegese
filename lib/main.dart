@@ -102,6 +102,7 @@ enum StudyTool {
   localResources('Biblioteca local'),
   importLxt('Importar Septuaginta Rahlfs (LXT)'),
   openLxt('Septuaginta grega (LXT)'),
+  qumran('Textos de Qumran (online)'),
   report('Distribuição dos resultados'),
   bookmarks('Versículos marcados'),
   commandHelp('Sintaxe dos comandos'),
@@ -194,6 +195,7 @@ const studyMenus = [
   ]),
   MenuGroup('Recursos', [
     StudyTool.openLxt,
+    StudyTool.qumran,
     MenuGroup('Comentários', [StudyTool.commentary]),
     MenuGroup('Gramáticas gregas', [StudyTool.grammar]),
     MenuGroup('Mapas', [StudyTool.atlas]),
@@ -364,20 +366,18 @@ class _StudyScreenState extends State<StudyScreen>
           if (ids.contains(bible.id)) bible,
       ];
     }
-    // Default pattern from the pre-fix web edition: only NAA and
-    // NASB20 are shown; other online translations remain selectable
-    // in the version selector and the display dialog.
+    // NAA é a versão padrão do site; NASB20 e ARC vêm em seguida.
     final priority = [
-      for (final code in ['NAA', 'NASB20'])
+      for (final code in ['NAA', 'NASB20', 'ARC'])
         ?onlineBibles.where((bible) => bible.code == code).firstOrNull,
     ];
     return priority.isNotEmpty ? priority : onlineBibles;
   }
 
-  /// Order of the online translations restored from the pre-fix web
-  /// edition: the selected online translation first, then NAA and
-  /// NASB20 in that order, then any remaining catalog entries. The
-  /// online block precedes the local editions in the reading column.
+  /// Ordem das traduções online restauradas da edição anterior ao fixo:
+  /// a tradução online selecionada primeiro, depois NASB20 nessa ordem,
+  /// depois quaisquer entradas restantes do catálogo.
+  /// O bloco online precede as edições locais na coluna de leitura.
   List<OnlineBible> orderOnlineBibles(List<OnlineBible> source) {
     final result = <OnlineBible>[];
     void add(OnlineBible? bible) {
@@ -387,7 +387,7 @@ class _StudyScreenState extends State<StudyScreen>
     }
 
     if (onlineReading) add(selectedOnlineBible);
-    for (final code in ['NAA', 'NASB20']) {
+    for (final code in ['NAA', 'NASB20', 'ARC']) {
       add(source.where((bible) => bible.code == code).firstOrNull);
     }
     for (final bible in source) {
@@ -101447,9 +101447,10 @@ class _StudyScreenState extends State<StudyScreen>
     edition = library.editions.keys.first;
     updateSelection();
     if (kIsWeb) {
-      // Fetch the online-only translations without blocking the local
-      // library; the first catalog entry becomes the default online
-      // translation, as in the simple web reader.
+      // Mostrar as três versões online autorizadas (NAA, NASB20, ARC)
+      // de imediato; o catálogo ao vivo da API.Bible as substitui
+      // quando responde.
+      onlineBibles = OnlineBible.fallbackCatalog;
       OnlineBible.catalog().then((catalog) {
         if (!mounted || catalog.isEmpty) return;
         setState(() {
@@ -101586,7 +101587,7 @@ class _StudyScreenState extends State<StudyScreen>
       if (editionEnabled(previousReading)) readingSource = previousReading;
       book = null;
     }
-    if (currentVerse == null) {
+    if (currentVerse == null && reference.isEmpty) {
       readingSource = null;
       reference = editionEnabled(edition)
           ? library.editions[edition]!.keys.firstOrNull ?? ''
@@ -101596,6 +101597,16 @@ class _StudyScreenState extends State<StudyScreen>
 
   Future<void> loadPreferences() async {
     if (kIsWeb) {
+      // Restaura a posição de leitura dos parâmetros da URL.
+      final uri = Uri.base;
+      final editionParam = uri.queryParameters['edition'];
+      final referenceParam = uri.queryParameters['reference'];
+      if (editionParam != null && editionEnabled(editionParam)) {
+        edition = editionParam;
+      }
+      if (referenceParam != null) {
+        reference = referenceParam;
+      }
       ensureReadingSelection();
       updateSelection(preserveReading: true);
       return;
@@ -103632,6 +103643,8 @@ class _StudyScreenState extends State<StudyScreen>
         importLxt();
       case StudyTool.openLxt:
         openLxt();
+      case StudyTool.qumran:
+        showQumran(context);
       case StudyTool.importEdition:
         importLocalFile(TextKind.bible);
       case StudyTool.importLexicon:

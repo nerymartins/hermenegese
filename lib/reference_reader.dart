@@ -7,10 +7,11 @@ import 'inflate.dart';
 import 'run_isolated.dart';
 import 'library.dart';
 import 'script_typography.dart';
+import 'study_platform.dart' show fetchStudyBytes;
 
 const commentaryEditions = {
-  'jfb': 'Jamieson, Fausset e Brown (1871) · inglês · versificação KJV',
-  'henry': 'Matthew Henry (1706–1721) · inglês · versificação KJV',
+  'jfb': 'Jamieson, Fausset e Brown (1871) · português',
+  'henry': 'Matthew Henry (1706–1721) · português',
 };
 
 Future<List<String>> loadCommentary(
@@ -18,12 +19,20 @@ Future<List<String>> loadCommentary(
   String? citation,
   String edition = 'jfb',
 }) async {
-  final dir = edition == 'henry'
-      ? 'assets/reference_mhenry'
-      : 'assets/reference';
-  final path = '$dir/${verse.book}.json.gz';
+  final dirs = edition == 'henry'
+      ? ['assets/reference_mhenry_pt', 'assets/reference_mhenry']
+      : ['assets/reference_pt', 'assets/reference'];
   final assets = await AssetManifest.loadFromAssetBundle(rootBundle);
-  if (!assets.listAssets().contains(path)) return [];
+  final available = assets.listAssets();
+  String? path;
+  for (final dir in dirs) {
+    final candidate = '$dir/${verse.book}.json.gz';
+    if (available.contains(candidate)) {
+      path = candidate;
+      break;
+    }
+  }
+  if (path == null) return [];
   final data = await rootBundle.load(path);
   final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
   final address = (citation ?? verse.reference).split(' ').last;
@@ -486,6 +495,125 @@ class _ReferenceReaderState extends State<ReferenceReader> {
                       style: const TextStyle(height: 1.5),
                     ),
                   ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Fechar'),
+      ),
+    ],
+  );
+}
+
+// Corpus Qumran (ETCBC/DSS), servido só na edição web por
+// api.php?action=qumran; fora dela a busca falha e o erro é exibido.
+typedef _QumranRecord = ({
+  String sigla,
+  String fragmentoLinha,
+  String referenciaBiblica,
+  String textoPreservado,
+});
+
+Future<List<_QumranRecord>> _loadQumran() async {
+  final bytes = await fetchStudyBytes('../api.php?action=qumran');
+  final decoded =
+      jsonDecode(utf8.decode(gunzipBytes(bytes))) as Map<String, dynamic>;
+  return [
+    for (final item in decoded['manuscripts'] as List)
+      (
+        sigla: (item['sigla'] ?? '').toString(),
+        fragmentoLinha: (item['fragmentoLinha'] ?? '').toString(),
+        referenciaBiblica: (item['referenciaBiblica'] ?? '').toString(),
+        textoPreservado: (item['textoPreservado'] ?? '').toString(),
+      ),
+  ];
+}
+
+void showQumran(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (context) => const _QumranReader(),
+);
+
+class _QumranReader extends StatefulWidget {
+  const _QumranReader();
+
+  @override
+  State<_QumranReader> createState() => _QumranReaderState();
+}
+
+class _QumranReaderState extends State<_QumranReader> {
+  late final loading = _loadQumran();
+  String query = '';
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Textos de Qumran · ETCBC/DSS'),
+    content: SizedBox(
+      width: 620,
+      height: 760,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            decoration: const InputDecoration(
+              prefixText: '• ',
+              labelText: 'Filtrar manuscritos e linhas',
+            ),
+            onChanged: (value) => setState(() => query = normalize(value)),
+          ),
+          const SizedBox(height: 10),
+          Expanded(
+            child: FutureBuilder<List<_QumranRecord>>(
+              future: loading,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Text(
+                    'Não foi possível carregar Qumran: ${snapshot.error}',
+                  );
+                }
+                final records = snapshot.data;
+                if (records == null) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final shown = [
+                  for (final record in records)
+                    if (query.isEmpty ||
+                        normalize(
+                          '${record.sigla} ${record.fragmentoLinha} '
+                          '${record.referenciaBiblica} '
+                          '${record.textoPreservado}',
+                        ).contains(query))
+                      record,
+                ].take(500).toList();
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('${shown.length} linhas exibidas (máximo 500)'),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: shown.length,
+                        itemBuilder: (context, index) {
+                          final record = shown[index];
+                          return ListTile(
+                            title: Text(
+                              '${record.sigla} · linha ${record.fragmentoLinha}',
+                            ),
+                            subtitle: Text(
+                              '${record.textoPreservado}\n'
+                              '${record.referenciaBiblica}',
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 );
               },
             ),

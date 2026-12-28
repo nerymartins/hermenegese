@@ -11,6 +11,19 @@ import 'verse_quote.dart';
 class OnlineBible {
   const OnlineBible(this.id, this.name, this.code);
 
+  // NAA (versão padrão do site) e NASB20 estão sempre disponíveis; a
+  // ARC não é garantida — só aparece quando o catálogo ao vivo a
+  // retorna. A restrição da NAA é ao uso para treinar IA, não à
+  // exibição no site.
+  static const fallbackCatalog = [
+    OnlineBible('1368c5774fbd64c0-01', 'Nova Almeida Atualizada', 'NAA'),
+    OnlineBible(
+      'a761ca71e0b3ddcf-01',
+      'New American Standard Bible 2020',
+      'NASB20',
+    ),
+  ];
+
   final String id;
   final String name;
   final String code;
@@ -19,7 +32,7 @@ class OnlineBible {
     if (!browserStudy) return const [];
     try {
       final response = await _request({'action': 'versions'});
-      return [
+      final live = [
         for (final edition in response['versions'] as List)
           OnlineBible(
             edition['id'] as String,
@@ -27,9 +40,19 @@ class OnlineBible {
             edition['label'] as String,
           ),
       ];
+      // NAA e NASB20 nunca somem: entra a edição ao vivo quando o
+      // catálogo a retorna e o fallback quando não retorna. A ARC só
+      // entra como extra ao vivo, sem garantia de fallback.
+      return [
+        for (final fallback in fallbackCatalog)
+          live.where((bible) => bible.code == fallback.code).firstOrNull ??
+              fallback,
+        for (final bible in live)
+          if (!fallbackCatalog.any((f) => f.code == bible.code)) bible,
+      ];
     } catch (_) {
       // An unavailable remote catalog must not block the local library.
-      return const [];
+      return fallbackCatalog;
     }
   }
 
