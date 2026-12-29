@@ -104423,24 +104423,29 @@ class _StudyScreenState extends State<StudyScreen>
       selectedWordReference = verse.reference;
       // Quando o word vem do Qumran, tenta trazer a morfologia do WLC
       if (source == qumranEdition) {
-        final wlcVerse = library.editions[wlcEdition]?[verse.reference];
-        if (wlcVerse != null && wlcVerse.words.isNotEmpty) {
-          //Remove até 3 prefixos hebraicos para tentar corresponder
-          var core = word.form;
-          for (
-            var i = 0;
-            i < 3 && core.length > 2 && 'ובלהמשsk'.contains(core[0]);
-            i++
-          ) {
-            core = core.substring(1);
-          }
-          final matching = wlcVerse.words.firstWhere(
-            (w) => w.form == word.form || w.form == core,
-            orElse: () => wlcVerse.words.first,
-          );
-          selectedWordMorphology = matching.morphology;
+        // Prefer DSS morphology when available (sp_etcbc/morph fields), else WLC.
+        final dssMorph = qumranDssMorphologyForWord(word);
+        if (dssMorph.isNotEmpty) {
+          selectedWordMorphology = dssMorph;
         } else {
-          selectedWordMorphology = '';
+          final wlcVerse = library.editions[wlcEdition]?[verse.reference];
+          if (wlcVerse != null && wlcVerse.words.isNotEmpty) {
+            var core = word.form;
+            for (
+              var i = 0;
+              i < 3 && core.length > 2 && 'ובלהמשכ'.contains(core[0]);
+              i++
+            ) {
+              core = core.substring(1);
+            }
+            final matching = wlcVerse.words.firstWhere(
+              (w) => w.form == word.form || w.form == core,
+              orElse: () => wlcVerse.words.first,
+            );
+            selectedWordMorphology = matching.morphology;
+          } else {
+            selectedWordMorphology = '';
+          }
         }
       }
       // Registra no histórico (máx 5 itens por referência)
@@ -104456,15 +104461,6 @@ class _StudyScreenState extends State<StudyScreen>
         }
       }
       if (!followsWord) analysisPage = AnalysisPage.word;
-      if (selectedWordMorphology != null &&
-          selectedWordMorphology != '' &&
-          selectedWordEdition == qumranEdition) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Morfologia (WLC): ${selectedWordMorphology ?? ''}'),
-          ),
-        );
-      }
       if (tapped) {
         showAnalysisPanel = true;
         tabs.animateTo(2);
@@ -105675,6 +105671,320 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
+  String _qumranCleanGloss(String gloss) {
+    var cleaned = gloss.trim();
+    cleaned = cleaned.replaceFirst(
+      RegExp(
+        r'^(por implicação|literalmente|corretamente|intensivamente|propriamente|figurativamente|ou seja|isto é)[,:]?\s+',
+        caseSensitive: false,
+      ),
+      '',
+    );
+    cleaned = cleaned.replaceFirst(RegExp(r'^(um|uma|o|a|os|as)\s+', caseSensitive: false), '');
+    cleaned = cleaned.trim();
+    return cleaned;
+  }
+
+  List<String> _qumranSimplifyGlosses(List<String> glosses) {
+    final out = <String>[];
+    final seen = <String>{};
+    for (final gloss in glosses) {
+      final cleaned = _qumranCleanGloss(gloss);
+      if (cleaned.isEmpty) continue;
+      final key = normalize(cleaned);
+      if (key.isEmpty || seen.contains(key)) continue;
+      seen.add(key);
+      out.add(cleaned);
+    }
+    return out;
+  }
+
+  static const _qumranPronounGlosses = {
+    'todo', 'todos', 'toda', 'todas', 'ambos', 'ambas',
+    'nenhum', 'nenhuma', 'nada', 'ninguem', 'alguem',
+    'algum', 'alguma', 'alguns', 'algumas', 'qualquer', 'quaisquer',
+    'outro', 'outros', 'outra', 'outras', 'mesmo', 'mesma', 'mesmos', 'mesmas',
+  };
+
+  bool _qumranIsProperGloss(String gloss) {
+    final t = gloss.trim();
+    if (t.isEmpty) return false;
+    final first = t.characters.first;
+    return first.toUpperCase() == first && first.toLowerCase() != first;
+  }
+
+  bool _qumranKeepGlossForClass(String gloss, String klass) {
+    final single = normalize(gloss.trim());
+    if (single.isEmpty) return false;
+    if ((klass == 'adjv' || klass == 'subs') && _qumranPronounGlosses.contains(single)) {
+      return false;
+    }
+    if (klass == 'nmpr') return _qumranIsProperGloss(gloss);
+    if (klass == 'subs' && _qumranIsProperGloss(gloss)) return false;
+    // "louvar" was a known bad aggregate leak for some lemmas; keep only as verb.
+    if (single == 'louvar' && klass != 'verb') return false;
+    return true;
+  }
+
+  String _qumranClassFromWord(Word word) {
+    final m = word.morphology.trim();
+    if (m.isEmpty) return '';
+    final first = m.split('·').first.trim().toLowerCase();
+    // map label back to key
+    for (final e in _qumranSpNames.entries) {
+      if (e.value.toLowerCase() == first) return e.key;
+    }
+    return '';
+  }
+
+  List<String> qumranMeaningLines(Word word) {
+    final klass = _qumranClassFromWord(word);
+    if (klass == 'art') return const [];
+    final lemma = word.lemma.trim().isNotEmpty ? word.lemma.trim() : word.form.trim();
+    if (lemma.isEmpty) return const [];
+
+    // 1) UBS exact lemma match (vocalized) - numbered senses.
+    final entries = ubs.hebrew.lookup(Word(lemma, lemma, '', ''), aramaic: false);
+    final exact = entries
+        .where((e) => expandHebrewLigatures(e.lemma) == expandHebrewLigatures(lemma))
+        .toList();
+    final usable = exact.isNotEmpty ? exact : (entries.length == 1 ? entries : const []);
+    final senseLines = <String>[];
+    final seenSense = <String>{};
+    for (final entry in usable) {
+      for (final sense in entry.senses) {
+        final glosses = _qumranSimplifyGlosses([
+          for (final g in sense.glosses)
+            if (_qumranKeepGlossForClass(g, klass)) g,
+        ]);
+        if (glosses.isEmpty) continue;
+        final line = glosses.join('; ');
+        final key = normalize(line);
+        if (key.isEmpty || seenSense.contains(key)) continue;
+        // dedup by token subset against previous lines
+        final tokens = key.split(RegExp(r'[^a-z0-9]+')).where((t) => t.isNotEmpty).toSet();
+        final isSubset = seenSense.any((prev) {
+          final prevTokens = prev.split(RegExp(r'[^a-z0-9]+')).where((t) => t.isNotEmpty).toSet();
+          return tokens.isNotEmpty && tokens.difference(prevTokens).isEmpty;
+        });
+        if (isSubset) continue;
+        seenSense.add(key);
+        senseLines.add(line);
+      }
+      if (senseLines.isNotEmpty) break; // one matching entry is enough
+    }
+    if (senseLines.isNotEmpty) {
+      if (senseLines.length == 1) return [senseLines.first];
+      return [for (var i = 0; i < senseLines.length; i++) '${i + 1}) ${senseLines[i]}'];
+    }
+
+    // 2) Fallback: Wiktionary/Portuguese glosses via WLC strong codes for this lemma.
+    final wlcWords = qumranWlcWordsFor(lemma);
+    final glosses = <String>[];
+    final seen = <String>{};
+    for (final w in wlcWords) {
+      final code = strongKey(w.strong);
+      if (code.isEmpty) continue;
+      final wk = wiktionaryGlosses[code];
+      if (wk != null) {
+        for (final sense in wk) {
+          for (final g in _qumranSimplifyGlosses(sense.where((x) => _qumranKeepGlossForClass(x, klass)).toList())) {
+            final k = normalize(g);
+            if (k.isEmpty || seen.contains(k)) continue;
+            seen.add(k);
+            glosses.add(g);
+          }
+        }
+      }
+      final pg = portugueseGlosses[code];
+      if (pg != null) {
+        for (final g in _qumranSimplifyGlosses(pg.where((x) => _qumranKeepGlossForClass(x, klass)).toList())) {
+          final k = normalize(g);
+          if (k.isEmpty || seen.contains(k)) continue;
+          seen.add(k);
+          glosses.add(g);
+        }
+      }
+      if (glosses.isNotEmpty) break;
+    }
+    if (glosses.isEmpty) return const ['Significado não disponível para esta palavra no corpus.'];
+    return glosses.take(6).toList();
+  }
+
+  List<String> qumranSkeletonKeys(String value) {
+    final norm = normalize(expandHebrewLigatures(value));
+    if (norm.isEmpty) return const [];
+    final keys = <String>{norm};
+    final cons = qumranConsonants(value);
+    if (cons.isNotEmpty) keys.add(cons);
+    // common case: final/variant forms already normalized; also try stripped niqqud-like leftovers
+    final stripped = norm.replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
+    if (stripped.isNotEmpty) keys.add(stripped);
+    return keys.toList();
+  }
+
+  List<Word> qumranWlcWordsFor(String lemma) {
+    final targets = qumranSkeletonKeys(lemma).toSet();
+    if (targets.isEmpty) return const [];
+    final out = <Word>[];
+    final seen = <String>{};
+    for (final ed in library.wlcEditions) {
+      final verses = library.editions[ed];
+      if (verses == null) continue;
+      for (final verse in verses.values) {
+        for (final w in verse.words) {
+          final wKeys = qumranSkeletonKeys(w.lemma);
+          if (wKeys.any(targets.contains)) {
+            final sig = '${w.lemma}|${w.strong}|${w.morphology}';
+            if (seen.add(sig)) out.add(w);
+          }
+        }
+        if (out.length >= 60) return out;
+      }
+    }
+    return out;
+  }
+
+  static String expandHebrewLigatures(String value) => value
+      .replaceAll('שׁ', 'ש')
+      .replaceAll('שׂ', 'ש')
+      .replaceAll('ײַ', 'יי')
+      .replaceAll('אַ', 'א')
+      .replaceAll('אָ', 'א')
+      .replaceAll('אּ', 'א')
+      .replaceAll('בּ', 'ב')
+      .replaceAll('גּ', 'ג')
+      .replaceAll('דּ', 'ד')
+      .replaceAll('הּ', 'ה')
+      .replaceAll('וּ', 'ו')
+      .replaceAll('זּ', 'ז')
+      .replaceAll('טּ', 'ט')
+      .replaceAll('יּ', 'י')
+      .replaceAll('כּ', 'כ')
+      .replaceAll('לּ', 'ל')
+      .replaceAll('מּ', 'מ')
+      .replaceAll('נּ', 'נ')
+      .replaceAll('סּ', 'ס')
+      .replaceAll('ףּ', 'פ')
+      .replaceAll('פּ', 'פ')
+      .replaceAll('צּ', 'צ')
+      .replaceAll('קּ', 'ק')
+      .replaceAll('רּ', 'ר')
+      .replaceAll('שּ', 'ש')
+      .replaceAll('תּ', 'ת');
+
+  static String qumranConsonants(String value) =>
+      normalize(expandHebrewLigatures(value)).replaceAll(RegExp(r'[^a-z\u05d0-\u05ea]'), '');
+
+  static const _qumranSpNames = {
+    'art': 'Artigo',
+    'subs': 'Substantivo',
+    'nmpr': 'Nome próprio',
+    'adjv': 'Adjetivo',
+    'advb': 'Advérbio',
+    'prep': 'Preposição',
+    'conj': 'Conjunção',
+    'prps': 'Pronome pessoal',
+    'prde': 'Pronome demonstrativo',
+    'prin': 'Pronome interrogativo',
+    'inrg': 'Partícula interrogativa',
+    'nega': 'Negação',
+    'intj': 'Interjeição',
+    'verb': 'Verbo',
+    'ptcl': 'Partícula',
+    'numr': 'Numeral',
+  };
+
+  static const _qumranPsNames = {
+    'p1': '1ª pessoa',
+    'p2': '2ª pessoa',
+    'p3': '3ª pessoa',
+  };
+  static const _qumranGnNames = {
+    'm': 'masculino',
+    'f': 'feminino',
+    'c': 'comum',
+  };
+  static const _qumranNuNames = {
+    'sg': 'singular',
+    'pl': 'plural',
+    'du': 'dual',
+  };
+  static const _qumranVtNames = {
+    'perf': 'perfeito',
+    'impf': 'imperfeito',
+    'wayq': 'wayyiqtol',
+    'impv': 'imperativo',
+    'infa': 'infinitivo absoluto',
+    'infc': 'infinitivo construto',
+    'ptca': 'particípio ativo',
+    'ptcp': 'particípio passivo',
+  };
+  static const _qumranVsNames = {
+    'qal': 'qal',
+    'nif': 'nifal',
+    'piel': 'piel',
+    'pual': 'pual',
+    'hif': 'hifil',
+    'hof': 'hofal',
+    'hit': 'hitpael',
+    'hsht': 'histafel',
+  };
+
+  String qumranDssMorphology({
+    required String sp,
+    required String morph,
+    required String ps,
+    required String gn,
+    required String nu,
+    required String vt,
+    required String vs,
+  }) {
+    final spKey = sp.trim().toLowerCase();
+    if (spKey.isEmpty || spKey == 'na' || spKey == 'unknown') {
+      return '';
+    }
+    final label = _qumranSpNames[spKey] ?? sp.trim();
+    if (spKey == 'art') {
+      final artNu = _qumranNuNames[nu.trim().toLowerCase()];
+      return artNu == null || artNu.isEmpty ? 'Artigo definido' : 'Artigo definido · $artNu';
+    }
+    final parts = <String>[label];
+    if (spKey == 'verb') {
+      final stem = _qumranVsNames[vs.trim().toLowerCase()];
+      final tense = _qumranVtNames[vt.trim().toLowerCase()];
+      final person = _qumranPsNames[ps.trim().toLowerCase()];
+      final gender = _qumranGnNames[gn.trim().toLowerCase()];
+      final number = _qumranNuNames[nu.trim().toLowerCase()];
+      if (stem != null && stem.isNotEmpty) parts.add(stem);
+      if (tense != null && tense.isNotEmpty) parts.add(tense);
+      if (person != null && person.isNotEmpty) parts.add(person);
+      if (gender != null && gender.isNotEmpty) parts.add(gender);
+      if (number != null && number.isNotEmpty) parts.add(number);
+    } else {
+      final person = _qumranPsNames[ps.trim().toLowerCase()];
+      final gender = _qumranGnNames[gn.trim().toLowerCase()];
+      final number = _qumranNuNames[nu.trim().toLowerCase()];
+      if (person != null && person.isNotEmpty) parts.add(person);
+      if (gender != null && gender.isNotEmpty) parts.add(gender);
+      if (number != null && number.isNotEmpty) parts.add(number);
+    }
+    // If we only got the class label but DSS provided a raw morph code,
+    // append it as a fallback detail so the user still sees DSS morphology.
+    if (parts.length == 1 && morph.trim().isNotEmpty && morph.trim().toLowerCase() != 'na') {
+      parts.add(morph.trim());
+    }
+    return parts.join(' · ');
+  }
+
+  String qumranDssMorphologyForWord(Word word) {
+    // Word.morphology may already contain DSS morphology we built at tap time.
+    final m = word.morphology.trim();
+    if (m.isEmpty || m.toLowerCase() == 'na') return '';
+    // If it looks like our readable DSS morphology (contains known label) or any non-code text, accept it.
+    return m;
+  }
+
   // Painel central quando a edição ativa é Qumran: todos os textos do
   // corpus (inclusive os sem paralelo bíblico) lidos por manuscrito,
   // com palavras clicáveis para o painel de análise lexical.
@@ -105903,9 +106213,30 @@ class _StudyScreenState extends State<StudyScreen>
                             color: Color(0xff8a8a7a),
                           ),
                         ),
-                        for (final token in tokens)
+                        for (final (ti, token) in tokens.indexed)
                           InkWell(
                             onTap: () {
+                              String at(List<String> parts) =>
+                                  ti < parts.length ? parts[ti] : '';
+                              final lexParts = record.lex.split(RegExp(r'\s+'));
+                              final morphParts = record.morph.split(RegExp(r'\s+'));
+                              final spParts = record.sp.split(RegExp(r'\s+'));
+                              final psParts = record.ps.split(RegExp(r'\s+'));
+                              final gnParts = record.gn.split(RegExp(r'\s+'));
+                              final nuParts = record.nu.split(RegExp(r'\s+'));
+                              final vtParts = record.vt.split(RegExp(r'\s+'));
+                              final vsParts = record.vs.split(RegExp(r'\s+'));
+                              final lex = at(lexParts).trim();
+                              final morphCode = at(morphParts).trim();
+                              final dssMorph = qumranDssMorphology(
+                                sp: at(spParts).trim(),
+                                morph: morphCode,
+                                ps: at(psParts).trim(),
+                                gn: at(gnParts).trim(),
+                                nu: at(nuParts).trim(),
+                                vt: at(vtParts).trim(),
+                                vs: at(vsParts).trim(),
+                              );
                               var core = token;
                               for (
                                 var i = 0;
@@ -105916,10 +106247,11 @@ class _StudyScreenState extends State<StudyScreen>
                               ) {
                                 core = core.substring(1);
                               }
+                              final lemma = lex.isNotEmpty ? lex : core;
                               inspectWord(
                                 verse,
                                 qumranEdition,
-                                Word(token, core, '', ''),
+                                Word(token, lemma, '', dssMorph),
                                 tapped: true,
                               );
                             },
@@ -107383,7 +107715,21 @@ class _StudyScreenState extends State<StudyScreen>
                         'Raiz ${lexicalSpelling(verbalLemma)}',
                         () => searchLexicalForm(word, root: verbalLemma),
                       ),
-                    if (customMorphology != null) ...[
+                    if (selectedWordEdition == qumranEdition) ...[
+                      const Divider(height: 24),
+                      Text(
+                        'Morfologia',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 6),
+                      SelectableText(
+                        word.morphology.trim().isEmpty
+                            ? (selectedWordMorphology?.trim().isNotEmpty == true
+                                  ? selectedWordMorphology!.trim()
+                                  : 'Morfologia não disponível para esta palavra no corpus.')
+                            : word.morphology.trim(),
+                      ),
+                    ] else if (customMorphology != null) ...[
                       const Divider(height: 24),
                       Text(
                         'Morfologia da forma',
@@ -107440,7 +107786,17 @@ class _StudyScreenState extends State<StudyScreen>
                               word.morphology,
                         ),
                     ],
-                    if (customMeaning != null ||
+                    if (selectedWordEdition == qumranEdition) ...[
+                      if (qumranMeaningLines(word).isNotEmpty) ...[
+                        const Divider(height: 24),
+                        Text(
+                          'Significado',
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 6),
+                        SelectableText(qumranMeaningLines(word).join('\n')),
+                      ],
+                    ] else if (customMeaning != null ||
                         (!useCustomLexicon &&
                             meaningSections.any(
                               (section) => section.groups.isNotEmpty,
