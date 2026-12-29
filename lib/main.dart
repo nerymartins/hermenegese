@@ -101389,9 +101389,6 @@ class _StudyScreenState extends State<StudyScreen>
   final readingAddresses = <String, Map<String, Map<int, Map<int, Verse>>>>{};
   bool reverseResults = false;
   bool highlightResults = true;
-  String _searchTerm = '';
-  String? selectedBook;
-  List<String> _searchHistory = [];
   Set<String> resultKeys = {};
   static const fontFamilies = {
     'system': 'Do sistema',
@@ -103205,37 +103202,6 @@ class _StudyScreenState extends State<StudyScreen>
     inspectedEdition = null;
   }
 
-  void _executeSearch() {
-    book = selectedBook ?? null;
-    final term2 = _searchTerm.trim();
-    if (term2.isEmpty) return;
-    String cmd;
-    switch (mode) {
-      case SearchMode.lemma:
-        cmd = 'lema:$term2';
-        break;
-      case SearchMode.morphology:
-        cmd = 'morf:$term2*';
-        break;
-      case SearchMode.strong:
-        cmd = 'strong:$term2';
-        break;
-      case SearchMode.boolean:
-        cmd = term2;
-        break;
-      default:
-        cmd = term2;
-    }
-    setState(() {
-      commandInput.text = cmd;
-      command = SearchCommand.parse(cmd);
-      highlightResults = true;
-    });
-    _searchHistory.add('${mode.name}:$term2|${selectedBook ?? ''}');
-    if (_searchHistory.length > 5) _searchHistory.removeAt(0);
-    updateSelection();
-  }
-
   void findWord(
     String query,
     SearchMode searchMode,
@@ -104691,49 +104657,6 @@ class _StudyScreenState extends State<StudyScreen>
                     },
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          decoration: const InputDecoration(
-                            labelText: 'Termo',
-                            hintText: 'palavra-chave',
-                          ),
-                          onChanged: (value) =>
-                              setState(() => _searchTerm = value),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      DropdownButtonFormField<String>(
-                        initialValue: selectedBook ?? '',
-                        decoration: const InputDecoration(labelText: 'Livro'),
-                        items: [
-                          const DropdownMenuItem<String>(
-                            value: '',
-                            child: Text('Todos os livros'),
-                          ),
-                          for (final name in searchBooks)
-                            DropdownMenuItem<String>(
-                              value: name,
-                              child: Text(
-                                name,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                        ],
-                        onChanged: (value) => setState(
-                          () => selectedBook = value != null && value.isNotEmpty
-                              ? value
-                              : null,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      ElevatedButton(
-                        onPressed: _executeSearch,
-                        child: const Text('Buscar'),
-                      ),
-                    ],
-                  ),
                   const SizedBox(height: 4),
                   if (limits case final scope?)
                     Text('Limites · ${scope.source}'),
