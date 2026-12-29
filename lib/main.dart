@@ -101466,6 +101466,7 @@ class _StudyScreenState extends State<StudyScreen>
   bool reverseResults = false;
   bool highlightResults = true;
   Set<String> resultKeys = {};
+  bool _searchAllEditions = false;
   static const fontFamilies = {
     'system': 'Do sistema',
     'serif': 'Com serifa',
@@ -103268,33 +103269,63 @@ class _StudyScreenState extends State<StudyScreen>
 
   void updateSelection({bool preserveReading = false}) {
     if (!preserveReading) readingSource = null;
-    if (!hasActiveSearch || !editionEnabled(edition)) {
+
+    if (!hasActiveSearch) {
       results = [];
-    } else if (command case final active?) {
-      results = active.search(
-        library,
-        edition,
-        book: book,
-        within: limits?.contains,
-      );
-    } else if (mode == SearchMode.passage &&
-        SearchCommand.isExplicit(search.text)) {
-      try {
-        results = SearchCommand.parse(search.text)
-            .search(library, edition, book: book, within: limits?.contains);
-      } on FormatException {
-        results = [];
-      }
     } else {
-      results = library.search(
-        edition,
-        mode == SearchMode.passage
-            ? canonicalCitation(search.text)
-            : search.text,
-        mode: mode,
-        book: book,
-      );
+      // Determine target editions for search
+      List<String> targetEditions = [];
+      if (_searchAllEditions) {
+        targetEditions = enabledEditions.toList();
+        if (targetEditions.isEmpty) {
+          // results already []
+        }
+      } else {
+        if (!editionEnabled(edition)) {
+          // results already []
+        } else {
+          targetEditions = [edition];
+        }
+      }
+
+      // If we have target editions, compute results merged across them
+      if (targetEditions.isNotEmpty) {
+        final merged = <String, Verse>{};
+        for (final ed in targetEditions) {
+          if (command case final active?) {
+            final per = active.search(
+              library,
+              ed,
+              book: book,
+              within: limits?.contains,
+            );
+            for (final v in per) merged.putIfAbsent(v.key, () => v);
+          } else if (mode == SearchMode.passage &&
+              SearchCommand.isExplicit(search.text)) {
+            try {
+              final per = SearchCommand.parse(search.text)
+                  .search(library, ed, book: book, within: limits?.contains);
+              for (final v in per) merged.putIfAbsent(v.key, () => v);
+            } on FormatException {
+              // ignore
+            }
+          } else {
+            final per = library.search(
+              ed,
+              mode == SearchMode.passage
+                  ? canonicalCitation(search.text)
+                  : search.text,
+              mode: mode,
+              book: book,
+            );
+            for (final v in per) merged.putIfAbsent(v.key, () => v);
+          }
+        }
+        results = merged.values.toList();
+      }
+      // if targetEditions is empty, results remains as [] (set above)
     }
+    // Post-processing (same as original)
     if (command == null && limits != null) {
       final scope = limits!;
       results = results.where(scope.contains).toList();
@@ -104421,6 +104452,10 @@ class _StudyScreenState extends State<StudyScreen>
                 underline: const SizedBox.shrink(),
                 style: const TextStyle(fontSize: 12, color: ink),
                 items: [
+                  const DropdownMenuItem<String>(
+                    value: '__all__',
+                    child: Text('Todas as versões'),
+                  ),
                   for (final name in {...visibleEditions, ...enabledEditions})
                     DropdownMenuItem(
                       value: name,
@@ -104434,7 +104469,14 @@ class _StudyScreenState extends State<StudyScreen>
                 ],
                 onChanged: (name) {
                   if (name == null) return;
-                  setState(() => edition = name);
+                  if (name == '__all__') {
+                    setState(() => _searchAllEditions = true);
+                  } else {
+                    setState(() {
+                      edition = name;
+                      _searchAllEditions = false;
+                    });
+                  }
                 },
               ),
             ),
