@@ -106288,10 +106288,16 @@ class _StudyScreenState extends State<StudyScreen>
       'algumas',
       'este',
       'esta',
+      'estes',
+      'estas',
       'esse',
       'essa',
+      'esses',
+      'essas',
       'aquele',
       'aquela',
+      'aqueles',
+      'aquelas',
       'isto',
       'isso',
       'aquilo',
@@ -106351,6 +106357,9 @@ class _StudyScreenState extends State<StudyScreen>
           RegExp(r'^(um|uma|uns|umas|o|a|os|as)\s+', caseSensitive: false),
           '',
         );
+        // Explicações entre parênteses não fazem parte do significado
+        // (ex.: "grande (em tamanho)" -> "grande"; "estes(as)" -> "estes").
+        cleaned = cleaned.replaceAll(RegExp(r'\s*\([^)]*\)'), '').trim();
         // Se a glosa contém vírgula ou "e" separando múltiplos sentidos,
         // fica apenas o primeiro conceito (ex.: "coração, mente, atenção..."
         // → "coração").
@@ -106455,7 +106464,11 @@ class _StudyScreenState extends State<StudyScreen>
       for (final entry in usable) {
         final senseGlosses = <String>[];
         final seen = <String>{};
-        for (final sense in entry.senses) {
+        // Apenas o primeiro sentido da entrada UBS: a base combina
+        // homógrafos de Strong diferentes (ex.: אֵל Deus x "estes" x
+        // títulos de altar), e os sentidos seguintes trazem significados
+        // de outra palavra/ocorrência.
+        for (final sense in entry.senses.take(1)) {
           final simplified = simplifySense([
             for (final gloss in sense.glosses)
               if (keepForClass(gloss)) gloss,
@@ -107670,35 +107683,77 @@ class _StudyScreenState extends State<StudyScreen>
                                   '',
                                   lexValid ? qumranMorphology(record, ti) : '',
                                 );
+                                void copyTerm(String value) {
+                                  Clipboard.setData(ClipboardData(text: value));
+                                  message('Copiado: $value');
+                                }
+
+                                Future<void> showCopyMenu(
+                                  Offset position,
+                                ) async {
+                                  final overlay =
+                                      Overlay.of(context).context
+                                              .findRenderObject()
+                                          as RenderBox?;
+                                  final chosen = await showMenu<String>(
+                                    context: context,
+                                    position: RelativeRect.fromRect(
+                                      position & const Size(1, 1),
+                                      Offset.zero &
+                                          (overlay?.size ?? Size.zero),
+                                    ),
+                                    items: [
+                                      PopupMenuItem(
+                                        value: token,
+                                        child: Text('Copiar $token'),
+                                      ),
+                                      if (lex.isNotEmpty && lex != token)
+                                        PopupMenuItem(
+                                          value: lex,
+                                          child: Text('Copiar lema $lex'),
+                                        ),
+                                    ],
+                                  );
+                                  if (chosen != null) copyTerm(chosen);
+                                }
+
                                 return Tooltip(
                                   message: [
                                     token,
                                     if (lex.isNotEmpty) lex,
                                     if (lexValid && morph.isNotEmpty) morph,
                                   ].join(' · '),
-                                  child: MouseRegion(
-                                    cursor: SystemMouseCursors.click,
-                                    onEnter: (_) => inspectWord(
-                                      verse,
-                                      qumranEdition,
-                                      word,
-                                      tapped: false,
-                                    ),
-                                    child: InkWell(
-                                      onTap: () => inspectWord(
+                                  child: GestureDetector(
+                                    onSecondaryTapDown: (details) =>
+                                        showCopyMenu(details.globalPosition),
+                                    onLongPressStart: (details) =>
+                                        showCopyMenu(details.globalPosition),
+                                    child: MouseRegion(
+                                      cursor: SystemMouseCursors.click,
+                                      onEnter: (_) => inspectWord(
                                         verse,
                                         qumranEdition,
                                         word,
-                                        tapped: true,
+                                        tapped: false,
                                       ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 2,
-                                          vertical: 2,
+                                      child: InkWell(
+                                        onTap: () => inspectWord(
+                                          verse,
+                                          qumranEdition,
+                                          word,
+                                          tapped: true,
                                         ),
-                                        child: originalScriptText(
-                                          token,
-                                          style: const TextStyle(fontSize: 18),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 2,
+                                            vertical: 2,
+                                          ),
+                                          child: originalScriptText(
+                                            token,
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
