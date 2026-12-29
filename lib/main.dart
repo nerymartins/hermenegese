@@ -105682,6 +105682,9 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
+  // Significados de Qumran: usa o mesmo léxico do texto bíblico
+  // (Wiktionary PT na frente; UBS/Strong como recurso; limpeza e
+  // agrupamento por lexicalStemGroups) — sem listas duplicadas aqui.
   List<String> qumranGlossesFor(
     String lexeme,
     String klass, {
@@ -105702,912 +105705,111 @@ class _StudyScreenState extends State<StudyScreen>
     final particle = particles['$consonants|$klass'];
     if (particle != null) return particle;
     if (klass == 'nega') {
-      // Advérbio de negação: não usar os sentidos da preposição de
-      // mesma forma (ex.: לְ "para/a" pela derivação de sufixo pronominal).
       return expanded == 'אֵין' ? ['não há'] : ['não'];
     }
 
-    final glosses = <String>[];
-    void addAll(Iterable<String> values) {
-      for (final value in values) {
-        final gloss = value.trim();
-        if (gloss.isNotEmpty && !glosses.contains(gloss)) glosses.add(gloss);
-      }
+    // Código Strong do lexema no WLC (mesma fonte do léxico bíblico).
+    final words = qumranWlcWordsFor(lexeme);
+    final exactWords = words
+        .where((word) => expandHebrewLigatures(word.lemma) == expanded)
+        .toList();
+    var pool = exactWords.isNotEmpty ? exactWords : words;
+    final classified = pool
+        .where((word) => qumranClassMatches(word.morphology, klass))
+        .toList();
+    if (classified.isNotEmpty) pool = classified;
+    final counts = <String, int>{};
+    final glossByCode = <String, String>{};
+    for (final word in pool) {
+      counts[word.strong] = (counts[word.strong] ?? 0) + 1;
+      glossByCode[word.strong] = word.gloss;
     }
+    final codes = counts.keys.toList()
+      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    final isVerb = klass == 'verb';
+    final isAdverb = klass == 'advb';
 
-    // Para Nome próprio, só valem glosas de nome/título próprio
-    // (maiúscula inicial); o sentido comum pertence à classe substantivo.
-    bool isProperGloss(String gloss) {
-      // Nome/título próprio: qualquer palavra com inicial maiúscula
-      // (ex.: "o Livro da História dos Reis", "Deus").
-      for (final token in gloss.trim().split(RegExp(r'\s+'))) {
-        if (token.isEmpty) continue;
-        final first = token[0];
-        if (first.toUpperCase() == first && first.toLowerCase() != first) {
-          return true;
+    List<String> render(
+      List<Iterable<String>> senseGlosses,
+      List<String> senseStems,
+      Iterable<String> extra,
+      String code,
+    ) {
+      final sections = lexicalStemGroups(
+        senseGlosses,
+        senseStems,
+        extra,
+        strong: code,
+        isVerb: isVerb,
+        isAdverb: isAdverb,
+      );
+      final lines = <String>[];
+      for (final section in sections) {
+        for (final group in section.groups) {
+          final text = group.join('; ');
+          if (text.isNotEmpty && !lines.contains(text)) lines.add(text);
         }
       }
-      return false;
+      return lines;
     }
 
-    // Sentidos de outras classes não entram na linha da classe
-    // candidata (ex.: "novamente" é advérbio, "estar saudável" é
-    // verbo, "renovado" é adjetivo — nenhum dos três é substantivo).
-    bool isVerbGloss(String gloss) {
-      final first = gloss.trim().toLowerCase().split(RegExp(r'\s+')).first;
-      const starters = {
-        'estar',
-        'ser',
-        'ter',
-        'haver',
-        'fazer',
-        'dizer',
-        'viver',
-        'morrer',
-        'ficar',
-        'continuar',
-        'tornar',
-        'manter',
-        'ganhar',
-        'dar',
-        'ir',
-        'vir',
-        'passar',
-        'produzir',
-        'crescer',
-        'criar',
-        'repetir',
-        'salvar',
-        'proteger',
-        'restaurar',
-        'renovar',
-        'vivificar',
-        'existir',
-        'acontecer',
-        'parecer',
-        'receber',
-        'levar',
-        'trazer',
-        'colocar',
-        'pôr',
-        'causar',
-        'permitir',
-        'começar',
-        'acabar',
-        'voltar',
-        'entrar',
-        'sair',
-        'subir',
-        'descer',
-        'cair',
-        'levantar',
-        'sentar',
-        'deitar',
-        'dormir',
-        'comer',
-        'beber',
-        'falar',
-        'ouvir',
-        'ver',
-        'olhar',
-        'conhecer',
-        'saber',
-        'pensar',
-        'crer',
-        'amar',
-        'odiar',
-        'querer',
-        'poder',
-        'dever',
-        'precisar',
-        'conseguir',
-        'tentar',
-        'esperar',
-        'agir',
-        'reanimar-se',
-        'manter-se',
-        'escrever',
-        'contar',
-        'numerar',
-        'registrar',
-        'declarar',
-        'relatar',
-        'separar',
-        'recensear',
-        'apontar',
-        'inscrever',
-        'descrever',
-      };
-      if (starters.contains(first)) return true;
-      // Infinitivo no meio da glosa (ex.: "corretamente, escrever ...").
-      final glossWords = gloss
-          .trim()
-          .toLowerCase()
-          .split(RegExp(r'[^a-záéíóúâêôãõçà-]+'))
-          .where((word) => word.isNotEmpty);
-      if (glossWords.any(starters.contains)) return true;
-      // Infinitivo isolado (glosa de uma palavra só), fora predicados
-      // adjetivais terminados em -ar/-er/-ir.
-      const notInfinitive = {
-        'singular',
-        'particular',
-        'familiar',
-        'popular',
-        'regular',
-        'similar',
-        'vulgar',
-        'miliar',
-        'hospitalar',
-      };
-      return gloss.trim().split(RegExp(r'\s+')).length == 1 &&
-          first.length >= 4 &&
-          !notInfinitive.contains(first) &&
-          RegExp(r'(ar|er|ir|or)$').hasMatch(first);
-    }
+    List<String> numbered(List<String> lines) => [
+      for (final (i, line) in lines.indexed) '${i + 1}) $line',
+    ];
 
-    bool isAdverbGloss(String gloss) {
-      final value = gloss.trim().toLowerCase();
-      const adverbs = {
-        'novamente',
-        'somente',
-        'apenas',
-        'já',
-        'ainda',
-        'sempre',
-        'nunca',
-        'agora',
-        'então',
-        'assim',
-        'também',
-        'aqui',
-        'ali',
-        'lá',
-        'de novo',
-        'outra vez',
-        'completamente',
-        'totalmente',
-        'realmente',
-        'quando',
-        'como',
-        'antes',
-        'muito',
-        'extremamente',
-        'imediatamente',
-      };
-      final firstSegment = value.split(',').first.trim();
-      return adverbs.contains(value) ||
-          adverbs.contains(firstSegment) ||
-          value.endsWith('mente') ||
-          firstSegment.endsWith('mente') ||
-          value.endsWith(' de novo') ||
-          value.endsWith(' outra vez');
-    }
-
-    bool isParticipleAdjective(String gloss) {
-      final last = gloss.trim().toLowerCase().split(RegExp(r'\s+')).last;
-      return RegExp(r'(ado|ada|ados|adas|ido|ida|idos|idas)$').hasMatch(last);
-    }
-
-    // Classe primária da glosa em português: "vivo" é adjetivo,
-    // "vivente" é substantivo — cada um só na sua linha.
-    const adjectiveGlosses = {
-      'vivo',
-      'viva',
-      'vivos',
-      'vivas',
-      'cru',
-      'crua',
-      'crus',
-      'cruas',
-      'fresco',
-      'fresca',
-      'frescos',
-      'frescas',
-      'verde',
-      'verdes',
-      'seguinte',
-      'seguintes',
-      'saudável',
-      'saudáveis',
-      'forte',
-      'fortes',
-      'grande',
-      'grandes',
-      'pequeno',
-      'pequena',
-      'pequenos',
-      'pequenas',
-      'bom',
-      'boa',
-      'bons',
-      'boas',
-      'novo',
-      'nova',
-      'novos',
-      'novas',
-      'velho',
-      'velha',
-      'velhos',
-      'velhas',
-      'primeiro',
-      'primeira',
-      'último',
-      'última',
-      'santo',
-      'santa',
-      'santos',
-      'santas',
-      'puro',
-      'pura',
-      'impuro',
-      'impura',
-      'justo',
-      'justa',
-      'injusto',
-      'sábio',
-      'tolo',
-      'tola',
-      'rico',
-      'rica',
-      'pobre',
-      'fraco',
-      'fraca',
-      'doente',
-      'morto',
-      'morta',
-      'mortos',
-      'mortas',
-      'cego',
-      'cega',
-      'surdo',
-      'surda',
-      'mudo',
-      'muda',
-      'alto',
-      'alta',
-      'baixo',
-      'baixa',
-      'longo',
-      'longa',
-      'curto',
-      'curta',
-      'largo',
-      'larga',
-      'estreito',
-      'estreita',
-      'pesado',
-      'pesada',
-      'leve',
-      'leves',
-      'cheio',
-      'cheia',
-      'vazio',
-      'vazia',
-      'seco',
-      'seca',
-      'quente',
-      'frio',
-      'fria',
-      'quentes',
-      'frios',
-      'frias',
-      'verdadeiro',
-      'verdadeira',
-      'verdadeiros',
-      'verdadeiras',
-      'falso',
-      'falsa',
-      'falsos',
-      'falsas',
-      'fiel',
-      'fiéis',
-      'infiel',
-      'infiéis',
-      'ímpio',
-      'ímpia',
-      'ímpios',
-      'perverso',
-      'perversa',
-      'perversos',
-      'mau',
-      'má',
-      'maus',
-      'más',
-      'pior',
-      'piores',
-      'melhor',
-      'melhores',
-      'maior',
-      'maiores',
-      'menor',
-      'menores',
-      'errado',
-      'errada',
-      'errados',
-      'erradas',
-      'prudente',
-      'prudentes',
-      'piedoso',
-      'piedosa',
-      'misericordioso',
-      'misericordiosa',
-      'bondoso',
-      'bondosa',
-      'generoso',
-      'generosa',
-      'humilde',
-      'humildes',
-      'orgulhoso',
-      'orgulhosa',
-      'soberbo',
-      'soberba',
-      'preguiçoso',
-      'preguiçosa',
-      'trabalhador',
-      'trabalhadora',
-      'útil',
-      'úteis',
-      'inútil',
-      'inúteis',
-      'capaz',
-      'capazes',
-      'incapaz',
-      'incapazes',
-      'permanente',
-      'permanentes',
-      'excelente',
-      'excelentes',
-      'diferente',
-      'diferentes',
-      'frequente',
-      'frequentes',
-      'ausente',
-      'ausentes',
-      'eterno',
-      'eterna',
-      'eternos',
-      'espiritual',
-      'espirituais',
-      'carnal',
-      'carnais',
-      'natural',
-      'naturais',
-      'mortal',
-      'mortais',
-      'imortal',
-      'imortais',
-      'divino',
-      'divina',
-      'divinos',
-      'humano',
-      'humana',
-      'terreno',
-      'terrena',
-      'celestial',
-      'celestiais',
-      'sagrado',
-      'sagrada',
-      'profano',
-      'profana',
-      'limpo',
-      'limpa',
-      'sujo',
-      'suja',
-      'brilhante',
-      'brilhantes',
-      'escuro',
-      'escura',
-      'claro',
-      'clara',
-      'belo',
-      'bela',
-      'formoso',
-      'formosa',
-      'feio',
-      'feia',
-      // Classe primária segundo o Dicio (www.dicio.com.br).
-      'presente',
-      'presentes',
-      'poderoso',
-      'poderosa',
-      'poderosos',
-      'poderosas',
-      'oficial',
-      'oficiais',
-      'plano',
-      'plana',
-      'planos',
-      'planas',
-    };
-    const nounGlosses = {
-      'vivente',
-      'viventes',
-      'vida',
-      'unidade',
-      'comunidade',
-      'ordem',
-      'morte',
-      'nascimento',
-      'juventude',
-      'velhice',
-      'sabedoria',
-      'justiça',
-      'bondade',
-      'maldade',
-      'retidão',
-      'santidade',
-      'pureza',
-      'impureza',
-      'riqueza',
-      'pobreza',
-      'força',
-      'fraqueza',
-      'poder',
-      'homem',
-      'mulher',
-      'filho',
-      'filha',
-      'pai',
-      'mãe',
-      'irmão',
-      'irmã',
-      'rei',
-      'rainha',
-      'povo',
-      'terra',
-      'céu',
-      'sol',
-      'lua',
-      'estrela',
-      'mar',
-      'rio',
-      'monte',
-      'casa',
-      'templo',
-      'cidade',
-      'caminho',
-      'palavra',
-      'palavras',
-      'livro',
-      'livros',
-      'carta',
-      'cartas',
-      'rolo',
-      'documento',
-      'certificado',
-      'lista',
-      'dente',
-      'dentes',
-      'semente',
-      'sementes',
-      'frente',
-      'mente',
-      'coração',
-      'espírito',
-      'alma',
-      'corpo',
-      'sangue',
-      'carne',
-      'osso',
-      'cabeça',
-      'olho',
-      'criatura',
-      'criaturas',
-      // Classe primária segundo o Dicio (www.dicio.com.br).
-      'autoridade',
-      'desejo',
-      'grandeza',
-      'fim',
-      'recompensa',
-      'ramo',
-      'grupo',
-      'bem',
-      'governador',
-      'terror',
-      'buraco',
-      'fonte',
-      'mal',
-      'armadilha',
-      'trabalho',
-      'pessoa',
-      'sofrimento',
-      'broto',
-      'fortaleza',
-      'propriedade',
-      'comando',
-      'cobertura',
-      'nome',
-      'base',
-      'colheita',
-      'beleza',
-      'engano',
-      'ira',
-      'deserto',
-      'louvor',
-    };
-    // Preposições/conjunção/pronome primários no Dicio: não são
-    // adjetivo nem substantivo.
-    const functionGlosses = {
-      'em',
-      'com',
-      'por',
-      'para',
-      'de',
-      'sobre',
-      'entre',
-      'que',
-      'porque',
-    };
-    // Classes duplas nativas: valem nas duas linhas (ex.: "a" artigo
-    // definido feminino singular e preposição).
-    const dualGlosses = {
-      'a',
-      'o',
-      'e',
-      'um',
-      'uma',
-      'uns',
-      'umas',
-      'todo',
-      'toda',
-      'mesmo',
-      'mesma',
-      'mesmos',
-      'mesmas',
-      'outro',
-      'outra',
-      'outros',
-      'outras',
-      'certo',
-      'certa',
-      'certos',
-      'certas',
-      'qual',
-      'quais',
-      'tal',
-      'tais',
-    };
-
-    // Pronomes não são adjetivo nem substantivo nestas linhas
-    // (ex.: "todos; ambos; nenhum" em יַחַד).
-    const pronounGlosses = {
-      'todos',
-      'todas',
-      'ambos',
-      'ambas',
-      'nenhum',
-      'nenhuma',
-      'nenhuns',
-      'nenhumas',
-      'ninguém',
-      'alguém',
-      'cada',
-      'qualquer',
-      'quaisquer',
-      'alguns',
-      'algumas',
-      'este',
-      'esta',
-      'estes',
-      'estas',
-      'esse',
-      'essa',
-      'esses',
-      'essas',
-      'aquele',
-      'aquela',
-      'aqueles',
-      'aquelas',
-      'isto',
-      'isso',
-      'aquilo',
-      'ele',
-      'ela',
-      'eles',
-      'elas',
-      'eu',
-      'tu',
-      'nós',
-      'vós',
-      'quem',
-      'sozinho',
-      'sozinha',
-      'sozinhos',
-      'sozinhas',
-      'sozinho(s)',
-    };
-
-    bool isDerivedAdjective(String single) =>
-        RegExp(r'(ivo|iva|ivos|ivas|ável|ível|áveis|íveis|oso|osa|osos|osas)$')
-            .hasMatch(single);
-
-    // Locuções/paráfrases com equivalente de uma só palavra: vale a
-    // forma curta; as demais saem (ex.: "saber bem" após "registrar").
-    const glossSimplifications = {
-      'levantar um censo': 'recensear',
-      'fazer recenseamento': 'recensear',
-      'fazer uma contagem': 'recensear',
-      'saber bem': '',
-      'fazer a guerra': 'guerrear',
-      'entrar em guerra': 'guerrear',
-      'prestar juramento': 'jurar',
-      'fazer juramento': 'jurar',
-      'dar à luz': 'parir',
-      'ter medo': 'temer',
-      'sentir medo': 'temer',
-      'fazer menção': 'mencionar',
-      'tomar posse': 'apossar-se',
-      'voltar atrás': 'receder',
-    };
-
-    List<String> simplifySense(List<String> glosses) {
-      final mapped = <String>[];
-      for (final gloss in glosses) {
-        // Limpeza da glosa: sai a locução introdutória desnecessária
-        // ("por implicação,") e o artigo inicial ("um livro" -> "livro").
-        var cleaned = gloss.trim();
-        cleaned = cleaned.replaceFirst(
-          RegExp(
-            r'^(por implicação|literalmente|corretamente|intensivamente|propriamente|figurativamente|ou seja|isto é)[,:]?\s+',
-            caseSensitive: false,
-          ),
-          '',
+    // 1) Wiktionary (PT; DE/EN já incorporados em dicionario_pt).
+    for (final code in codes.take(2)) {
+      final senses = wiktionaryGlosses[strongKey(code)];
+      if (senses != null && senses.isNotEmpty) {
+        final lines = render(
+          [for (final sense in senses) sense],
+          List.filled(senses.length, ''),
+          const <String>[],
+          code,
         );
-        cleaned = cleaned.replaceFirst(
-          RegExp(r'^(um|uma|uns|umas|o|a|os|as)\s+', caseSensitive: false),
-          '',
-        );
-        // Explicações entre parênteses não fazem parte do significado
-        // (ex.: "grande (em tamanho)" -> "grande"; "estes(as)" -> "estes").
-        cleaned = cleaned.replaceAll(RegExp(r'\s*\([^)]*\)'), '').trim();
-        // Se a glosa contém vírgula ou "e" separando múltiplos sentidos,
-        // fica apenas o primeiro conceito (ex.: "coração, mente, atenção..."
-        // → "coração").
-        final trimmed = cleaned.trim();
-        final firstConcept = trimmed
-            .split(RegExp(r'[,;]\s*|\s+e\s+'))
-            .first
-            .trim();
-        if (firstConcept.isNotEmpty && firstConcept != trimmed) {
-          cleaned = firstConcept;
-        }
-        final replacement =
-            glossSimplifications[cleaned.trim().toLowerCase()] ?? cleaned;
-        if (replacement.isNotEmpty && !mapped.contains(replacement)) {
-          mapped.add(replacement);
-        }
-      }
-      final singles = [
-        for (final gloss in mapped)
-          if (!gloss.trim().contains(' ')) gloss,
-      ];
-      final result = singles.isNotEmpty ? singles : mapped;
-      // Sentido agregado do UBS (ex.: ספר "comunicar um evento"):
-      // "louvar" é outro subsentido (celebrar), não esse.
-      const communicateGlosses = {
-        'contar',
-        'declarar',
-        'relatar',
-        'proclamar',
-        'anunciar',
-      };
-      if (result.contains('louvar') &&
-          result.where(communicateGlosses.contains).length >= 2) {
-        result.remove('louvar');
-      }
-      return result;
-    }
-
-    // Mesma glosa não se repete em sentidos numerados diferentes da
-    // mesma linha (ex.: "contar" nos sentidos 1 e 7 de ספר).
-    List<String> dedupGlossTokens(List<String> items) {
-      final seen = <String>{};
-      final result = <String>[];
-      for (final item in items) {
-        final kept = [
-          for (final token in item.split(';'))
-            if (token.trim().isNotEmpty && seen.add(token.trim().toLowerCase()))
-              token.trim(),
-        ];
-        if (kept.isNotEmpty) result.add(kept.join('; '));
-      }
-      return result;
-    }
-
-    bool keepForClass(String gloss) {
-      if (klass == 'nmpr' && !isProperGloss(gloss)) return false;
-      if (klass == 'verb') return isVerbGloss(gloss);
-      if (klass == 'advb') return isAdverbGloss(gloss);
-      if (isVerbGloss(gloss) || isAdverbGloss(gloss)) return false;
-      final single = gloss.trim().toLowerCase();
-      if (dualGlosses.contains(single)) return true;
-      if ((klass == 'adjv' || klass == 'subs') &&
-          (functionGlosses.contains(single) ||
-              pronounGlosses.contains(single))) {
-        return false;
-      }
-      // Para Adjetivo: filtra nomes e função words, MAS mantém glosas
-      // que são adjetivos conhecidos (ex.: "bom", "grande", "vermelho")
-      // para evitar remover adjetivos reais da linha.
-      if (klass == 'adjv' && nounGlosses.contains(single)) {
-        return false;
-      }
-      // Para Substantivo: filtra adjetivos conhecidos e particípios
-      if (klass == 'subs' &&
-          (adjectiveGlosses.contains(single) ||
-              isDerivedAdjective(single) ||
-              isParticipleAdjective(gloss) ||
-              isProperGloss(gloss))) {
-        return false;
-      }
-      return true;
-    }
-
-    // UBS: só entradas cuja vocalização é exatamente a do lexema do
-    // DSS (אֵל ≠ אֶל ≠ אַל), para não misturar homógrafos.
-    // Cada sentido UBS passa a ser uma linha numerada separadamente
-    // (ex.: "1) rolo; livro\n2) carta\n3) lista\n4) documento").
-    bool addUbsExact() {
-      final entries = ubs.hebrew.lookup(Word(lexeme, lexeme, '', ''));
-      final exact = entries
-          .where((entry) => expandHebrewLigatures(entry.lemma) == expanded)
-          .toList();
-      final usable = exact.isNotEmpty
-          ? exact
-          : (entries.length == 1 &&
-                qumranConsonants(lexeme) == lexeme &&
-                normalize(expandHebrewLigatures(entries.first.lemma)) ==
-                    normalize(expanded))
-          ? entries
-          : const [];
-      final meaningLines = <String>[];
-      for (final entry in usable) {
-        final senseGlosses = <String>[];
-        final seen = <String>{};
-        // Apenas o primeiro sentido da entrada UBS: a base combina
-        // homógrafos de Strong diferentes (ex.: אֵל Deus x "estes" x
-        // títulos de altar), e os sentidos seguintes trazem significados
-        // de outra palavra/ocorrência.
-        for (final sense in entry.senses.take(1)) {
-          final simplified = simplifySense([
-            for (final gloss in sense.glosses)
-              if (keepForClass(gloss)) gloss,
-          ]);
-          if (simplified.isEmpty) continue;
-          // Os dois primeiros sinônimos ficam no sentido principal
-          // (ex.: "rolo; livro"); os demais viram sentidos numerados
-          // separados (ex.: "2) carta; 3) lista; 4) documento").
-          final primary = simplified.length > 2
-              ? simplified.take(2).toList()
-              : simplified;
-          final rest = simplified.length > 2
-              ? simplified.skip(2).toList()
-              : const <String>[];
-          final groupKey = primary.join('; ');
-          if (seen.add(groupKey)) senseGlosses.add(groupKey);
-          for (final gloss in rest) {
-            if (seen.add(gloss.trim().toLowerCase())) senseGlosses.add(gloss);
-          }
-        }
-        if (senseGlosses.isNotEmpty) {
-          // Numerar sentidos: 1), 2), 3), etc.
-          for (int i = 0; i < senseGlosses.length; i++) {
-            meaningLines.add('${i + 1}) ${senseGlosses[i]}');
-          }
-        }
-      }
-      if (meaningLines.isNotEmpty) {
-        glosses.addAll(meaningLines);
-      }
-      return exact.isNotEmpty || usable.isNotEmpty;
-    }
-
-    // Strong derivado do WLC para este lexema+classe.
-    // Ordem de preferência: Wiktionary PT → DE → EN, depois glossário Strong.
-    void addDerived({bool includeStrongGloss = true}) {
-      final words = qumranWlcWordsFor(lexeme);
-      final exactWords = words
-          .where((word) => expandHebrewLigatures(word.lemma) == expanded)
-          .toList();
-      var pool = exactWords.isNotEmpty ? exactWords : words;
-      final classified = pool
-          .where((word) => qumranClassMatches(word.morphology, klass))
-          .toList();
-      if (classified.isNotEmpty) pool = classified;
-      final counts = <String, int>{};
-      final glossByCode = <String, String>{};
-      for (final word in pool) {
-        counts[word.strong] = (counts[word.strong] ?? 0) + 1;
-        glossByCode[word.strong] = word.gloss;
-      }
-      final codes = counts.keys.toList()
-        ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
-      // Tenta Wiktionary em ordem: PT, então DE, então EN.
-      bool found = false;
-      for (final code in codes.take(2)) {
-        final strongKeyStr = strongKey(code);
-        final senses = wiktionaryGlosses[strongKeyStr];
-        if (senses != null && senses.isNotEmpty) {
-          // Usa a primeira glosa que passa no keepForClass
-          for (final sense in senses) {
-            final simplified = simplifySense([
-              for (final gloss in sense)
-                if (keepForClass(gloss)) gloss,
-            ]);
-            if (simplified.isNotEmpty) {
-              addAll([simplified.join('; ')]);
-              found = true;
-              break;
-            }
-          }
-          if (found) break;
-        }
-      }
-      // Se Wiktionary não trouxe glosa para nenhuma das línguas, usa
-      // o glossário Strong em português como último recurso.
-      if (!found && includeStrongGloss) {
-        for (final code in codes.take(2)) {
-          final listGlosses = portugueseGlosses[glossByCode[code] ?? ''];
-          if (listGlosses != null && listGlosses.isNotEmpty) {
-            final translated = listGlosses.firstWhere(
-              (g) => g.isNotEmpty,
-              orElse: () => '',
-            );
-            if (translated.isNotEmpty) {
-              glosses.add(translated);
-              break;
-            }
-          }
-        }
+        if (lines.isNotEmpty) return numbered(lines);
       }
     }
 
-    bool isLocution(String gloss) {
-      final text = gloss.replaceFirst(RegExp(r'^\d+\)\s*'), '').trim();
-      return text.split(';').any((part) => part.trim().contains(' '));
+    // 2) UBS (vocalização exata), mesmo critério do léxico bíblico.
+    final entries = ubs.hebrew.lookup(Word(lexeme, lexeme, '', ''));
+    final exact = entries
+        .where((entry) => expandHebrewLigatures(entry.lemma) == expanded)
+        .toList();
+    final usable = exact.isNotEmpty
+        ? exact
+        : (entries.length == 1 &&
+              qumranConsonants(lexeme) == lexeme &&
+              normalize(expandHebrewLigatures(entries.first.lemma)) ==
+                  normalize(expanded))
+        ? entries
+        : const <UbsEntry>[];
+    if (usable.isNotEmpty) {
+      final code = codes.isNotEmpty ? codes.first : '';
+      final lines = render(
+        [
+          for (final entry in usable)
+            for (final sense in entry.senses.take(1)) sense.glosses,
+        ],
+        [
+          for (final entry in usable)
+            for (final sense in entry.senses.take(1)) sense.stem,
+        ],
+        const <String>[],
+        code,
+      );
+      if (lines.isNotEmpty) return numbered(lines);
     }
 
-    List<String> dropLocutions(List<String> items) {
-      final deduped = dedupGlossTokens(items);
-      return [
-        for (final gloss in deduped)
-          if (!isLocution(gloss)) gloss,
-      ];
-    }
-
-    // Wiktionary tem prioridade: o sentido principal (primeira glosa
-    // de cada entrada) vem antes dos sentidos da UBS/Strong, que
-    // completam o significado (ex.: נֶפֶשׁ "alma, psique" primeiro;
-    // "garganta, pescoço, goela" do UBS fica como sentido seguinte).
-    // Junta tudo sem numeração intermediária e numera no final.
-    String stripNumber(String gloss) =>
-        gloss.replaceFirst(RegExp(r'^\d+\)\s*'), '').trim();
-
-    final wiktionaryLines = <String>[];
-    addDerived(includeStrongGloss: false);
-    wiktionaryLines.addAll(glosses.map(stripNumber));
-    glosses.clear();
-    final hadExact = addUbsExact();
-    if (klass == 'nmpr' && hadExact) return dropLocutions(glosses);
-    if (glosses.isEmpty) addDerived();
-    // Sentido principal do Wiktionary na frente (se houver), depois
-    // os sentidos UBS/Strong já coletados; sem duplicar.
-    if (wiktionaryLines.isNotEmpty) {
-      final combined = <String>[];
-      for (final gloss in wiktionaryLines) {
-        if (gloss.isNotEmpty && !combined.contains(gloss)) combined.add(gloss);
+    // 3) Glossário Strong em português (último recurso).
+    for (final code in codes.take(2)) {
+      final translated = portugueseGlosses[glossByCode[code] ?? ''];
+      if (translated != null && translated.isNotEmpty) {
+        final lines = render([translated], const [''], const <String>[], code);
+        if (lines.isNotEmpty) return numbered(lines);
       }
-      for (final gloss in glosses) {
-        final clean = stripNumber(gloss);
-        if (clean.isNotEmpty && !combined.contains(clean)) {
-          combined.add(clean);
-        }
-      }
-      glosses
-        ..clear()
-        ..addAll(combined);
     }
-    return dropLocutions(glosses);
+    return const [];
   }
 
   static const qumranClassNames = {
