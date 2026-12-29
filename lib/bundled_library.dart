@@ -20,7 +20,15 @@ const rp2005Edition = 'Novo Testamento Bizantino';
 const wlcEdition = 'Hebraico · Westminster Leningrad Codex';
 const bhtEdition = 'Bíblia Hebraica Transliterada (BHT)';
 
+const acfEdition = 'Almeida Corrigida Fiel (ACF)';
+
 const _corpora = [
+  (
+    id: 'acf',
+    name: acfEdition,
+    rtl: false,
+    source: 'Sociedade Bíblica Trinitariana · Almeida Corrigida Fiel',
+  ),
   (
     id: 'porbrbsl',
     name: 'Bíblia Portuguesa Mundial',

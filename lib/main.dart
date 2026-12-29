@@ -101701,13 +101701,13 @@ class _StudyScreenState extends State<StudyScreen>
           final saved = data['qmMorphHistory'] as Map<String, dynamic>?;
           if (saved != null) {
             _qmMorphHistory = Map.fromEntries(
-              saved.entries.map((e) => MapEntry(
-                e.key,
-                (e.value as List<dynamic>?)
-                    ?.whereType<String>()
-                    .toList() ??
-                [],
-              )),
+              saved.entries.map(
+                (e) => MapEntry(
+                  e.key,
+                  (e.value as List<dynamic>?)?.whereType<String>().toList() ??
+                      [],
+                ),
+              ),
             );
           }
         }
@@ -103191,11 +103191,7 @@ class _StudyScreenState extends State<StudyScreen>
     }
     if (testament case final scope?) {
       results = results
-          .where(
-            (verse) =>
-                (scope == 'NT') ==
-                isNewTestamentVerse(verse),
-          )
+          .where((verse) => (scope == 'NT') == isNewTestamentVerse(verse))
           .toList();
     }
     if (reverseResults) results = results.reversed.toList();
@@ -104431,7 +104427,11 @@ class _StudyScreenState extends State<StudyScreen>
         if (wlcVerse != null && wlcVerse.words.isNotEmpty) {
           //Remove até 3 prefixos hebraicos para tentar corresponder
           var core = word.form;
-          for (var i = 0; i < 3 && core.length > 2 && 'ובלהמשsk'.contains(core[0]); i++) {
+          for (
+            var i = 0;
+            i < 3 && core.length > 2 && 'ובלהמשsk'.contains(core[0]);
+            i++
+          ) {
             core = core.substring(1);
           }
           final matching = wlcVerse.words.firstWhere(
@@ -104456,9 +104456,13 @@ class _StudyScreenState extends State<StudyScreen>
         }
       }
       if (!followsWord) analysisPage = AnalysisPage.word;
-      if (selectedWordMorphology != null && selectedWordMorphology != '' && selectedWordEdition == qumranEdition) {
+      if (selectedWordMorphology != null &&
+          selectedWordMorphology != '' &&
+          selectedWordEdition == qumranEdition) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Morfologia (WLC): ${selectedWordMorphology ?? ''}')),
+          SnackBar(
+            content: Text('Morfologia (WLC): ${selectedWordMorphology ?? ''}'),
+          ),
         );
       }
       if (tapped) {
@@ -104661,11 +104665,26 @@ class _StudyScreenState extends State<StudyScreen>
                   const SizedBox(height: 8),
                   SegmentedButton<SearchMode>(
                     segments: const [
-                      ButtonSegment(value: SearchMode.passage, label: Text('Passagem')),
-                      ButtonSegment(value: SearchMode.boolean, label: Text('Booleano')),
-                      ButtonSegment(value: SearchMode.lemma, label: Text('Leema')),
-                      ButtonSegment(value: SearchMode.morphology, label: Text('Morfologia')),
-                      ButtonSegment(value: SearchMode.strong, label: Text('Strong')),
+                      ButtonSegment(
+                        value: SearchMode.passage,
+                        label: Text('Passagem'),
+                      ),
+                      ButtonSegment(
+                        value: SearchMode.boolean,
+                        label: Text('Booleano'),
+                      ),
+                      ButtonSegment(
+                        value: SearchMode.lemma,
+                        label: Text('Leema'),
+                      ),
+                      ButtonSegment(
+                        value: SearchMode.morphology,
+                        label: Text('Morfologia'),
+                      ),
+                      ButtonSegment(
+                        value: SearchMode.strong,
+                        label: Text('Strong'),
+                      ),
                     ],
                     showSelectedIcon: false,
                     selected: {mode},
@@ -104691,9 +104710,7 @@ class _StudyScreenState extends State<StudyScreen>
                       const SizedBox(width: 8),
                       DropdownButtonFormField<String>(
                         initialValue: selectedBook ?? '',
-                        decoration: const InputDecoration(
-                          labelText: 'Livro',
-                        ),
+                        decoration: const InputDecoration(labelText: 'Livro'),
                         items: [
                           const DropdownMenuItem<String>(
                             value: '',
@@ -104702,12 +104719,17 @@ class _StudyScreenState extends State<StudyScreen>
                           for (final name in searchBooks)
                             DropdownMenuItem<String>(
                               value: name,
-                              child: Text(name, overflow: TextOverflow.ellipsis),
+                              child: Text(
+                                name,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                         ],
-                        onChanged: (value) =>
-                            setState(() => selectedBook =
-                                value != null && value.isNotEmpty ? value : null),
+                        onChanged: (value) => setState(
+                          () => selectedBook = value != null && value.isNotEmpty
+                              ? value
+                              : null,
+                        ),
                       ),
                       const SizedBox(width: 8),
                       ElevatedButton(
@@ -105224,9 +105246,7 @@ class _StudyScreenState extends State<StudyScreen>
       final target = position + (forward ? 1 : -1);
       if (target >= 0 && target < chapterKeys.length) {
         final chapterVerses = chapters[chapterKeys[target]]!;
-        return forward
-            ? chapterVerses.values.first
-            : chapterVerses.values.last;
+        return forward ? chapterVerses.values.first : chapterVerses.values.last;
       }
       final bookNames = index.keys.toList();
       final bookPosition = bookNames.indexOf(bookName);
@@ -105323,16 +105343,15 @@ class _StudyScreenState extends State<StudyScreen>
     final precedingChapter = chapterNumber == null
         ? null
         : (chapters.keys.where((number) => number < chapterNumber).toList()
-              ..sort())
-            .lastOrNull;
+                ..sort())
+              .lastOrNull;
     final previousChapter = precedingChapter != null
         ? chapters[precedingChapter]!.values.last
         : index[precedingBook]?.values.last.values.last;
     final precedingVerse = verseNumber == null
         ? null
-        : (verses.keys.where((number) => number < verseNumber).toList()
-              ..sort())
-            .lastOrNull;
+        : (verses.keys.where((number) => number < verseNumber).toList()..sort())
+              .lastOrNull;
     final previousVerse = verses[precedingVerse] ?? previousChapter;
     return Material(
       color: const Color(0xffedf2e8),
@@ -105698,9 +105717,8 @@ class _StudyScreenState extends State<StudyScreen>
               '${record.sigla}|${record.fragmentoLinha.split(':').first}';
           counters[key] = (counters[key] ?? 0) + 1;
           hitLineNumbers.add(counters[key]!);
-          if (normalize(
-            '${record.sigla} ${record.textoPreservado}',
-          ).contains(qumranFilter)) {
+          if (normalize('${record.sigla} ${record.textoPreservado}')
+              .contains(qumranFilter)) {
             hitIndexes.add(i);
           }
         }
@@ -105787,8 +105805,7 @@ class _StudyScreenState extends State<StudyScreen>
                     '${entry.value} linhas'
                     '${hits > 0 ? ' · $hits com o termo buscado' : ''}',
                   ),
-                  onTap: () =>
-                      setState(() => qumranManuscript = entry.key),
+                  onTap: () => setState(() => qumranManuscript = entry.key),
                 );
               },
             ),
@@ -105804,8 +105821,7 @@ class _StudyScreenState extends State<StudyScreen>
     final lineNumbers = <int>[];
     final counters = <String, int>{};
     for (final record in manuscript) {
-      final key =
-          '${record.sigla}|${record.fragmentoLinha.split(':').first}';
+      final key = '${record.sigla}|${record.fragmentoLinha.split(':').first}';
       counters[key] = (counters[key] ?? 0) + 1;
       lineNumbers.add(counters[key]!);
     }
@@ -105944,7 +105960,13 @@ class _StudyScreenState extends State<StudyScreen>
     final versions = readingEditions == null && onlineBibles.isNotEmpty
         ? (isNewTestamentVerse(verse)
                   ? [rp2005Edition, bgtEdition]
-                  : [wlcEdition, qumranEdition, bhtEdition, lxtEdition, bgtEdition])
+                  : [
+                      wlcEdition,
+                      qumranEdition,
+                      bhtEdition,
+                      lxtEdition,
+                      bgtEdition,
+                    ])
               .where(editionEnabled)
               .toList()
         : visibleEditions;
@@ -106094,9 +106116,7 @@ class _StudyScreenState extends State<StudyScreen>
               ),
           for (final name in versions) ...[
             if (name == qumranEdition &&
-                library
-                    .equivalentVerses(verse, readingEdition, name)
-                    .isEmpty)
+                library.equivalentVerses(verse, readingEdition, name).isEmpty)
               Card(
                 elevation: 0,
                 color: Colors.white,

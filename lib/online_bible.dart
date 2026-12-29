@@ -8,6 +8,16 @@ import 'library.dart';
 import 'study_platform.dart';
 import 'verse_quote.dart';
 
+String _compactCredit(String code, String full) {
+  const known = {
+    'NAA': 'NAA © 2017 Sociedade Bíblica do Brasil',
+    'NASB20': 'NASB20 © 2020 The Lockman Foundation',
+  };
+  final short = known[code];
+  if (short != null) return short;
+  return full.length > 90 ? '${full.substring(0, 90).trimRight()}…' : full;
+}
+
 class OnlineBible {
   const OnlineBible(this.id, this.name, this.code);
 
@@ -197,7 +207,10 @@ class _OnlineBibleReadingState extends State<OnlineBibleReading> {
           ),
           if (copyright.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(copyright, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              _compactCredit(widget.edition.code, copyright),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ],
         ],
       );

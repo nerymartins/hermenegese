@@ -225,3 +225,14 @@ infinitivo, substantivos e adjetivos no singular, sem anglicismos nem
 verbos compostos. Onde não há verbete, permanecem as glosas atuais da UBS
 e do Strong. Para regenerar, execute
 `python tools/prepare_wiktionary_pt.py <traduções.json>`.
+
+## Textos de Qumran (ETCBC/dss)
+
+Dead Sea Scrolls data: ETCBC/dss (https://github.com/ETCBC/dss), by Jarod
+Jacobs, Martijn Naaijer and Dirk Roorda, based on the transcriptions and
+morphological tagging of Martin Abegg, Jr. Licensed under CC BY-NC 4.0
+(https://creativecommons.org/licenses/by-nc/4.0/). Version 2.0.6
+(DOI 10.5281/zenodo.25013402). Changes: data reformatted for reading,
+navigation and search in this application; manuscript names, line grouping
+and Portuguese labels added. These data remain under CC BY-NC 4.0 and are
+not covered by any "all rights reserved" notice of the site or application.

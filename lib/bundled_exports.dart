@@ -60,13 +60,36 @@ Future<LocalResource> loadBuiltInExport(TextKind kind, String title) async {
     case TextKind.commentary:
       final entries = <String, String>{};
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-      for (final path in manifest.listAssets()) {
-        if (!path.startsWith('assets/reference/') || !path.endsWith('.json.gz'))
-          continue;
-        final book = path.substring(
-          'assets/reference/'.length,
-          path.length - '.json.gz'.length,
-        );
+      final assets = manifest.listAssets();
+      final books = <String>{};
+      for (final path in assets) {
+        if (path.startsWith('assets/reference_pt/') &&
+            path.endsWith('.json.gz')) {
+          books.add(
+            path.substring(
+              'assets/reference_pt/'.length,
+              path.length - '.json.gz'.length,
+            ),
+          );
+        }
+      }
+      for (final path in assets) {
+        String? book;
+        if (path.startsWith('assets/reference_pt/') &&
+            path.endsWith('.json.gz')) {
+          book = path.substring(
+            'assets/reference_pt/'.length,
+            path.length - '.json.gz'.length,
+          );
+        } else if (path.startsWith('assets/reference/') &&
+            path.endsWith('.json.gz')) {
+          book = path.substring(
+            'assets/reference/'.length,
+            path.length - '.json.gz'.length,
+          );
+          if (books.contains(book)) continue;
+        }
+        if (book == null) continue;
         final data = await read(path);
         if (data['index'] is! Map) continue;
         final texts = data['text'] as List;
@@ -75,7 +98,7 @@ Future<LocalResource> loadBuiltInExport(TextKind kind, String title) async {
         }
       }
       document['entradas'] = entries;
-      document['fonte'] = 'Módulo JFB 3.0 CrossWire · domínio público';
+      document['fonte'] = 'Tradução para português · Módulo JFB 3.0 CrossWire · domínio público';
     case TextKind.book:
       document['texto'] = await rootBundle.loadString(
         'assets/reference/greek-grammar.txt',

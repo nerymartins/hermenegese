@@ -21,8 +21,32 @@ String? describeGreekParsing(
   // fragments; describe each fragment and join with '+'.
   if (code.contains('+')) {
     const prefixes = [
-      'RP', 'RD', 'RA', 'RR', 'RI', 'RX', 'N1', 'N2', 'N3', 'A1', 'A2', 'A3',
-      'C', 'P', 'X', 'D', 'I', 'M', 'N', 'A', 'R', 'T', 'S', 'F', 'K', 'Q',
+      'RP',
+      'RD',
+      'RA',
+      'RR',
+      'RI',
+      'RX',
+      'N1',
+      'N2',
+      'N3',
+      'A1',
+      'A2',
+      'A3',
+      'C',
+      'P',
+      'X',
+      'D',
+      'I',
+      'M',
+      'N',
+      'A',
+      'R',
+      'T',
+      'S',
+      'F',
+      'K',
+      'Q',
     ];
     final described = <String>[];
     for (final fragment in code.split('+')) {
@@ -128,8 +152,7 @@ String? describeGreekParsing(
   final digitCategory = RegExp(r'^[NA][123]').hasMatch(category);
   final baseCategory = digitCategory ? category[0] : category;
   final formGender = RegExp(r'[NGDAV][SPD]([MFN])$')
-      .firstMatch(parts.skip(1).join())
-      ?[1];
+      .firstMatch(parts.skip(1).join())?[1];
   final isPersonalPronoun = category == 'P' || category == 'RP';
   final indeclinable = parts.any(
     (part) => const {'PRI', 'NUI', 'LI', 'OI'}.contains(part),

@@ -8,7 +8,7 @@ import 'inflate.dart';
 import 'run_isolated.dart';
 import 'library.dart';
 import 'script_typography.dart';
-import 'study_platform.dart' show fetchStudyBytes;
+import 'study_platform.dart' show browserStudy, fetchStudyBytes;
 
 const commentaryEditions = {
   'jfb': 'Jamieson, Fausset e Brown (1871) · português',
@@ -519,10 +519,26 @@ typedef QumranRecord = ({
   String fragmentoLinha,
   String referenciaBiblica,
   String textoPreservado,
+  String statusLeitura,
+  String reconstrucao,
+  String incerteza,
+  String license,
+  String morph,
+  String lex,
+  String sp,
+  String ps,
+  String gn,
+  String nu,
+  String vt,
+  String vs,
 });
 
 Future<List<QumranRecord>> loadQumranRecords() async {
-  final bytes = await fetchStudyBytes('../api.php?action=qumran');
+  final bytes = browserStudy
+      ? await fetchStudyBytes('../api.php?action=qumran')
+      : (await rootBundle.load('assets/corpora/qumran_etcbc_dss.json.gz'))
+            .buffer
+            .asUint8List();
   // api.php serve o arquivo .gz com Content-Encoding: gzip; o fetch do
   // navegador descomprime a transferência e entrega o JSON puro.
   // Aceitar os dois formatos (gzip ou texto) conforme a assinatura.
@@ -537,6 +553,18 @@ Future<List<QumranRecord>> loadQumranRecords() async {
         fragmentoLinha: (item['fragmentoLinha'] ?? '').toString(),
         referenciaBiblica: (item['referenciaBiblica'] ?? '').toString(),
         textoPreservado: (item['textoPreservado'] ?? '').toString(),
+        statusLeitura: (item['statusLeitura'] ?? '').toString(),
+        reconstrucao: (item['reconstrucao'] ?? '').toString(),
+        incerteza: (item['incerteza'] ?? '').toString(),
+        license: (item['license'] ?? '').toString(),
+        morph: (item['morph'] ?? '').toString(),
+        lex: (item['lex'] ?? '').toString(),
+        sp: (item['sp_etcbc'] ?? '').toString(),
+        ps: (item['ps_etcbc'] ?? '').toString(),
+        gn: (item['gn_etcbc'] ?? '').toString(),
+        nu: (item['nu_etcbc'] ?? '').toString(),
+        vt: (item['vt_etcbc'] ?? '').toString(),
+        vs: (item['vs_etcbc'] ?? '').toString(),
       ),
   ];
 }
@@ -607,7 +635,7 @@ class _QumranReaderState extends State<_QumranReader> {
           TextField(
             decoration: const InputDecoration(
               prefixText: '• ',
-              labelText: 'Filtrar manuscritos e linhas',
+              labelText: 'Filtrar por texto, lema ou morfologia',
             ),
             onChanged: (value) => setState(() => query = normalize(value)),
           ),
@@ -631,7 +659,8 @@ class _QumranReaderState extends State<_QumranReader> {
                         normalize(
                           '${record.sigla} ${record.fragmentoLinha} '
                           '${record.referenciaBiblica} '
-                          '${record.textoPreservado}',
+                          '${record.textoPreservado} ${record.lex} '
+                          '${record.morph}',
                         ).contains(query))
                       record,
                 ].take(500).toList();
