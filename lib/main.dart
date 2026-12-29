@@ -106575,14 +106575,37 @@ class _StudyScreenState extends State<StudyScreen>
       ];
     }
 
-    if (preferWiktionary) {
-      addDerived(includeStrongGloss: false);
-      if (glosses.isEmpty) addUbsExact();
-      if (glosses.isEmpty) addDerived();
-    } else {
-      final hadExact = addUbsExact();
-      if (klass == 'nmpr' && hadExact) return dropLocutions(glosses);
-      if (glosses.isEmpty) addDerived();
+    // Wiktionary tem prioridade: o sentido principal (primeira glosa
+    // de cada entrada) vem antes dos sentidos da UBS/Strong, que
+    // completam o significado (ex.: נֶפֶשׁ "alma, psique" primeiro;
+    // "garganta, pescoço, goela" do UBS fica como sentido seguinte).
+    // Junta tudo sem numeração intermediária e numera no final.
+    String stripNumber(String gloss) =>
+        gloss.replaceFirst(RegExp(r'^\d+\)\s*'), '').trim();
+
+    final wiktionaryLines = <String>[];
+    addDerived(includeStrongGloss: false);
+    wiktionaryLines.addAll(glosses.map(stripNumber));
+    glosses.clear();
+    final hadExact = addUbsExact();
+    if (klass == 'nmpr' && hadExact) return dropLocutions(glosses);
+    if (glosses.isEmpty) addDerived();
+    // Sentido principal do Wiktionary na frente (se houver), depois
+    // os sentidos UBS/Strong já coletados; sem duplicar.
+    if (wiktionaryLines.isNotEmpty) {
+      final combined = <String>[];
+      for (final gloss in wiktionaryLines) {
+        if (gloss.isNotEmpty && !combined.contains(gloss)) combined.add(gloss);
+      }
+      for (final gloss in glosses) {
+        final clean = stripNumber(gloss);
+        if (clean.isNotEmpty && !combined.contains(clean)) {
+          combined.add(clean);
+        }
+      }
+      glosses
+        ..clear()
+        ..addAll(combined);
     }
     return dropLocutions(glosses);
   }
