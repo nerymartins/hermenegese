@@ -106554,7 +106554,6 @@ class _StudyScreenState extends State<StudyScreen>
 
     List<String> dropLocutions(List<String> items) {
       final deduped = dedupGlossTokens(items);
-      if (!deduped.any((gloss) => !isLocution(gloss))) return deduped;
       return [
         for (final gloss in deduped)
           if (!isLocution(gloss)) gloss,
