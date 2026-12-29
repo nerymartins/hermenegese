@@ -105606,6 +105606,20 @@ class _StudyScreenState extends State<StudyScreen>
         .map(stripPrefix)
         .where((segment) => !segment.startsWith('S'))
         .toList();
+    // O segmento com a classe lexical vem antes dos prefixos/sufixos
+    // (ex.: ANcmpd/Td -> Ncmpd; HR/Vqp3ms -> Vqp3ms), não o último.
+    for (final segment in segments) {
+      if (segment == 'C' ||
+          segment == 'R' ||
+          segment == 'Rd' ||
+          segment == 'Tr' ||
+          segment == 'T' ||
+          segment.startsWith('Td') ||
+          segment.startsWith('Ti')) {
+        continue;
+      }
+      return segment;
+    }
     return segments.isEmpty ? '' : segments.last;
   }
 
@@ -105848,8 +105862,6 @@ class _StudyScreenState extends State<StudyScreen>
         'aqui',
         'ali',
         'lá',
-        'juntamente',
-        'juntos',
         'de novo',
         'outra vez',
         'completamente',
@@ -106522,16 +106534,30 @@ class _StudyScreenState extends State<StudyScreen>
       }
     }
 
+    bool isLocution(String gloss) {
+      final text = gloss.replaceFirst(RegExp(r'^\d+\)\s*'), '').trim();
+      return text.split(';').any((part) => part.trim().contains(' '));
+    }
+
+    List<String> dropLocutions(List<String> items) {
+      final deduped = dedupGlossTokens(items);
+      if (!deduped.any((gloss) => !isLocution(gloss))) return deduped;
+      return [
+        for (final gloss in deduped)
+          if (!isLocution(gloss)) gloss,
+      ];
+    }
+
     if (preferWiktionary) {
       addDerived(includeStrongGloss: false);
       if (glosses.isEmpty) addUbsExact();
       if (glosses.isEmpty) addDerived();
     } else {
       final hadExact = addUbsExact();
-      if (klass == 'nmpr' && hadExact) return dedupGlossTokens(glosses);
+      if (klass == 'nmpr' && hadExact) return dropLocutions(glosses);
       if (glosses.isEmpty) addDerived();
     }
-    return dedupGlossTokens(glosses);
+    return dropLocutions(glosses);
   }
 
   static const qumranClassNames = {
