@@ -104693,14 +104693,9 @@ class _StudyScreenState extends State<StudyScreen>
       if (source == qumranEdition && word.morphology.isNotEmpty) {
         selectedWordMorphology = word.morphology;
       } else if (source == qumranEdition) {
-        // Sem etiqueta na ocorrência: usa a classe predominante do
-        // lexema no DSS/WLC (mesma lógica do painel de análise).
+        // Sem etiqueta na ocorrência: o painel calcula a classe
+        // predominante do lexema (DSS/WLC) diretamente.
         selectedWordMorphology = '';
-        final fallback = qumranPanelMorphology(word);
-        selectedWordMorphology =
-            fallback == 'Morfologia não disponível para esta palavra.'
-            ? ''
-            : fallback;
       }
       // Registra no histórico (máx 5 itens por referência)
       if (selectedWordMorphology != null &&
@@ -104715,17 +104710,6 @@ class _StudyScreenState extends State<StudyScreen>
         }
       }
       if (!followsWord) analysisPage = AnalysisPage.word;
-      if (selectedWordMorphology != null &&
-          selectedWordMorphology != '' &&
-          selectedWordEdition == qumranEdition) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Morfologia (${selectedWordMorphology == word.morphology ? 'DSS' : 'WLC'}): ${selectedWordMorphology ?? ''}',
-            ),
-          ),
-        );
-      }
       if (tapped) {
         showAnalysisPanel = true;
         tabs.animateTo(2);
@@ -106464,9 +106448,20 @@ class _StudyScreenState extends State<StudyScreen>
             for (final gloss in sense.glosses)
               if (keepForClass(gloss)) gloss,
           ]);
-          if (simplified.isNotEmpty && !seen.contains(simplified.join('; '))) {
-            senseGlosses.add(simplified.join('; '));
-            seen.add(simplified.join('; '));
+          if (simplified.isEmpty) continue;
+          // Os dois primeiros sinônimos ficam no sentido principal
+          // (ex.: "rolo; livro"); os demais viram sentidos numerados
+          // separados (ex.: "2) carta; 3) lista; 4) documento").
+          final primary = simplified.length > 2
+              ? simplified.take(2).toList()
+              : simplified;
+          final rest = simplified.length > 2
+              ? simplified.skip(2).toList()
+              : const <String>[];
+          final groupKey = primary.join('; ');
+          if (seen.add(groupKey)) senseGlosses.add(groupKey);
+          for (final gloss in rest) {
+            if (seen.add(gloss.trim().toLowerCase())) senseGlosses.add(gloss);
           }
         }
         if (senseGlosses.isNotEmpty) {
@@ -106648,9 +106643,6 @@ class _StudyScreenState extends State<StudyScreen>
     }
 
     final sp = at(record.sp);
-    // Sem classe no dataset (`NA`): não inventar morfologia a partir
-    // de gn/nu isolados; o painel usa o fallback do WLC quando existe.
-    if (!spNames.containsKey(sp)) return '';
     final ps = named(at(record.ps), psNames);
     final gn = named(at(record.gn), gnNames);
     final nu = named(at(record.nu), nuNames).isNotEmpty
@@ -106658,8 +106650,11 @@ class _StudyScreenState extends State<StudyScreen>
         : numberFor(index);
     final vt = named(at(record.vt), vtNames);
     final vs = named(at(record.vs), vsNames);
-    final name = spNames[sp] ?? named(sp, const {});
-    if (sp == 'verb') {
+    // Sem classe no dataset (`NA`), mas com vs/vt do verbo no DSS:
+    // usa essa morfologia em vez de descartá-la.
+    if (!spNames.containsKey(sp) && vs.isEmpty && vt.isEmpty) return '';
+    final name = spNames[sp] ?? (spNames.containsKey(sp) ? '' : 'Verbo');
+    if (sp == 'verb' || !spNames.containsKey(sp)) {
       return [
         name,
         [vs, vt, ps, gn, nu].where((part) => part.isNotEmpty).join(', '),
@@ -106678,9 +106673,16 @@ class _StudyScreenState extends State<StudyScreen>
   // Morfologia verbal completa (stem, tempo, pessoa, número) a
   // partir do uso correspondente no WLC, quando o DSS só diz "Verbo".
   String? qumranWlcVerbDescription(Word word) {
-    final words = qumranWlcWordsFor(
-      word.lemma.isNotEmpty ? word.lemma : word.form,
-    );
+    var words = const <Word>[];
+    for (final key in [
+      ...qumranSkeletonKeys(
+        qumranConsonants(word.lemma.isNotEmpty ? word.lemma : word.form),
+      ),
+      ...qumranSkeletonKeys(qumranConsonants(word.form)),
+    ]) {
+      words = qumranWlcWordsFor(key);
+      if (words.isNotEmpty) break;
+    }
     final verbWords = [
       for (final wlcWord in words)
         if (qumranClassMatches(wlcWord.morphology, 'verb')) wlcWord,
@@ -106701,10 +106703,9 @@ class _StudyScreenState extends State<StudyScreen>
     final best = counts.entries
         .reduce((a, b) => a.value >= b.value ? a : b)
         .key;
-    final described = describeHebrewParsing(
-      best,
-      westminster: true,
-    ).join(' · ');
+    // Código MorphHB do WLC já traz o prefixo H/A (ex.: HVqp3ms),
+    // então não é o formato Westminster minúsculo (vqp3ms).
+    final described = describeHebrewParsing(best).join(' · ');
     return described.isEmpty ? null : described;
   }
 
@@ -106713,14 +106714,22 @@ class _StudyScreenState extends State<StudyScreen>
       if (word.morphology == 'Verbo') {
         return qumranWlcVerbDescription(word) ?? word.morphology;
       }
+      // Verbo do DSS sem pessoa/número (etiqueta incompleta): completa
+      // pelo uso correspondente no WLC (ex.: Qal · Perfeito · 3ª sg).
+      if (word.morphology.startsWith('Verbo') &&
+          !word.morphology.contains('pessoa') &&
+          !word.morphology.contains('singular') &&
+          !word.morphology.contains('plural') &&
+          !word.morphology.contains('dual') &&
+          !word.morphology.contains('Infinitivo') &&
+          !word.morphology.contains('Particípio')) {
+        return qumranWlcVerbDescription(word) ?? word.morphology;
+      }
       return word.morphology;
     }
     final code = selectedWordMorphology;
     if (code != null && code.isNotEmpty) {
-      final described = describeHebrewParsing(
-        code,
-        westminster: true,
-      ).join(' · ');
+      final described = describeHebrewParsing(code).join(' · ');
       if (described.isNotEmpty) return described;
     }
     // Ocorrência sem etiqueta no DSS (`NA`): usar a classe predominante
@@ -106765,10 +106774,8 @@ class _StudyScreenState extends State<StudyScreen>
           final found = <String>{};
           for (final wlcWord in qumranWlcWordsFor(word.lemma)) {
             if (qumranConsonants(wlcWord.form) != tokenCons) continue;
-            final described = describeHebrewParsing(
-              wlcWord.morphology,
-              westminster: true,
-            ).join(' ');
+            final described = describeHebrewParsing(wlcWord.morphology)
+                .join(' ');
             if (described.contains('dual')) {
               found.add('dual');
             } else if (described.contains('plural')) {
@@ -106807,10 +106814,7 @@ class _StudyScreenState extends State<StudyScreen>
       final best = counts.entries
           .reduce((a, b) => a.value >= b.value ? a : b)
           .key;
-      final described = describeHebrewParsing(
-        best,
-        westminster: true,
-      ).join(' · ');
+      final described = describeHebrewParsing(best).join(' · ');
       if (described.isNotEmpty) return described;
     }
     return 'Morfologia não disponível para esta palavra.';
