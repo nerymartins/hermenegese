@@ -106503,6 +106503,7 @@ class _StudyScreenState extends State<StudyScreen>
     }
 
     // Strong derivado do WLC para este lexema+classe.
+    // Ordem de preferência: Wiktionary PT → DE → EN, depois glossário Strong.
     void addDerived({bool includeStrongGloss = true}) {
       final words = qumranWlcWordsFor(lexeme);
       final exactWords = words
@@ -106521,29 +106522,43 @@ class _StudyScreenState extends State<StudyScreen>
       }
       final codes = counts.keys.toList()
         ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+      // Tenta Wiktionary em ordem: PT, então DE, então EN.
+      bool found = false;
       for (final code in codes.take(2)) {
-        final senses = wiktionaryGlosses[strongKey(code)];
-        if (senses != null) {
+        final strongKeyStr = strongKey(code);
+        final senses = wiktionaryGlosses[strongKeyStr];
+        if (senses != null && senses.isNotEmpty) {
+          // Usa a primeira glosa que passa no keepForClass
           for (final sense in senses) {
             final simplified = simplifySense([
               for (final gloss in sense)
                 if (keepForClass(gloss)) gloss,
             ]);
-            if (simplified.isNotEmpty) addAll([simplified.join('; ')]);
+            if (simplified.isNotEmpty) {
+              addAll([simplified.join('; ')]);
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
+        }
+      }
+      // Se Wiktionary não trouxe glosa para nenhuma das línguas, usa
+      // o glossário Strong em português como último recurso.
+      if (!found && includeStrongGloss) {
+        for (final code in codes.take(2)) {
+          final listGlosses = portugueseGlosses[glossByCode[code] ?? ''];
+          if (listGlosses != null && listGlosses.isNotEmpty) {
+            final translated = listGlosses.firstWhere(
+              (g) => g.isNotEmpty,
+              orElse: () => '',
+            );
+            if (translated.isNotEmpty) {
+              glosses.add(translated);
+              break;
+            }
           }
         }
-        final translated = includeStrongGloss
-            ? portugueseGlosses[glossByCode[code] ?? '']
-            : null;
-        if (translated != null) {
-          addAll(
-            simplifySense([
-              for (final gloss in translated)
-                if (keepForClass(gloss)) gloss,
-            ]),
-          );
-        }
-        if (glosses.isNotEmpty) break;
       }
     }
 
@@ -106691,8 +106706,14 @@ class _StudyScreenState extends State<StudyScreen>
     // Sem classe no dataset (`NA`), mas com vs/vt do verbo no DSS:
     // usa essa morfologia em vez de descartá-la.
     if (!spNames.containsKey(sp) && vs.isEmpty && vt.isEmpty) return '';
-    final name = spNames[sp] ?? (spNames.containsKey(sp) ? '' : 'Verbo');
-    if (sp == 'verb' || !spNames.containsKey(sp)) {
+    // Quando sp for NA mas houver vs/vt (verbo do DSS), prioriza a
+    // morfologia completa do DSS (modo, tempo, pessoa, gênero, número)
+    // antes de recorrer ao WLC.
+    final effectiveSp = spNames.containsKey(sp)
+        ? sp
+        : (vs.isNotEmpty || vt.isNotEmpty ? 'verb' : '');
+    final name = effectiveSp != '' ? spNames[effectiveSp] ?? '' : 'Verbo';
+    if (effectiveSp == 'verb' || !spNames.containsKey(sp)) {
       return [
         name,
         [vs, vt, ps, gn, nu].where((part) => part.isNotEmpty).join(', '),
