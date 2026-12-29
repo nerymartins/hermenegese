@@ -293,6 +293,7 @@ class _StudyScreenState extends State<StudyScreen>
   final search = TextEditingController();
   final commandInput = TextEditingController();
   final commandFocus = FocusNode();
+  String? searchSymbolHint;
   final commandHistory = <String>[];
   final commandVersions = <String, String>{};
   int historyIndex = -1;
@@ -361,6 +362,81 @@ class _StudyScreenState extends State<StudyScreen>
   // bíblica), para leitura/análise por manuscrito no painel central.
   List<QumranRecord>? qumranRecords;
   String? qumranManuscript;
+  String? qumranFragment;
+  int? qumranLine;
+  Map<String, List<QumranRecord>> qumranManuscripts = {};
+  // Esqueleto consonantal do lema -> classe DSS -> lexema -> ocorrências.
+  // Registros sem classe (`NA`) não entram: `NA` é ausência de análise
+  // morfológica no corpus, não uma classe gramatical.
+  Map<String, Map<String, Map<String, int>>> qumranAnalyses = {};
+  // Número gramatical observado em ocorrências analisadas do DSS,
+  // para completar a morfologia quando a ocorrência não traz `nu`.
+  Map<String, Set<String>> qumranTokenNumbers = {};
+  Map<String, Set<String>> qumranLexemeNumbers = {};
+  Map<String, List<Word>>? qumranWlcByLemma;
+  // Nomes conhecidos dos manuscritos (estilo BibleWorks: "CD Damascus
+  // Document"); os demais aparecem só pela sigla.
+  static const qumranNames = <String, String>{
+    '1QS': 'Community Rule',
+    '1QSa': 'Rule of the Congregation',
+    '1QSb': 'Rule of the Blessing',
+    '1QpHab': 'Habakkuk Pesher',
+    '1QM': 'War Scroll',
+    '1QHa': 'Thanksgiving Hymns',
+    '1Q14': 'Micah Pesher',
+    '1Q15': 'Zephaniah Pesher',
+    '1Q16': 'Psalms Pesher',
+    '1Q17': 'Jubilees',
+    '1Q18': 'Jubilees',
+    '1Q19': 'Noah',
+    '1Q19bis': 'Noah',
+    '1Q20': 'Genesis Apocryphon',
+    '1Q21': 'Temple Scroll',
+    '1Q22': 'Words of Moses',
+    '1Q23': 'Enoch',
+    '1Q24': 'Enoch',
+    '1Q27': 'Mysteries',
+    '1Q29': 'Liturgy of the Three Tongues of Fire',
+    '1Q32': 'New Jerusalem',
+    '1Q34bis': 'Liturgical Prayers',
+    '3Q15': 'Copper Scroll',
+    '4Q161': 'Isaiah Pesher',
+    '4Q162': 'Isaiah Pesher',
+    '4Q163': 'Isaiah Pesher',
+    '4Q164': 'Isaiah Pesher',
+    '4Q165': 'Isaiah Pesher',
+    '4Q169': 'Nahum Pesher',
+    '4Q171': 'Psalms Pesher',
+    '4Q174': 'Florilegium',
+    '4Q175': 'Testimonia',
+    '4Q177': 'Catena',
+    '4Q266': 'Damascus Document',
+    '4Q267': 'Damascus Document',
+    '4Q268': 'Damascus Document',
+    '4Q269': 'Damascus Document',
+    '4Q270': 'Damascus Document',
+    '4Q271': 'Damascus Document',
+    '4Q272': 'Damascus Document',
+    '4Q273': 'Damascus Document',
+    '4Q394': 'Miqsat Maase ha-Torah',
+    '4Q395': 'Miqsat Maase ha-Torah',
+    '4Q396': 'Miqsat Maase ha-Torah',
+    '4Q397': 'Miqsat Maase ha-Torah',
+    '4Q398': 'Miqsat Maase ha-Torah',
+    '4Q399': 'Miqsat Maase ha-Torah',
+    '4Q521': 'Messianic Apocalypse',
+    '4Q525': 'Beatitudes',
+    '11Q5': 'Psalms Scroll',
+    '11Q10': 'Targum of Job',
+    '11Q11': 'Apocryphal Psalms',
+    '11Q13': 'Melchizedek',
+    '11Q18': 'New Jerusalem',
+    '11Q19': 'Temple Scroll',
+    '11Q20': 'Temple Scroll',
+    '11Q21': 'Temple Scroll',
+  };
+  String qumranFullName(String sigla) =>
+      qumranNames[sigla] == null ? sigla : '$sigla ${qumranNames[sigla]}';
   String qumranFilter = '';
   final qumranFilterInput = TextEditingController();
   Set<String>? visibleOnlineIds;
@@ -376,9 +452,9 @@ class _StudyScreenState extends State<StudyScreen>
           if (ids.contains(bible.id)) bible,
       ];
     }
-    // NAA é a versão padrão do site; NASB20 e ARC vêm em seguida.
+    // Exibição padrão: NAA e NASB20 (ARC fica fora da exibição padrão).
     final priority = [
-      for (final code in ['NAA', 'NASB20', 'ARC'])
+      for (final code in ['NAA', 'NASB20'])
         ?onlineBibles.where((bible) => bible.code == code).firstOrNull,
     ];
     return priority.isNotEmpty ? priority : onlineBibles;
@@ -397,7 +473,7 @@ class _StudyScreenState extends State<StudyScreen>
     }
 
     if (onlineReading) add(selectedOnlineBible);
-    for (final code in ['NAA', 'NASB20', 'ARC']) {
+    for (final code in ['NAA', 'NASB20']) {
       add(source.where((bible) => bible.code == code).firstOrNull);
     }
     for (final bible in source) {
@@ -101530,7 +101606,7 @@ class _StudyScreenState extends State<StudyScreen>
     if (kIsWeb && !library.editions.containsKey(lxtEdition)) {
       await registerBundledLxt();
     }
-    if (kIsWeb) await registerBundledQumran();
+    await registerBundledQumran();
     if (!kIsWeb) {
       if (await stateFile.exists()) {
         final saved = jsonDecode(
@@ -101939,11 +102015,45 @@ class _StudyScreenState extends State<StudyScreen>
   Future<void> registerBundledQumran() async {
     try {
       qumranRecords = await loadQumranRecords();
+      final grouped = <String, List<QumranRecord>>{};
+      final analyses = <String, Map<String, Map<String, int>>>{};
+      final tokenNumbers = <String, Set<String>>{};
+      final lexemeNumbers = <String, Set<String>>{};
+      for (final record in qumranRecords!) {
+        (grouped[record.sigla] ??= []).add(record);
+        final tokens = record.textoPreservado.split(RegExp(r'\s+'));
+        final sp = record.sp.split(' ');
+        final lex = record.lex.split(' ');
+        final nuList = record.nu.split(' ');
+        final length = sp.length < lex.length ? sp.length : lex.length;
+        for (var i = 0; i < length; i++) {
+          final klass = sp[i];
+          // `NA` = sem análise morfológica nesta ocorrência; não é classe.
+          if (klass.isEmpty || klass == 'NA' || klass == 'unknown') continue;
+          final lexeme = lex[i];
+          if (lexeme.isEmpty || i >= tokens.length) continue;
+          if (!qumranLexemeFitsToken(tokens[i], lexeme)) continue;
+          final key = qumranConsonants(lexeme);
+          if (key.isEmpty) continue;
+          final byClass = (analyses[key] ??= {})[klass] ??= {};
+          byClass[lexeme] = (byClass[lexeme] ?? 0) + 1;
+          final nu = i < nuList.length ? nuList[i] : '';
+          if (const {'sg', 'pl', 'du'}.contains(nu)) {
+            (tokenNumbers[qumranConsonants(tokens[i])] ??= {}).add(nu);
+            (lexemeNumbers['$lexeme|$klass'] ??= {}).add(nu);
+          }
+        }
+      }
       final verses = buildQumranEdition(qumranRecords!);
       if (verses.isEmpty) return;
+      qumranManuscripts = grouped;
+      qumranAnalyses = analyses;
+      qumranTokenNumbers = tokenNumbers;
+      qumranLexemeNumbers = lexemeNumbers;
       library.editions[qumranEdition] = verses;
       library.sources[qumranEdition] =
-          'ETCBC/DSS · CC BY-NC 4.0 · corpus online';
+          'ETCBC/dss v2.0.6 · CC BY-NC 4.0 · DOI 10.5281/zenodo.25013402 · '
+          'dados reformatados para leitura, navegação e busca';
       library.rightToLeft.add(qumranEdition);
       readingAddresses.remove(qumranEdition);
     } catch (_) {
@@ -103599,6 +103709,22 @@ class _StudyScreenState extends State<StudyScreen>
             title: Text('Comentário bíblico'),
             subtitle: Text('Robert Jamieson, A. R. Fausset e David Brown'),
           ),
+          const ListTile(
+            title: Text('Textos de Qumran (ETCBC/dss)'),
+            subtitle: Text(
+              'Dead Sea Scrolls data: ETCBC/dss (https://github.com/ETCBC/dss), '
+              'by Jarod Jacobs, Martijn Naaijer and Dirk Roorda, based on the '
+              'transcriptions and morphological tagging of Martin Abegg, Jr. '
+              'Licensed under CC BY-NC 4.0 '
+              '(https://creativecommons.org/licenses/by-nc/4.0/). '
+              'Version 2.0.6 (DOI 10.5281/zenodo.25013402). '
+              'Changes: reformatted for reading, navigation and search in '
+              'this application; manuscript names, line grouping and '
+              'Portuguese labels added. '
+              'The scrolls data remain under CC BY-NC 4.0 and are not covered '
+              'by the "all rights reserved" notice of the site.',
+            ),
+          ),
         ],
       ),
       actions: [
@@ -104200,6 +104326,178 @@ class _StudyScreenState extends State<StudyScreen>
     return KeyEventResult.handled;
   }
 
+  void insertCommandSymbol(String symbol) {
+    final current = commandInput.selection;
+    final text = commandInput.text;
+    final start = current.isValid ? current.start : text.length;
+    final end = current.isValid ? current.end : text.length;
+    final next = text.replaceRange(start, end, symbol);
+    commandInput.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(offset: start + symbol.length),
+    );
+    commandFocus.requestFocus();
+  }
+
+  Widget searchToolsBar() => Padding(
+    padding: const EdgeInsets.only(top: 6),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 3,
+          runSpacing: 3,
+          children: [
+            for (final (symbol, description) in [
+              ('.', 'Inicia uma busca E (AND): exige todos os termos'),
+              ('/', 'Inicia uma busca OU (OR): aceita qualquer termo'),
+              ("'", 'Inicia uma frase: termos imediatos e em ordem'),
+              (
+                ';',
+                'Inicia uma frase linear: termos em ordem, sem limite ao '
+                    'versículo; no fim, ;N limita a distância',
+              ),
+              ('*', 'Curinga: zero ou mais caracteres'),
+              ('?', 'Curinga: exatamente um caractere'),
+              ('@', 'Separa o lema do código morfológico (lema@código)'),
+              ('%', 'Separa o lema do código morfológico aramaico'),
+              ('!', 'Operador NÃO: exclui o termo ou grupo seguinte'),
+              ('(', 'Inicia uma busca composta (abre o grupo)'),
+              (')', 'Encerra a busca composta (fecha o grupo)'),
+              ('[', 'Intervalo/conjunto de caracteres a casar: [abc], [a-z]'),
+              (']', 'Fecha o intervalo/conjunto de caracteres'),
+              ('{', 'Conjunto de caracteres a casar: {ae}'),
+              ('}', 'Fecha o conjunto de caracteres'),
+            ])
+              Tooltip(
+                message: description,
+                waitDuration: const Duration(milliseconds: 300),
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  onEnter: (_) =>
+                      setState(() => searchSymbolHint = description),
+                  onExit: (_) => setState(() => searchSymbolHint = null),
+                  child: InkWell(
+                    onTap: () => insertCommandSymbol(symbol),
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: const Color(0xffdfded7)),
+                        borderRadius: BorderRadius.circular(4),
+                        color: const Color(0xfff6f5ef),
+                      ),
+                      child: Text(symbol, style: const TextStyle(fontSize: 12)),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        SizedBox(
+          height: 18,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              searchSymbolHint ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 12, color: Color(0xff5f6f68)),
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            Expanded(
+              child: DropdownButton<String>(
+                value: edition,
+                isExpanded: true,
+                isDense: true,
+                underline: const SizedBox.shrink(),
+                style: const TextStyle(fontSize: 12, color: ink),
+                items: [
+                  for (final name in {...visibleEditions, ...enabledEditions})
+                    DropdownMenuItem(
+                      value: name,
+                      child: Text(
+                        name == qumranEdition
+                            ? 'QSM / ${editionCode(name)}'
+                            : 'WTT / ${editionCode(name)}',
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+                onChanged: (name) {
+                  if (name == null) return;
+                  setState(() => edition = name);
+                },
+              ),
+            ),
+            PopupMenuButton<String>(
+              tooltip: 'Ferramentas de busca',
+              padding: EdgeInsets.zero,
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'report',
+                  onTap: results.isEmpty ? null : showSearchReport,
+                  child: const Text('Relatório de busca'),
+                ),
+                PopupMenuItem(
+                  value: 'list',
+                  onTap: results.isEmpty
+                      ? null
+                      : () => storeVerseList(
+                          results.map((verse) => verse.reference).toList(),
+                        ),
+                  child: const Text('Salvar em lista'),
+                ),
+                PopupMenuItem(
+                  value: 'copy',
+                  onTap: results.isEmpty ? null : copySearchResults,
+                  child: const Text('Copiar concordância'),
+                ),
+              ],
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 6),
+                child: Text('Tools ▾', style: TextStyle(fontSize: 12)),
+              ),
+            ),
+            PopupMenuButton<String>(
+              tooltip: 'Copiar resultados',
+              padding: EdgeInsets.zero,
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: 'copy',
+                  onTap: results.isEmpty ? null : copySearchResults,
+                  child: const Text('Copiar concordância'),
+                ),
+                PopupMenuItem(
+                  value: 'refs',
+                  onTap: results.isEmpty
+                      ? null
+                      : () => Clipboard.setData(
+                          ClipboardData(
+                            text: results
+                                .map((verse) => verse.reference)
+                                .join('\n'),
+                          ),
+                        ),
+                  child: const Text('Copiar referências'),
+                ),
+              ],
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 6),
+                child: Text('Copy ▾', style: TextStyle(fontSize: 12)),
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
   Widget commandLine() => TextField(
     controller: commandInput,
     focusNode: commandFocus,
@@ -104387,32 +104685,19 @@ class _StudyScreenState extends State<StudyScreen>
       selectedLatinForm = latinForm;
       selectedTransliteration = transliterated;
       selectedWordReference = verse.reference;
-      // Quando o word vem do Qumran, tenta trazer a morfologia do WLC
-      if (source == qumranEdition) {
-        // Prefer DSS morphology when available (sp_etcbc/morph fields), else WLC.
-        final dssMorph = qumranDssMorphologyForWord(word);
-        if (dssMorph.isNotEmpty) {
-          selectedWordMorphology = dssMorph;
-        } else {
-          final wlcVerse = library.editions[wlcEdition]?[verse.reference];
-          if (wlcVerse != null && wlcVerse.words.isNotEmpty) {
-            var core = word.form;
-            for (
-              var i = 0;
-              i < 3 && core.length > 2 && 'ובלהמשכ'.contains(core[0]);
-              i++
-            ) {
-              core = core.substring(1);
-            }
-            final matching = wlcVerse.words.firstWhere(
-              (w) => w.form == word.form || w.form == core,
-              orElse: () => wlcVerse.words.first,
-            );
-            selectedWordMorphology = matching.morphology;
-          } else {
-            selectedWordMorphology = '';
-          }
-        }
+      // Quando o word vem do Qumran, usa a morfologia do próprio DSS
+      // quando disponível; senão cai para a morfologia do WLC.
+      if (source == qumranEdition && word.morphology.isNotEmpty) {
+        selectedWordMorphology = word.morphology;
+      } else if (source == qumranEdition) {
+        // Sem etiqueta na ocorrência: usa a classe predominante do
+        // lexema no DSS/WLC (mesma lógica do painel de análise).
+        selectedWordMorphology = '';
+        final fallback = qumranPanelMorphology(word);
+        selectedWordMorphology =
+            fallback == 'Morfologia não disponível para esta palavra.'
+            ? ''
+            : fallback;
       }
       // Registra no histórico (máx 5 itens por referência)
       if (selectedWordMorphology != null &&
@@ -104427,6 +104712,17 @@ class _StudyScreenState extends State<StudyScreen>
         }
       }
       if (!followsWord) analysisPage = AnalysisPage.word;
+      if (selectedWordMorphology != null &&
+          selectedWordMorphology != '' &&
+          selectedWordEdition == qumranEdition) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Morfologia (${selectedWordMorphology == word.morphology ? 'DSS' : 'WLC'}): ${selectedWordMorphology ?? ''}',
+            ),
+          ),
+        );
+      }
       if (tapped) {
         showAnalysisPanel = true;
         tabs.animateTo(2);
@@ -104584,6 +104880,7 @@ class _StudyScreenState extends State<StudyScreen>
                   heading('Pesquisa', size: 19),
                   const SizedBox(height: 10),
                   commandLine(),
+                  searchToolsBar(),
                   wildcardPreview(),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
@@ -104622,38 +104919,6 @@ class _StudyScreenState extends State<StudyScreen>
                         updateSelection(preserveReading: true);
                       });
                       saveSearchPreference();
-                    },
-                  ),
-                  const SizedBox(height: 8),
-                  SegmentedButton<SearchMode>(
-                    segments: const [
-                      ButtonSegment(
-                        value: SearchMode.passage,
-                        label: Text('Passagem'),
-                      ),
-                      ButtonSegment(
-                        value: SearchMode.boolean,
-                        label: Text('Booleano'),
-                      ),
-                      ButtonSegment(
-                        value: SearchMode.lemma,
-                        label: Text('Leema'),
-                      ),
-                      ButtonSegment(
-                        value: SearchMode.morphology,
-                        label: Text('Morfologia'),
-                      ),
-                      ButtonSegment(
-                        value: SearchMode.strong,
-                        label: Text('Strong'),
-                      ),
-                    ],
-                    showSelectedIcon: false,
-                    selected: {mode},
-                    onSelectionChanged: (selection) {
-                      setState(() {
-                        mode = selection.single;
-                      });
                     },
                   ),
                   const SizedBox(height: 12),
@@ -104743,38 +105008,63 @@ class _StudyScreenState extends State<StudyScreen>
                 itemBuilder: (context, index) {
                   final verse = matches[index];
                   final key = normalize(verse.reference);
-                  return ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    selected: reference == key,
-                    selectedTileColor: const Color(0xffe6f2ee),
-                    title: Text(
-                      verse.reference,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    subtitle: Text.rich(
-                      style: TextStyle(
-                        fontFamily: fontFamily == 'system' ? null : fontFamily,
-                        fontFamilyFallback: fontFamily == 'system'
-                            ? null
-                            : readingFontFallback,
-                        fontSize: fontSize,
-                      ),
-                      verseExcerpt(
-                        verse.text,
-                        highlight?.ranges(verse) ?? const [],
-                      ),
-                      textDirection: library.rightToLeft.contains(edition)
-                          ? TextDirection.rtl
-                          : TextDirection.ltr,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    onTap: () {
-                      selectResult(verse);
-                      tabs.animateTo(1);
+                  return MouseRegion(
+                    onEnter: (_) {
+                      if (reference != key) selectResult(verse);
                     },
+                    child: ListTile(
+                      dense: true,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 0,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      selected: reference == key,
+                      selectedTileColor: const Color(0xffe6f2ee),
+                      title: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text.rich(
+                              style: TextStyle(
+                                fontFamily: fontFamily == 'system'
+                                    ? null
+                                    : fontFamily,
+                                fontFamilyFallback: fontFamily == 'system'
+                                    ? null
+                                    : readingFontFallback,
+                                fontSize: fontSize,
+                              ),
+                              verseExcerpt(
+                                verse.text,
+                                highlight?.ranges(verse) ?? const [],
+                              ),
+                              textDirection:
+                                  library.rightToLeft.contains(edition)
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            verse.reference,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xff5f6f68),
+                            ),
+                          ),
+                        ],
+                      ),
+                      onTap: () {
+                        selectResult(verse);
+                        tabs.animateTo(1);
+                      },
+                    ),
                   );
                 },
               ),
@@ -105007,6 +105297,7 @@ class _StudyScreenState extends State<StudyScreen>
     rp2005Edition: 'NTB',
     bgtEdition: 'BGT',
     'Grego · Patriarcal de 1904': 'PAT',
+    qumranEdition: 'QSM',
   };
 
   String editionCode(String name) {
@@ -105234,7 +105525,1511 @@ class _StudyScreenState extends State<StudyScreen>
     return KeyEventResult.ignored;
   }
 
+  static String expandHebrewLigatures(String value) => value
+      .replaceAll('שׁ', 'שׁ')
+      .replaceAll('שׂ', 'שׂ')
+      .replaceAll('שּׁ', 'שּׁ')
+      .replaceAll('שּׂ', 'שּׁ')
+      .replaceAll('אַ', 'אַ')
+      .replaceAll('אָ', 'אָ')
+      .replaceAll('אּ', 'אֹ')
+      .replaceAll('בּ', 'בּ')
+      .replaceAll('גּ', 'גּ')
+      .replaceAll('דּ', 'דּ')
+      .replaceAll('הּ', 'הּ')
+      .replaceAll('וּ', 'וּ')
+      .replaceAll('זּ', 'זּ')
+      .replaceAll('טּ', 'טּ')
+      .replaceAll('יּ', 'יּ')
+      .replaceAll('ךּ', 'כּ')
+      .replaceAll('כּ', 'כּ')
+      .replaceAll('לּ', 'לּ')
+      .replaceAll('﬽', 'םּ')
+      .replaceAll('מּ', 'מּ')
+      .replaceAll('﬿', 'ףּ');
+
+  static String qumranConsonants(String value) {
+    final expanded = expandHebrewLigatures(value);
+    return [
+      for (final ch in expanded.runes)
+        if (ch >= 0x05d0 && ch <= 0x05ea) String.fromCharCode(ch),
+    ].join();
+  }
+
+  // Esqueletos alternativos quando o lexema exato não está no índice
+  // (ex.: token `דרוש` com lexema vazio -> `דרש`).
+  static List<String> qumranSkeletonKeys(String cons) {
+    final keys = <String>[cons];
+    void add(String key) {
+      if (key.isNotEmpty && !keys.contains(key)) keys.add(key);
+    }
+
+    if (cons.length > 3 && cons.endsWith('ו')) {
+      add(cons.substring(0, cons.length - 1));
+    }
+    if (cons.length > 3 && 'והבכלמש'.contains(cons[0])) {
+      add(cons.substring(1));
+    }
+    if (cons.length > 4 && cons.endsWith('ו') && 'והבכלמש'.contains(cons[0])) {
+      add(cons.substring(1, cons.length - 1));
+    }
+    // Mater lectionis interna: `כול` → `כל`, `עון` → `ענ` (último
+    // recurso, depois das chaves exatas; ex.: כֹּל sem análise no DSS).
+    if (cons.length > 2 && cons.contains('ו')) {
+      add(cons.replaceFirst('ו', ''));
+      if (cons.length > 3 && cons.endsWith('ו')) {
+        add(cons.substring(0, cons.length - 1).replaceFirst('ו', ''));
+      }
+    }
+    return keys;
+  }
+
+  List<Word> qumranWlcWordsFor(String lexeme) {
+    final key = normalize(expandHebrewLigatures(lexeme));
+    var byLemma = qumranWlcByLemma;
+    if (byLemma == null) {
+      byLemma = {};
+      for (final word
+          in library.editions[wlcEdition]?.values.expand(
+                (verse) => verse.words,
+              ) ??
+              const <Word>[]) {
+        if (word.strong.isEmpty) continue;
+        final wordKey = normalize(expandHebrewLigatures(word.lemma));
+        (byLemma[wordKey] ??= []).add(word);
+      }
+      qumranWlcByLemma = byLemma;
+    }
+    return byLemma[key] ?? const [];
+  }
+
+  static String qumranMainSegment(String morphology) {
+    String stripPrefix(String segment) {
+      if (segment.length > 1 &&
+          (segment[0] == 'H' || segment[0] == 'A') &&
+          segment[1].toUpperCase() == segment[1] &&
+          segment[1].toLowerCase() != segment[1]) {
+        return segment.substring(1);
+      }
+      return segment;
+    }
+
+    final segments = morphology
+        .split('/')
+        .map(stripPrefix)
+        .where((segment) => !segment.startsWith('S'))
+        .toList();
+    return segments.isEmpty ? '' : segments.last;
+  }
+
+  static String qumranKlassFromWestminster(String morphology) {
+    final main = qumranMainSegment(morphology);
+    if (main.startsWith('Np')) return 'nmpr';
+    if (main.startsWith('N')) return 'subs';
+    if (main.startsWith('A')) return 'adjv';
+    if (main.startsWith('V')) return 'verb';
+    if (main.startsWith('R') || main.startsWith('To')) return 'prep';
+    if (main == 'C') return 'conj';
+    if (main.startsWith('Tn')) return 'nega';
+    if (main.startsWith('Ti')) return 'inrg';
+    if (main.startsWith('D')) return 'advb';
+    if (main.startsWith('Pp')) return 'prps';
+    if (main.startsWith('Td')) return 'art';
+    return '';
+  }
+
+  static bool qumranClassMatches(String morphology, String klass) {
+    final main = qumranMainSegment(morphology);
+    return switch (klass) {
+      'subs' => main.startsWith('N') && !main.startsWith('Np'),
+      'nmpr' => main.startsWith('Np'),
+      'adjv' => main.startsWith('A'),
+      'verb' => main.startsWith('V'),
+      'prep' => main.startsWith('R') || main.startsWith('To'),
+      'conj' => main == 'C',
+      'nega' => main.startsWith('Tn') || main.startsWith('Ti'),
+      'inrg' => main.startsWith('Ti'),
+      'advb' => main.startsWith('D'),
+      'prps' => main.startsWith('Pp'),
+      'prde' => main.startsWith('Pd'),
+      'prin' => main.startsWith('Pi'),
+      'art' => main.startsWith('Td'),
+      _ => true,
+    };
+  }
+
+  // Classe predominante do lexema no WLC (para não anexar sentidos
+  // de outra classe à linha errada; ex.: יַחַד é sobretudo advérbio).
+  ({String klass, int permille}) qumranPredominantClass(String lexeme) {
+    final expanded = expandHebrewLigatures(lexeme);
+    final words = qumranWlcWordsFor(lexeme);
+    final exact = words
+        .where((word) => expandHebrewLigatures(word.lemma) == expanded)
+        .toList();
+    final pool = exact.isNotEmpty ? exact : words;
+    final counts = <String, int>{};
+    for (final word in pool) {
+      final klass = qumranKlassFromWestminster(word.morphology);
+      if (klass.isNotEmpty) counts[klass] = (counts[klass] ?? 0) + 1;
+    }
+    if (counts.isEmpty) return (klass: '', permille: 0);
+    final best = counts.entries.reduce((a, b) => a.value >= b.value ? a : b);
+    final total = counts.values.fold<int>(0, (sum, value) => sum + value);
+    return (
+      klass: best.key,
+      permille: total == 0 ? 0 : best.value * 1000 ~/ total,
+    );
+  }
+
+  List<String> qumranGlossesFor(
+    String lexeme,
+    String klass, {
+    bool preferWiktionary = false,
+  }) {
+    final expanded = expandHebrewLigatures(lexeme);
+    final consonants = qumranConsonants(lexeme);
+    const particles = {
+      'אל|prep': ['para', 'a'],
+      'אל|nega': ['não'],
+      'לא|nega': ['não'],
+      'ל|prep': ['para', 'a'],
+      'ב|prep': ['em', 'com'],
+      'כ|prep': ['como'],
+      'מן|prep': ['de', 'desde'],
+      'ו|conj': ['e'],
+    };
+    final particle = particles['$consonants|$klass'];
+    if (particle != null) return particle;
+    if (klass == 'nega') {
+      // Advérbio de negação: não usar os sentidos da preposição de
+      // mesma forma (ex.: לְ "para/a" pela derivação de sufixo pronominal).
+      return expanded == 'אֵין' ? ['não há'] : ['não'];
+    }
+
+    final glosses = <String>[];
+    void addAll(Iterable<String> values) {
+      for (final value in values) {
+        final gloss = value.trim();
+        if (gloss.isNotEmpty && !glosses.contains(gloss)) glosses.add(gloss);
+      }
+    }
+
+    // Para Nome próprio, só valem glosas de nome/título próprio
+    // (maiúscula inicial); o sentido comum pertence à classe substantivo.
+    bool isProperGloss(String gloss) {
+      // Nome/título próprio: qualquer palavra com inicial maiúscula
+      // (ex.: "o Livro da História dos Reis", "Deus").
+      for (final token in gloss.trim().split(RegExp(r'\s+'))) {
+        if (token.isEmpty) continue;
+        final first = token[0];
+        if (first.toUpperCase() == first && first.toLowerCase() != first) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Sentidos de outras classes não entram na linha da classe
+    // candidata (ex.: "novamente" é advérbio, "estar saudável" é
+    // verbo, "renovado" é adjetivo — nenhum dos três é substantivo).
+    bool isVerbGloss(String gloss) {
+      final first = gloss.trim().toLowerCase().split(RegExp(r'\s+')).first;
+      const starters = {
+        'estar',
+        'ser',
+        'ter',
+        'haver',
+        'fazer',
+        'dizer',
+        'viver',
+        'morrer',
+        'ficar',
+        'continuar',
+        'tornar',
+        'manter',
+        'ganhar',
+        'dar',
+        'ir',
+        'vir',
+        'passar',
+        'produzir',
+        'crescer',
+        'criar',
+        'repetir',
+        'salvar',
+        'proteger',
+        'restaurar',
+        'renovar',
+        'vivificar',
+        'existir',
+        'acontecer',
+        'parecer',
+        'receber',
+        'levar',
+        'trazer',
+        'colocar',
+        'pôr',
+        'causar',
+        'permitir',
+        'começar',
+        'acabar',
+        'voltar',
+        'entrar',
+        'sair',
+        'subir',
+        'descer',
+        'cair',
+        'levantar',
+        'sentar',
+        'deitar',
+        'dormir',
+        'comer',
+        'beber',
+        'falar',
+        'ouvir',
+        'ver',
+        'olhar',
+        'conhecer',
+        'saber',
+        'pensar',
+        'crer',
+        'amar',
+        'odiar',
+        'querer',
+        'poder',
+        'dever',
+        'precisar',
+        'conseguir',
+        'tentar',
+        'esperar',
+        'agir',
+        'reanimar-se',
+        'manter-se',
+        'escrever',
+        'contar',
+        'numerar',
+        'registrar',
+        'declarar',
+        'relatar',
+        'separar',
+        'recensear',
+        'apontar',
+        'inscrever',
+        'descrever',
+      };
+      if (starters.contains(first)) return true;
+      // Infinitivo no meio da glosa (ex.: "corretamente, escrever ...").
+      final glossWords = gloss
+          .trim()
+          .toLowerCase()
+          .split(RegExp(r'[^a-záéíóúâêôãõçà-]+'))
+          .where((word) => word.isNotEmpty);
+      if (glossWords.any(starters.contains)) return true;
+      // Infinitivo isolado (glosa de uma palavra só), fora predicados
+      // adjetivais terminados em -ar/-er/-ir.
+      const notInfinitive = {
+        'singular',
+        'particular',
+        'familiar',
+        'popular',
+        'regular',
+        'similar',
+        'vulgar',
+        'miliar',
+        'hospitalar',
+      };
+      return gloss.trim().split(RegExp(r'\s+')).length == 1 &&
+          first.length >= 4 &&
+          !notInfinitive.contains(first) &&
+          RegExp(r'(ar|er|ir|or)$').hasMatch(first);
+    }
+
+    bool isAdverbGloss(String gloss) {
+      final value = gloss.trim().toLowerCase();
+      const adverbs = {
+        'novamente',
+        'somente',
+        'apenas',
+        'já',
+        'ainda',
+        'sempre',
+        'nunca',
+        'agora',
+        'então',
+        'assim',
+        'também',
+        'aqui',
+        'ali',
+        'lá',
+        'juntamente',
+        'juntos',
+        'de novo',
+        'outra vez',
+        'completamente',
+        'totalmente',
+        'realmente',
+        'quando',
+        'como',
+        'antes',
+        'muito',
+        'extremamente',
+        'imediatamente',
+      };
+      final firstSegment = value.split(',').first.trim();
+      return adverbs.contains(value) ||
+          adverbs.contains(firstSegment) ||
+          value.endsWith('mente') ||
+          firstSegment.endsWith('mente') ||
+          value.endsWith(' de novo') ||
+          value.endsWith(' outra vez');
+    }
+
+    bool isParticipleAdjective(String gloss) {
+      final last = gloss.trim().toLowerCase().split(RegExp(r'\s+')).last;
+      return RegExp(r'(ado|ada|ados|adas|ido|ida|idos|idas)$').hasMatch(last);
+    }
+
+    // Classe primária da glosa em português: "vivo" é adjetivo,
+    // "vivente" é substantivo — cada um só na sua linha.
+    const adjectiveGlosses = {
+      'vivo',
+      'viva',
+      'vivos',
+      'vivas',
+      'cru',
+      'crua',
+      'crus',
+      'cruas',
+      'fresco',
+      'fresca',
+      'frescos',
+      'frescas',
+      'verde',
+      'verdes',
+      'seguinte',
+      'seguintes',
+      'saudável',
+      'saudáveis',
+      'forte',
+      'fortes',
+      'grande',
+      'grandes',
+      'pequeno',
+      'pequena',
+      'pequenos',
+      'pequenas',
+      'bom',
+      'boa',
+      'bons',
+      'boas',
+      'novo',
+      'nova',
+      'novos',
+      'novas',
+      'velho',
+      'velha',
+      'velhos',
+      'velhas',
+      'primeiro',
+      'primeira',
+      'último',
+      'última',
+      'santo',
+      'santa',
+      'santos',
+      'santas',
+      'puro',
+      'pura',
+      'impuro',
+      'impura',
+      'justo',
+      'justa',
+      'injusto',
+      'sábio',
+      'tolo',
+      'tola',
+      'rico',
+      'rica',
+      'pobre',
+      'fraco',
+      'fraca',
+      'doente',
+      'morto',
+      'morta',
+      'mortos',
+      'mortas',
+      'cego',
+      'cega',
+      'surdo',
+      'surda',
+      'mudo',
+      'muda',
+      'alto',
+      'alta',
+      'baixo',
+      'baixa',
+      'longo',
+      'longa',
+      'curto',
+      'curta',
+      'largo',
+      'larga',
+      'estreito',
+      'estreita',
+      'pesado',
+      'pesada',
+      'leve',
+      'leves',
+      'cheio',
+      'cheia',
+      'vazio',
+      'vazia',
+      'seco',
+      'seca',
+      'quente',
+      'frio',
+      'fria',
+      'quentes',
+      'frios',
+      'frias',
+      'verdadeiro',
+      'verdadeira',
+      'verdadeiros',
+      'verdadeiras',
+      'falso',
+      'falsa',
+      'falsos',
+      'falsas',
+      'fiel',
+      'fiéis',
+      'infiel',
+      'infiéis',
+      'ímpio',
+      'ímpia',
+      'ímpios',
+      'perverso',
+      'perversa',
+      'perversos',
+      'mau',
+      'má',
+      'maus',
+      'más',
+      'pior',
+      'piores',
+      'melhor',
+      'melhores',
+      'maior',
+      'maiores',
+      'menor',
+      'menores',
+      'errado',
+      'errada',
+      'errados',
+      'erradas',
+      'prudente',
+      'prudentes',
+      'piedoso',
+      'piedosa',
+      'misericordioso',
+      'misericordiosa',
+      'bondoso',
+      'bondosa',
+      'generoso',
+      'generosa',
+      'humilde',
+      'humildes',
+      'orgulhoso',
+      'orgulhosa',
+      'soberbo',
+      'soberba',
+      'preguiçoso',
+      'preguiçosa',
+      'trabalhador',
+      'trabalhadora',
+      'útil',
+      'úteis',
+      'inútil',
+      'inúteis',
+      'capaz',
+      'capazes',
+      'incapaz',
+      'incapazes',
+      'permanente',
+      'permanentes',
+      'excelente',
+      'excelentes',
+      'diferente',
+      'diferentes',
+      'frequente',
+      'frequentes',
+      'ausente',
+      'ausentes',
+      'eterno',
+      'eterna',
+      'eternos',
+      'espiritual',
+      'espirituais',
+      'carnal',
+      'carnais',
+      'natural',
+      'naturais',
+      'mortal',
+      'mortais',
+      'imortal',
+      'imortais',
+      'divino',
+      'divina',
+      'divinos',
+      'humano',
+      'humana',
+      'terreno',
+      'terrena',
+      'celestial',
+      'celestiais',
+      'sagrado',
+      'sagrada',
+      'profano',
+      'profana',
+      'limpo',
+      'limpa',
+      'sujo',
+      'suja',
+      'brilhante',
+      'brilhantes',
+      'escuro',
+      'escura',
+      'claro',
+      'clara',
+      'belo',
+      'bela',
+      'formoso',
+      'formosa',
+      'feio',
+      'feia',
+      // Classe primária segundo o Dicio (www.dicio.com.br).
+      'presente',
+      'presentes',
+      'poderoso',
+      'poderosa',
+      'poderosos',
+      'poderosas',
+      'oficial',
+      'oficiais',
+      'plano',
+      'plana',
+      'planos',
+      'planas',
+    };
+    const nounGlosses = {
+      'vivente',
+      'viventes',
+      'vida',
+      'unidade',
+      'comunidade',
+      'ordem',
+      'morte',
+      'nascimento',
+      'juventude',
+      'velhice',
+      'sabedoria',
+      'justiça',
+      'bondade',
+      'maldade',
+      'retidão',
+      'santidade',
+      'pureza',
+      'impureza',
+      'riqueza',
+      'pobreza',
+      'força',
+      'fraqueza',
+      'poder',
+      'homem',
+      'mulher',
+      'filho',
+      'filha',
+      'pai',
+      'mãe',
+      'irmão',
+      'irmã',
+      'rei',
+      'rainha',
+      'povo',
+      'terra',
+      'céu',
+      'sol',
+      'lua',
+      'estrela',
+      'mar',
+      'rio',
+      'monte',
+      'casa',
+      'templo',
+      'cidade',
+      'caminho',
+      'palavra',
+      'palavras',
+      'livro',
+      'livros',
+      'carta',
+      'cartas',
+      'rolo',
+      'documento',
+      'certificado',
+      'lista',
+      'dente',
+      'dentes',
+      'semente',
+      'sementes',
+      'frente',
+      'mente',
+      'coração',
+      'espírito',
+      'alma',
+      'corpo',
+      'sangue',
+      'carne',
+      'osso',
+      'cabeça',
+      'olho',
+      'criatura',
+      'criaturas',
+      // Classe primária segundo o Dicio (www.dicio.com.br).
+      'autoridade',
+      'desejo',
+      'grandeza',
+      'fim',
+      'recompensa',
+      'ramo',
+      'grupo',
+      'bem',
+      'governador',
+      'terror',
+      'buraco',
+      'fonte',
+      'mal',
+      'armadilha',
+      'trabalho',
+      'pessoa',
+      'sofrimento',
+      'broto',
+      'fortaleza',
+      'propriedade',
+      'comando',
+      'cobertura',
+      'nome',
+      'base',
+      'colheita',
+      'beleza',
+      'engano',
+      'ira',
+      'deserto',
+      'louvor',
+    };
+    // Preposições/conjunção/pronome primários no Dicio: não são
+    // adjetivo nem substantivo.
+    const functionGlosses = {
+      'em',
+      'com',
+      'por',
+      'para',
+      'de',
+      'sobre',
+      'entre',
+      'que',
+      'porque',
+    };
+    // Classes duplas nativas: valem nas duas linhas (ex.: "a" artigo
+    // definido feminino singular e preposição).
+    const dualGlosses = {
+      'a',
+      'o',
+      'e',
+      'um',
+      'uma',
+      'uns',
+      'umas',
+      'todo',
+      'toda',
+      'mesmo',
+      'mesma',
+      'mesmos',
+      'mesmas',
+      'outro',
+      'outra',
+      'outros',
+      'outras',
+      'certo',
+      'certa',
+      'certos',
+      'certas',
+      'qual',
+      'quais',
+      'tal',
+      'tais',
+    };
+
+    // Pronomes não são adjetivo nem substantivo nestas linhas
+    // (ex.: "todos; ambos; nenhum" em יַחַד).
+    const pronounGlosses = {
+      'todos',
+      'todas',
+      'ambos',
+      'ambas',
+      'nenhum',
+      'nenhuma',
+      'nenhuns',
+      'nenhumas',
+      'ninguém',
+      'alguém',
+      'cada',
+      'qualquer',
+      'quaisquer',
+      'alguns',
+      'algumas',
+      'este',
+      'esta',
+      'esse',
+      'essa',
+      'aquele',
+      'aquela',
+      'isto',
+      'isso',
+      'aquilo',
+      'ele',
+      'ela',
+      'eles',
+      'elas',
+      'eu',
+      'tu',
+      'nós',
+      'vós',
+      'quem',
+      'sozinho',
+      'sozinha',
+      'sozinhos',
+      'sozinhas',
+      'sozinho(s)',
+    };
+
+    bool isDerivedAdjective(String single) =>
+        RegExp(r'(ivo|iva|ivos|ivas|ável|ível|áveis|íveis|oso|osa|osos|osas)$')
+            .hasMatch(single);
+
+    // Locuções/paráfrases com equivalente de uma só palavra: vale a
+    // forma curta; as demais saem (ex.: "saber bem" após "registrar").
+    const glossSimplifications = {
+      'levantar um censo': 'recensear',
+      'fazer recenseamento': 'recensear',
+      'fazer uma contagem': 'recensear',
+      'saber bem': '',
+      'fazer a guerra': 'guerrear',
+      'entrar em guerra': 'guerrear',
+      'prestar juramento': 'jurar',
+      'fazer juramento': 'jurar',
+      'dar à luz': 'parir',
+      'ter medo': 'temer',
+      'sentir medo': 'temer',
+      'fazer menção': 'mencionar',
+      'tomar posse': 'apossar-se',
+      'voltar atrás': 'receder',
+    };
+
+    List<String> simplifySense(List<String> glosses) {
+      final mapped = <String>[];
+      for (final gloss in glosses) {
+        // Limpeza da glosa: sai a locução introdutória desnecessária
+        // ("por implicação,") e o artigo inicial ("um livro" -> "livro").
+        var cleaned = gloss.trim();
+        cleaned = cleaned.replaceFirst(
+          RegExp(
+            r'^(por implicação|literalmente|corretamente|intensivamente|propriamente|figurativamente|ou seja|isto é)[,:]?\s+',
+            caseSensitive: false,
+          ),
+          '',
+        );
+        cleaned = cleaned.replaceFirst(
+          RegExp(r'^(um|uma|uns|umas|o|a|os|as)\s+', caseSensitive: false),
+          '',
+        );
+        // Se a glosa contém vírgula ou "e" separando múltiplos sentidos,
+        // fica apenas o primeiro conceito (ex.: "coração, mente, atenção..."
+        // → "coração").
+        final trimmed = cleaned.trim();
+        final firstConcept = trimmed
+            .split(RegExp(r'[,;]\s*|\s+e\s+'))
+            .first
+            .trim();
+        if (firstConcept.isNotEmpty && firstConcept != trimmed) {
+          cleaned = firstConcept;
+        }
+        final replacement =
+            glossSimplifications[cleaned.trim().toLowerCase()] ?? cleaned;
+        if (replacement.isNotEmpty && !mapped.contains(replacement)) {
+          mapped.add(replacement);
+        }
+      }
+      final singles = [
+        for (final gloss in mapped)
+          if (!gloss.trim().contains(' ')) gloss,
+      ];
+      final result = singles.isNotEmpty ? singles : mapped;
+      // Sentido agregado do UBS (ex.: ספר "comunicar um evento"):
+      // "louvar" é outro subsentido (celebrar), não esse.
+      const communicateGlosses = {
+        'contar',
+        'declarar',
+        'relatar',
+        'proclamar',
+        'anunciar',
+      };
+      if (result.contains('louvar') &&
+          result.where(communicateGlosses.contains).length >= 2) {
+        result.remove('louvar');
+      }
+      return result;
+    }
+
+    // Mesma glosa não se repete em sentidos numerados diferentes da
+    // mesma linha (ex.: "contar" nos sentidos 1 e 7 de ספר).
+    List<String> dedupGlossTokens(List<String> items) {
+      final seen = <String>{};
+      final result = <String>[];
+      for (final item in items) {
+        final kept = [
+          for (final token in item.split(';'))
+            if (token.trim().isNotEmpty && seen.add(token.trim().toLowerCase()))
+              token.trim(),
+        ];
+        if (kept.isNotEmpty) result.add(kept.join('; '));
+      }
+      return result;
+    }
+
+    bool keepForClass(String gloss) {
+      if (klass == 'nmpr' && !isProperGloss(gloss)) return false;
+      if (klass == 'verb') return isVerbGloss(gloss);
+      if (klass == 'advb') return isAdverbGloss(gloss);
+      if (isVerbGloss(gloss) || isAdverbGloss(gloss)) return false;
+      final single = gloss.trim().toLowerCase();
+      if (dualGlosses.contains(single)) return true;
+      if ((klass == 'adjv' || klass == 'subs') &&
+          (functionGlosses.contains(single) ||
+              pronounGlosses.contains(single))) {
+        return false;
+      }
+      // Para Adjetivo: filtra nomes e função words, MAS mantém glosas
+      // que são adjetivos conhecidos (ex.: "bom", "grande", "vermelho")
+      // para evitar remover adjetivos reais da linha.
+      if (klass == 'adjv' && nounGlosses.contains(single)) {
+        return false;
+      }
+      // Para Substantivo: filtra adjetivos conhecidos e particípios
+      if (klass == 'subs' &&
+          (adjectiveGlosses.contains(single) ||
+              isDerivedAdjective(single) ||
+              isParticipleAdjective(gloss) ||
+              isProperGloss(gloss))) {
+        return false;
+      }
+      return true;
+    }
+
+    // UBS: só entradas cuja vocalização é exatamente a do lexema do
+    // DSS (אֵל ≠ אֶל ≠ אַל), para não misturar homógrafos.
+    // Cada sentido UBS passa a ser uma linha numerada separadamente
+    // (ex.: "1) rolo; livro\n2) carta\n3) lista\n4) documento").
+    bool addUbsExact() {
+      final entries = ubs.hebrew.lookup(Word(lexeme, lexeme, '', ''));
+      final exact = entries
+          .where((entry) => expandHebrewLigatures(entry.lemma) == expanded)
+          .toList();
+      final usable = exact.isNotEmpty
+          ? exact
+          : (entries.length == 1 &&
+                qumranConsonants(lexeme) == lexeme &&
+                normalize(expandHebrewLigatures(entries.first.lemma)) ==
+                    normalize(expanded))
+          ? entries
+          : const [];
+      final meaningLines = <String>[];
+      for (final entry in usable) {
+        final senseGlosses = <String>[];
+        final seen = <String>{};
+        for (final sense in entry.senses) {
+          final simplified = simplifySense([
+            for (final gloss in sense.glosses)
+              if (keepForClass(gloss)) gloss,
+          ]);
+          if (simplified.isNotEmpty && !seen.contains(simplified.join('; '))) {
+            senseGlosses.add(simplified.join('; '));
+            seen.add(simplified.join('; '));
+          }
+        }
+        if (senseGlosses.isNotEmpty) {
+          // Numerar sentidos: 1), 2), 3), etc.
+          for (int i = 0; i < senseGlosses.length; i++) {
+            meaningLines.add('${i + 1}) ${senseGlosses[i]}');
+          }
+        }
+      }
+      if (meaningLines.isNotEmpty) {
+        glosses.addAll(meaningLines);
+      }
+      return exact.isNotEmpty || usable.isNotEmpty;
+    }
+
+    // Strong derivado do WLC para este lexema+classe.
+    void addDerived({bool includeStrongGloss = true}) {
+      final words = qumranWlcWordsFor(lexeme);
+      final exactWords = words
+          .where((word) => expandHebrewLigatures(word.lemma) == expanded)
+          .toList();
+      var pool = exactWords.isNotEmpty ? exactWords : words;
+      final classified = pool
+          .where((word) => qumranClassMatches(word.morphology, klass))
+          .toList();
+      if (classified.isNotEmpty) pool = classified;
+      final counts = <String, int>{};
+      final glossByCode = <String, String>{};
+      for (final word in pool) {
+        counts[word.strong] = (counts[word.strong] ?? 0) + 1;
+        glossByCode[word.strong] = word.gloss;
+      }
+      final codes = counts.keys.toList()
+        ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+      for (final code in codes.take(2)) {
+        final senses = wiktionaryGlosses[strongKey(code)];
+        if (senses != null) {
+          for (final sense in senses) {
+            final simplified = simplifySense([
+              for (final gloss in sense)
+                if (keepForClass(gloss)) gloss,
+            ]);
+            if (simplified.isNotEmpty) addAll([simplified.join('; ')]);
+          }
+        }
+        final translated = includeStrongGloss
+            ? portugueseGlosses[glossByCode[code] ?? '']
+            : null;
+        if (translated != null) {
+          addAll(
+            simplifySense([
+              for (final gloss in translated)
+                if (keepForClass(gloss)) gloss,
+            ]),
+          );
+        }
+        if (glosses.isNotEmpty) break;
+      }
+    }
+
+    if (preferWiktionary) {
+      addDerived(includeStrongGloss: false);
+      if (glosses.isEmpty) addUbsExact();
+      if (glosses.isEmpty) addDerived();
+    } else {
+      final hadExact = addUbsExact();
+      if (klass == 'nmpr' && hadExact) return dedupGlossTokens(glosses);
+      if (glosses.isEmpty) addDerived();
+    }
+    return dedupGlossTokens(glosses);
+  }
+
+  static const qumranClassNames = {
+    'subs': 'Substantivo',
+    'adjv': 'Adjetivo',
+    'advb': 'Advérbio',
+    'art': 'Artigo',
+    'conj': 'Conjunção',
+    'inrg': 'Interrogação',
+    'intj': 'Interjeição',
+    'nega': 'Advérbio de negação',
+    'nmpr': 'Nome próprio',
+    'prde': 'Pronome demonstrativo',
+    'prep': 'Preposição',
+    'prin': 'Pronome interrogativo/indefinido',
+    'prps': 'Pronome pessoal',
+    'verb': 'Verbo',
+  };
+  static String qumranClassLabel(String sp) => qumranClassNames[sp] ?? sp;
+
+  // O lexema do dataset pode vir deslocado em relação ao token (nós
+  // com prefixo+palavra). Só aceitar quando as consoantes são
+  // compatíveis com o token (igual, com sufixo ou com prefixo).
+  static bool qumranLexemeFitsToken(String token, String lexeme) {
+    final tokenCons = qumranConsonants(token);
+    final lexCons = qumranConsonants(lexeme);
+    if (tokenCons.isEmpty || lexCons.isEmpty) return false;
+    if (tokenCons == lexCons) return true;
+    if (lexCons.length < 2) return false;
+    return tokenCons.startsWith(lexCons) || tokenCons.endsWith(lexCons);
+  }
+
+  String qumranMorphology(QumranRecord record, int index) {
+    String at(String value) {
+      final parts = value.split(' ');
+      return index < parts.length ? parts[index] : '';
+    }
+
+    const spNames = {
+      'subs': 'Substantivo',
+      'adjv': 'Adjetivo',
+      'advb': 'Advérbio',
+      'art': 'Artigo',
+      'conj': 'Conjunção',
+      'inrg': 'Interrogação',
+      'intj': 'Interjeição',
+      'nega': 'Negação',
+      'nmpr': 'Nome próprio',
+      'prde': 'Pronome demonstrativo',
+      'prep': 'Preposição',
+      'prin': 'Pronome interrogativo/indefinido',
+      'prps': 'Pronome pessoal',
+      'verb': 'Verbo',
+    };
+    const psNames = {'p1': '1ª pessoa', 'p2': '2ª pessoa', 'p3': '3ª pessoa'};
+    const gnNames = {'m': 'masculino', 'f': 'feminino'};
+    const nuNames = {'sg': 'singular', 'pl': 'plural', 'du': 'dual'};
+    const vtNames = {
+      'perf': 'Perfeito',
+      'impf': 'Imperfeito',
+      'wayq': 'Wayyiqtol',
+      'impv': 'Imperativo',
+      'infa': 'Infinitivo absoluto',
+      'infc': 'Infinitivo construto',
+      'ptca': 'Particípio ativo',
+      'ptcp': 'Particípio passivo',
+    };
+    const vsNames = {
+      'qal': 'Qal',
+      'nif': 'Nifal',
+      'piel': 'Piel',
+      'hif': 'Hifil',
+      'hof': 'Hofal',
+      'hit': 'Hitpael',
+      'pael': 'Pael',
+      'poel': 'Poel',
+      'pual': 'Pual',
+      'hithpael': 'Hitpael',
+      'ithpeel': 'Ithpeel',
+      'ithpaal': 'Ithpaal',
+      'peal': 'Peal',
+      'peil': 'Peil',
+    };
+    String named(String value, Map<String, String> names) =>
+        names[value] ?? value.replaceAll('NA', '');
+    String atIndex(String value, int i) {
+      final parts = value.split(' ');
+      return i >= 0 && i < parts.length ? parts[i] : '';
+    }
+
+    // Número da ocorrência; se o DSS não traz `nu` aqui, usar o
+    // número observado para a mesma forma/lexema em ocorrências
+    // analisadas (só quando não há ambiguidade).
+    String numberFor(int i) {
+      final raw = atIndex(record.nu, i);
+      if (nuNames.containsKey(raw)) return nuNames[raw]!;
+      final tokens = record.textoPreservado.split(RegExp(r'\s+'));
+      if (i < 0 || i >= tokens.length) return '';
+      final byToken = qumranTokenNumbers[qumranConsonants(tokens[i])];
+      if (byToken != null && byToken.length == 1) {
+        return nuNames[byToken.first] ?? '';
+      }
+      final lexeme = atIndex(record.lex, i);
+      final byLexeme = qumranLexemeNumbers['$lexeme|${atIndex(record.sp, i)}'];
+      if (byLexeme != null && byLexeme.length == 1) {
+        return nuNames[byLexeme.first] ?? '';
+      }
+      return '';
+    }
+
+    final sp = at(record.sp);
+    // Sem classe no dataset (`NA`): não inventar morfologia a partir
+    // de gn/nu isolados; o painel usa o fallback do WLC quando existe.
+    if (!spNames.containsKey(sp)) return '';
+    final ps = named(at(record.ps), psNames);
+    final gn = named(at(record.gn), gnNames);
+    final nu = named(at(record.nu), nuNames).isNotEmpty
+        ? named(at(record.nu), nuNames)
+        : numberFor(index);
+    final vt = named(at(record.vt), vtNames);
+    final vs = named(at(record.vs), vsNames);
+    final name = spNames[sp] ?? named(sp, const {});
+    if (sp == 'verb') {
+      return [
+        name,
+        [vs, vt, ps, gn, nu].where((part) => part.isNotEmpty).join(', '),
+      ].where((part) => part.isNotEmpty).join(' · ');
+    }
+    if (sp == 'art') {
+      final articleNu = numberFor(index + 1);
+      return articleNu.isEmpty
+          ? 'Artigo definido'
+          : 'Artigo definido · $articleNu';
+    }
+    final details = [gn, nu].where((part) => part.isNotEmpty).join(', ');
+    return details.isEmpty ? name : '$name · $details';
+  }
+
+  // Morfologia verbal completa (stem, tempo, pessoa, número) a
+  // partir do uso correspondente no WLC, quando o DSS só diz "Verbo".
+  String? qumranWlcVerbDescription(Word word) {
+    final words = qumranWlcWordsFor(
+      word.lemma.isNotEmpty ? word.lemma : word.form,
+    );
+    final verbWords = [
+      for (final wlcWord in words)
+        if (qumranClassMatches(wlcWord.morphology, 'verb')) wlcWord,
+    ];
+    if (verbWords.isEmpty) return null;
+    final tokenCons = qumranConsonants(word.form);
+    final formMatch = [
+      for (final wlcWord in verbWords)
+        if (qumranConsonants(wlcWord.form) == tokenCons ||
+            qumranConsonants(wlcWord.form).endsWith(tokenCons))
+          wlcWord,
+    ];
+    final pool = formMatch.isNotEmpty ? formMatch : verbWords;
+    final counts = <String, int>{};
+    for (final wlcWord in pool) {
+      counts[wlcWord.morphology] = (counts[wlcWord.morphology] ?? 0) + 1;
+    }
+    final best = counts.entries
+        .reduce((a, b) => a.value >= b.value ? a : b)
+        .key;
+    final described = describeHebrewParsing(
+      best,
+      westminster: true,
+    ).join(' · ');
+    return described.isEmpty ? null : described;
+  }
+
+  String qumranPanelMorphology(Word word) {
+    if (word.morphology.isNotEmpty) {
+      if (word.morphology == 'Verbo') {
+        return qumranWlcVerbDescription(word) ?? word.morphology;
+      }
+      return word.morphology;
+    }
+    final code = selectedWordMorphology;
+    if (code != null && code.isNotEmpty) {
+      final described = describeHebrewParsing(
+        code,
+        westminster: true,
+      ).join(' · ');
+      if (described.isNotEmpty) return described;
+    }
+    // Ocorrência sem etiqueta no DSS (`NA`): usar a classe predominante
+    // do lexema nas ocorrências analisadas — a mesma classe que o
+    // Significado mostra (ex.: לְ -> Preposição).
+    if (selectedWordEdition == qumranEdition) {
+      var groups = const <String, Map<String, int>>{};
+      for (final key in qumranSkeletonKeys(
+        qumranConsonants(word.lemma.isNotEmpty ? word.lemma : word.form),
+      )) {
+        groups = qumranAnalyses[key] ?? const {};
+        if (groups.isNotEmpty) break;
+      }
+      final exactCounts = <String, int>{};
+      final allCounts = <String, int>{};
+      for (final entry in groups.entries) {
+        for (final lexemeEntry in entry.value.entries) {
+          allCounts[entry.key] =
+              (allCounts[entry.key] ?? 0) + lexemeEntry.value;
+          if (lexemeEntry.key == word.lemma) {
+            exactCounts[entry.key] =
+                (exactCounts[entry.key] ?? 0) + lexemeEntry.value;
+          }
+        }
+      }
+      final counts = exactCounts.isNotEmpty ? exactCounts : allCounts;
+      if (counts.isNotEmpty) {
+        final best = counts.entries.reduce(
+          (a, b) => a.value >= b.value ? a : b,
+        );
+        final label = best.key == 'art'
+            ? 'Artigo definido'
+            : qumranClassLabel(best.key);
+        const nuNames = {'sg': 'singular', 'pl': 'plural', 'du': 'dual'};
+        final numbers = qumranLexemeNumbers['${word.lemma}|${best.key}'];
+        String? number = numbers != null && numbers.length == 1
+            ? nuNames[numbers.first]
+            : null;
+        if (number == null) {
+          // Número pela forma correspondente no WLC (ex.: חיָיו -> sg).
+          final tokenCons = qumranConsonants(word.form);
+          final found = <String>{};
+          for (final wlcWord in qumranWlcWordsFor(word.lemma)) {
+            if (qumranConsonants(wlcWord.form) != tokenCons) continue;
+            final described = describeHebrewParsing(
+              wlcWord.morphology,
+              westminster: true,
+            ).join(' ');
+            if (described.contains('dual')) {
+              found.add('dual');
+            } else if (described.contains('plural')) {
+              found.add('plural');
+            } else if (described.contains('singular')) {
+              found.add('singular');
+            }
+          }
+          if (found.length == 1) number = found.first;
+        }
+        if (best.key == 'verb') {
+          final verbDescription = qumranWlcVerbDescription(word);
+          if (verbDescription != null) return verbDescription;
+        }
+        return number == null ? label : '$label · $number';
+      }
+    }
+    // Último recurso: código predominante do mesmo lexema no WLC.
+    var wlcWords = const <Word>[];
+    for (final key in qumranSkeletonKeys(
+      qumranConsonants(word.lemma.isNotEmpty ? word.lemma : word.form),
+    )) {
+      wlcWords = qumranWlcWordsFor(key);
+      if (wlcWords.isNotEmpty) break;
+    }
+    if (wlcWords.isNotEmpty) {
+      final tokenCons = qumranConsonants(word.form);
+      final formMatch = wlcWords
+          .where((wlcWord) => qumranConsonants(wlcWord.form) == tokenCons)
+          .toList();
+      final pool = formMatch.isNotEmpty ? formMatch : wlcWords;
+      final counts = <String, int>{};
+      for (final wlcWord in pool) {
+        counts[wlcWord.morphology] = (counts[wlcWord.morphology] ?? 0) + 1;
+      }
+      final best = counts.entries
+          .reduce((a, b) => a.value >= b.value ? a : b)
+          .key;
+      final described = describeHebrewParsing(
+        best,
+        westminster: true,
+      ).join(' · ');
+      if (described.isNotEmpty) return described;
+    }
+    return 'Morfologia não disponível para esta palavra.';
+  }
+
+  Widget qumranMeaningText(String meaning) {
+    final lines = meaning.split('\n');
+    return SelectableText.rich(
+      originalScriptTypography(
+        TextSpan(
+          children: [
+            for (final (i, line) in lines.indexed) ...[
+              if (i > 0) const TextSpan(text: '\n'),
+              if (line.indexOf(') ') > 0) ...[
+                TextSpan(
+                  text: line.substring(0, line.indexOf(') ') + 1),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                TextSpan(text: line.substring(line.indexOf(') ') + 1)),
+              ] else
+                TextSpan(text: line),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  String qumranFragmentLabel(String fragment) {
+    if (fragment.isEmpty) return '';
+    if (fragment == '?') return 'frag. ?';
+    if (fragment.startsWith('f')) return 'frag. ${fragment.substring(1)}';
+    return 'col. $fragment';
+  }
+
+  Map<String, List<QumranRecord>> qumranFragmentsFor(String sigla) {
+    final grouped = <String, List<QumranRecord>>{};
+    for (final record in qumranManuscripts[sigla] ?? const <QumranRecord>[]) {
+      final fragment = record.fragmentoLinha.split(':').first;
+      (grouped[fragment] ??= []).add(record);
+    }
+    return grouped;
+  }
+
+  Widget navBar(List<Widget> children) => Material(
+    color: const Color(0xffedf2e8),
+    child: SizedBox(
+      width: double.infinity,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: children,
+        ),
+      ),
+    ),
+  );
+
+  Widget editionSelector({
+    required String label,
+    required String tooltip,
+    required String selected,
+  }) => readingSelector<String>(
+    label: label,
+    tooltip: tooltip,
+    options: {
+      for (final bible in orderOnlineBibles(visibleOnlineBibles))
+        'online:${bible.id}',
+      ...visibleEditions,
+      ...enabledEditions,
+    },
+    selected: selected,
+    text: (name) {
+      if (!name.startsWith('online:')) {
+        return '${editionCode(name)} · $name';
+      }
+      final bible = onlineBibleById(name.substring(7));
+      return bible == null ? name : '${bible.code} · ${bible.name}';
+    },
+    onSelected: (name) => name.startsWith('online:')
+        ? selectOnlineEdition(name.substring(7))
+        : changeReadingEdition(name),
+  );
+
+  // Barra de navegação no estilo BibleWorks para o corpus de Qumran:
+  // QSM · manuscrito (livro) · coluna/fragmento (capítulo) · linha.
+  Widget qumranNavigation() {
+    final sigla = qumranManuscripts.keys.toList();
+    final selectedMs = qumranManuscript;
+    final fragments = selectedMs == null
+        ? const <String, List<QumranRecord>>{}
+        : qumranFragmentsFor(selectedMs);
+    final fragmentKeys = fragments.keys.toList();
+    final selectedFragment =
+        qumranFragment != null && fragmentKeys.contains(qumranFragment)
+        ? qumranFragment
+        : fragmentKeys.firstOrNull;
+    final lines = selectedFragment == null
+        ? const <QumranRecord>[]
+        : fragments[selectedFragment] ?? const <QumranRecord>[];
+    final lineNumber = (qumranLine ?? 1).clamp(
+      1,
+      lines.isEmpty ? 1 : lines.length,
+    );
+    final fragmentIndex = selectedFragment == null
+        ? -1
+        : fragmentKeys.indexOf(selectedFragment);
+    void goFragment(String? name) {
+      if (name == null) return;
+      setState(() {
+        qumranFragment = name;
+        qumranLine = 1;
+      });
+    }
+
+    final manuscriptIndex = selectedMs == null ? -1 : sigla.indexOf(selectedMs);
+    void goManuscript(String? name) {
+      if (name == null) return;
+      setState(() {
+        qumranManuscript = name;
+        qumranFragment = qumranFragmentsFor(name).keys.firstOrNull;
+        qumranLine = 1;
+      });
+    }
+
+    return navBar([
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        tooltip: chapterView ? 'Voltar à linha' : 'Mostrar fragmento inteiro',
+        isSelected: chapterView,
+        onPressed: selectedMs == null
+            ? null
+            : () {
+                setState(() => chapterView = !chapterView);
+                savePreferences();
+              },
+        icon: const Icon(Icons.menu_book_outlined),
+        selectedIcon: const Icon(Icons.menu_book),
+      ),
+      editionSelector(
+        label: 'QSM',
+        tooltip: 'Versão de pesquisa · $qumranEdition',
+        selected: qumranEdition,
+      ),
+      readingSelector<String>(
+        label: selectedMs == null ? 'Manuscrito' : qumranFullName(selectedMs),
+        tooltip: 'Selecionar manuscrito',
+        options: sigla,
+        selected: selectedMs,
+        text: qumranFullName,
+        onSelected: goManuscript,
+      ),
+      resultTool(
+        'Manuscrito anterior',
+        Icons.chevron_left,
+        manuscriptIndex > 0
+            ? () => goManuscript(sigla[manuscriptIndex - 1])
+            : null,
+      ),
+      resultTool(
+        'Próximo manuscrito',
+        Icons.chevron_right,
+        manuscriptIndex >= 0 && manuscriptIndex < sigla.length - 1
+            ? () => goManuscript(sigla[manuscriptIndex + 1])
+            : null,
+      ),
+      readingSelector<String>(
+        label: selectedFragment == null
+            ? 'Coluna'
+            : qumranFragmentLabel(selectedFragment),
+        tooltip: 'Selecionar coluna ou fragmento',
+        options: fragmentKeys,
+        selected: selectedFragment,
+        text: qumranFragmentLabel,
+        onSelected: (name) => setState(() {
+          qumranFragment = name;
+          qumranLine = 1;
+        }),
+      ),
+      resultTool(
+        'Fragmento anterior',
+        Icons.chevron_left,
+        fragmentIndex > 0
+            ? () => goFragment(fragmentKeys[fragmentIndex - 1])
+            : null,
+      ),
+      resultTool(
+        'Próximo fragmento',
+        Icons.chevron_right,
+        fragmentIndex >= 0 && fragmentIndex < fragmentKeys.length - 1
+            ? () => goFragment(fragmentKeys[fragmentIndex + 1])
+            : null,
+      ),
+      readingSelector<int>(
+        label: lineNumber.toString(),
+        tooltip: 'Selecionar linha',
+        options: [for (var i = 1; i <= lines.length; i++) i],
+        selected: lines.isEmpty ? null : lineNumber,
+        text: (number) => number.toString(),
+        onSelected: (number) => setState(() => qumranLine = number),
+      ),
+      resultTool(
+        'Linha anterior',
+        Icons.chevron_left,
+        lineNumber > 1
+            ? () => setState(() => qumranLine = lineNumber - 1)
+            : null,
+      ),
+      resultTool(
+        'Próxima linha',
+        Icons.chevron_right,
+        lineNumber < lines.length
+            ? () => setState(() => qumranLine = lineNumber + 1)
+            : null,
+      ),
+    ]);
+  }
+
   Widget readingNavigation(Verse? verse) {
+    if (readingEdition == qumranEdition && qumranRecords != null) {
+      return qumranNavigation();
+    }
     final index = editionEnabled(readingEdition)
         ? addressesFor(readingEdition)
         : const <String, Map<int, Map<int, Verse>>>{};
@@ -105272,110 +107067,77 @@ class _StudyScreenState extends State<StudyScreen>
         : (verses.keys.where((number) => number < verseNumber).toList()..sort())
               .lastOrNull;
     final previousVerse = verses[precedingVerse] ?? previousChapter;
-    return Material(
-      color: const Color(0xffedf2e8),
-      child: SizedBox(
-        width: double.infinity,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                tooltip: chapterView
-                    ? 'Voltar ao versículo'
-                    : 'Mostrar capítulo inteiro',
-                isSelected: chapterView,
-                onPressed: verse == null || verse.chapter.isEmpty
-                    ? null
-                    : () {
-                        setState(() => chapterView = !chapterView);
-                        savePreferences();
-                      },
-                icon: const Icon(Icons.menu_book_outlined),
-                selectedIcon: const Icon(Icons.menu_book),
-              ),
-              readingSelector<String>(
-                label: onlineReading && selectedOnlineBible != null
-                    ? selectedOnlineBible!.code
-                    : editionCode(edition),
-                tooltip: onlineReading && selectedOnlineBible != null
-                    ? 'Tradução online · ${selectedOnlineBible!.name}'
-                    : 'Versão de pesquisa · $edition',
-                options: {
-                  for (final bible in orderOnlineBibles(onlineBibles))
-                    'online:${bible.id}',
-                  ...visibleEditions,
-                  ...enabledEditions,
-                },
-                selected: onlineReading ? 'online:$onlineEditionId' : edition,
-                text: (name) {
-                  if (!name.startsWith('online:')) {
-                    return '${editionCode(name)} · $name';
-                  }
-                  final bible = onlineBibleById(name.substring(7));
-                  return bible == null ? name : '${bible.code} · ${bible.name}';
-                },
-                onSelected: (name) => name.startsWith('online:')
-                    ? selectOnlineEdition(name.substring(7))
-                    : changeReadingEdition(name),
-              ),
-              readingSelector<String>(
-                label: bookName ?? 'Livro',
-                tooltip: 'Selecionar livro',
-                options: index.keys,
-                selected: bookName,
-                text: (name) => name,
-                onSelected: (name) =>
-                    navigateReading(index[name]!.values.first.values.first),
-              ),
-              readingSelector<int>(
-                label: chapterNumber?.toString() ?? 'Capítulo',
-                tooltip: 'Selecionar capítulo',
-                options: chapters.keys,
-                selected: chapterNumber,
-                text: (number) => number.toString(),
-                onSelected: (number) =>
-                    navigateReading(chapters[number]!.values.first),
-              ),
-              resultTool(
-                'Capítulo anterior',
-                Icons.chevron_left,
-                previousChapter == null
-                    ? null
-                    : () => navigateReading(previousChapter),
-              ),
-              resultTool(
-                'Próximo capítulo',
-                Icons.chevron_right,
-                nextChapter == null ? null : () => navigateReading(nextChapter),
-              ),
-              readingSelector<int>(
-                label: verseNumber?.toString() ?? 'Versículo',
-                tooltip: 'Selecionar versículo',
-                options: verses.keys,
-                selected: verseNumber,
-                text: (number) => number.toString(),
-                onSelected: (number) => navigateReading(verses[number]!),
-              ),
-              resultTool(
-                'Versículo anterior',
-                Icons.chevron_left,
-                previousVerse == null
-                    ? null
-                    : () => navigateReading(previousVerse),
-              ),
-              resultTool(
-                'Próximo versículo',
-                Icons.chevron_right,
-                nextVerse == null ? null : () => navigateReading(nextVerse),
-              ),
-            ],
-          ),
-        ),
+    return navBar([
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        tooltip: chapterView
+            ? 'Voltar ao versículo'
+            : 'Mostrar capítulo inteiro',
+        isSelected: chapterView,
+        onPressed: verse == null || verse.chapter.isEmpty
+            ? null
+            : () {
+                setState(() => chapterView = !chapterView);
+                savePreferences();
+              },
+        icon: const Icon(Icons.menu_book_outlined),
+        selectedIcon: const Icon(Icons.menu_book),
       ),
-    );
+      editionSelector(
+        label: onlineReading && selectedOnlineBible != null
+            ? selectedOnlineBible!.code
+            : editionCode(edition),
+        tooltip: onlineReading && selectedOnlineBible != null
+            ? 'Tradução online · ${selectedOnlineBible!.name}'
+            : 'Versão de pesquisa · $edition',
+        selected: onlineReading ? 'online:$onlineEditionId' : edition,
+      ),
+      readingSelector<String>(
+        label: bookName ?? 'Livro',
+        tooltip: 'Selecionar livro',
+        options: index.keys,
+        selected: bookName,
+        text: (name) => name,
+        onSelected: (name) =>
+            navigateReading(index[name]!.values.first.values.first),
+      ),
+      readingSelector<int>(
+        label: chapterNumber?.toString() ?? 'Capítulo',
+        tooltip: 'Selecionar capítulo',
+        options: chapters.keys,
+        selected: chapterNumber,
+        text: (number) => number.toString(),
+        onSelected: (number) => navigateReading(chapters[number]!.values.first),
+      ),
+      resultTool(
+        'Capítulo anterior',
+        Icons.chevron_left,
+        previousChapter == null ? null : () => navigateReading(previousChapter),
+      ),
+      resultTool(
+        'Próximo capítulo',
+        Icons.chevron_right,
+        nextChapter == null ? null : () => navigateReading(nextChapter),
+      ),
+      readingSelector<int>(
+        label: verseNumber?.toString() ?? 'Versículo',
+        tooltip: 'Selecionar versículo',
+        options: verses.keys,
+        selected: verseNumber,
+        text: (number) => number.toString(),
+        onSelected: (number) => navigateReading(verses[number]!),
+      ),
+      resultTool(
+        'Versículo anterior',
+        Icons.chevron_left,
+        previousVerse == null ? null : () => navigateReading(previousVerse),
+      ),
+      resultTool(
+        'Próximo versículo',
+        Icons.chevron_right,
+        nextVerse == null ? null : () => navigateReading(nextVerse),
+      ),
+    ]);
   }
 
   Widget reading() => Column(
@@ -105594,320 +107356,6 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
-  String _qumranCleanGloss(String gloss) {
-    var cleaned = gloss.trim();
-    cleaned = cleaned.replaceFirst(
-      RegExp(
-        r'^(por implicação|literalmente|corretamente|intensivamente|propriamente|figurativamente|ou seja|isto é)[,:]?\s+',
-        caseSensitive: false,
-      ),
-      '',
-    );
-    cleaned = cleaned.replaceFirst(RegExp(r'^(um|uma|o|a|os|as)\s+', caseSensitive: false), '');
-    cleaned = cleaned.trim();
-    return cleaned;
-  }
-
-  List<String> _qumranSimplifyGlosses(List<String> glosses) {
-    final out = <String>[];
-    final seen = <String>{};
-    for (final gloss in glosses) {
-      final cleaned = _qumranCleanGloss(gloss);
-      if (cleaned.isEmpty) continue;
-      final key = normalize(cleaned);
-      if (key.isEmpty || seen.contains(key)) continue;
-      seen.add(key);
-      out.add(cleaned);
-    }
-    return out;
-  }
-
-  static const _qumranPronounGlosses = {
-    'todo', 'todos', 'toda', 'todas', 'ambos', 'ambas',
-    'nenhum', 'nenhuma', 'nada', 'ninguem', 'alguem',
-    'algum', 'alguma', 'alguns', 'algumas', 'qualquer', 'quaisquer',
-    'outro', 'outros', 'outra', 'outras', 'mesmo', 'mesma', 'mesmos', 'mesmas',
-  };
-
-  bool _qumranIsProperGloss(String gloss) {
-    final t = gloss.trim();
-    if (t.isEmpty) return false;
-    final first = t.characters.first;
-    return first.toUpperCase() == first && first.toLowerCase() != first;
-  }
-
-  bool _qumranKeepGlossForClass(String gloss, String klass) {
-    final single = normalize(gloss.trim());
-    if (single.isEmpty) return false;
-    if ((klass == 'adjv' || klass == 'subs') && _qumranPronounGlosses.contains(single)) {
-      return false;
-    }
-    if (klass == 'nmpr') return _qumranIsProperGloss(gloss);
-    if (klass == 'subs' && _qumranIsProperGloss(gloss)) return false;
-    // "louvar" was a known bad aggregate leak for some lemmas; keep only as verb.
-    if (single == 'louvar' && klass != 'verb') return false;
-    return true;
-  }
-
-  String _qumranClassFromWord(Word word) {
-    final m = word.morphology.trim();
-    if (m.isEmpty) return '';
-    final first = m.split('·').first.trim().toLowerCase();
-    // map label back to key
-    for (final e in _qumranSpNames.entries) {
-      if (e.value.toLowerCase() == first) return e.key;
-    }
-    return '';
-  }
-
-  List<String> qumranMeaningLines(Word word) {
-    final klass = _qumranClassFromWord(word);
-    if (klass == 'art') return const [];
-    final lemma = word.lemma.trim().isNotEmpty ? word.lemma.trim() : word.form.trim();
-    if (lemma.isEmpty) return const [];
-
-    // 1) UBS exact lemma match (vocalized) - numbered senses.
-    final entries = ubs.hebrew.lookup(Word(lemma, lemma, '', ''), aramaic: false);
-    final exact = entries
-        .where((e) => expandHebrewLigatures(e.lemma) == expandHebrewLigatures(lemma))
-        .toList();
-    final usable = exact.isNotEmpty ? exact : (entries.length == 1 ? entries : const []);
-    final senseLines = <String>[];
-    final seenSense = <String>{};
-    for (final entry in usable) {
-      for (final sense in entry.senses) {
-        final glosses = _qumranSimplifyGlosses([
-          for (final g in sense.glosses)
-            if (_qumranKeepGlossForClass(g, klass)) g,
-        ]);
-        if (glosses.isEmpty) continue;
-        final line = glosses.join('; ');
-        final key = normalize(line);
-        if (key.isEmpty || seenSense.contains(key)) continue;
-        // dedup by token subset against previous lines
-        final tokens = key.split(RegExp(r'[^a-z0-9]+')).where((t) => t.isNotEmpty).toSet();
-        final isSubset = seenSense.any((prev) {
-          final prevTokens = prev.split(RegExp(r'[^a-z0-9]+')).where((t) => t.isNotEmpty).toSet();
-          return tokens.isNotEmpty && tokens.difference(prevTokens).isEmpty;
-        });
-        if (isSubset) continue;
-        seenSense.add(key);
-        senseLines.add(line);
-      }
-      if (senseLines.isNotEmpty) break; // one matching entry is enough
-    }
-    if (senseLines.isNotEmpty) {
-      if (senseLines.length == 1) return [senseLines.first];
-      return [for (var i = 0; i < senseLines.length; i++) '${i + 1}) ${senseLines[i]}'];
-    }
-
-    // 2) Fallback: Wiktionary/Portuguese glosses via WLC strong codes for this lemma.
-    final wlcWords = qumranWlcWordsFor(lemma);
-    final glosses = <String>[];
-    final seen = <String>{};
-    for (final w in wlcWords) {
-      final code = strongKey(w.strong);
-      if (code.isEmpty) continue;
-      final wk = wiktionaryGlosses[code];
-      if (wk != null) {
-        for (final sense in wk) {
-          for (final g in _qumranSimplifyGlosses(sense.where((x) => _qumranKeepGlossForClass(x, klass)).toList())) {
-            final k = normalize(g);
-            if (k.isEmpty || seen.contains(k)) continue;
-            seen.add(k);
-            glosses.add(g);
-          }
-        }
-      }
-      final pg = portugueseGlosses[code];
-      if (pg != null) {
-        for (final g in _qumranSimplifyGlosses(pg.where((x) => _qumranKeepGlossForClass(x, klass)).toList())) {
-          final k = normalize(g);
-          if (k.isEmpty || seen.contains(k)) continue;
-          seen.add(k);
-          glosses.add(g);
-        }
-      }
-      if (glosses.isNotEmpty) break;
-    }
-    if (glosses.isEmpty) return const ['Significado não disponível para esta palavra no corpus.'];
-    return glosses.take(6).toList();
-  }
-
-  List<String> qumranSkeletonKeys(String value) {
-    final norm = normalize(expandHebrewLigatures(value));
-    if (norm.isEmpty) return const [];
-    final keys = <String>{norm};
-    final cons = qumranConsonants(value);
-    if (cons.isNotEmpty) keys.add(cons);
-    // common case: final/variant forms already normalized; also try stripped niqqud-like leftovers
-    final stripped = norm.replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
-    if (stripped.isNotEmpty) keys.add(stripped);
-    return keys.toList();
-  }
-
-  List<Word> qumranWlcWordsFor(String lemma) {
-    final targets = qumranSkeletonKeys(lemma).toSet();
-    if (targets.isEmpty) return const [];
-    final out = <Word>[];
-    final seen = <String>{};
-    for (final ed in library.wlcEditions) {
-      final verses = library.editions[ed];
-      if (verses == null) continue;
-      for (final verse in verses.values) {
-        for (final w in verse.words) {
-          final wKeys = qumranSkeletonKeys(w.lemma);
-          if (wKeys.any(targets.contains)) {
-            final sig = '${w.lemma}|${w.strong}|${w.morphology}';
-            if (seen.add(sig)) out.add(w);
-          }
-        }
-        if (out.length >= 60) return out;
-      }
-    }
-    return out;
-  }
-
-  static String expandHebrewLigatures(String value) => value
-      .replaceAll('שׁ', 'ש')
-      .replaceAll('שׂ', 'ש')
-      .replaceAll('ײַ', 'יי')
-      .replaceAll('אַ', 'א')
-      .replaceAll('אָ', 'א')
-      .replaceAll('אּ', 'א')
-      .replaceAll('בּ', 'ב')
-      .replaceAll('גּ', 'ג')
-      .replaceAll('דּ', 'ד')
-      .replaceAll('הּ', 'ה')
-      .replaceAll('וּ', 'ו')
-      .replaceAll('זּ', 'ז')
-      .replaceAll('טּ', 'ט')
-      .replaceAll('יּ', 'י')
-      .replaceAll('כּ', 'כ')
-      .replaceAll('לּ', 'ל')
-      .replaceAll('מּ', 'מ')
-      .replaceAll('נּ', 'נ')
-      .replaceAll('סּ', 'ס')
-      .replaceAll('ףּ', 'פ')
-      .replaceAll('פּ', 'פ')
-      .replaceAll('צּ', 'צ')
-      .replaceAll('קּ', 'ק')
-      .replaceAll('רּ', 'ר')
-      .replaceAll('שּ', 'ש')
-      .replaceAll('תּ', 'ת');
-
-  static String qumranConsonants(String value) =>
-      normalize(expandHebrewLigatures(value)).replaceAll(RegExp(r'[^a-z\u05d0-\u05ea]'), '');
-
-  static const _qumranSpNames = {
-    'art': 'Artigo',
-    'subs': 'Substantivo',
-    'nmpr': 'Nome próprio',
-    'adjv': 'Adjetivo',
-    'advb': 'Advérbio',
-    'prep': 'Preposição',
-    'conj': 'Conjunção',
-    'prps': 'Pronome pessoal',
-    'prde': 'Pronome demonstrativo',
-    'prin': 'Pronome interrogativo',
-    'inrg': 'Partícula interrogativa',
-    'nega': 'Negação',
-    'intj': 'Interjeição',
-    'verb': 'Verbo',
-    'ptcl': 'Partícula',
-    'numr': 'Numeral',
-  };
-
-  static const _qumranPsNames = {
-    'p1': '1ª pessoa',
-    'p2': '2ª pessoa',
-    'p3': '3ª pessoa',
-  };
-  static const _qumranGnNames = {
-    'm': 'masculino',
-    'f': 'feminino',
-    'c': 'comum',
-  };
-  static const _qumranNuNames = {
-    'sg': 'singular',
-    'pl': 'plural',
-    'du': 'dual',
-  };
-  static const _qumranVtNames = {
-    'perf': 'perfeito',
-    'impf': 'imperfeito',
-    'wayq': 'wayyiqtol',
-    'impv': 'imperativo',
-    'infa': 'infinitivo absoluto',
-    'infc': 'infinitivo construto',
-    'ptca': 'particípio ativo',
-    'ptcp': 'particípio passivo',
-  };
-  static const _qumranVsNames = {
-    'qal': 'qal',
-    'nif': 'nifal',
-    'piel': 'piel',
-    'pual': 'pual',
-    'hif': 'hifil',
-    'hof': 'hofal',
-    'hit': 'hitpael',
-    'hsht': 'histafel',
-  };
-
-  String qumranDssMorphology({
-    required String sp,
-    required String morph,
-    required String ps,
-    required String gn,
-    required String nu,
-    required String vt,
-    required String vs,
-  }) {
-    final spKey = sp.trim().toLowerCase();
-    if (spKey.isEmpty || spKey == 'na' || spKey == 'unknown') {
-      return '';
-    }
-    final label = _qumranSpNames[spKey] ?? sp.trim();
-    if (spKey == 'art') {
-      final artNu = _qumranNuNames[nu.trim().toLowerCase()];
-      return artNu == null || artNu.isEmpty ? 'Artigo definido' : 'Artigo definido · $artNu';
-    }
-    final parts = <String>[label];
-    if (spKey == 'verb') {
-      final stem = _qumranVsNames[vs.trim().toLowerCase()];
-      final tense = _qumranVtNames[vt.trim().toLowerCase()];
-      final person = _qumranPsNames[ps.trim().toLowerCase()];
-      final gender = _qumranGnNames[gn.trim().toLowerCase()];
-      final number = _qumranNuNames[nu.trim().toLowerCase()];
-      if (stem != null && stem.isNotEmpty) parts.add(stem);
-      if (tense != null && tense.isNotEmpty) parts.add(tense);
-      if (person != null && person.isNotEmpty) parts.add(person);
-      if (gender != null && gender.isNotEmpty) parts.add(gender);
-      if (number != null && number.isNotEmpty) parts.add(number);
-    } else {
-      final person = _qumranPsNames[ps.trim().toLowerCase()];
-      final gender = _qumranGnNames[gn.trim().toLowerCase()];
-      final number = _qumranNuNames[nu.trim().toLowerCase()];
-      if (person != null && person.isNotEmpty) parts.add(person);
-      if (gender != null && gender.isNotEmpty) parts.add(gender);
-      if (number != null && number.isNotEmpty) parts.add(number);
-    }
-    // If we only got the class label but DSS provided a raw morph code,
-    // append it as a fallback detail so the user still sees DSS morphology.
-    if (parts.length == 1 && morph.trim().isNotEmpty && morph.trim().toLowerCase() != 'na') {
-      parts.add(morph.trim());
-    }
-    return parts.join(' · ');
-  }
-
-  String qumranDssMorphologyForWord(Word word) {
-    // Word.morphology may already contain DSS morphology we built at tap time.
-    final m = word.morphology.trim();
-    if (m.isEmpty || m.toLowerCase() == 'na') return '';
-    // If it looks like our readable DSS morphology (contains known label) or any non-code text, accept it.
-    return m;
-  }
-
   // Painel central quando a edição ativa é Qumran: todos os textos do
   // corpus (inclusive os sem paralelo bíblico) lidos por manuscrito,
   // com palavras clicáveis para o painel de análise lexical.
@@ -105927,7 +107375,8 @@ class _StudyScreenState extends State<StudyScreen>
                 .where(
                   (record) =>
                       record.sigla == sigla &&
-                      normalize(record.textoPreservado).contains(qumranFilter),
+                      normalize('${record.textoPreservado} ${record.lex}')
+                          .contains(qumranFilter),
                 )
                 .length;
       final shown = counts.entries
@@ -105950,8 +107399,9 @@ class _StudyScreenState extends State<StudyScreen>
               '${record.sigla}|${record.fragmentoLinha.split(':').first}';
           counters[key] = (counters[key] ?? 0) + 1;
           hitLineNumbers.add(counters[key]!);
-          if (normalize('${record.sigla} ${record.textoPreservado}')
-              .contains(qumranFilter)) {
+          if (normalize(
+            '${record.sigla} ${record.textoPreservado} ${record.lex} ${record.morph}',
+          ).contains(qumranFilter)) {
             hitIndexes.add(i);
           }
         }
@@ -105987,7 +107437,7 @@ class _StudyScreenState extends State<StudyScreen>
               controller: qumranFilterInput,
               decoration: const InputDecoration(
                 prefixText: '• ',
-                labelText: 'Buscar em manuscritos e textos',
+                labelText: 'Buscar em manuscritos, texto, lema ou morfologia',
               ),
               onChanged: (value) =>
                   setState(() => qumranFilter = normalize(value)),
@@ -106017,8 +107467,13 @@ class _StudyScreenState extends State<StudyScreen>
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    onTap: () =>
-                        setState(() => qumranManuscript = record.sigla),
+                    onTap: () => setState(() {
+                      qumranManuscript = record.sigla;
+                      qumranFragment = qumranFragmentsFor(record.sigla)
+                          .keys
+                          .firstOrNull;
+                      qumranLine = 1;
+                    }),
                   );
                 },
               ),
@@ -106033,12 +107488,18 @@ class _StudyScreenState extends State<StudyScreen>
                 final entry = shown[index];
                 final hits = hitsFor(entry.key);
                 return ListTile(
-                  title: Text(entry.key),
+                  title: Text(qumranFullName(entry.key)),
                   subtitle: Text(
                     '${entry.value} linhas'
                     '${hits > 0 ? ' · $hits com o termo buscado' : ''}',
                   ),
-                  onTap: () => setState(() => qumranManuscript = entry.key),
+                  onTap: () => setState(() {
+                    qumranManuscript = entry.key;
+                    qumranFragment = qumranFragmentsFor(entry.key)
+                        .keys
+                        .firstOrNull;
+                    qumranLine = 1;
+                  }),
                 );
               },
             ),
@@ -106046,24 +107507,28 @@ class _StudyScreenState extends State<StudyScreen>
         ],
       );
     }
-    final manuscript = records
-        .where((record) => record.sigla == qumranManuscript)
-        .toList();
+    final fragments = qumranFragmentsFor(qumranManuscript!);
+    final fragmentKeys = fragments.keys.toList();
+    final selectedFragment =
+        qumranFragment != null && fragmentKeys.contains(qumranFragment)
+        ? qumranFragment
+        : fragmentKeys.firstOrNull;
+    final manuscript = selectedFragment == null
+        ? const <QumranRecord>[]
+        : fragments[selectedFragment] ?? const <QumranRecord>[];
     // Linha dentro da coluna/fragmento (referência tipo CD 1:1 do
-    // BibleWorks), contada na ordem dos registros do manuscrito.
-    final lineNumbers = <int>[];
-    final counters = <String, int>{};
-    for (final record in manuscript) {
-      final key = '${record.sigla}|${record.fragmentoLinha.split(':').first}';
-      counters[key] = (counters[key] ?? 0) + 1;
-      lineNumbers.add(counters[key]!);
-    }
-    String fragmentLabel(String fragmentoLinha) {
-      final fragment = fragmentoLinha.split(':').first;
-      if (fragment == '?') return 'frag. ?';
-      if (fragment.startsWith('f')) return 'frag. ${fragment.substring(1)}';
-      return 'col. $fragment';
-    }
+    // BibleWorks), numerada na ordem dos registros.
+    final lineNumbers = [for (var i = 1; i <= manuscript.length; i++) i];
+    String fragmentLabel(String fragmentoLinha) =>
+        qumranFragmentLabel(fragmentoLinha.split(':').first);
+    final selectedLine = (qumranLine ?? 1).clamp(
+      1,
+      manuscript.isEmpty ? 1 : manuscript.length,
+    );
+    final firstIndex = chapterView ? 0 : selectedLine - 1;
+    final visibleCount = manuscript.isEmpty
+        ? 0
+        : (chapterView ? manuscript.length : 1);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106075,11 +107540,16 @@ class _StudyScreenState extends State<StudyScreen>
               IconButton(
                 icon: const Icon(Icons.arrow_back),
                 tooltip: 'Manuscritos',
-                onPressed: () => setState(() => qumranManuscript = null),
+                onPressed: () => setState(() {
+                  qumranManuscript = null;
+                  qumranFragment = null;
+                  qumranLine = null;
+                }),
               ),
               Expanded(
                 child: Text(
-                  qumranManuscript!,
+                  'QST ${qumranFullName(qumranManuscript!)}'
+                  '${selectedFragment == null ? '' : ' $selectedFragment:$selectedLine'}',
                   style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w700,
@@ -106093,10 +107563,12 @@ class _StudyScreenState extends State<StudyScreen>
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-            itemCount: manuscript.length,
-            itemBuilder: (context, index) {
+            itemCount: visibleCount,
+            itemBuilder: (context, position) {
+              final index = firstIndex + position;
               final record = manuscript[index];
               final showHeading =
+                  !chapterView ||
                   index == 0 ||
                   manuscript[index - 1].fragmentoLinha.split(':').first !=
                       record.fragmentoLinha.split(':').first;
@@ -106122,74 +107594,87 @@ class _StudyScreenState extends State<StudyScreen>
                     ),
                     const SizedBox(height: 6),
                   ],
-                  Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Wrap(
-                      spacing: 6,
-                      runSpacing: 2,
-                      alignment: WrapAlignment.start,
-                      children: [
-                        Text(
-                          '${lineNumbers[index]}',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: Color(0xff8a8a7a),
-                          ),
-                        ),
-                        for (final (ti, token) in tokens.indexed)
-                          InkWell(
-                            onTap: () {
-                              String at(List<String> parts) =>
-                                  ti < parts.length ? parts[ti] : '';
-                              final lexParts = record.lex.split(RegExp(r'\s+'));
-                              final morphParts = record.morph.split(RegExp(r'\s+'));
-                              final spParts = record.sp.split(RegExp(r'\s+'));
-                              final psParts = record.ps.split(RegExp(r'\s+'));
-                              final gnParts = record.gn.split(RegExp(r'\s+'));
-                              final nuParts = record.nu.split(RegExp(r'\s+'));
-                              final vtParts = record.vt.split(RegExp(r'\s+'));
-                              final vsParts = record.vs.split(RegExp(r'\s+'));
-                              final lex = at(lexParts).trim();
-                              final morphCode = at(morphParts).trim();
-                              final dssMorph = qumranDssMorphology(
-                                sp: at(spParts).trim(),
-                                morph: morphCode,
-                                ps: at(psParts).trim(),
-                                gn: at(gnParts).trim(),
-                                nu: at(nuParts).trim(),
-                                vt: at(vtParts).trim(),
-                                vs: at(vsParts).trim(),
-                              );
-                              var core = token;
-                              for (
-                                var i = 0;
-                                i < 3 &&
-                                    core.length > 2 &&
-                                    'ובלהמשכ'.contains(core[0]);
-                                i++
-                              ) {
-                                core = core.substring(1);
-                              }
-                              final lemma = lex.isNotEmpty ? lex : core;
-                              inspectWord(
-                                verse,
-                                qumranEdition,
-                                Word(token, lemma, '', dssMorph),
-                                tapped: true,
-                              );
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 2,
-                                vertical: 2,
-                              ),
-                              child: originalScriptText(
-                                token,
-                                style: const TextStyle(fontSize: 18),
-                              ),
+                  Container(
+                    color: index + 1 == selectedLine
+                        ? const Color(0xffe6f2ee)
+                        : null,
+                    child: Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 2,
+                        alignment: WrapAlignment.start,
+                        children: [
+                          Text(
+                            '${lineNumbers[index]}'
+                            '${record.reconstrucao == 'sim' ? ' [reconstrução]' : ''}'
+                            '${record.incerteza.isEmpty ? '' : ' (${record.incerteza})'}',
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: Color(0xff8a8a7a),
                             ),
                           ),
-                      ],
+                          for (final (ti, token) in tokens.indexed)
+                            Builder(
+                              builder: (context) {
+                                final morph =
+                                    ti < record.morph.split(' ').length
+                                    ? record.morph.split(' ')[ti]
+                                    : '';
+                                final rawLex = ti < record.lex.split(' ').length
+                                    ? record.lex.split(' ')[ti]
+                                    : '';
+                                // Lexema deslocado em relação ao token
+                                // (ex.: `אל` com `לְ`): ignorar lexema e
+                                // morfologia dessa ocorrência.
+                                final lexValid =
+                                    rawLex.isNotEmpty &&
+                                    qumranLexemeFitsToken(token, rawLex);
+                                final lex = lexValid ? rawLex : '';
+                                final word = Word(
+                                  token,
+                                  lex.isEmpty ? token : lex,
+                                  '',
+                                  lexValid ? qumranMorphology(record, ti) : '',
+                                );
+                                return Tooltip(
+                                  message: [
+                                    token,
+                                    if (lex.isNotEmpty) lex,
+                                    if (lexValid && morph.isNotEmpty) morph,
+                                  ].join(' · '),
+                                  child: MouseRegion(
+                                    cursor: SystemMouseCursors.click,
+                                    onEnter: (_) => inspectWord(
+                                      verse,
+                                      qumranEdition,
+                                      word,
+                                      tapped: false,
+                                    ),
+                                    child: InkWell(
+                                      onTap: () => inspectWord(
+                                        verse,
+                                        qumranEdition,
+                                        word,
+                                        tapped: true,
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 2,
+                                          vertical: 2,
+                                        ),
+                                        child: originalScriptText(
+                                          token,
+                                          style: const TextStyle(fontSize: 18),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -106207,21 +107692,15 @@ class _StudyScreenState extends State<StudyScreen>
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
     if (readingEdition == qumranEdition) return qumranContent();
     final highlight = activeHighlight();
-    // Default order restored from the pre-fix web edition: after the
-    // online translations, the local editions follow the testament —
-    // AT: WLC, BHT, Septuaginta, Bíblia Grega Transliterada;
-    // NT: Novo Testamento Bizantino, Bíblia Grega Transliterada.
+    // Ordem padrão na web: traduções online primeiro (NAA, NASB20) e
+    // depois as edições locais —
+    // AT: WLC → BHT → Septuaginta → BGT;
+    // NT: Novo Testamento Bizantino → BGT.
     // A customized selection (readingEditions) keeps its own order.
     final versions = readingEditions == null && onlineBibles.isNotEmpty
         ? (isNewTestamentVerse(verse)
                   ? [rp2005Edition, bgtEdition]
-                  : [
-                      wlcEdition,
-                      qumranEdition,
-                      bhtEdition,
-                      lxtEdition,
-                      bgtEdition,
-                    ])
+                  : [wlcEdition, bhtEdition, lxtEdition, bgtEdition])
               .where(editionEnabled)
               .toList()
         : visibleEditions;
@@ -107285,6 +108764,214 @@ class _StudyScreenState extends State<StudyScreen>
                 : word.lemma,
           )
         : null;
+    String? qumranMeaning;
+    // Artigo não tem Significado: "Artigo definido" é a morfologia.
+    final isQumranArticle =
+        word != null &&
+        selectedWordEdition == qumranEdition &&
+        word.morphology.split(' · ').first == 'Artigo definido';
+    if (word != null && selectedWordEdition == qumranEdition) {
+      final klassLabel = word.morphology.split(' · ').first;
+      if (klassLabel == 'Artigo definido') {
+        qumranMeaning = null;
+      } else {
+        // Agrupar por lexema+classe (nunca pela forma de superfície com
+        // sufixos, e nunca pela classe `NA`). Se o lexema vocalizado da
+        // ocorrência é conhecido, restringir a ele; senão, listar as
+        // análises do esqueleto consonantal, uma linha por lexema+classe.
+        final currentKlass =
+            qumranClassNames.entries
+                .where((entry) => entry.value == klassLabel)
+                .firstOrNull
+                ?.key ??
+            qumranKlassFromWestminster(selectedWordMorphology ?? '');
+        final lemmaKey = qumranConsonants(
+          word.lemma.isNotEmpty ? word.lemma : word.form,
+        );
+        final tokenKey = qumranConsonants(word.form);
+        var groups = const <String, Map<String, int>>{};
+        for (final key in [
+          ...qumranSkeletonKeys(lemmaKey),
+          ...qumranSkeletonKeys(tokenKey),
+        ]) {
+          groups = qumranAnalyses[key] ?? const {};
+          if (groups.isNotEmpty) break;
+        }
+        final candidates = <({String klass, String lexeme, int count})>[
+          for (final entry in groups.entries)
+            for (final lexemeEntry in entry.value.entries)
+              if (lexemeEntry.value >= 3 ||
+                  entry.key == currentKlass ||
+                  (lexemeEntry.key == word.lemma && lexemeEntry.value >= 2))
+                (
+                  klass: entry.key,
+                  lexeme: lexemeEntry.key,
+                  count: lexemeEntry.value,
+                ),
+        ];
+        // Primeira opção: a vocalização de Abegg para esta ocorrência
+        // (lexema exato) na classe exibida na Morfologia. As demais
+        // vocalizações do mesmo esqueleto consonantal seguem depois,
+        // para quem discordar da escolha; o mesmo lexema vocalizado
+        // não se repete em outra classe (seria duplicado).
+        final predominantByLexeme = <String, String>{};
+        String predominantOf(String lexeme) => predominantByLexeme.putIfAbsent(
+          lexeme,
+          () => qumranPredominantClass(lexeme).klass,
+        );
+        final morphologyLabel = qumranPanelMorphology(word).split(' · ').first;
+        final morphologyKlass = morphologyLabel == 'Artigo definido'
+            ? 'art'
+            : qumranClassNames.entries
+                      .where((entry) => entry.value == morphologyLabel)
+                      .firstOrNull
+                      ?.key ??
+                  '';
+        final keepKlassForLemma = morphologyKlass.isNotEmpty
+            ? morphologyKlass
+            : (currentKlass.isNotEmpty
+                  ? currentKlass
+                  : predominantOf(word.lemma));
+        final ordered = [...candidates]
+          ..sort((a, b) {
+            final aLemma = a.lexeme == word.lemma ? 0 : 1;
+            final bLemma = b.lexeme == word.lemma ? 0 : 1;
+            if (aLemma != bLemma) return aLemma - bLemma;
+            final aMorph = a.klass == morphologyKlass ? 0 : 1;
+            final bMorph = b.klass == morphologyKlass ? 0 : 1;
+            if (aMorph != bMorph) return aMorph - bMorph;
+            final aVocal =
+                a.klass == currentKlass || a.klass == predominantOf(a.lexeme)
+                ? 0
+                : 1;
+            final bVocal =
+                b.klass == currentKlass || b.klass == predominantOf(b.lexeme)
+                ? 0
+                : 1;
+            if (aVocal != bVocal) return aVocal - bVocal;
+            return b.count - a.count;
+          });
+        final lines = <String>[];
+        final maxByLexeme = <String, int>{};
+        for (final candidate in ordered) {
+          if (candidate.count > (maxByLexeme[candidate.lexeme] ?? 0)) {
+            maxByLexeme[candidate.lexeme] = candidate.count;
+          }
+        }
+        final emittedGlossTokens = <Set<String>>[];
+        // Uma linha por classe gramatical (não repetir "Substantivo
+        // (סֵפֶר)" várias vezes para o mesmo esqueleto/lexema).
+        final emittedClasses = <String>{};
+        for (final candidate in ordered.take(8)) {
+          // Mesmo lexema vocalizado, outra classe: duplicado.
+          if (candidate.lexeme == word.lemma &&
+              keepKlassForLemma.isNotEmpty &&
+              candidate.klass != keepKlassForLemma) {
+            continue;
+          }
+          // Lexema predominantemente verbal não ganha linha de
+          // substantivo com fragmentos de sentidos verbais.
+          if (candidate.klass == 'subs') {
+            final predominant = qumranPredominantClass(candidate.lexeme);
+            if (predominant.klass == 'verb' && predominant.permille >= 600) {
+              continue;
+            }
+          }
+          // Classe residual do mesmo lexema (<2% da classe dominante)
+          // é ruído de etiquetagem, não uma leitura alternativa.
+          if (candidate.klass != currentKlass &&
+              candidate.count < 0.02 * (maxByLexeme[candidate.lexeme] ?? 0)) {
+            continue;
+          }
+          var glosses = qumranGlossesFor(candidate.lexeme, candidate.klass);
+          if (glosses.isEmpty) continue;
+          // A linha segue a classe predominante do lexema no WLC
+          // (≥60% dos usos) quando os sentidos são os mesmos ou a
+          // ocorrência não tem etiqueta própria: sentidos de outra
+          // classe não ficam sob o rótulo errado (ex.: advérbio sob
+          // Substantivo em יַחַד).
+          var displayKlass = candidate.klass;
+          if (candidate.klass != 'art') {
+            final predominant = qumranPredominantClass(candidate.lexeme);
+            if (predominant.klass.isNotEmpty &&
+                predominant.klass != candidate.klass &&
+                predominant.permille >= 600) {
+              final predominantGlosses = qumranGlossesFor(
+                candidate.lexeme,
+                predominant.klass,
+              );
+              if (predominantGlosses.join('\n') == glosses.join('\n') ||
+                  candidate.klass != currentKlass) {
+                displayKlass = predominant.klass;
+                glosses = predominantGlosses;
+              }
+            }
+          }
+          if (glosses.isEmpty) continue;
+          if (emittedClasses.contains(displayKlass)) continue;
+          // Glosas já mostradas (mesmo esqueleto, outra vocalização):
+          // subconjunto de linha anterior é duplicado.
+          final glossTokens = {
+            for (final gloss in glosses)
+              for (final token in gloss.split(';')) token.trim().toLowerCase(),
+          };
+          if (emittedGlossTokens.any(
+            (emitted) => emitted.containsAll(glossTokens),
+          )) {
+            continue;
+          }
+          emittedClasses.add(displayKlass);
+          emittedGlossTokens.add(glossTokens);
+          final numbered = [
+            for (final (i, gloss) in glosses.take(6).indexed)
+              '${i + 1}) $gloss',
+          ].join('; ');
+          final line =
+              '${qumranClassLabel(displayKlass)} (${candidate.lexeme}) $numbered';
+          if (!lines.contains(line)) lines.add(line);
+        }
+        if (lines.isEmpty) {
+          // Sem análise no DSS para este lexema: procurar no WLC
+          // pelo lexema/esqueleto, preferindo o Wikcionário.
+          var fallbackWords = const <Word>[];
+          for (final key in [
+            ...qumranSkeletonKeys(lemmaKey),
+            ...qumranSkeletonKeys(tokenKey),
+          ]) {
+            fallbackWords = qumranWlcWordsFor(key);
+            if (fallbackWords.isNotEmpty) break;
+          }
+          final byLemma = <String, int>{};
+          for (final wlcWord in fallbackWords) {
+            final lemma = expandHebrewLigatures(wlcWord.lemma);
+            byLemma[lemma] = (byLemma[lemma] ?? 0) + 1;
+          }
+          final lemmas = byLemma.keys.toList()
+            ..sort((a, b) => byLemma[b]!.compareTo(byLemma[a]!));
+          final fallbackClasses = <String>{};
+          for (final lemma in lemmas.take(4)) {
+            final klass = qumranPredominantClass(lemma).klass;
+            if (klass.isEmpty) continue;
+            if (fallbackClasses.contains(klass)) continue;
+            final glosses = qumranGlossesFor(
+              lemma,
+              klass,
+              preferWiktionary: true,
+            );
+            if (glosses.isEmpty) continue;
+            fallbackClasses.add(klass);
+            final numbered = [
+              for (final (i, gloss) in glosses.take(6).indexed)
+                '${i + 1}) $gloss',
+            ].join('; ');
+            lines.add('${qumranClassLabel(klass)} ($lemma) $numbered');
+          }
+        }
+        qumranMeaning = lines.isEmpty
+            ? 'Significado não disponível para esta palavra no corpus.'
+            : lines.join('\n');
+      }
+    }
     final meaningSections = lexicalStemGroups(
       wiktionarySensesForWord ??
           [
@@ -107333,11 +109020,12 @@ class _StudyScreenState extends State<StudyScreen>
     // Latin script only: "Infinitivo: sympiptō" (no Greek letter).
 
     String lexicalSpelling(String original, {String? vocalized}) {
-      if (!selectedTransliteration) return original;
-      if (!isHebrew) return transliterateGreek(original);
+      final form = original.replaceAll(RegExp(r'[,\s]+$'), '');
+      if (!selectedTransliteration) return form;
+      if (!isHebrew) return transliterateGreek(form);
       return vocalized != null && vocalized.isNotEmpty
           ? vocalized
-          : transliterateHebrewConsonants(original);
+          : transliterateHebrewConsonants(form);
     }
 
     final greekCitation =
@@ -107640,32 +109328,17 @@ class _StudyScreenState extends State<StudyScreen>
                       ),
                     if (selectedWordEdition == qumranEdition) ...[
                       const Divider(height: 24),
-                      Text(
-                        'Morfologia',
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
+                      heading('Morfologia', size: 18),
                       const SizedBox(height: 6),
-                      SelectableText(
-                        word.morphology.trim().isEmpty
-                            ? (selectedWordMorphology?.trim().isNotEmpty == true
-                                  ? selectedWordMorphology!.trim()
-                                  : 'Morfologia não disponível para esta palavra no corpus.')
-                            : word.morphology.trim(),
-                      ),
+                      SelectableText(qumranPanelMorphology(word)),
                     ] else if (customMorphology != null) ...[
                       const Divider(height: 24),
-                      Text(
-                        'Morfologia da forma',
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
+                      heading('Morfologia', size: 18),
                       const SizedBox(height: 6),
                       SelectableText(customMorphology),
                     ] else ...[
                       const Divider(height: 24),
-                      Text(
-                        'Morfologia da forma',
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
+                      heading('Morfologia', size: 18),
                       const SizedBox(height: 6),
                       if (readings.isNotEmpty) ...[
                         for (final reading in readings)
@@ -107709,28 +109382,19 @@ class _StudyScreenState extends State<StudyScreen>
                               word.morphology,
                         ),
                     ],
-                    if (selectedWordEdition == qumranEdition) ...[
-                      if (qumranMeaningLines(word).isNotEmpty) ...[
-                        const Divider(height: 24),
-                        Text(
-                          'Significado',
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
-                        const SizedBox(height: 6),
-                        SelectableText(qumranMeaningLines(word).join('\n')),
-                      ],
-                    ] else if (customMeaning != null ||
-                        (!useCustomLexicon &&
-                            meaningSections.any(
-                              (section) => section.groups.isNotEmpty,
-                            ))) ...[
+                    if (!isQumranArticle &&
+                        (qumranMeaning != null ||
+                            customMeaning != null ||
+                            (!useCustomLexicon &&
+                                meaningSections.any(
+                                  (section) => section.groups.isNotEmpty,
+                                )))) ...[
                       const Divider(height: 24),
-                      Text(
-                        'Significado',
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
+                      heading('Significado', size: 18),
                       const SizedBox(height: 6),
-                      if (customMeaning != null)
+                      if (qumranMeaning != null)
+                        qumranMeaningText(qumranMeaning)
+                      else if (customMeaning != null)
                         SelectableText(customMeaning)
                       else
                         SelectableText.rich(
