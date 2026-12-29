@@ -101543,6 +101543,8 @@ class _StudyScreenState extends State<StudyScreen>
       // de imediato; o catálogo ao vivo da API.Bible as substitui
       // quando responde.
       onlineBibles = OnlineBible.fallbackCatalog;
+      onlineEditionId ??= onlineBibles.first.id;
+      onlineReading = true;
       OnlineBible.catalog().then((catalog) {
         if (!mounted || catalog.isEmpty) return;
         setState(() {
@@ -101696,6 +101698,7 @@ class _StudyScreenState extends State<StudyScreen>
       final referenceParam = uri.queryParameters['reference'];
       if (editionParam != null && editionEnabled(editionParam)) {
         edition = editionParam;
+        onlineReading = false;
       }
       if (referenceParam != null) {
         reference = referenceParam;
@@ -108924,7 +108927,7 @@ class _StudyScreenState extends State<StudyScreen>
           emittedGlossTokens.add(glossTokens);
           final numbered = [
             for (final (i, gloss) in glosses.take(6).indexed)
-              '${i + 1}) $gloss',
+              RegExp(r'^\d+\)\s').hasMatch(gloss) ? gloss : '${i + 1}) $gloss',
           ].join('; ');
           final line =
               '${qumranClassLabel(displayKlass)} (${candidate.lexeme}) $numbered';
@@ -108962,7 +108965,9 @@ class _StudyScreenState extends State<StudyScreen>
             fallbackClasses.add(klass);
             final numbered = [
               for (final (i, gloss) in glosses.take(6).indexed)
-                '${i + 1}) $gloss',
+                RegExp(r'^\d+\)\s').hasMatch(gloss)
+                    ? gloss
+                    : '${i + 1}) $gloss',
             ].join('; ');
             lines.add('${qumranClassLabel(klass)} ($lemma) $numbered');
           }
