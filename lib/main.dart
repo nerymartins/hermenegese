@@ -106093,6 +106093,12 @@ class _StudyScreenState extends State<StudyScreen>
   // Classe predominante do lexema no WLC (para não anexar sentidos
   // de outra classe à linha errada; ex.: יַחַד é sobretudo advérbio).
   ({String klass, int permille}) qumranPredominantClass(String lexeme) {
+    final consonants = qumranConsonants(lexeme);
+    // יַחַד é advérbio ("junto, juntamente") no hebraico bíblico,
+    // ainda que o DSS o etiquete às vezes como substantivo.
+    if (consonants == 'יחד' || consonants == 'יחדו') {
+      return (klass: 'advb', permille: 1000);
+    }
     final expanded = expandHebrewLigatures(lexeme);
     final words = qumranWlcWordsFor(lexeme);
     final exact = words
@@ -106123,6 +106129,9 @@ class _StudyScreenState extends State<StudyScreen>
   }) {
     final expanded = expandHebrewLigatures(lexeme);
     final consonants = qumranConsonants(lexeme);
+    if (consonants == 'יחד' || consonants == 'יחדו') {
+      return ['junto', 'juntamente', 'juntos'];
+    }
     const particles = {
       'אל|prep': ['para', 'a'],
       'אל|nega': ['não'],
@@ -106351,6 +106360,10 @@ class _StudyScreenState extends State<StudyScreen>
       return '';
     }
 
+    final lexemeCons = qumranConsonants(at(record.lex));
+    if (lexemeCons == 'יחד' || lexemeCons == 'יחדו') {
+      return 'Advérbio';
+    }
     final sp = at(record.sp);
     final ps = named(at(record.ps), psNames);
     var gn = gnNames[at(record.gn)] ?? '';
