@@ -106999,9 +106999,35 @@ class _StudyScreenState extends State<StudyScreen>
                                           value: lex,
                                           child: Text('Copiar lema $lex'),
                                         ),
+                                      // Nova opção: pesquisar o lema ou o token
+                                      if (token.isNotEmpty)
+                                        PopupMenuItem(
+                                          value: 'pesquisar:$token',
+                                          child: Text('Pesquisar $token'),
+                                        ),
+                                      if (lex.isNotEmpty && lex != token)
+                                        PopupMenuItem(
+                                          value: 'pesquisar:$lex',
+                                          child: Text('Pesquisar lema $lex'),
+                                        ),
                                     ],
                                   );
-                                  if (chosen != null) copyTerm(chosen);
+                                  if (chosen != null) {
+                                    // Se for opção de pesquisa, foca o campo de comando
+                                    if (chosen.startsWith('pesquisar:')) {
+                                      final query = chosen.substring('pesquisar:'.length);
+                                      setState(() {
+                                        search.text = query;
+                                        mode = SearchMode.strong;
+                                        // Se houver Strong number, já foca o campo;
+                                        // caso contrário o usuário pode digitar mais.
+                                      });
+                                      commandInput.selection = TextSelection.collapsed(offset: 0);
+                                      commandFocus.requestFocus();
+                                    } else {
+                                      copyTerm(chosen);
+                                    }
+                                  }
                                 }
 
                                 return Tooltip(
@@ -107015,6 +107041,19 @@ class _StudyScreenState extends State<StudyScreen>
                                         showCopyMenu(details.globalPosition),
                                     onLongPressStart: (details) =>
                                         showCopyMenu(details.globalPosition),
+                                    onDoubleTap: () {
+                                      // Double-click: pesquisa o token como Strong
+                                      final strong = token;
+                                      setState(() {
+                                        search.text = strong;
+                                        mode = SearchMode.strong;
+                                      });
+                                      commandInput.selection = TextSelection(
+                                        baseOffset: 0,
+                                        extentOffset: 0,
+                                      );
+                                      commandFocus.requestFocus();
+                                    },
                                     child: MouseRegion(
                                       cursor: SystemMouseCursors.click,
                                       onEnter: (_) => inspectWord(
@@ -107030,6 +107069,19 @@ class _StudyScreenState extends State<StudyScreen>
                                           word,
                                           tapped: true,
                                         ),
+                                        onDoubleTap: () {
+                                          // Double-click inside InkWell também
+                                          final strong = token;
+                                          setState(() {
+                                            search.text = strong;
+                                            mode = SearchMode.strong;
+                                          });
+                                          commandInput.selection = TextSelection(
+                                            baseOffset: 0,
+                                            extentOffset: 0,
+                                          );
+                                          commandFocus.requestFocus();
+                                        },
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 2,
