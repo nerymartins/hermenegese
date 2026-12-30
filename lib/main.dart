@@ -101469,7 +101469,7 @@ class _StudyScreenState extends State<StudyScreen>
   bool reverseResults = false;
   bool highlightResults = true;
   Set<String> resultKeys = {};
-  bool _searchAllEditions = false;
+  final Set<String> searchEditions = {};
   static const fontFamilies = {
     'system': 'Do sistema',
     'serif': 'Com serifa',
@@ -101795,6 +101795,17 @@ class _StudyScreenState extends State<StudyScreen>
           data['searchEdition'] as String?,
         );
         if (editionEnabled(savedEdition)) edition = savedEdition!;
+        if (data['searchEditions'] case final List saved) {
+          searchEditions
+            ..clear()
+            ..addAll(
+              saved
+                  .whereType<String>()
+                  .map(currentEditionName)
+                  .whereType<String>()
+                  .where(editionEnabled),
+            );
+        }
         if (data['readingEditions'] case final List selected) {
           readingEditions = selected
               .whereType<String>()
@@ -101844,6 +101855,7 @@ class _StudyScreenState extends State<StudyScreen>
       'showAnalysisPanel': showAnalysisPanel,
       'stackedPanels': stackedPanels,
       'searchEdition': edition,
+      'searchEditions': searchEditions.toList(),
       'readingEditions': readingEditions,
       'disabledEditions': disabledEditions.toList(),
       'reading': {
@@ -102051,8 +102063,7 @@ class _StudyScreenState extends State<StudyScreen>
           }
         }
       }
-      final targets =
-          <String, ({String sigla, String fragment, int line})>{};
+      final targets = <String, ({String sigla, String fragment, int line})>{};
       final verses = buildQumranEdition(qumranRecords!, targets: targets);
       if (verses.isEmpty) return;
       qumranTargets = targets;
@@ -103279,19 +103290,13 @@ class _StudyScreenState extends State<StudyScreen>
     if (!hasActiveSearch) {
       results = [];
     } else {
-      // Determine target editions for search
-      List<String> targetEditions = [];
-      if (_searchAllEditions) {
-        targetEditions = enabledEditions.toList();
-        if (targetEditions.isEmpty) {
-          // results already []
-        }
-      } else {
-        if (!editionEnabled(edition)) {
-          // results already []
-        } else {
-          targetEditions = [edition];
-        }
+      // Determine target editions for search: the editions checked in
+      // "Versões da pesquisa"; with none checked, the active edition.
+      List<String> targetEditions = searchEditions
+          .where(editionEnabled)
+          .toList();
+      if (targetEditions.isEmpty && editionEnabled(edition)) {
+        targetEditions = [edition];
       }
 
       // If we have target editions, compute results merged across them
@@ -103305,13 +103310,17 @@ class _StudyScreenState extends State<StudyScreen>
               book: book,
               within: limits?.contains,
             );
-            for (final v in per) merged.putIfAbsent(v.key, () => v);
+            for (final v in per) {
+              merged.putIfAbsent('$ed\u0000${v.key}', () => v);
+            }
           } else if (mode == SearchMode.passage &&
               SearchCommand.isExplicit(search.text)) {
             try {
               final per = SearchCommand.parse(search.text)
                   .search(library, ed, book: book, within: limits?.contains);
-              for (final v in per) merged.putIfAbsent(v.key, () => v);
+              for (final v in per) {
+                merged.putIfAbsent('$ed\u0000${v.key}', () => v);
+              }
             } on FormatException {
               // ignore
             }
@@ -103324,7 +103333,9 @@ class _StudyScreenState extends State<StudyScreen>
               mode: mode,
               book: book,
             );
-            for (final v in per) merged.putIfAbsent(v.key, () => v);
+            for (final v in per) {
+              merged.putIfAbsent('$ed\u0000${v.key}', () => v);
+            }
           }
         }
         results = merged.values.toList();
@@ -104379,6 +104390,17 @@ class _StudyScreenState extends State<StudyScreen>
     commandFocus.requestFocus();
   }
 
+  List<String> get activeSearchEditions {
+    final chosen = searchEditions.where(editionEnabled).toList();
+    if (chosen.isNotEmpty) return chosen;
+    return editionEnabled(edition) ? [edition] : <String>[];
+  }
+
+  String get activeSearchEditionSummary {
+    final active = activeSearchEditions;
+    return active.isEmpty ? edition : active.map(editionCode).join(' + ');
+  }
+
   Widget searchToolsBar() => Padding(
     padding: const EdgeInsets.only(top: 6),
     child: Column(
@@ -104451,39 +104473,26 @@ class _StudyScreenState extends State<StudyScreen>
         Row(
           children: [
             Expanded(
-              child: DropdownButton<String>(
-                value: edition,
-                isExpanded: true,
-                isDense: true,
-                underline: const SizedBox.shrink(),
-                style: const TextStyle(fontSize: 12, color: ink),
-                items: [
-                  const DropdownMenuItem<String>(
-                    value: '__all__',
-                    child: Text('Todas as versões'),
+              child: Tooltip(
+                message:
+                    'Escolher versões da pesquisa: '
+                    '${activeSearchEditions.isEmpty ? edition : activeSearchEditions.join(' · ')}',
+                child: OutlinedButton.icon(
+                  onPressed: configureSearchEdition,
+                  icon: const Icon(Icons.tune, size: 14),
+                  label: Text(
+                    'Versões: $activeSearchEditionSummary',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12, color: ink),
                   ),
-                  for (final name in {...visibleEditions, ...enabledEditions})
-                    DropdownMenuItem(
-                      value: name,
-                      child: Text(
-                        name == qumranEdition
-                            ? 'QSM / ${editionCode(name)}'
-                            : 'WTT / ${editionCode(name)}',
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-                onChanged: (name) {
-                  if (name == null) return;
-                  if (name == '__all__') {
-                    setState(() => _searchAllEditions = true);
-                  } else {
-                    setState(() {
-                      edition = name;
-                      _searchAllEditions = false;
-                    });
-                  }
-                },
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    alignment: Alignment.centerLeft,
+                  ),
+                ),
               ),
             ),
             PopupMenuButton<String>(
@@ -104785,6 +104794,31 @@ class _StudyScreenState extends State<StudyScreen>
     };
     final prefixWord = Word(lemma, lemma, '', morphology);
     inspectWord(verse, source, prefixWord, tapped: true);
+  }
+
+  void searchQumranToken(String query) {
+    setState(() {
+      edition = qumranEdition;
+      final chosen = searchEditions.where(editionEnabled).toSet();
+      if (chosen.isEmpty ||
+          (chosen.length == 1 && chosen.contains(qumranEdition))) {
+        searchEditions
+          ..clear()
+          ..addAll(
+            [qumranEdition, wlcEdition, bhtEdition].where(editionEnabled),
+          );
+      }
+      search.text = query;
+      command = null;
+      mode = SearchMode.passage;
+      commandInput.text = query;
+      highlightResults = true;
+      book = null;
+      limits = null;
+      updateSelection();
+    });
+    saveSearchPreference();
+    tabs.animateTo(0);
   }
 
   void searchReadingText(String source, String query) {
@@ -105132,34 +105166,88 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Future<void> configureSearchEdition() async {
-    final selected = await showDialog<String>(
+    final options = <String>[
+      if (editionEnabled(qumranEdition)) qumranEdition,
+      ...enabledEditions.where((name) => name != qumranEdition),
+    ];
+    final selected = searchEditions.where(editionEnabled).toSet();
+    if (selected.isEmpty && editionEnabled(edition)) selected.add(edition);
+    final chosen = await showDialog<Set<String>>(
       context: context,
-      builder: (context) => SimpleDialog(
-        title: const Text('Edição ativa de pesquisa'),
-        children: [
-          for (final name in {...visibleEditions, ...enabledEditions})
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(context, name),
-              child: Row(
-                children: [
-                  Icon(
-                    name == edition
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_unchecked,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: const Text('Versões da pesquisa'),
+          content: SizedBox(
+            width: 460,
+            height: 420,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Marque uma ou mais versões: Qumran, Bíblia e outros '
+                  'textos hebraicos aparecem juntos nos resultados.',
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: ListView(
+                    children: [
+                      for (final name in options)
+                        CheckboxListTile(
+                          dense: true,
+                          value: selected.contains(name),
+                          title: Text(
+                            name == qumranEdition
+                                ? 'QSM · $name'
+                                : 'WTT · $name',
+                          ),
+                          subtitle: name == wlcEdition || name == bhtEdition
+                              ? const Text('Texto hebraico')
+                              : null,
+                          onChanged: (value) => refresh(() {
+                            if (value == true) {
+                              selected.add(name);
+                            } else {
+                              selected.remove(name);
+                            }
+                          }),
+                        ),
+                    ],
                   ),
-                  const SizedBox(width: 12),
-                  Flexible(
-                    child: Text(name == lxtEdition ? 'LXT · $name' : name),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-        ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => refresh(() {
+                selected
+                  ..clear()
+                  ..addAll(options);
+              }),
+              child: const Text('Todas'),
+            ),
+            TextButton(
+              onPressed: () => refresh(selected.clear),
+              child: const Text('Limpar'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, selected),
+              child: const Text('Aplicar'),
+            ),
+          ],
+        ),
       ),
     );
-    if (!mounted || selected == null || selected == edition) return;
+    if (!mounted || chosen == null) return;
     setState(() {
-      edition = selected;
+      searchEditions
+        ..clear()
+        ..addAll(chosen);
+      if (chosen.isNotEmpty) edition = chosen.first;
       book = null;
       limits = null;
       updateSelection();
@@ -107022,19 +107110,10 @@ class _StudyScreenState extends State<StudyScreen>
                                     // Se for opção de pesquisa, executa a busca
                                     // imediatamente no texto qumran.
                                     if (chosen.startsWith('pesquisar:')) {
-                                      final query = chosen.substring('pesquisar:'.length);
-                                      setState(() {
-                                        search.text = query;
-                                        command = null;
-                                        mode = SearchMode.passage;
-                                        commandInput.text = query;
-                                        highlightResults = true;
-                                        book = null;
-                                        limits = null;
-                                        updateSelection();
-                                      });
-                                      saveSearchPreference();
-                                      tabs.animateTo(0);
+                                      final query = chosen.substring(
+                                        'pesquisar:'.length,
+                                      );
+                                      searchQumranToken(query);
                                     } else {
                                       copyTerm(chosen);
                                     }
@@ -107052,25 +107131,7 @@ class _StudyScreenState extends State<StudyScreen>
                                         showCopyMenu(details.globalPosition),
                                     onLongPressStart: (details) =>
                                         showCopyMenu(details.globalPosition),
-                                    onDoubleTap: () {
-                                      // Double-click: executa a busca no corpus
-                                      // qumran (passagem, incluindo manuscritos
-                                      // sem referência bíblica) e vai à pesquisa.
-                                      setState(() {
-                                        edition = qumranEdition;
-                                        _searchAllEditions = false;
-                                        search.text = token;
-                                        command = null;
-                                        mode = SearchMode.passage;
-                                        commandInput.text = token;
-                                        highlightResults = true;
-                                        book = null;
-                                        limits = null;
-                                        updateSelection();
-                                      });
-                                      saveSearchPreference();
-                                      tabs.animateTo(0);
-                                    },
+                                    onDoubleTap: () => searchQumranToken(token),
                                     child: MouseRegion(
                                       cursor: SystemMouseCursors.click,
                                       onEnter: (_) => inspectWord(
@@ -107086,23 +107147,8 @@ class _StudyScreenState extends State<StudyScreen>
                                           word,
                                           tapped: true,
                                         ),
-                                        onDoubleTap: () {
-                                          // Double-click inside InkWell também
-                                          setState(() {
-                                            edition = qumranEdition;
-                                            _searchAllEditions = false;
-                                            search.text = token;
-                                            command = null;
-                                            mode = SearchMode.passage;
-                                            commandInput.text = token;
-                                            highlightResults = true;
-                                            book = null;
-                                            limits = null;
-                                            updateSelection();
-                                          });
-                                          saveSearchPreference();
-                                          tabs.animateTo(0);
-                                        },
+                                        onDoubleTap: () =>
+                                            searchQumranToken(token),
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 2,
