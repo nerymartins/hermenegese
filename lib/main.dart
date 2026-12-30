@@ -106360,10 +106360,6 @@ class _StudyScreenState extends State<StudyScreen>
       return '';
     }
 
-    final lexemeCons = qumranConsonants(at(record.lex));
-    if (lexemeCons == 'יחד' || lexemeCons == 'יחדו') {
-      return 'Advérbio';
-    }
     final sp = at(record.sp);
     final ps = named(at(record.ps), psNames);
     var gn = gnNames[at(record.gn)] ?? '';
@@ -106380,7 +106376,7 @@ class _StudyScreenState extends State<StudyScreen>
     final effectiveSp = spNames.containsKey(sp)
         ? sp
         : (vs.isNotEmpty || vt.isNotEmpty ? 'verb' : '');
-    final name = effectiveSp != '' ? spNames[effectiveSp] ?? '' : 'Verbo';
+    var name = effectiveSp != '' ? spNames[effectiveSp] ?? '' : 'Verbo';
     if (effectiveSp == 'verb' || !spNames.containsKey(sp)) {
       return [
         name,
@@ -106393,19 +106389,33 @@ class _StudyScreenState extends State<StudyScreen>
           ? 'Artigo definido'
           : 'Artigo definido · $articleNu';
     }
+    // Quando a etiqueta do DSS destoa da classe predominante do
+    // mesmo lexema no WLC (ex.: יַחַד marcado como substantivo mas
+    // usado como advérbio em quase todo o hebraico bíblico), corrige
+    // a classe exibida para não rotular errado a morfologia.
+    final lexeme = at(record.lex);
+    final predominant = qumranPredominantClass(lexeme);
+    var displaySp = effectiveSp;
+    if (predominant.klass.isNotEmpty &&
+        predominant.klass != effectiveSp &&
+        predominant.permille >= 700 &&
+        qumranClassNames.containsKey(predominant.klass)) {
+      displaySp = predominant.klass;
+      name = qumranClassLabel(displaySp);
+      if (displaySp != 'subs' && displaySp != 'adjv' && displaySp != 'nmpr') {
+        return name;
+      }
+    }
     var state = '';
-    if (effectiveSp == 'subs' ||
-        effectiveSp == 'adjv' ||
-        effectiveSp == 'nmpr') {
+    if (displaySp == 'subs' || displaySp == 'adjv' || displaySp == 'nmpr') {
       final tokens = record.textoPreservado.split(RegExp(r'\s+'));
       final token = index >= 0 && index < tokens.length
           ? tokens[index]
-          : at(record.lex);
-      final lexeme = at(record.lex);
+          : lexeme;
       final wlc = qumranWlcNominalDetails(
         token.isEmpty ? lexeme : token,
         lexeme.isEmpty ? token : lexeme,
-        effectiveSp,
+        displaySp,
       );
       if (gn.isEmpty) gn = wlc.gender;
       if (nu.isEmpty) nu = wlc.number;
