@@ -571,39 +571,97 @@ Future<List<QumranRecord>> loadQumranRecords() async {
 
 const qumranEdition = 'Textos de Qumran · ETCBC/DSS';
 
-/// Edição Qumran tratada como texto bíblico: linhas com referência
-/// bíblica (ex.: "Gen 1:28") agrupadas por versículo canônico em
-/// português, para aparecer no painel de leitura e na pesquisa como
-/// qualquer outra edição. Linhas sem referência ficam só no painel
-/// de navegação de manuscritos.
+/// Edição Qumran pesquisável: linhas com referência bíblica
+/// (ex.: "Gen 1:28") agrupadas por versículo canônico em português e
+/// as demais linhas como ocorrências do próprio manuscrito
+/// ("1QS 1:1"), para que a pesquisa encontre também os textos não
+/// bíblicos. A ordem dos livros bíblicos é sempre a canônica.
 Future<Map<String, Verse>> loadQumranEdition() async =>
     buildQumranEdition(await loadQumranRecords());
 
-Map<String, Verse> buildQumranEdition(List<QumranRecord> records) {
+final _qumranReferencePattern = RegExp(r'^(.*) (\d+):(\d+)$');
+
+({String book, int chapter, int verse})? _canonicalRefParts(
+  String reference,
+) {
+  final match = _qumranReferencePattern.firstMatch(reference);
+  if (match == null) return null;
+  final chapter = int.tryParse(match.group(2)!);
+  final verse = int.tryParse(match.group(3)!);
+  if (chapter == null || verse == null) return null;
+  return (book: match.group(1)!, chapter: chapter, verse: verse);
+}
+
+Map<String, Verse> buildQumranEdition(
+  List<QumranRecord> records, {
+  Map<String, ({String sigla, String fragment, int line})>? targets,
+}) {
   // versículo -> manuscrito -> linhas, na ordem do corpus: cada
   // manuscrito vira um parágrafo corrido, como um texto no BibleWorks.
   final grouped = <String, Map<String, List<String>>>{};
   final canonicalRefs = <String, String>{};
+  final extras = <String, Verse>{};
+  final lineCounters = <String, int>{};
   final pattern = RegExp(r'^(\S+)\s+(\d+):(\d+)$');
   for (final record in records) {
+    final fragment = record.fragmentoLinha.split(':').first;
+    final counterKey = '${record.sigla}|$fragment';
+    final line = lineCounters[counterKey] = (lineCounters[counterKey] ?? 0) + 1;
+    final target = (sigla: record.sigla, fragment: fragment, line: line);
     final match = pattern.firstMatch(record.referenciaBiblica.trim());
-    if (match == null) continue;
-    final book = biblicalBook(match.group(1)!);
-    if (book == null) continue;
-    final canonical = '$book ${match.group(2)}:${match.group(3)}';
-    final key = normalize(canonical);
-    (grouped[key] ??= {})[record.sigla] ??= [];
-    grouped[key]![record.sigla]!.add(record.textoPreservado);
-    canonicalRefs[key] = canonical;
+    final book = match == null ? null : biblicalBook(match.group(1)!);
+    if (match != null && book != null) {
+      final canonical = '$book ${match.group(2)}:${match.group(3)}';
+      final key = normalize(canonical);
+      (grouped[key] ??= {})[record.sigla] ??= [];
+      grouped[key]![record.sigla]!.add(record.textoPreservado);
+      canonicalRefs[key] = canonical;
+      targets?.putIfAbsent(key, () => target);
+    } else {
+      final label = fragment == '?'
+          ? 'frag. ?'
+          : fragment.startsWith('f')
+          ? 'frag. ${fragment.substring(1)}'
+          : fragment;
+      final reference = '${record.sigla} $label:$line';
+      final key = normalize(reference);
+      if (!extras.containsKey(key)) {
+        extras[key] = Verse(reference, record.textoPreservado);
+        targets?[key] = target;
+      }
+    }
   }
+  final bookIndex = {
+    for (final (index, name) in canonicalBibleBooks.indexed)
+      normalize(name): index,
+  };
+  final canonicalKeys = grouped.keys.toList()
+    ..sort((a, b) {
+      final ra = _canonicalRefParts(canonicalRefs[a]!);
+      final rb = _canonicalRefParts(canonicalRefs[b]!);
+      if (ra == null || rb == null) return a.compareTo(b);
+      final ba = bookIndex[normalize(ra.book)] ?? canonicalBibleBooks.length;
+      final bb = bookIndex[normalize(rb.book)] ?? canonicalBibleBooks.length;
+      final byBook = ba.compareTo(bb);
+      if (byBook != 0) return byBook;
+      if (ba == canonicalBibleBooks.length) {
+        final byName = normalize(ra.book).compareTo(normalize(rb.book));
+        if (byName != 0) return byName;
+      }
+      final byChapter = ra.chapter.compareTo(rb.chapter);
+      if (byChapter != 0) return byChapter;
+      return ra.verse.compareTo(rb.verse);
+    });
   return {
-    for (final entry in grouped.entries)
-      entry.key: Verse(
-        canonicalRefs[entry.key]!,
+    for (final key in canonicalKeys)
+      key: Verse(
+        canonicalRefs[key]!,
         [
-          for (final ms in entry.value.entries) '${ms.key} ${ms.value.join(' ')}',
+          for (final ms in grouped[key]!.entries)
+            '${ms.key} ${ms.value.join(' ')}',
         ].join('\n\n'),
       ),
+    ...extras,
   };
 }
 

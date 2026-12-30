@@ -365,6 +365,9 @@ class _StudyScreenState extends State<StudyScreen>
   String? qumranFragment;
   int? qumranLine;
   Map<String, List<QumranRecord>> qumranManuscripts = {};
+  // Destino no leitor de manuscritos para cada chave da edição Qumran
+  // pesquisável (inclui as linhas sem referência bíblica).
+  Map<String, ({String sigla, String fragment, int line})> qumranTargets = {};
   // Esqueleto consonantal do lema -> classe DSS -> lexema -> ocorrências.
   // Registros sem classe (`NA`) não entram: `NA` é ausência de análise
   // morfológica no corpus, não uma classe gramatical.
@@ -102048,8 +102051,11 @@ class _StudyScreenState extends State<StudyScreen>
           }
         }
       }
-      final verses = buildQumranEdition(qumranRecords!);
+      final targets =
+          <String, ({String sigla, String fragment, int line})>{};
+      final verses = buildQumranEdition(qumranRecords!, targets: targets);
       if (verses.isEmpty) return;
+      qumranTargets = targets;
       qumranManuscripts = grouped;
       qumranAnalyses = analyses;
       qumranTokenNumbers = tokenNumbers;
@@ -107047,9 +107053,12 @@ class _StudyScreenState extends State<StudyScreen>
                                     onLongPressStart: (details) =>
                                         showCopyMenu(details.globalPosition),
                                     onDoubleTap: () {
-                                      // Double-click: executa a busca no texto
-                                      // qumran (passagem) e muda para a aba de busca.
+                                      // Double-click: executa a busca no corpus
+                                      // qumran (passagem, incluindo manuscritos
+                                      // sem referência bíblica) e vai à pesquisa.
                                       setState(() {
+                                        edition = qumranEdition;
+                                        _searchAllEditions = false;
                                         search.text = token;
                                         command = null;
                                         mode = SearchMode.passage;
@@ -107080,6 +107089,8 @@ class _StudyScreenState extends State<StudyScreen>
                                         onDoubleTap: () {
                                           // Double-click inside InkWell também
                                           setState(() {
+                                            edition = qumranEdition;
+                                            _searchAllEditions = false;
                                             search.text = token;
                                             command = null;
                                             mode = SearchMode.passage;
@@ -107387,6 +107398,14 @@ class _StudyScreenState extends State<StudyScreen>
       reference = verse.key;
       selectedWord = null;
       inspectedEdition = null;
+      if (readingEdition == qumranEdition) {
+        final target = qumranTargets[verse.key];
+        if (target != null) {
+          qumranManuscript = target.sigla;
+          qumranFragment = target.fragment;
+          qumranLine = target.line;
+        }
+      }
     });
     savePreferences();
   }
