@@ -88,6 +88,8 @@ enum StudyTool {
   verseLists('Gerenciador de listas de versículos'),
   vocabulary('Gerenciador de listas de palavras'),
   contexts('Encontrar palavras relacionadas (KWIC)'),
+  relatedVerses('Encontrar versículos relacionados (RVT)'),
+  relatedPhrases('Encontrar frases relacionadas (PMT)'),
   atlas('Atlas bíblico'),
   syntax('Busca sintática'),
   flashcards('Cartões de vocabulário'),
@@ -183,6 +185,8 @@ const studyMenus = [
     StudyTool.vocabulary,
     StudyTool.verseLists,
     StudyTool.contexts,
+    StudyTool.relatedVerses,
+    StudyTool.relatedPhrases,
     StudyTool.report,
     MenuGroup('Leitura do texto', [StudyTool.synopsis, StudyTool.interlinear]),
     MenuGroup('Importação e exportação', [
@@ -103638,6 +103642,209 @@ class _StudyScreenState extends State<StudyScreen>
     );
   }
 
+  static const _relatedStopWords = {
+    'que',
+    'para',
+    'com',
+    'uma',
+    'dos',
+    'das',
+    'por',
+    'como',
+    'mais',
+    'seu',
+    'sua',
+    'eles',
+    'elas',
+    'nao',
+    'lhe',
+    'era',
+    'sao',
+    'entao',
+    'quando',
+    'onde',
+    'sobre',
+    'entre',
+    'depois',
+    'antes',
+    'tambem',
+    'pela',
+    'pelo',
+    'pelos',
+    'pelas',
+    'mas',
+    'nem',
+    'aos',
+    'the',
+    'and',
+    'that',
+    'with',
+    'from',
+    'this',
+    'his',
+    'her',
+    'for',
+    'are',
+    'was',
+    'were',
+    'you',
+    'not',
+    'και',
+    'ο',
+    'η',
+    'το',
+    'των',
+    'εν',
+    'εις',
+    'τον',
+    'την',
+    'τα',
+    'της',
+    'του',
+    'οι',
+    'αι',
+    'δε',
+    'γαρ',
+    'μη',
+    'ου',
+    'ως',
+  };
+
+  Set<String> _verseTerms(Verse verse) {
+    if (verse.words.isNotEmpty) {
+      final lemmas = verse.words
+          .map((word) => word.lemmaKey)
+          .where((key) => key.length >= 2)
+          .toSet();
+      if (lemmas.isNotEmpty) return lemmas;
+    }
+    return verse.tokens
+        .where(
+          (token) => token.length >= 2 && !_relatedStopWords.contains(token),
+        )
+        .toSet();
+  }
+
+  Future<void> _showRelated(
+    String title,
+    List<({Verse verse, int score})> ranked,
+  ) async {
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: SizedBox(
+          width: 520,
+          height: 460,
+          child: ranked.isEmpty
+              ? const Center(
+                  child: Text('Nenhum resultado relacionado encontrado.'),
+                )
+              : ListView.builder(
+                  itemCount: ranked.length,
+                  itemBuilder: (context, index) {
+                    final item = ranked[index];
+                    return ListTile(
+                      dense: true,
+                      title: Text(item.verse.reference),
+                      subtitle: Text(
+                        item.verse.text,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: Text(
+                        '${item.score}',
+                        style: const TextStyle(fontSize: 12, color: accent),
+                      ),
+                      onTap: () => Navigator.pop(context, item.verse.reference),
+                    );
+                  },
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fechar'),
+          ),
+        ],
+      ),
+    );
+    if (mounted && chosen != null) {
+      openReference(chosen, preferredEdition: readingEdition);
+    }
+  }
+
+  Future<void> showRelatedVerses() async {
+    final verse = currentVerse;
+    if (verse == null) {
+      message('Selecione um versículo na leitura.');
+      return;
+    }
+    final terms = _verseTerms(verse);
+    if (terms.isEmpty) {
+      message('Sem palavras suficientes para encontrar versículos.');
+      return;
+    }
+    final corpus = library.editions[readingEdition] ?? const <String, Verse>{};
+    final minimum = terms.length >= 3 ? 2 : 1;
+    final ranked = <({Verse verse, int score})>[];
+    for (final candidate in corpus.values) {
+      if (candidate.key == verse.key) continue;
+      final candidateTerms = _verseTerms(candidate);
+      final score = terms.where(candidateTerms.contains).length;
+      if (score >= minimum) ranked.add((verse: candidate, score: score));
+    }
+    ranked.sort((a, b) {
+      final byScore = b.score.compareTo(a.score);
+      return byScore != 0 ? byScore : a.verse.key.compareTo(b.verse.key);
+    });
+    await _showRelated(
+      'Encontrar versículos relacionados (RVT) · ${verse.reference}',
+      ranked.take(80).toList(),
+    );
+  }
+
+  Future<void> showRelatedPhrases() async {
+    final verse = currentVerse;
+    if (verse == null) {
+      message('Selecione um versículo na leitura.');
+      return;
+    }
+    final tokens = verse.tokens.where((token) => token.length >= 2).toList();
+    final phrases = <String>{};
+    for (final width in const [2, 3]) {
+      for (var i = 0; i + width <= tokens.length; i++) {
+        final phrase = tokens.sublist(i, i + width).join(' ');
+        if (!_relatedStopWords.contains(tokens[i]) ||
+            !_relatedStopWords.contains(tokens[i + width - 1])) {
+          phrases.add(phrase);
+        }
+      }
+    }
+    if (phrases.isEmpty) {
+      message('Sem frases suficientes para comparar.');
+      return;
+    }
+    final corpus = library.editions[readingEdition] ?? const <String, Verse>{};
+    final ranked = <({Verse verse, int score})>[];
+    for (final candidate in corpus.values) {
+      if (candidate.key == verse.key) continue;
+      var score = 0;
+      for (final phrase in phrases) {
+        if (candidate.textKey.contains(phrase)) score++;
+      }
+      if (score > 0) ranked.add((verse: candidate, score: score));
+    }
+    ranked.sort((a, b) {
+      final byScore = b.score.compareTo(a.score);
+      return byScore != 0 ? byScore : a.verse.key.compareTo(b.verse.key);
+    });
+    await _showRelated(
+      'Encontrar frases relacionadas (PMT) · ${verse.reference}',
+      ranked.take(80).toList(),
+    );
+  }
+
   void showSearchReport() {
     showDialog<void>(
       context: context,
@@ -103883,6 +104090,10 @@ class _StudyScreenState extends State<StudyScreen>
         showSyntax();
       case StudyTool.contexts:
         showContexts();
+      case StudyTool.relatedVerses:
+        showRelatedVerses();
+      case StudyTool.relatedPhrases:
+        showRelatedPhrases();
       case StudyTool.vocabulary:
         showVocabulary();
       case StudyTool.importLxt:
