@@ -374,7 +374,6 @@ class _StudyScreenState extends State<StudyScreen>
   // Registros sem classe (`NA`) não entram: `NA` é ausência de análise
   // morfológica no corpus, não uma classe gramatical.
   Map<String, Map<String, Map<String, int>>> qumranAnalyses = {};
-  // Número gramatical observado em ocorrências analisadas do DSS,
   // para completar a morfologia quando a ocorrência não traz `nu`.
   Map<String, Set<String>> qumranTokenNumbers = {};
   Map<String, Set<String>> qumranLexemeNumbers = {};
@@ -106335,7 +106334,50 @@ class _StudyScreenState extends State<StudyScreen>
     if (tokenCons.isEmpty || lexCons.isEmpty) return false;
     if (tokenCons == lexCons) return true;
     if (lexCons.length < 2) return false;
-    return tokenCons.startsWith(lexCons) || tokenCons.endsWith(lexCons);
+    if (tokenCons.startsWith(lexCons) || tokenCons.endsWith(lexCons)) {
+      return true;
+    }
+    // Token é o tema do lexema (forma truncada/sufixo subtraído).
+    if (tokenCons.length >= 2 && lexCons.startsWith(tokenCons)) return true;
+    // Final fraca do lexema (ה/א/י/ו) substituída no token por sufixo
+    // flexional/pronominal: עָשָׂה→עֲשׂוֹת (infinitivo construto),
+    // מַעֲשֶׂה→מַעֲשַׂי (sufixo pronominal). Sem isto a etiqueta do DSS
+    // é descartada e o painel reconstruía a classe errada.
+    const weakFinals = {'ה', 'א', 'י', 'ו'};
+    if (lexCons.length >= 3 &&
+        weakFinals.contains(lexCons[lexCons.length - 1])) {
+      final stem = lexCons.substring(0, lexCons.length - 1);
+      if (stem.length >= 2 && tokenCons.startsWith(stem)) {
+        final suffix = tokenCons.substring(stem.length);
+        const endings = {
+          'ות',
+          'ת',
+          'ה',
+          'י',
+          'יו',
+          'יך',
+          'יה',
+          'יהם',
+          'יהן',
+          'ו',
+          'ם',
+          'ן',
+          'ינו',
+          'יכה',
+          'כם',
+          'כן',
+          'הם',
+          'הן',
+          'נו',
+          'ני',
+          'את',
+          'תי',
+          'הו',
+        };
+        if (endings.contains(suffix)) return true;
+      }
+    }
+    return false;
   }
 
   String qumranMorphology(QumranRecord record, int index) {
@@ -106435,16 +106477,50 @@ class _StudyScreenState extends State<StudyScreen>
         : (vs.isNotEmpty || vt.isNotEmpty ? 'verb' : '');
     var name = effectiveSp != '' ? spNames[effectiveSp] ?? '' : 'Verbo';
     if (effectiveSp == 'verb' || !spNames.containsKey(sp)) {
+      // Verbo: especificação completa conforme o tipo. Infinitivo não
+      // tem pessoa/gênero/número ("Verbo · singular" é equívoco);
+      // particípio não tem pessoa; finito exige estema, conjugação,
+      // pessoa e número (gênero, exceto 1ª pessoa). O que faltar no
+      // DSS completa-se pelo uso correspondente no WLC.
+      final isInfinitive = vt.startsWith('Infinitivo');
+      final isParticiple = vt.startsWith('Particípio');
+      final finiteComplete =
+          vs.isNotEmpty &&
+          vt.isNotEmpty &&
+          ps.isNotEmpty &&
+          nu.isNotEmpty &&
+          (gn.isNotEmpty || ps == '1ª pessoa');
+      final verbComplete =
+          vs.isNotEmpty &&
+          vt.isNotEmpty &&
+          (isInfinitive ||
+              (isParticiple && gn.isNotEmpty && nu.isNotEmpty) ||
+              finiteComplete);
+      if (!verbComplete) {
+        final tokens = record.textoPreservado.split(RegExp(r'\s+'));
+        final token = index >= 0 && index < tokens.length
+            ? tokens[index]
+            : at(record.lex);
+        final lexemeAt = at(record.lex);
+        final described = qumranWlcVerbDescription(
+          Word(token, lexemeAt.isEmpty ? token : lexemeAt, '', ''),
+        );
+        if (described != null) return described;
+      }
       return [
         name,
-        [vs, vt, ps, gn, nu].where((part) => part.isNotEmpty).join(', '),
+        [
+          vs,
+          vt,
+          if (!isInfinitive && !isParticiple) ps,
+          if (!isInfinitive) gn,
+          if (!isInfinitive) nu,
+        ].where((part) => part.isNotEmpty).join(', '),
       ].where((part) => part.isNotEmpty).join(' · ');
     }
     if (sp == 'art') {
-      final articleNu = numberFor(index + 1);
-      return articleNu.isEmpty
-          ? 'Artigo definido'
-          : 'Artigo definido · $articleNu';
+      // O número é do substantivo seguinte, não do artigo.
+      return 'Artigo definido';
     }
     // Quando a etiqueta do DSS destoa da classe predominante do
     // mesmo lexema no WLC (ex.: יַחַד marcado como substantivo mas
@@ -106557,35 +106633,120 @@ class _StudyScreenState extends State<StudyScreen>
         .key;
     // Código MorphHB do WLC já traz o prefixo H/A (ex.: HVqp3ms),
     // então não é o formato Westminster minúsculo (vqp3ms).
-    final described = describeHebrewParsing(best).join(' · ');
-    return described.isEmpty ? null : described;
+    final described = hebrewMorphologyLine(word.form, best);
+    return described.isEmpty || described == best ? null : described;
+  }
+
+  // Etiqueta verbal completa? Estema + (infinitivo | particípio com
+  // gênero/número | conjugação finita com pessoa e número). Um número
+  // ou gênero isolado ("Verbo · singular") é equívoco, não descrição.
+  static bool _isCompleteVerbLabel(String label) {
+    const stems = [
+      'Qal',
+      'Nifal',
+      'Piel',
+      'Pual',
+      'Hifil',
+      'Hofal',
+      'Hitpael',
+      'Peal',
+      'Pael',
+      'Peil',
+      'Afél',
+      'Hafél',
+      'Shafél',
+      'Safél',
+      'Hitpeel',
+      'Hitpaal',
+      'Ithpeel',
+      'Ithpaal',
+      'Polel',
+      'Polal',
+      'Hitpolel',
+      'Poel',
+      'Poal',
+      'Palel',
+      'Pulal',
+      'Pilpel',
+      'Polpal',
+      'Hitpalpel',
+      'Nitpael',
+      'Pealal',
+      'Pilel',
+      'Hotpaal',
+      'Tifil',
+      'Hishtafel',
+      'Nitpalel',
+      'Nitpoel',
+      'Hitpoel',
+    ];
+    if (!stems.any(label.contains)) return false;
+    bool hasNumber() =>
+        label.contains('singular') ||
+        label.contains('plural') ||
+        label.contains('dual');
+    if (label.contains('Infinitivo')) return true;
+    if (label.contains('Particípio')) return hasNumber();
+    return label.contains('pessoa') && hasNumber();
+  }
+
+  // Remove pessoa/gênero/número de etiqueta de infinitivo (que nunca
+  // os tem): "Verbo · Qal, Infinitivo construto, singular" →
+  // "Verbo · Qal, Infinitivo construto".
+  static String _cleanInfinitiveLabel(String label) {
+    if (!label.contains('Infinitivo')) return label;
+    const drop = {
+      '1ª pessoa',
+      '2ª pessoa',
+      '3ª pessoa',
+      'masculino',
+      'feminino',
+      'gênero comum',
+      'ambos os gêneros',
+      'singular',
+      'plural',
+      'dual',
+    };
+    final head = label.split('·').first.trim();
+    final kept = [
+      for (final part in label.split('·').skip(1))
+        for (final token in part.split(','))
+          if (!drop.contains(token.trim())) token.trim(),
+    ].where((part) => part.isNotEmpty).toList();
+    return kept.isEmpty ? head : '$head · ${kept.join(', ')}';
   }
 
   String qumranPanelMorphology(Word word) {
     if (word.morphology.isNotEmpty) {
-      if (word.morphology == 'Verbo') {
-        return qumranWlcVerbDescription(word) ?? word.morphology;
+      if (word.morphology == 'Verbo' || word.morphology.startsWith('Verbo')) {
+        if (_isCompleteVerbLabel(word.morphology)) {
+          return _cleanInfinitiveLabel(word.morphology);
+        }
+        // Incompleta (ex.: só "singular"): completa pelo WLC; se a
+        // etiqueta ao menos traz estema/conjugação do DSS, mostra-a
+        // limpa; senão cai para a reconstrução abaixo.
+        final described = qumranWlcVerbDescription(word);
+        if (described != null) return described;
+        final cleaned = _cleanInfinitiveLabel(word.morphology);
+        final hasInfo =
+            cleaned.contains('Infinitivo') ||
+            cleaned.contains('Particípio') ||
+            cleaned.contains('Perfeito') ||
+            cleaned.contains('Imperfeito') ||
+            cleaned.contains('Wayyiqtol') ||
+            cleaned.contains('Imperativo') ||
+            cleaned.contains('Qal') ||
+            cleaned.contains('Nifal') ||
+            cleaned.contains('Piel') ||
+            cleaned.contains('Hifil');
+        if (hasInfo) return cleaned;
+      } else {
+        return word.morphology;
       }
-      // Verbo do DSS sem pessoa/número (etiqueta incompleta): completa
-      // pelo uso correspondente no WLC (ex.: Qal · Perfeito · 3ª sg).
-      if (word.morphology.startsWith('Verbo') &&
-          !word.morphology.contains('pessoa') &&
-          !word.morphology.contains('singular') &&
-          !word.morphology.contains('plural') &&
-          !word.morphology.contains('dual') &&
-          !word.morphology.contains('Infinitivo') &&
-          !word.morphology.contains('Particípio')) {
-        return qumranWlcVerbDescription(word) ?? word.morphology;
-      }
-      return word.morphology;
     }
     final code = selectedWordMorphology;
     if (code != null && code.isNotEmpty) {
-      final described = describeHebrewParsing(
-        code,
-        form: word.form,
-        lemma: word.lemma,
-      ).join(' · ');
+      final described = hebrewMorphologyLine(word.form, code);
       if (described.isNotEmpty) return described;
     }
     // Ocorrência sem etiqueta no DSS (`NA`): usar a classe predominante
@@ -106645,62 +106806,65 @@ class _StudyScreenState extends State<StudyScreen>
         if (best.key == 'verb') {
           final verbDescription = qumranWlcVerbDescription(word);
           if (verbDescription != null) return verbDescription;
+          // Sem descrição verbal do WLC, número/gênero soltos virariam
+          // "Verbo · singular": cai para o último recurso (código WLC).
+        } else {
+          final isPronoun = const {
+            'prps',
+            'prde',
+            'prin',
+            'prrl',
+          }.contains(best.key);
+          final pronominal = isPronoun
+              ? qumranWlcPronominalDetails(
+                  word.form,
+                  word.lemma.isNotEmpty ? word.lemma : word.form,
+                  best.key,
+                )
+              : null;
+          final nominal = qumranWlcNominalDetails(
+            word.form,
+            word.lemma.isNotEmpty ? word.lemma : word.form,
+            best.key,
+          );
+          final conjSubtype = best.key == 'conj'
+              ? (hebrewConjunctionSubtype(
+                      hebrewConsonantsNormalized(
+                        word.lemma.isNotEmpty ? word.lemma : word.form,
+                      ),
+                    ) ??
+                    'invariável')
+              : best.key == 'prep'
+              ? (hebrewPrepositionFunction(
+                      hebrewConsonantsNormalized(
+                        word.lemma.isNotEmpty ? word.lemma : word.form,
+                      ),
+                    ) ??
+                    'invariável')
+              : (best.key == 'nega' ||
+                    best.key == 'advb' ||
+                    best.key == 'intj' ||
+                    best.key == 'inrg')
+              ? 'invariável'
+              : '';
+          final parts = [
+            if (pronominal != null && pronominal.person.isNotEmpty)
+              pronominal.person,
+            if (pronominal != null && pronominal.gender.isNotEmpty)
+              pronominal.gender
+            else if (nominal.gender.isNotEmpty)
+              nominal.gender,
+            if (number != null)
+              number
+            else if (pronominal != null && pronominal.number.isNotEmpty)
+              pronominal.number
+            else if (nominal.number.isNotEmpty)
+              nominal.number,
+            if (nominal.state.isNotEmpty) nominal.state,
+            if (conjSubtype.isNotEmpty) conjSubtype,
+          ];
+          return parts.isEmpty ? label : '$label · ${parts.join(', ')}';
         }
-        final isPronoun = const {
-          'prps',
-          'prde',
-          'prin',
-          'prrl',
-        }.contains(best.key);
-        final pronominal = isPronoun
-            ? qumranWlcPronominalDetails(
-                word.form,
-                word.lemma.isNotEmpty ? word.lemma : word.form,
-                best.key,
-              )
-            : null;
-        final nominal = qumranWlcNominalDetails(
-          word.form,
-          word.lemma.isNotEmpty ? word.lemma : word.form,
-          best.key,
-        );
-        final conjSubtype = best.key == 'conj'
-            ? (hebrewConjunctionSubtype(
-                    hebrewConsonantsNormalized(
-                      word.lemma.isNotEmpty ? word.lemma : word.form,
-                    ),
-                  ) ??
-                  'invariável')
-            : best.key == 'prep'
-            ? (hebrewPrepositionFunction(
-                    hebrewConsonantsNormalized(
-                      word.lemma.isNotEmpty ? word.lemma : word.form,
-                    ),
-                  ) ??
-                  'invariável')
-            : (best.key == 'nega' ||
-                  best.key == 'advb' ||
-                  best.key == 'intj' ||
-                  best.key == 'inrg')
-            ? 'invariável'
-            : '';
-        final parts = [
-          if (pronominal != null && pronominal.person.isNotEmpty)
-            pronominal.person,
-          if (pronominal != null && pronominal.gender.isNotEmpty)
-            pronominal.gender
-          else if (nominal.gender.isNotEmpty)
-            nominal.gender,
-          if (number != null)
-            number
-          else if (pronominal != null && pronominal.number.isNotEmpty)
-            pronominal.number
-          else if (nominal.number.isNotEmpty)
-            nominal.number,
-          if (nominal.state.isNotEmpty) nominal.state,
-          if (conjSubtype.isNotEmpty) conjSubtype,
-        ];
-        return parts.isEmpty ? label : '$label · ${parts.join(', ')}';
       }
     }
     // Último recurso: código predominante do mesmo lexema no WLC.
@@ -106724,8 +106888,8 @@ class _StudyScreenState extends State<StudyScreen>
       final best = counts.entries
           .reduce((a, b) => a.value >= b.value ? a : b)
           .key;
-      final described = describeHebrewParsing(best).join(' · ');
-      if (described.isNotEmpty) return described;
+      final described = hebrewMorphologyLine(word.form, best);
+      if (described.isNotEmpty && described != best) return described;
     }
     return 'Morfologia não disponível para esta palavra.';
   }
@@ -107534,10 +107698,6 @@ class _StudyScreenState extends State<StudyScreen>
                           for (final (ti, token) in tokens.indexed)
                             Builder(
                               builder: (context) {
-                                final morph =
-                                    ti < record.morph.split(' ').length
-                                    ? record.morph.split(' ')[ti]
-                                    : '';
                                 final rawLex = ti < record.lex.split(' ').length
                                     ? record.lex.split(' ')[ti]
                                     : '';
@@ -107610,46 +107770,40 @@ class _StudyScreenState extends State<StudyScreen>
                                   }
                                 }
 
-                                return Tooltip(
-                                  message: [
-                                    token,
-                                    if (lex.isNotEmpty) lex,
-                                    if (lexValid && morph.isNotEmpty) morph,
-                                  ].join(' · '),
-                                  child: GestureDetector(
-                                    onSecondaryTapDown: (details) =>
-                                        showCopyMenu(details.globalPosition),
-                                    onLongPressStart: (details) =>
-                                        showCopyMenu(details.globalPosition),
-                                    onDoubleTap: () => searchQumranToken(token),
-                                    child: MouseRegion(
-                                      cursor: SystemMouseCursors.click,
-                                      onEnter: (_) => inspectWord(
+                                // Sem tooltip no hover: a caixa escura é
+                                // desnecessária (a análise já aparece no
+                                // painel ao passar o mouse).
+                                return GestureDetector(
+                                  onSecondaryTapDown: (details) =>
+                                      showCopyMenu(details.globalPosition),
+                                  onLongPressStart: (details) =>
+                                      showCopyMenu(details.globalPosition),
+                                  onDoubleTap: () => searchQumranToken(token),
+                                  child: MouseRegion(
+                                    cursor: SystemMouseCursors.click,
+                                    onEnter: (_) => inspectWord(
+                                      verse,
+                                      qumranEdition,
+                                      word,
+                                      tapped: false,
+                                    ),
+                                    child: InkWell(
+                                      onTap: () => inspectWord(
                                         verse,
                                         qumranEdition,
                                         word,
-                                        tapped: false,
+                                        tapped: true,
                                       ),
-                                      child: InkWell(
-                                        onTap: () => inspectWord(
-                                          verse,
-                                          qumranEdition,
-                                          word,
-                                          tapped: true,
+                                      onDoubleTap: () =>
+                                          searchQumranToken(token),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 2,
+                                          vertical: 2,
                                         ),
-                                        onDoubleTap: () =>
-                                            searchQumranToken(token),
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 2,
-                                            vertical: 2,
-                                          ),
-                                          child: originalScriptText(
-                                            token,
-                                            style: const TextStyle(
-                                              fontSize: 18,
-                                            ),
-                                          ),
+                                        child: originalScriptText(
+                                          token,
+                                          style: const TextStyle(fontSize: 18),
                                         ),
                                       ),
                                     ),
