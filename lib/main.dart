@@ -104708,6 +104708,9 @@ class _StudyScreenState extends State<StudyScreen>
             PopupMenuButton<String>(
               tooltip: 'Ferramentas de busca',
               padding: EdgeInsets.zero,
+              onSelected: (value) {
+                if (value == 'copy') copySearchResults();
+              },
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'searchVersion',
@@ -104741,7 +104744,7 @@ class _StudyScreenState extends State<StudyScreen>
                 ),
                 PopupMenuItem(
                   value: 'copy',
-                  onTap: results.isEmpty ? null : copySearchResults,
+                  enabled: results.isNotEmpty,
                   child: const Text('Copiar concordância'),
                 ),
               ],
@@ -104753,49 +104756,60 @@ class _StudyScreenState extends State<StudyScreen>
             PopupMenuButton<String>(
               tooltip: 'Copiar resultados',
               padding: EdgeInsets.zero,
+              onSelected: (value) {
+                switch (value) {
+                  case 'lastCopy':
+                    if (lastCopiedText != null) {
+                      copyText(lastCopiedText!, 'Última cópia repetida.');
+                    }
+                  case 'copy':
+                    copySearchResults();
+                  case 'refs':
+                    copyText(
+                      results.map((verse) => verse.reference).join('\n'),
+                      'Lista de referências copiada.',
+                    );
+                  case 'selectedWithText':
+                    if (currentVerse != null) {
+                      copyText(
+                        '${currentVerse!.reference}\t${currentVerse!.text}',
+                        'Versículo selecionado copiado com texto.',
+                      );
+                    }
+                  case 'selectedText':
+                    if (currentVerse != null) {
+                      copyText(
+                        currentVerse!.text,
+                        'Texto do versículo selecionado copiado.',
+                      );
+                    }
+                }
+              },
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: 'lastCopy',
-                  onTap: lastCopiedText == null
-                      ? null
-                      : () =>
-                            copyText(lastCopiedText!, 'Última cópia repetida.'),
+                  enabled: lastCopiedText != null,
                   child: const Text('Repetir última cópia'),
                 ),
                 const PopupMenuDivider(),
                 PopupMenuItem(
                   value: 'copy',
-                  onTap: results.isEmpty ? null : copySearchResults,
+                  enabled: results.isNotEmpty,
                   child: const Text('Copiar lista + texto'),
                 ),
                 PopupMenuItem(
                   value: 'refs',
-                  onTap: results.isEmpty
-                      ? null
-                      : () => copyText(
-                          results.map((verse) => verse.reference).join('\n'),
-                          'Lista de referências copiada.',
-                        ),
+                  enabled: results.isNotEmpty,
                   child: const Text('Copiar lista (só referências)'),
                 ),
                 PopupMenuItem(
                   value: 'selectedWithText',
-                  onTap: currentVerse == null
-                      ? null
-                      : () => copyText(
-                          '${currentVerse!.reference}\t${currentVerse!.text}',
-                          'Versículo selecionado copiado com texto.',
-                        ),
+                  enabled: currentVerse != null,
                   child: const Text('Copiar versículo selecionado + texto'),
                 ),
                 PopupMenuItem(
                   value: 'selectedText',
-                  onTap: currentVerse == null
-                      ? null
-                      : () => copyText(
-                          currentVerse!.text,
-                          'Texto do versículo selecionado copiado.',
-                        ),
+                  enabled: currentVerse != null,
                   child: const Text('Copiar texto do versículo selecionado'),
                 ),
               ],
@@ -105064,6 +105078,34 @@ class _StudyScreenState extends State<StudyScreen>
       command = null;
       mode = SearchMode.passage;
       commandInput.text = query;
+      highlightResults = true;
+      book = null;
+      limits = null;
+      updateSelection();
+    });
+    saveSearchPreference();
+    tabs.animateTo(0);
+  }
+
+  // Duplo clique em Qumran como no BibleWorks: '.<lema>' na linha de
+  // comando e busca por lema (todas as flexões) em Qumran+WLC+BHT.
+  void searchQumranLemma(String token, String lexeme) {
+    final term = qumranConsonants(lexeme);
+    setState(() {
+      edition = qumranEdition;
+      final chosen = searchEditions.where(editionEnabled).toSet();
+      if (chosen.isEmpty ||
+          (chosen.length == 1 && chosen.contains(qumranEdition))) {
+        searchEditions
+          ..clear()
+          ..addAll(
+            [qumranEdition, wlcEdition, bhtEdition].where(editionEnabled),
+          );
+      }
+      search.text = lexeme;
+      command = null;
+      mode = SearchMode.lemma;
+      commandInput.text = term.isEmpty ? '.$token' : '.$term';
       highlightResults = true;
       book = null;
       limits = null;
@@ -107778,7 +107820,10 @@ class _StudyScreenState extends State<StudyScreen>
                                       showCopyMenu(details.globalPosition),
                                   onLongPressStart: (details) =>
                                       showCopyMenu(details.globalPosition),
-                                  onDoubleTap: () => searchQumranToken(token),
+                                  onDoubleTap: () => searchQumranLemma(
+                                    token,
+                                    lex.isEmpty ? token : lex,
+                                  ),
                                   child: MouseRegion(
                                     cursor: SystemMouseCursors.click,
                                     onEnter: (_) => inspectWord(
@@ -107794,8 +107839,10 @@ class _StudyScreenState extends State<StudyScreen>
                                         word,
                                         tapped: true,
                                       ),
-                                      onDoubleTap: () =>
-                                          searchQumranToken(token),
+                                      onDoubleTap: () => searchQumranLemma(
+                                        token,
+                                        lex.isEmpty ? token : lex,
+                                      ),
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 2,

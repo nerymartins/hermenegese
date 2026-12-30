@@ -78,6 +78,7 @@ class SearchCommand {
       return SearchCommand(text, null, SearchHighlight.literal(text));
     final parser = _CommandParser(
       prefix == '.' || prefix == '/' ? text.substring(1) : text,
+      lemmaSearch: prefix == '.',
     );
     final query = prefix == '('
         ? parser.readCompound()
@@ -343,7 +344,13 @@ _TokenPredicate _tokenCondition(String raw) {
 }
 
 class _CommandParser {
-  _CommandParser(String text) : tokens = _split(text);
+  _CommandParser(String text, {bool lemmaSearch = false})
+    : tokens = _split(text),
+      _lemmaSearch = lemmaSearch;
+
+  // BibleWorks: a leading '.' searches by lemma (all inflected forms
+  // of the lemma in annotated texts); '/' searches the exact form.
+  bool _lemmaSearch;
 
   final List<String> tokens;
   int index = 0;
@@ -455,7 +462,10 @@ class _CommandParser {
       final input = phrase.join(' ');
       group = readPhrase(input, linear: mode == ';');
     } else {
+      final previousLemma = _lemmaSearch;
+      if (mode == '.') _lemmaSearch = true;
       group = readGroup(any: mode == '/', depth: depth + 1);
+      _lemmaSearch = previousLemma;
     }
     if (next != ')')
       throw const FormatException('Feche o grupo com um parêntese.');
@@ -552,6 +562,23 @@ class _CommandParser {
     if (raw.startsWith('"')) {
       final phrase = raw.substring(1, raw.length - 1);
       return readPhrase(phrase);
+    }
+    if (_lemmaSearch && !_isAnnotated(raw)) {
+      // '.' do BibleWorks: casa pelo lema em textos anotados (todas
+      // as flexões), caindo para a forma onde não há anotação.
+      final lemmaMatch = _tokenCondition('lema:$raw');
+      if (collecting) highlights.add(lemmaMatch);
+      final key = normalize(
+        raw.replaceAll(RegExp(r'^[,:"“”]+|[.,:;“”"]+$'), ''),
+      );
+      return _onVerse((verse) {
+        if (verse.words.isNotEmpty) {
+          return verse.words.any(
+            (word) => lemmaMatch((form: word.form, word: word)),
+          );
+        }
+        return verse.tokenSet.contains(key);
+      });
     }
     final match = _tokenCondition(raw);
     if (collecting) highlights.add(match);

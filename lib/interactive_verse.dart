@@ -196,8 +196,20 @@ class _InteractiveVerseState extends State<InteractiveVerse> {
     previousTapTime = null;
     inspectTimer?.cancel();
     final surface = text.substring(marker.start, marker.end);
-    final letters = widget.rtl ? hebrewLetters(surface) : '';
-    final term = letters.isEmpty ? surface : letters;
+    // BibleWorks: duplo clique coloca '.<lema>' na linha de comando e
+    // busca todas as flexões do lema — não a forma de superfície.
+    final lemma = marker.word?.lemma ?? '';
+    var term = '';
+    if (lemma.isNotEmpty) {
+      term = widget.rtl
+          ? hebrewLetters(lemma)
+          : normalize(lemma)
+                .replaceAll(RegExp(r'[^\p{L}\p{N}]', unicode: true), '');
+    }
+    if (term.isEmpty) {
+      final letters = widget.rtl ? hebrewLetters(surface) : '';
+      term = letters.isEmpty ? surface : letters;
+    }
     final prefix = RegExp(r'^\d+$').hasMatch(term) ? '/' : '.';
     scheduleMicrotask(() {
       inspectTimer?.cancel();
