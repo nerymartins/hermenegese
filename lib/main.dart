@@ -374,66 +374,66 @@ class _StudyScreenState extends State<StudyScreen>
   Map<String, Set<String>> qumranTokenNumbers = {};
   Map<String, Set<String>> qumranLexemeNumbers = {};
   Map<String, List<Word>>? qumranWlcByLemma;
-  // Nomes conhecidos dos manuscritos (estilo BibleWorks: "CD Damascus
-  // Document"); os demais aparecem só pela sigla.
+  // Nomes conhecidos dos manuscritos (em português); os demais aparecem
+  // só pela sigla.
   static const qumranNames = <String, String>{
-    '1QS': 'Community Rule',
-    '1QSa': 'Rule of the Congregation',
-    '1QSb': 'Rule of the Blessing',
-    '1QpHab': 'Habakkuk Pesher',
-    '1QM': 'War Scroll',
-    '1QHa': 'Thanksgiving Hymns',
-    '1Q14': 'Micah Pesher',
-    '1Q15': 'Zephaniah Pesher',
-    '1Q16': 'Psalms Pesher',
-    '1Q17': 'Jubilees',
-    '1Q18': 'Jubilees',
-    '1Q19': 'Noah',
-    '1Q19bis': 'Noah',
-    '1Q20': 'Genesis Apocryphon',
-    '1Q21': 'Temple Scroll',
-    '1Q22': 'Words of Moses',
-    '1Q23': 'Enoch',
-    '1Q24': 'Enoch',
-    '1Q27': 'Mysteries',
-    '1Q29': 'Liturgy of the Three Tongues of Fire',
-    '1Q32': 'New Jerusalem',
-    '1Q34bis': 'Liturgical Prayers',
-    '3Q15': 'Copper Scroll',
-    '4Q161': 'Isaiah Pesher',
-    '4Q162': 'Isaiah Pesher',
-    '4Q163': 'Isaiah Pesher',
-    '4Q164': 'Isaiah Pesher',
-    '4Q165': 'Isaiah Pesher',
-    '4Q169': 'Nahum Pesher',
-    '4Q171': 'Psalms Pesher',
-    '4Q174': 'Florilegium',
+    '1QS': 'Regra da Comunidade',
+    '1QSa': 'Regra da Congregação',
+    '1QSb': 'Regra da Bênção',
+    '1QpHab': 'Pesher de Habacuque',
+    '1QM': 'Rolo da Guerra',
+    '1QHa': 'Hinos de Ação de Graças',
+    '1Q14': 'Pesher de Miqueias',
+    '1Q15': 'Pesher de Sofonias',
+    '1Q16': 'Pesher dos Salmos',
+    '1Q17': 'Jubileus',
+    '1Q18': 'Jubileus',
+    '1Q19': 'Noé',
+    '1Q19bis': 'Noé',
+    '1Q20': 'Apócrifo do Gênesis',
+    '1Q21': 'Rolo do Templo',
+    '1Q22': 'Palavras de Moisés',
+    '1Q23': 'Enoque',
+    '1Q24': 'Enoque',
+    '1Q27': 'Mistérios',
+    '1Q29': 'Liturgia das Três Línguas de Fogo',
+    '1Q32': 'Nova Jerusalém',
+    '1Q34bis': 'Orações Litúrgicas',
+    '3Q15': 'Rolo de Cobre',
+    '4Q161': 'Pesher de Isaías',
+    '4Q162': 'Pesher de Isaías',
+    '4Q163': 'Pesher de Isaías',
+    '4Q164': 'Pesher de Isaías',
+    '4Q165': 'Pesher de Isaías',
+    '4Q169': 'Pesher de Naum',
+    '4Q171': 'Pesher dos Salmos',
+    '4Q174': 'Florilégio',
     '4Q175': 'Testimonia',
     '4Q177': 'Catena',
-    '4Q266': 'Damascus Document',
-    '4Q267': 'Damascus Document',
-    '4Q268': 'Damascus Document',
-    '4Q269': 'Damascus Document',
-    '4Q270': 'Damascus Document',
-    '4Q271': 'Damascus Document',
-    '4Q272': 'Damascus Document',
-    '4Q273': 'Damascus Document',
+    '4Q266': 'Documento de Damasco',
+    '4Q267': 'Documento de Damasco',
+    '4Q268': 'Documento de Damasco',
+    '4Q269': 'Documento de Damasco',
+    '4Q270': 'Documento de Damasco',
+    '4Q271': 'Documento de Damasco',
+    '4Q272': 'Documento de Damasco',
+    '4Q273': 'Documento de Damasco',
     '4Q394': 'Miqsat Maase ha-Torah',
     '4Q395': 'Miqsat Maase ha-Torah',
     '4Q396': 'Miqsat Maase ha-Torah',
     '4Q397': 'Miqsat Maase ha-Torah',
     '4Q398': 'Miqsat Maase ha-Torah',
     '4Q399': 'Miqsat Maase ha-Torah',
-    '4Q521': 'Messianic Apocalypse',
-    '4Q525': 'Beatitudes',
-    '11Q5': 'Psalms Scroll',
-    '11Q10': 'Targum of Job',
-    '11Q11': 'Apocryphal Psalms',
-    '11Q13': 'Melchizedek',
-    '11Q18': 'New Jerusalem',
-    '11Q19': 'Temple Scroll',
-    '11Q20': 'Temple Scroll',
-    '11Q21': 'Temple Scroll',
+    '4Q521': 'Apocalipse Messiânico',
+    '4Q525': 'Bem-aventuranças',
+    '11Q5': 'Rolo dos Salmos',
+    '11Q10': 'Targum de Jó',
+    '11Q11': 'Salmos Apócrifos',
+    '11Q13': 'Melquisedeque',
+    '11Q18': 'Nova Jerusalém',
+    '11Q19': 'Rolo do Templo',
+    '11Q20': 'Rolo do Templo',
+    '11Q21': 'Rolo do Templo',
   };
   String qumranFullName(String sigla) =>
       qumranNames[sigla] == null ? sigla : '$sigla ${qumranNames[sigla]}';
@@ -107013,17 +107013,22 @@ class _StudyScreenState extends State<StudyScreen>
                                     ],
                                   );
                                   if (chosen != null) {
-                                    // Se for opção de pesquisa, foca o campo de comando
+                                    // Se for opção de pesquisa, executa a busca
+                                    // imediatamente no texto qumran.
                                     if (chosen.startsWith('pesquisar:')) {
                                       final query = chosen.substring('pesquisar:'.length);
                                       setState(() {
                                         search.text = query;
-                                        mode = SearchMode.strong;
-                                        // Se houver Strong number, já foca o campo;
-                                        // caso contrário o usuário pode digitar mais.
+                                        command = null;
+                                        mode = SearchMode.passage;
+                                        commandInput.text = query;
+                                        highlightResults = true;
+                                        book = null;
+                                        limits = null;
+                                        updateSelection();
                                       });
-                                      commandInput.selection = TextSelection.collapsed(offset: 0);
-                                      commandFocus.requestFocus();
+                                      saveSearchPreference();
+                                      tabs.animateTo(0);
                                     } else {
                                       copyTerm(chosen);
                                     }
@@ -107042,17 +107047,20 @@ class _StudyScreenState extends State<StudyScreen>
                                     onLongPressStart: (details) =>
                                         showCopyMenu(details.globalPosition),
                                     onDoubleTap: () {
-                                      // Double-click: pesquisa o token como Strong
-                                      final strong = token;
+                                      // Double-click: executa a busca no texto
+                                      // qumran (passagem) e muda para a aba de busca.
                                       setState(() {
-                                        search.text = strong;
-                                        mode = SearchMode.strong;
+                                        search.text = token;
+                                        command = null;
+                                        mode = SearchMode.passage;
+                                        commandInput.text = token;
+                                        highlightResults = true;
+                                        book = null;
+                                        limits = null;
+                                        updateSelection();
                                       });
-                                      commandInput.selection = TextSelection(
-                                        baseOffset: 0,
-                                        extentOffset: 0,
-                                      );
-                                      commandFocus.requestFocus();
+                                      saveSearchPreference();
+                                      tabs.animateTo(0);
                                     },
                                     child: MouseRegion(
                                       cursor: SystemMouseCursors.click,
@@ -107071,16 +107079,18 @@ class _StudyScreenState extends State<StudyScreen>
                                         ),
                                         onDoubleTap: () {
                                           // Double-click inside InkWell também
-                                          final strong = token;
                                           setState(() {
-                                            search.text = strong;
-                                            mode = SearchMode.strong;
+                                            search.text = token;
+                                            command = null;
+                                            mode = SearchMode.passage;
+                                            commandInput.text = token;
+                                            highlightResults = true;
+                                            book = null;
+                                            limits = null;
+                                            updateSelection();
                                           });
-                                          commandInput.selection = TextSelection(
-                                            baseOffset: 0,
-                                            extentOffset: 0,
-                                          );
-                                          commandFocus.requestFocus();
+                                          saveSearchPreference();
+                                          tabs.animateTo(0);
                                         },
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
