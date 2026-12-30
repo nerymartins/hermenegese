@@ -101465,6 +101465,11 @@ class _StudyScreenState extends State<StudyScreen>
   SearchLimits? limits;
   Verse? lastReadVerse;
   List<Verse> results = [];
+
+  // Edição de origem de cada resultado (primeira, na ordem das
+  // "Versões da pesquisa"): a coluna central acompanha a edição do
+  // versículo selecionado em vez de ficar presa à edição anterior.
+  Map<String, String> resultEditions = {};
   bool chapterView = false;
   final readingAddresses = <String, Map<String, Map<int, Map<int, Verse>>>>{};
   bool reverseResults = false;
@@ -103291,6 +103296,7 @@ class _StudyScreenState extends State<StudyScreen>
 
     if (!hasActiveSearch) {
       results = [];
+      resultEditions = {};
     } else {
       // Determine target editions for search: the editions checked in
       // "Versões da pesquisa"; with none checked, the active edition.
@@ -103304,6 +103310,7 @@ class _StudyScreenState extends State<StudyScreen>
       // If we have target editions, compute results merged across them
       if (targetEditions.isNotEmpty) {
         final merged = <String, Verse>{};
+        final mergedEditions = <String, String>{};
         for (final ed in targetEditions) {
           if (command case final active?) {
             final per = active.search(
@@ -103314,6 +103321,7 @@ class _StudyScreenState extends State<StudyScreen>
             );
             for (final v in per) {
               merged.putIfAbsent('$ed\u0000${v.key}', () => v);
+              mergedEditions.putIfAbsent(v.key, () => ed);
             }
           } else if (mode == SearchMode.passage &&
               SearchCommand.isExplicit(search.text)) {
@@ -103322,6 +103330,7 @@ class _StudyScreenState extends State<StudyScreen>
                   .search(library, ed, book: book, within: limits?.contains);
               for (final v in per) {
                 merged.putIfAbsent('$ed\u0000${v.key}', () => v);
+                mergedEditions.putIfAbsent(v.key, () => ed);
               }
             } on FormatException {
               // ignore
@@ -103337,9 +103346,11 @@ class _StudyScreenState extends State<StudyScreen>
             );
             for (final v in per) {
               merged.putIfAbsent('$ed\u0000${v.key}', () => v);
+              mergedEditions.putIfAbsent(v.key, () => ed);
             }
           }
         }
+        resultEditions = mergedEditions;
         results = merged.values.toList();
       }
       // if targetEditions is empty, results remains as [] (set above)
@@ -103359,6 +103370,18 @@ class _StudyScreenState extends State<StudyScreen>
     if ((!preserveReading || currentVerse == null) &&
         results.every((verse) => verse.key != reference)) {
       reference = results.isEmpty ? '' : results.first.key;
+    }
+    // A coluna central mostra a edição do resultado selecionado:
+    // sem isto, uma busca em várias versões (ex.: Qumran+WLC+BHT)
+    // deixa a leitura presa à edição anterior, sem o versículo.
+    if (reference.isNotEmpty && editionEnabled(readingEdition) != true ||
+        (reference.isNotEmpty &&
+            library.editions[readingEdition]?.containsKey(reference) != true)) {
+      final sourceEdition = resultEditions[reference];
+      if (sourceEdition != null &&
+          library.editions[sourceEdition]?.containsKey(reference) == true) {
+        readingSource = sourceEdition;
+      }
     }
     lastReadVerse = currentVerse ?? lastReadVerse;
     selectedWord = null;
@@ -108130,7 +108153,14 @@ class _StudyScreenState extends State<StudyScreen>
 
   void selectResult(Verse verse) {
     setState(() {
-      readingSource = null;
+      final sourceEdition = resultEditions[verse.key];
+      if (sourceEdition != null && sourceEdition != qumranEdition) {
+        // Resultado de outra versão: a leitura central abre nela.
+        edition = sourceEdition;
+        readingSource = null;
+      } else {
+        readingSource = null;
+      }
       lastReadVerse = verse;
       reference = verse.key;
       selectedWord = null;
