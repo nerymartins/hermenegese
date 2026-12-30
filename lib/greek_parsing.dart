@@ -134,6 +134,9 @@ String? describeGreekParsing(
     'C': 'comparativo',
     'S': 'superlativo',
     'ATT': 'ático',
+    'I': 'interrogativa',
+    'N': 'negativa',
+    'K': 'correlativa',
   };
   // Case → reto/oblíquo specification for personal pronouns
   final caseSpec = cases.map((code, name) {
@@ -179,7 +182,17 @@ String? describeGreekParsing(
     final inflection = RegExp(r'^([123])?([NGDAV])([SPD])([MFN])?$')
         .firstMatch(value);
     if (inflection == null) return;
-    add(persons[inflection[1]]);
+    if (inflection[1] != null) {
+      add(persons[inflection[1]]);
+    } else if (isPersonalPronoun ||
+        category == 'R' ||
+        category == 'RR' ||
+        (!septuagint && category == 'C')) {
+      // αὐτός (3rd-person demosnstrative/personal), relative and
+      // reciprocal pronouns carry no person digit in the code, but
+      // their forms are third-person.
+      add('3ª pessoa');
+    }
     // Reto/oblíquo specification only for personal pronouns (P/RP):
     // nominativo (N) → reto; genitivo/dativo/acusativo/vocativo → oblíquo.
     // The leading digit here is the pronoun's person, never a declension.
@@ -259,6 +272,10 @@ String? describeGreekParsing(
                     : null)
               : null),
     );
+    // Conjunctions, prepositions, particles and conditionals are
+    // indeclinable: specify their type/regency by Strong/lemma so the
+    // line is not just the bare class name.
+    add(_greekFunctionSubtype(category, strong, lemma, septuagint));
     // Declension for nouns and adjectives comes from the category
     // digit (CATSS), the Strong exception table, or the lemma ending.
     if (!indeclinable && (baseCategory == 'N' || baseCategory == 'A')) {
@@ -289,14 +306,135 @@ String? describeGreekParsing(
           add(genders[numberGender[2]]);
         }
       }
-      if (category == 'PRT' && part == 'N') {
-        features.add('negativa');
+      if (part == 'I' || part == 'N' || part == 'K') {
+        // Interrogativa/negativa/correlativa concordam com o rótulo
+        // da classe (Advérbio masculino, Partícula/Conjunção feminino)
+        // e não se repetem se o subtipo já as expressa; o `K` de
+        // COND-K (κἂν) já é expresso pelo subtipo da função.
+        final stem = switch (part) {
+          'I' => 'interrogat',
+          'N' => 'negativ',
+          _ => 'correlativ',
+        };
+        if (category == 'COND' && part == 'K') {
+          // covered by _greekFunctionSubtype
+        } else if (!features.any((feature) => feature.contains(stem))) {
+          final masculine = category == 'ADV' || category == 'PREP';
+          add(switch (part) {
+            'I' => masculine ? 'interrogativo' : 'interrogativa',
+            'N' => masculine ? 'negativo' : 'negativa',
+            _ => masculine ? 'correlativo' : 'correlativa',
+          });
+        }
       } else {
         add(specials[part]);
       }
     }
   }
-  return features.isEmpty ? null : features.join(' · ');
+  final unique = <String>[];
+  for (final feature in features) {
+    if (!unique.contains(feature)) unique.add(feature);
+  }
+  return unique.isEmpty ? null : unique.join(' · ');
+}
+
+/// Subtipo/função de conjunções, preposições, partículas e
+/// condicionais gregas por número de Strong (e, em falta, pelo
+/// lema sem diacríticos): essas classes são invariáveis, por isso
+/// o código sozinho só diz "Conjunção"/"Preposição".
+String? _greekFunctionSubtype(
+  String category,
+  String strong,
+  String lemma,
+  bool septuagint,
+) {
+  final number = strong
+      .replaceAll(RegExp(r'\D'), '')
+      .replaceFirst(RegExp(r'^0+'), '');
+  final byStrong = <String, Map<String, String>>{
+    'CONJ': const {
+      '2532': 'coordenativa copulativa',
+      '1161': 'coordenativa adversativa',
+      '235': 'adversativa',
+      '1063': 'explicativa causal',
+      '2443': 'final/consecutiva',
+      '3754': 'declarativa/causal',
+      '1360': 'causal',
+      '3767': 'conclusiva/transicional',
+      '3761': 'negativa copulativa',
+      '3777': 'negativa copulativa',
+      '3752': 'temporal',
+      '5613': 'comparativa/temporal/causal',
+      '3704': 'final',
+      '1487': 'condicional',
+      '2228': 'disjuntiva',
+    },
+    'COND': const {
+      '2579': 'condicional-concessiva',
+      '1512': 'condicional enfática',
+      '1437': 'condicional hipotética',
+    },
+    'PRT': const {
+      '3361': 'negativa proibitiva/deprecativa',
+      '3756': 'negativa declarativa',
+      '3780': 'negativa interrogativa enfática',
+      '2228': 'disjuntiva',
+      '5037': 'copulativa',
+      '3303': 'correlativa enfática',
+      '302': 'potencial (ἄν)',
+      '686': 'inferencial',
+    },
+    'PREP': const {
+      '1722': 'invariável · rege dativo',
+      '1519': 'invariável · rege acusativo',
+      '1537': 'invariável · rege genitivo',
+      '575': 'invariável · rege genitivo',
+      '4314': 'invariável · rege acusativo',
+      '1909': 'invariável · rege genitivo, dativo ou acusativo',
+      '2596': 'invariável · rege genitivo ou acusativo',
+      '1223': 'invariável · rege genitivo ou acusativo',
+      '4012': 'invariável · rege genitivo ou acusativo',
+      '3326': 'invariável · rege genitivo ou acusativo',
+      '5259': 'invariável · rege genitivo ou acusativo',
+      '5228': 'invariável · rege genitivo',
+      '4862': 'invariável · rege dativo',
+      '3844': 'invariável · rege genitivo, dativo ou acusativo',
+      '4296': 'invariável · rege dativo',
+      '2193': 'invariável · rege genitivo ou acusativo',
+      '3549': 'invariável · rege dativo',
+    },
+  };
+  if (category == 'CONJ' || (septuagint && category == 'C')) {
+    final hit = byStrong['CONJ']?[number];
+    if (hit != null) return hit;
+    return switch (normalize(lemma)) {
+      'και' => 'coordenativa copulativa',
+      'δε' => 'coordenativa adversativa',
+      'αλλα' => 'adversativa',
+      'γαρ' => 'explicativa causal',
+      'ινα' => 'final/consecutiva',
+      'οτι' => 'declarativa/causal',
+      'διοτι' => 'causal',
+      'ουν' => 'conclusiva/transicional',
+      'ουδε' || 'ουτε' => 'negativa copulativa',
+      'οταν' => 'temporal',
+      'ως' => 'comparativa/temporal/causal',
+      'οπως' => 'final',
+      _ => 'invariável',
+    };
+  }
+  if (category == 'COND') {
+    // εἰ (1487): o rótulo "Conjunção condicional" já é a especificação.
+    if (number == '1487') return null;
+    return byStrong['COND']?[number] ?? 'condicional';
+  }
+  if (category == 'PRT') {
+    return byStrong['PRT']?[number];
+  }
+  if (category == 'PREP' || (septuagint && category == 'P')) {
+    return byStrong['PREP']?[number] ?? 'invariável';
+  }
+  return null;
 }
 
 /// Per-Strong declensions whose nominative ending misleads the general

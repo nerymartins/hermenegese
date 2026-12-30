@@ -106024,6 +106024,9 @@ class _StudyScreenState extends State<StudyScreen>
     if (main.startsWith('Ti')) return 'inrg';
     if (main.startsWith('D')) return 'advb';
     if (main.startsWith('Pp')) return 'prps';
+    if (main.startsWith('Pd')) return 'prde';
+    if (main.startsWith('Pr')) return 'prrl';
+    if (main.startsWith('Pi') || main.startsWith('Pf')) return 'prin';
     if (main.startsWith('Td')) return 'art';
     return '';
   }
@@ -106042,7 +106045,8 @@ class _StudyScreenState extends State<StudyScreen>
       'advb' => main.startsWith('D'),
       'prps' => main.startsWith('Pp'),
       'prde' => main.startsWith('Pd'),
-      'prin' => main.startsWith('Pi'),
+      'prrl' => main.startsWith('Pr'),
+      'prin' => main.startsWith('Pi') || main.startsWith('Pf'),
       'art' => main.startsWith('Td'),
       _ => true,
     };
@@ -106088,6 +106092,57 @@ class _StudyScreenState extends State<StudyScreen>
     final parsed = hebrewNominalParsing(best);
     if (parsed == null) return (gender: '', number: '', state: '');
     return (gender: parsed.gender, number: parsed.number, state: parsed.state);
+  }
+
+  // Pessoa/gênero/número pronominais completados pelo uso da mesma
+  // forma/lexema no WLC (o DSS traz `ps`/`gn`/`nu` = NA para muitos
+  // pronomes, sobretudo demonstrativos e interrogativos).
+  ({String person, String gender, String number, String subtype})
+  qumranWlcPronominalDetails(String form, String lemma, String klass) {
+    var words = const <Word>[];
+    for (final key in [
+      ...qumranSkeletonKeys(qumranConsonants(lemma)),
+      ...qumranSkeletonKeys(qumranConsonants(form)),
+    ]) {
+      words = qumranWlcWordsFor(key);
+      if (words.isNotEmpty) break;
+    }
+    if (words.isEmpty) {
+      return (person: '', gender: '', number: '', subtype: '');
+    }
+    final classified = words
+        .where((word) => qumranClassMatches(word.morphology, klass))
+        .toList();
+    final pool = classified.isNotEmpty ? classified : words;
+    final tokenCons = qumranConsonants(form);
+    final formMatch = pool
+        .where(
+          (word) =>
+              qumranConsonants(word.form) == tokenCons ||
+              qumranConsonants(word.form).endsWith(tokenCons),
+        )
+        .toList();
+    final chosen = formMatch.isNotEmpty ? formMatch : pool;
+    final counts = <String, int>{};
+    for (final word in chosen) {
+      if (hebrewPronominalParsing(word.morphology) == null) continue;
+      counts[word.morphology] = (counts[word.morphology] ?? 0) + 1;
+    }
+    if (counts.isEmpty) {
+      return (person: '', gender: '', number: '', subtype: '');
+    }
+    final best = counts.entries
+        .reduce((a, b) => a.value >= b.value ? a : b)
+        .key;
+    final parsed = hebrewPronominalParsing(best);
+    if (parsed == null)
+      return (person: '', gender: '', number: '', subtype: '');
+    return (
+      person: parsed.person,
+      gender: parsed.gender,
+      number: parsed.number,
+      subtype: parsed.subtype,
+    );
   }
 
   // Classe predominante do lexema no WLC (para não anexar sentidos
@@ -106264,6 +106319,7 @@ class _StudyScreenState extends State<StudyScreen>
     'nmpr': 'Nome próprio',
     'prde': 'Pronome demonstrativo',
     'prep': 'Preposição',
+    'prrl': 'Pronome relativo',
     'prin': 'Pronome interrogativo/indefinido',
     'prps': 'Pronome pessoal',
     'verb': 'Verbo',
@@ -106300,6 +106356,7 @@ class _StudyScreenState extends State<StudyScreen>
       'nmpr': 'Nome próprio',
       'prde': 'Pronome demonstrativo',
       'prep': 'Preposição',
+      'prrl': 'Pronome relativo',
       'prin': 'Pronome interrogativo/indefinido',
       'prps': 'Pronome pessoal',
       'verb': 'Verbo',
@@ -106361,7 +106418,7 @@ class _StudyScreenState extends State<StudyScreen>
     }
 
     final sp = at(record.sp);
-    final ps = named(at(record.ps), psNames);
+    var ps = named(at(record.ps), psNames);
     var gn = gnNames[at(record.gn)] ?? '';
     var nu = nuNames[at(record.nu)] ?? '';
     if (nu.isEmpty) nu = numberFor(index);
@@ -106402,11 +106459,9 @@ class _StudyScreenState extends State<StudyScreen>
         qumranClassNames.containsKey(predominant.klass)) {
       displaySp = predominant.klass;
       name = qumranClassLabel(displaySp);
-      if (displaySp != 'subs' && displaySp != 'adjv' && displaySp != 'nmpr') {
-        return name;
-      }
     }
     var state = '';
+    var subtype = '';
     if (displaySp == 'subs' || displaySp == 'adjv' || displaySp == 'nmpr') {
       final tokens = record.textoPreservado.split(RegExp(r'\s+'));
       final token = index >= 0 && index < tokens.length
@@ -106420,11 +106475,49 @@ class _StudyScreenState extends State<StudyScreen>
       if (gn.isEmpty) gn = wlc.gender;
       if (nu.isEmpty) nu = wlc.number;
       state = wlc.state;
+    } else if (displaySp == 'prps' ||
+        displaySp == 'prde' ||
+        displaySp == 'prin' ||
+        displaySp == 'prrl') {
+      // Pronomes: pessoa/gênero/número do DSS (`ps`/`gn`/`nu`),
+      // completados pelo uso correspondente no WLC quando `NA`.
+      final tokens = record.textoPreservado.split(RegExp(r'\s+'));
+      final token = index >= 0 && index < tokens.length
+          ? tokens[index]
+          : lexeme;
+      final wlc = qumranWlcPronominalDetails(
+        token.isEmpty ? lexeme : token,
+        lexeme.isEmpty ? token : lexeme,
+        displaySp,
+      );
+      if (ps.isEmpty) ps = wlc.person;
+      if (gn.isEmpty) gn = wlc.gender;
+      if (nu.isEmpty) nu = wlc.number;
+    } else if (displaySp == 'conj') {
+      // Conjunção: subtipo/função pela forma (ו copulativa, כי causal…).
+      subtype =
+          hebrewConjunctionSubtype(hebrewConsonantsNormalized(lexeme)) ??
+          'invariável';
+    } else if (displaySp == 'prep') {
+      subtype =
+          hebrewPrepositionFunction(hebrewConsonantsNormalized(lexeme)) ??
+          'invariável';
+    } else if (displaySp == 'nega' ||
+        displaySp == 'advb' ||
+        displaySp == 'intj' ||
+        displaySp == 'inrg') {
+      subtype = 'invariável';
     }
     final details = [
+      if (displaySp == 'prps' ||
+          displaySp == 'prde' ||
+          displaySp == 'prin' ||
+          displaySp == 'prrl')
+        ps,
       gn,
       nu,
       if (state.isNotEmpty) state,
+      if (subtype.isNotEmpty) subtype,
     ].where((part) => part.isNotEmpty).join(', ');
     return details.isEmpty ? name : '$name · $details';
   }
@@ -106488,7 +106581,11 @@ class _StudyScreenState extends State<StudyScreen>
     }
     final code = selectedWordMorphology;
     if (code != null && code.isNotEmpty) {
-      final described = describeHebrewParsing(code).join(' · ');
+      final described = describeHebrewParsing(
+        code,
+        form: word.form,
+        lemma: word.lemma,
+      ).join(' · ');
       if (described.isNotEmpty) return described;
     }
     // Ocorrência sem etiqueta no DSS (`NA`): usar a classe predominante
@@ -106549,18 +106646,59 @@ class _StudyScreenState extends State<StudyScreen>
           final verbDescription = qumranWlcVerbDescription(word);
           if (verbDescription != null) return verbDescription;
         }
+        final isPronoun = const {
+          'prps',
+          'prde',
+          'prin',
+          'prrl',
+        }.contains(best.key);
+        final pronominal = isPronoun
+            ? qumranWlcPronominalDetails(
+                word.form,
+                word.lemma.isNotEmpty ? word.lemma : word.form,
+                best.key,
+              )
+            : null;
         final nominal = qumranWlcNominalDetails(
           word.form,
           word.lemma.isNotEmpty ? word.lemma : word.form,
           best.key,
         );
+        final conjSubtype = best.key == 'conj'
+            ? (hebrewConjunctionSubtype(
+                    hebrewConsonantsNormalized(
+                      word.lemma.isNotEmpty ? word.lemma : word.form,
+                    ),
+                  ) ??
+                  'invariável')
+            : best.key == 'prep'
+            ? (hebrewPrepositionFunction(
+                    hebrewConsonantsNormalized(
+                      word.lemma.isNotEmpty ? word.lemma : word.form,
+                    ),
+                  ) ??
+                  'invariável')
+            : (best.key == 'nega' ||
+                  best.key == 'advb' ||
+                  best.key == 'intj' ||
+                  best.key == 'inrg')
+            ? 'invariável'
+            : '';
         final parts = [
-          if (nominal.gender.isNotEmpty) nominal.gender,
+          if (pronominal != null && pronominal.person.isNotEmpty)
+            pronominal.person,
+          if (pronominal != null && pronominal.gender.isNotEmpty)
+            pronominal.gender
+          else if (nominal.gender.isNotEmpty)
+            nominal.gender,
           if (number != null)
             number
+          else if (pronominal != null && pronominal.number.isNotEmpty)
+            pronominal.number
           else if (nominal.number.isNotEmpty)
             nominal.number,
           if (nominal.state.isNotEmpty) nominal.state,
+          if (conjSubtype.isNotEmpty) conjSubtype,
         ];
         return parts.isEmpty ? label : '$label · ${parts.join(', ')}';
       }
@@ -107983,7 +108121,7 @@ class _StudyScreenState extends State<StudyScreen>
     final prefixes = hebrewPrefixes(form, morphology);
     final line = hebrewMorphologyLine(form, morphology);
     if (prefixes.isEmpty) return SelectableText(line);
-    final parts = describeHebrewParsing(morphology);
+    final parts = describeHebrewParsing(morphology, form: form);
     final head = parts
         .skipWhile((p) {
           final headWord = p.split(' ').first;
@@ -107992,6 +108130,7 @@ class _StudyScreenState extends State<StudyScreen>
               headWord == 'Partícula';
         })
         .join(' + ');
+    if (head.isEmpty) return SelectableText(line);
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
@@ -109205,6 +109344,8 @@ class _StudyScreenState extends State<StudyScreen>
                               ...describeHebrewParsing(
                                 reading.code,
                                 westminster: true,
+                                lemma: reading.lemma,
+                                form: word.form,
                               ),
                             ].join(' · '),
                           ),

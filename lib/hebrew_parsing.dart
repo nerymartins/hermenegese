@@ -133,6 +133,130 @@ const _state = {
   'd': 'estado determinado',
 };
 
+/// Consoantes hebraicas de [form] (sem pontos/cantília), com as
+/// formas finais normalizadas para as mediais (ם→מ, ן→נ…), para
+/// consultar os subtipos lexicais de conjunções/preposições.
+String hebrewConsonantsNormalized(String form) {
+  const finals = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
+  return [
+    for (final rune in form.runes)
+      if (rune >= 0x05d0 && rune <= 0x05ea)
+        finals[String.fromCharCode(rune)] ?? String.fromCharCode(rune),
+  ].join();
+}
+
+/// Subtipo de uma conjunção hebraica/aramaica pelas suas consoantes
+/// (ex.: ו→coordenativa copulativa, כי→causal/declarativa).
+String? hebrewConjunctionSubtype(String consonants) => switch (consonants) {
+  'ו' => 'coordenativa copulativa',
+  'או' => 'disjuntiva',
+  'כי' => 'subordinativa causal/declarativa',
+  'כיומ' => 'temporal',
+  'כאשר' => 'temporal/comparativa',
+  'אמ' => 'subordinativa condicional',
+  'אשר' => 'relativa subordinativa',
+  'אכ' => 'adversativa restritiva',
+  'אולמ' => 'adversativa',
+  'גמ' => 'aditiva',
+  'רק' => 'restritiva',
+  'פנ' => 'final negativa',
+  'בלתי' => 'excetiva',
+  'לכנ' => 'conclusiva',
+  'אז' => 'temporal/conclusiva',
+  'מאז' => 'temporal',
+  'אלו' => 'condicional hipotética',
+  'לו' => 'condicional/optativa',
+  'הנ' => 'condicional/presentativa',
+  'אפ' => 'aditiva/concessiva',
+  'אמנמ' => 'adversativa concessiva',
+  _ => null,
+};
+
+/// Função de preposições hebraicas frequentes ("em/com", "de/desde"…).
+String? hebrewPrepositionFunction(String consonants) => switch (consonants) {
+  'ב' => 'em, com, por',
+  'ל' => 'a, para',
+  'כ' => 'como, segundo',
+  'מנ' => 'de, desde',
+  'על' => 'sobre, contra',
+  'אל' => 'a, para, contra',
+  'עד' => 'até',
+  'בינ' => 'entre',
+  'עמ' => 'com',
+  'תחת' => 'sob, em lugar de',
+  'לפני' => 'diante de, antes de',
+  'אחרי' => 'atrás de, depois de',
+  'לפניו' => 'diante dele',
+  'בעד' => 'por, em favor de',
+  'נגד' => 'diante de, contra',
+  'אצל' => 'junto a, ao lado de',
+  'בתוכ' => 'dentro de, no meio de',
+  'בלי' => 'sem',
+  'זולת' => 'além de, exceto',
+  'מלבד' => 'além de, exceto',
+  'תוכ' => 'dentro de',
+  'מקרב' => 'dentre',
+  _ => null,
+};
+
+/// Pessoa/gênero/número/subtipo de um pronome MorphHB (segmento `P`,
+/// ou sufixo pronominal `Sp…` quando não há segmento `P`): os códigos
+/// demonstrativos/interrogativos trazem `x` no lugar da pessoa
+/// (`Pdxms`, `Pixcs`) e os pessoais o dígito (`Pp3ms`).
+({String subtype, String person, String gender, String number})?
+hebrewPronominalParsing(String code) {
+  if (code.isEmpty) return null;
+  var normalized = code;
+  if (const ['H', 'A'].contains(code[0]) &&
+      !normalized.startsWith('p') &&
+      !normalized.startsWith('P')) {
+    normalized = code.substring(1);
+  }
+  ({String subtype, String person, String gender, String number}) read(
+    String tail,
+    String subtype,
+  ) {
+    var person = '', gender = '', number = '';
+    if (tail.isNotEmpty && '123'.contains(tail[0])) {
+      person = _person[tail[0]] ?? '';
+      if (tail.length > 1) gender = _gender[tail[1]] ?? '';
+      if (tail.length > 2) number = _number[tail[2]] ?? '';
+    } else if (tail.isNotEmpty && tail[0] == 'x') {
+      if (tail.length > 1) gender = _gender[tail[1]] ?? '';
+      if (tail.length > 2) number = _number[tail[2]] ?? '';
+    }
+    return (subtype: subtype, person: person, gender: gender, number: number);
+  }
+
+  for (final part in normalized.split('/')) {
+    final seg = part.startsWith('H') || part.startsWith('A')
+        ? part.substring(1)
+        : part;
+    if (seg.isEmpty) continue;
+    // Westminster minúsculo: `p3ms` (pessoa já no 2.º caractere).
+    if (seg[0] == 'p' && seg.length > 1 && '123'.contains(seg[1])) {
+      return read(seg.substring(1), 'pessoal independente');
+    }
+    if (seg[0] != 'P' && seg[0] != 'p') continue;
+    final second = seg.length > 1 ? seg[1].toLowerCase() : '';
+    final subtype = switch (second) {
+      'p' => 'pessoal independente',
+      'd' => 'demonstrativo',
+      'r' => 'relativo',
+      'i' => 'interrogativo',
+      'f' => 'interrogativo/indefinido',
+      _ => '',
+    };
+    return read(seg.length > 2 ? seg.substring(2) : '', subtype);
+  }
+  // Sem segmento P: um sufixo Sp traz pessoa/gênero/número do pronome.
+  for (final part in normalized.split('/')) {
+    if (!part.startsWith('Sp') || part.length < 3) continue;
+    return read(part.substring(2), 'sufixo pronominal');
+  }
+  return null;
+}
+
 String? hebrewStem(String code) {
   if (code.length < 3 || !const ['H', 'A'].contains(code[0])) return null;
   final stems = code[0] == 'A' ? _aramaicStems : _hebrewStems;
@@ -151,6 +275,7 @@ String _describePart(
   String part,
   Map<String, String> stems, {
   required bool westminster,
+  String form = '',
 }) {
   if (part.isEmpty) return '';
   if (part[0] == (westminster ? 'v' : 'V') && part.length >= 3) {
@@ -175,9 +300,47 @@ String _describePart(
       if (details.isNotEmpty) details,
     ].join(' · ');
   }
-  final kind = westminster && part[0] == 'n' ? 'N' : part[0];
+  final kind = westminster && part[0] == 'n'
+      ? 'N'
+      : westminster && part[0] == 'p'
+      ? 'P'
+      : part[0];
   final label = _classes[kind];
   if (label == null) return '';
+  final consonants = hebrewConsonantsNormalized(form);
+  // Pronomes: o subtipo (pessoal, demonstrativo, relativo,
+  // interrogativo…) vem do 2.º caractere do segmento P e define o
+  // rótulo completo; pessoa/gênero/número saem do restante do código
+  // (incluindo o `x` dos demonstrativos/interrogativos).
+  if (kind == 'P') {
+    final parsed = hebrewPronominalParsing(westminster ? part : 'H$part');
+    final pronounLabel = switch (part.length > 1 ? part[1].toLowerCase() : '') {
+      'p' => 'Pronome pessoal',
+      'd' => 'Pronome demonstrativo',
+      'r' => 'Pronome relativo',
+      'i' => 'Pronome interrogativo',
+      'f' => 'Pronome interrogativo/indefinido',
+      _ => label,
+    };
+    final details = parsed == null
+        ? ''
+        : [
+            if (parsed.person.isNotEmpty) parsed.person,
+            if (parsed.gender.isNotEmpty) parsed.gender,
+            if (parsed.number.isNotEmpty) parsed.number,
+          ].join(', ');
+    final subtypeText = parsed?.subtype ?? '';
+    // Rótulo já específico dispensa repetir o subtipo em minúsculas
+    // quando ele é o mesmo (ex.: "Pronome pessoal pessoal").
+    final repeat =
+        subtypeText.isNotEmpty &&
+        pronounLabel.toLowerCase().contains(subtypeText.split(' ').first);
+    return [
+      pronounLabel,
+      if (subtypeText.isNotEmpty && !repeat) subtypeText,
+      if (details.isNotEmpty) details,
+    ].join(' · ');
+  }
   final subtype = part.length < 2
       ? null
       : switch (kind) {
@@ -191,26 +354,54 @@ String _describePart(
             'o': 'ordinal',
             'g': 'gentílico',
           }[part[1]],
-          'S' => const {'p': 'possessivo'}[part[1]],
+          'S' => const {
+            'p': 'pronominal possessivo',
+            'd': 'locativo direcional',
+            'h': 'hortativo',
+            'n': 'energético',
+          }[part[1]],
           'T' ||
           'P' when westminster && part.startsWith('Pa') => 'artigo definido',
           _ => null,
         };
+  // Partículas e conjunções/preposições/advérbios são invariáveis;
+  // quando a forma é conhecida, acrescenta-se o subtipo/função
+  // (ex.: conjunção causal כי, preposição de מִן).
+  final particleSubtype = switch (kind) {
+    'C' => hebrewConjunctionSubtype(consonants) ?? 'invariável',
+    'R' => hebrewPrepositionFunction(consonants) ?? 'invariável',
+    'D' => 'invariável',
+    'T' =>
+      part.length > 1
+          ? const {
+              'd': 'artigo definido',
+              'i': 'interrogativa',
+              'n': 'negativa',
+              'o': 'marcador do objeto direto',
+              'r': 'relativa',
+              'm': 'apresentativa',
+              'j': 'apresentativa',
+              'a': 'afirmativa enfática',
+              'e': 'precativa',
+            }[part[1]]
+          : 'invariável',
+    _ => null,
+  };
   final details = part.length < 2
       ? ''
       : switch (kind) {
           'N' ||
           'A' => _features(part.substring(2), [_gender, _number, _state]),
-          'P' || 'S' when !westminster => _features(part.substring(2), [
-            _person,
-            _gender,
-            _number,
-          ]),
+          'S' when !westminster =>
+            part.startsWith('Sp')
+                ? _features(part.substring(2), [_person, _gender, _number])
+                : '',
           _ => '',
         };
   return [
     label,
     if (subtype != null) subtype,
+    if (particleSubtype != null) particleSubtype,
     if (details.isNotEmpty) details,
   ].join(' · ');
 }
@@ -350,7 +541,12 @@ final Map<String, String> _hebrewLatinLetters = {
   'ת': 't',
 };
 
-List<String> describeHebrewParsing(String code, {bool westminster = false}) {
+List<String> describeHebrewParsing(
+  String code, {
+  bool westminster = false,
+  String form = '',
+  String lemma = '',
+}) {
   if (code.isEmpty) return [];
   if (westminster) {
     // In Westminster, uppercase P can also introduce an independent particle.
@@ -365,6 +561,7 @@ List<String> describeHebrewParsing(String code, {bool westminster = false}) {
       code,
       _westminsterStems,
       westminster: true,
+      form: lemma.isNotEmpty ? lemma : form,
     );
     return [if (description.isNotEmpty) description];
   }
@@ -372,8 +569,13 @@ List<String> describeHebrewParsing(String code, {bool westminster = false}) {
   final stems = code[0] == 'A' ? _aramaicStems : _hebrewStems;
   return [
     for (final part in code.substring(1).split('/'))
-      if (_describePart(part, stems, westminster: false) case final text
-          when text.isNotEmpty)
+      if (_describePart(
+            part,
+            stems,
+            westminster: false,
+            form: lemma.isNotEmpty ? lemma : form,
+          )
+          case final text when text.isNotEmpty)
         text,
   ];
 }
@@ -406,7 +608,7 @@ List<String> describeHebrewParsing(String code, {bool westminster = false}) {
 /// singular, estado absoluto"). Falls back to [code] alone when
 /// the parsing is empty.
 String hebrewMorphologyLine(String form, String code) {
-  final parts = describeHebrewParsing(code);
+  final parts = describeHebrewParsing(code, form: form);
   if (parts.isEmpty) return code;
   final prefix = hebrewPrefixLabel(form, code);
   if (prefix == null) return parts.join(' + ');
@@ -420,7 +622,10 @@ String hebrewMorphologyLine(String form, String code) {
             headWord == 'Partícula';
       })
       .join(' + ');
-  return head.isEmpty ? prefix : '$prefix + $head';
+  // Palavra só de prefixos (ex.: conjunção וְ, preposição מִן
+  // isoladas): mostrar a descrição completa, com subtipo/função,
+  // em vez do rótulo de prefixo com uma só letra.
+  return head.isEmpty ? parts.join(' + ') : '$prefix + $head';
 }
 
 Map<String, Map<String, List<String>>> indexHebrewVerbExamples(
