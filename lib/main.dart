@@ -101470,6 +101470,7 @@ class _StudyScreenState extends State<StudyScreen>
   bool highlightResults = true;
   Set<String> resultKeys = {};
   final Set<String> searchEditions = {};
+  String? lastCopiedText;
   static const fontFamilies = {
     'system': 'Do sistema',
     'serif': 'Com serifa',
@@ -103458,6 +103459,7 @@ class _StudyScreenState extends State<StudyScreen>
       }
       return;
     }
+    lastCopiedText = value;
     if (mounted) message(feedback);
   }
 
@@ -104500,6 +104502,22 @@ class _StudyScreenState extends State<StudyScreen>
               padding: EdgeInsets.zero,
               itemBuilder: (context) => [
                 PopupMenuItem(
+                  value: 'searchVersion',
+                  onTap: configureSearchEdition,
+                  child: const Text('Escolher versão de pesquisa'),
+                ),
+                PopupMenuItem(
+                  value: 'displayVersions',
+                  onTap: configureReadingEditions,
+                  child: const Text('Escolher versão(ões) de exibição'),
+                ),
+                PopupMenuItem(
+                  value: 'searchLimits',
+                  onTap: configureSearchLimits,
+                  child: const Text('Escolher limites de pesquisa'),
+                ),
+                const PopupMenuDivider(),
+                PopupMenuItem(
                   value: 'report',
                   onTap: results.isEmpty ? null : showSearchReport,
                   child: const Text('Relatório de busca'),
@@ -104521,7 +104539,7 @@ class _StudyScreenState extends State<StudyScreen>
               ],
               child: const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6),
-                child: Text('Tools ▾', style: TextStyle(fontSize: 12)),
+                child: Text('Ferramentas ▾', style: TextStyle(fontSize: 12)),
               ),
             ),
             PopupMenuButton<String>(
@@ -104529,27 +104547,53 @@ class _StudyScreenState extends State<StudyScreen>
               padding: EdgeInsets.zero,
               itemBuilder: (context) => [
                 PopupMenuItem(
+                  value: 'lastCopy',
+                  onTap: lastCopiedText == null
+                      ? null
+                      : () =>
+                            copyText(lastCopiedText!, 'Última cópia repetida.'),
+                  child: const Text('Repetir última cópia'),
+                ),
+                const PopupMenuDivider(),
+                PopupMenuItem(
                   value: 'copy',
                   onTap: results.isEmpty ? null : copySearchResults,
-                  child: const Text('Copiar concordância'),
+                  child: const Text('Copiar lista + texto'),
                 ),
                 PopupMenuItem(
                   value: 'refs',
                   onTap: results.isEmpty
                       ? null
-                      : () => Clipboard.setData(
-                          ClipboardData(
-                            text: results
-                                .map((verse) => verse.reference)
-                                .join('\n'),
-                          ),
+                      : () => copyText(
+                          results.map((verse) => verse.reference).join('\n'),
+                          'Lista de referências copiada.',
                         ),
-                  child: const Text('Copiar referências'),
+                  child: const Text('Copiar lista (só referências)'),
+                ),
+                PopupMenuItem(
+                  value: 'selectedWithText',
+                  onTap: currentVerse == null
+                      ? null
+                      : () => copyText(
+                          '${currentVerse!.reference}\t${currentVerse!.text}',
+                          'Versículo selecionado copiado com texto.',
+                        ),
+                  child: const Text('Copiar versículo selecionado + texto'),
+                ),
+                PopupMenuItem(
+                  value: 'selectedText',
+                  onTap: currentVerse == null
+                      ? null
+                      : () => copyText(
+                          currentVerse!.text,
+                          'Texto do versículo selecionado copiado.',
+                        ),
+                  child: const Text('Copiar texto do versículo selecionado'),
                 ),
               ],
               child: const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6),
-                child: Text('Copy ▾', style: TextStyle(fontSize: 12)),
+                child: Text('Copiar ▾', style: TextStyle(fontSize: 12)),
               ),
             ),
           ],

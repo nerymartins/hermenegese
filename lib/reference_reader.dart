@@ -581,9 +581,7 @@ Future<Map<String, Verse>> loadQumranEdition() async =>
 
 final _qumranReferencePattern = RegExp(r'^(.*) (\d+):(\d+)$');
 
-({String book, int chapter, int verse})? _canonicalRefParts(
-  String reference,
-) {
+({String book, int chapter, int verse})? _canonicalRefParts(String reference) {
   final match = _qumranReferencePattern.firstMatch(reference);
   if (match == null) return null;
   final chapter = int.tryParse(match.group(2)!);
@@ -737,7 +735,11 @@ class _QumranReaderState extends State<_QumranReader> {
                               .first;
                           return ListTile(
                             title: Text(
-                              '${record.sigla} · ${fragment == '?' ? 'frag. ?' : fragment.startsWith('f') ? 'frag. ${fragment.substring(1)}' : 'col. $fragment'}',
+                              '${record.sigla} · ${fragment == '?'
+                                  ? 'frag. ?'
+                                  : fragment.startsWith('f')
+                                  ? 'frag. ${fragment.substring(1)}'
+                                  : 'col. $fragment'}',
                             ),
                             subtitle: Text(
                               '${record.textoPreservado}\n'
