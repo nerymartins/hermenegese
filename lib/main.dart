@@ -105448,11 +105448,10 @@ class _StudyScreenState extends State<StudyScreen>
                         CheckboxListTile(
                           dense: true,
                           value: selected.contains(name),
-                          title: Text(
-                            name == qumranEdition
-                                ? 'QSM · $name'
-                                : 'WTT · $name',
-                          ),
+                          // Cada versão com o seu código próprio
+                          // (BPM, WEB, WLC, BHT, NTB, PAT, QSM…):
+                          // "WTT" não é função/categoria das demais.
+                          title: Text('${editionCode(name)} · $name'),
                           subtitle: name == wlcEdition || name == bhtEdition
                               ? const Text('Texto hebraico')
                               : null,
@@ -105673,6 +105672,7 @@ class _StudyScreenState extends State<StudyScreen>
     rp2005Edition: 'NTB',
     bgtEdition: 'BGT',
     'Grego · Patriarcal de 1904': 'PAT',
+    acfEdition: 'ACF',
     qumranEdition: 'QSM',
   };
 
