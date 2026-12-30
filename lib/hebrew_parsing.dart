@@ -378,6 +378,27 @@ List<String> describeHebrewParsing(String code, {bool westminster = false}) {
   ];
 }
 
+/// Gênero, número e estado de um código MorphHB nominal
+/// (substantivo, adjetivo ou nome próprio), em português.
+({String gender, String number, String state})? hebrewNominalParsing(
+  String code,
+) {
+  if (code.isEmpty) return null;
+  var normalized = code;
+  if (const ['H', 'A'].contains(code[0])) normalized = code.substring(1);
+  for (final part in normalized.split('/')) {
+    if (!part.startsWith('N') && !part.startsWith('A')) continue;
+    if (part.length < 3) return null;
+    final tail = part.substring(2);
+    return (
+      gender: tail.isNotEmpty ? (_gender[tail[0]] ?? '') : '',
+      number: tail.length > 1 ? (_number[tail[1]] ?? '') : '',
+      state: tail.length > 2 ? (_state[tail[2]] ?? '') : '',
+    );
+  }
+  return null;
+}
+
 /// Full "Morfologia da forma" line for a Hebrew/Aramaic word: any
 /// conjunction/preposition/article prefix is shown with its Hebrew
 /// letter and transliteration ("Preposição ב (b)"), followed by

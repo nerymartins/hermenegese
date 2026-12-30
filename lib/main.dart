@@ -106048,6 +106048,48 @@ class _StudyScreenState extends State<StudyScreen>
     };
   }
 
+  // Gênero, número e estado nominais completados pelo uso da mesma
+  // forma/lexema no WLC quando o DSS não traz a especificação (muitos
+  // substantivos e adjetivos vêm com gn `NA`/`unknown`).
+  ({String gender, String number, String state}) qumranWlcNominalDetails(
+    String form,
+    String lemma,
+    String klass,
+  ) {
+    var words = const <Word>[];
+    for (final key in [
+      ...qumranSkeletonKeys(qumranConsonants(lemma)),
+      ...qumranSkeletonKeys(qumranConsonants(form)),
+    ]) {
+      words = qumranWlcWordsFor(key);
+      if (words.isNotEmpty) break;
+    }
+    if (words.isEmpty) return (gender: '', number: '', state: '');
+    final classified = words
+        .where((word) => qumranClassMatches(word.morphology, klass))
+        .toList();
+    final pool = classified.isNotEmpty ? classified : words;
+    final tokenCons = qumranConsonants(form);
+    final formMatch = pool
+        .where(
+          (word) =>
+              qumranConsonants(word.form) == tokenCons ||
+              qumranConsonants(word.form).endsWith(tokenCons),
+        )
+        .toList();
+    final chosen = formMatch.isNotEmpty ? formMatch : pool;
+    final counts = <String, int>{};
+    for (final word in chosen) {
+      counts[word.morphology] = (counts[word.morphology] ?? 0) + 1;
+    }
+    final best = counts.entries
+        .reduce((a, b) => a.value >= b.value ? a : b)
+        .key;
+    final parsed = hebrewNominalParsing(best);
+    if (parsed == null) return (gender: '', number: '', state: '');
+    return (gender: parsed.gender, number: parsed.number, state: parsed.state);
+  }
+
   // Classe predominante do lexema no WLC (para não anexar sentidos
   // de outra classe à linha errada; ex.: יַחַד é sobretudo advérbio).
   ({String klass, int permille}) qumranPredominantClass(String lexeme) {
@@ -106311,10 +106353,9 @@ class _StudyScreenState extends State<StudyScreen>
 
     final sp = at(record.sp);
     final ps = named(at(record.ps), psNames);
-    final gn = named(at(record.gn), gnNames);
-    final nu = named(at(record.nu), nuNames).isNotEmpty
-        ? named(at(record.nu), nuNames)
-        : numberFor(index);
+    var gn = gnNames[at(record.gn)] ?? '';
+    var nu = nuNames[at(record.nu)] ?? '';
+    if (nu.isEmpty) nu = numberFor(index);
     final vt = named(at(record.vt), vtNames);
     final vs = named(at(record.vs), vsNames);
     // Sem classe no dataset (`NA`), mas com vs/vt do verbo no DSS:
@@ -106339,7 +106380,29 @@ class _StudyScreenState extends State<StudyScreen>
           ? 'Artigo definido'
           : 'Artigo definido · $articleNu';
     }
-    final details = [gn, nu].where((part) => part.isNotEmpty).join(', ');
+    var state = '';
+    if (effectiveSp == 'subs' ||
+        effectiveSp == 'adjv' ||
+        effectiveSp == 'nmpr') {
+      final tokens = record.textoPreservado.split(RegExp(r'\s+'));
+      final token = index >= 0 && index < tokens.length
+          ? tokens[index]
+          : at(record.lex);
+      final lexeme = at(record.lex);
+      final wlc = qumranWlcNominalDetails(
+        token.isEmpty ? lexeme : token,
+        lexeme.isEmpty ? token : lexeme,
+        effectiveSp,
+      );
+      if (gn.isEmpty) gn = wlc.gender;
+      if (nu.isEmpty) nu = wlc.number;
+      state = wlc.state;
+    }
+    final details = [
+      gn,
+      nu,
+      if (state.isNotEmpty) state,
+    ].where((part) => part.isNotEmpty).join(', ');
     return details.isEmpty ? name : '$name · $details';
   }
 
@@ -106463,7 +106526,20 @@ class _StudyScreenState extends State<StudyScreen>
           final verbDescription = qumranWlcVerbDescription(word);
           if (verbDescription != null) return verbDescription;
         }
-        return number == null ? label : '$label · $number';
+        final nominal = qumranWlcNominalDetails(
+          word.form,
+          word.lemma.isNotEmpty ? word.lemma : word.form,
+          best.key,
+        );
+        final parts = [
+          if (nominal.gender.isNotEmpty) nominal.gender,
+          if (number != null)
+            number
+          else if (nominal.number.isNotEmpty)
+            nominal.number,
+          if (nominal.state.isNotEmpty) nominal.state,
+        ];
+        return parts.isEmpty ? label : '$label · ${parts.join(', ')}';
       }
     }
     // Último recurso: código predominante do mesmo lexema no WLC.
