@@ -105394,63 +105394,60 @@ class _StudyScreenState extends State<StudyScreen>
                 itemBuilder: (context, index) {
                   final verse = matches[index];
                   final key = normalize(verse.reference);
-                  return MouseRegion(
-                    onEnter: (_) {
-                      if (reference != key) selectResult(verse);
-                    },
-                    child: ListTile(
-                      dense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 0,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      selected: reference == key,
-                      selectedTileColor: const Color(0xffe6f2ee),
-                      title: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Text.rich(
-                              style: TextStyle(
-                                fontFamily: fontFamily == 'system'
-                                    ? null
-                                    : fontFamily,
-                                fontFamilyFallback: fontFamily == 'system'
-                                    ? null
-                                    : readingFontFallback,
-                                fontSize: fontSize,
-                              ),
-                              verseExcerpt(
-                                verse.text,
-                                highlight?.ranges(verse) ?? const [],
-                              ),
-                              textDirection:
-                                  library.rightToLeft.contains(edition)
-                                  ? TextDirection.rtl
-                                  : TextDirection.ltr,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            verse.reference,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xff5f6f68),
-                            ),
-                          ),
-                        ],
-                      ),
-                      onTap: () {
-                        selectResult(verse);
-                        tabs.animateTo(1);
-                      },
+                  // Sem seleção por hover: passar o mouse sobre os
+                  // resultados não rola nem troca a coluna central;
+                  // só o clique seleciona (como no BibleWorks).
+                  return ListTile(
+                    dense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 0,
                     ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    selected: reference == key,
+                    selectedTileColor: const Color(0xffe6f2ee),
+                    title: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text.rich(
+                            style: TextStyle(
+                              fontFamily: fontFamily == 'system'
+                                  ? null
+                                  : fontFamily,
+                              fontFamilyFallback: fontFamily == 'system'
+                                  ? null
+                                  : readingFontFallback,
+                              fontSize: fontSize,
+                            ),
+                            verseExcerpt(
+                              verse.text,
+                              highlight?.ranges(verse) ?? const [],
+                            ),
+                            textDirection: library.rightToLeft.contains(edition)
+                                ? TextDirection.rtl
+                                : TextDirection.ltr,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          verse.reference,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xff5f6f68),
+                          ),
+                        ),
+                      ],
+                    ),
+                    onTap: () {
+                      selectResult(verse);
+                      tabs.animateTo(1);
+                    },
                   );
                 },
               ),
