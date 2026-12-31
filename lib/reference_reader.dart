@@ -569,6 +569,53 @@ Future<List<QumranRecord>> loadQumranRecords() async {
   ];
 }
 
+/// Remove sinais hebraicos conforme as opções de exibição do
+/// BibleWorks ("Show Vowel Points" / "Show Cantillation Marks"):
+/// vogais = niqqud (05B0–05BC, 05C1–05C2, 05C4–05C5, 05C7);
+/// cantilação = acentos (0591–05AF, 05BD, 05BF, 05C0, 05C3, 05C6).
+/// Retorna também o mapa de deslocamentos (UTF-16) do texto original
+/// para o texto sem sinais, para remapear realces de busca.
+({String text, List<int> offsets}) stripHebrewMarksMapped(
+  String text, {
+  bool vowels = true,
+  bool cantillation = true,
+}) {
+  bool keep(int cu) {
+    final isVowel =
+        (cu >= 0x05b0 && cu <= 0x05bc) ||
+        cu == 0x05c1 ||
+        cu == 0x05c2 ||
+        cu == 0x05c4 ||
+        cu == 0x05c5 ||
+        cu == 0x05c7;
+    final isCantillation =
+        (cu >= 0x0591 && cu <= 0x05af) ||
+        cu == 0x05bd ||
+        cu == 0x05bf ||
+        cu == 0x05c0 ||
+        cu == 0x05c3 ||
+        cu == 0x05c6;
+    return (vowels || !isVowel) && (cantillation || !isCantillation);
+  }
+
+  final buffer = StringBuffer();
+  final offsets = <int>[0];
+  for (var i = 0; i < text.length; i++) {
+    final cu = text.codeUnitAt(i);
+    if (keep(cu)) buffer.writeCharCode(cu);
+    offsets.add(buffer.length);
+  }
+  return (text: buffer.toString(), offsets: offsets);
+}
+
+String stripHebrewMarks(
+  String text, {
+  bool vowels = true,
+  bool cantillation = true,
+}) =>
+    stripHebrewMarksMapped(text, vowels: vowels, cantillation: cantillation)
+        .text;
+
 const qumranEdition = 'Textos de Qumran · ETCBC/DSS';
 const qumranTransliteratedEdition =
     'Textos de Qumran · Transliteração acadêmica (QSMT)';

@@ -79,6 +79,8 @@ enum StudyTool {
   closeStudies('Fechar estudos'),
   savePreferences('Salvar preferências'),
   typography('Fonte e tamanho'),
+  hebrewVowels('Mostrar vogais (niqqud)'),
+  hebrewCantillation('Mostrar sinais de cantilação'),
   updates('Atualizações'),
   closeWorkspace('Fechar aba de estudo'),
   sources('Fontes e informações bibliográficas'),
@@ -164,6 +166,8 @@ const studyMenus = [
   ]),
   MenuGroup('Exibir', [
     StudyTool.typography,
+    StudyTool.hebrewVowels,
+    StudyTool.hebrewCantillation,
     StudyTool.readingEditions,
     StudyTool.enabledEditions,
     StudyTool.textSources,
@@ -101507,6 +101511,11 @@ class _StudyScreenState extends State<StudyScreen>
   String? selectedWordEdition;
   String? selectedLatinForm;
   bool selectedTransliteration = false;
+
+  // Como no BibleWorks: exibição de vogais (niqqud) e de sinais de
+  // cantilação nos textos hebraicos (WLC e Qumran).
+  bool showHebrewVowels = true;
+  bool showHebrewCantillation = true;
   // HardwareKeyboard can lag behind a browser key event while the pointer
   // moves over a SelectableText. Keep the modifier state from the event
   // stream as well, so Shift also freezes hover in transliterated editions.
@@ -101746,6 +101755,10 @@ class _StudyScreenState extends State<StudyScreen>
           showAnalysisPanel = visible;
         if (data['stackedPanels'] case final bool stacked)
           stackedPanels = stacked;
+        if (data['showHebrewVowels'] case final bool hebrewVowels)
+          showHebrewVowels = hebrewVowels;
+        if (data['showHebrewCantillation'] case final bool hebrewCantillation)
+          showHebrewCantillation = hebrewCantillation;
         final byName = AnalysisPage.values.asNameMap();
         if (data['analysisOrder'] case final List savedOrder) {
           analysisOrder = {
@@ -101861,6 +101874,8 @@ class _StudyScreenState extends State<StudyScreen>
       'showSearchPanel': showSearchPanel,
       'showAnalysisPanel': showAnalysisPanel,
       'stackedPanels': stackedPanels,
+      'showHebrewVowels': showHebrewVowels,
+      'showHebrewCantillation': showHebrewCantillation,
       'searchEdition': edition,
       'searchEditions': searchEditions.toList(),
       'readingEditions': readingEditions,
@@ -104170,6 +104185,12 @@ class _StudyScreenState extends State<StudyScreen>
         savePreferences(confirm: true);
       case StudyTool.typography:
         configureTypography();
+      case StudyTool.hebrewVowels:
+        setState(() => showHebrewVowels = !showHebrewVowels);
+        savePreferences();
+      case StudyTool.hebrewCantillation:
+        setState(() => showHebrewCantillation = !showHebrewCantillation);
+        savePreferences();
       case StudyTool.updates:
         showDialog<void>(
           context: context,
@@ -104215,6 +104236,8 @@ class _StudyScreenState extends State<StudyScreen>
   };
 
   bool? toolChecked(StudyTool tool) => switch (tool) {
+    StudyTool.hebrewVowels => showHebrewVowels,
+    StudyTool.hebrewCantillation => showHebrewCantillation,
     StudyTool.toggleSearchPanel => showSearchPanel,
     StudyTool.toggleAnalysisPanel => showAnalysisPanel,
     StudyTool.stackedPanels => stackedPanels,
@@ -105198,53 +105221,89 @@ class _StudyScreenState extends State<StudyScreen>
     String source,
     SearchHighlight? highlight, {
     double size = 23,
-  }) => InteractiveVerse(
-    key: ValueKey((source, verse.key)),
-    verse: source == 'Grego · Patriarcal de 1904'
+  }) {
+    final effective = source == 'Grego · Patriarcal de 1904'
         ? annotatedPatriarchal(verse)
-        : verse,
-    editionCode: editionCode(source),
-    originalHebrew: source == bhtEdition
-        ? (library.editions[wlcEdition]?[verse.key])
-        : null,
-    rtl: library.rightToLeft.contains(source),
-    style: TextStyle(
-      fontSize: size * fontSize / 14,
-      height: 1.55,
-      fontFamily: fontFamily == 'system' ? 'serif' : fontFamily,
-      fontFamilyFallback: readingFontFallback,
-      color: ink,
-    ),
-    hits: readingHits(verse, source, highlight),
-    onSearch: (query) => searchReadingText(source, query),
-    onWord: (word, {required tapped}) {
-      if (word.lemma.isEmpty && word.morphology.isEmpty && word.strong.isEmpty)
-        return;
-      final original = source == bhtEdition
+        : verse;
+    // Exibir/ocultar vogais e cantilação (textos hebraicos), com os
+    // realces da busca remapeados para o texto sem sinais.
+    final stripped =
+        (!showHebrewVowels || !showHebrewCantillation) &&
+            library.rightToLeft.contains(source)
+        ? stripHebrewMarksMapped(
+            effective.text,
+            vowels: showHebrewVowels,
+            cantillation: showHebrewCantillation,
+          )
+        : null;
+    final displayVerse = stripped == null
+        ? effective
+        : Verse(
+            effective.reference,
+            stripped.text,
+            effective.words,
+            effective.hasPositionalWords,
+          );
+    final rawHits = readingHits(effective, source, highlight);
+    final hits = stripped == null
+        ? rawHits
+        : [
+            for (final hit in rawHits)
+              (
+                start: stripped
+                    .offsets[hit.start.clamp(0, stripped.offsets.length - 1)],
+                end: stripped
+                    .offsets[hit.end.clamp(0, stripped.offsets.length - 1)],
+              ),
+          ];
+    return InteractiveVerse(
+      key: ValueKey((source, verse.key)),
+      verse: displayVerse,
+      editionCode: editionCode(source),
+      originalHebrew: source == bhtEdition
           ? (library.editions[wlcEdition]?[verse.key])
-          : null;
-      final linked = original == null
-          ? null
-          : alignHebrewTransliteration(
-              verse,
-              original,
-            ).where((part) => identical(part.word, word)).firstOrNull;
-      inspectWord(
-        verse,
-        switch (source) {
-          bhtEdition => wlcEdition,
-          'Grego · Patriarcal de 1904' => rp2005Edition,
-          _ => source,
-        },
-        word,
-        tapped: tapped,
-        transliterated: source == bhtEdition || source == bgtEdition,
-        latinForm: linked == null
+          : null,
+      rtl: library.rightToLeft.contains(source),
+      style: TextStyle(
+        fontSize: size * fontSize / 14,
+        height: 1.55,
+        fontFamily: fontFamily == 'system' ? 'serif' : fontFamily,
+        fontFamilyFallback: readingFontFallback,
+        color: ink,
+      ),
+      hits: hits,
+      onSearch: (query) => searchReadingText(source, query),
+      onWord: (word, {required tapped}) {
+        if (word.lemma.isEmpty &&
+            word.morphology.isEmpty &&
+            word.strong.isEmpty)
+          return;
+        final original = source == bhtEdition
+            ? (library.editions[wlcEdition]?[verse.key])
+            : null;
+        final linked = original == null
             ? null
-            : verse.text.substring(linked.start, linked.end),
-      );
-    },
-  );
+            : alignHebrewTransliteration(
+                verse,
+                original,
+              ).where((part) => identical(part.word, word)).firstOrNull;
+        inspectWord(
+          verse,
+          switch (source) {
+            bhtEdition => wlcEdition,
+            'Grego · Patriarcal de 1904' => rp2005Edition,
+            _ => source,
+          },
+          word,
+          tapped: tapped,
+          transliterated: source == bhtEdition || source == bgtEdition,
+          latinForm: linked == null
+              ? null
+              : verse.text.substring(linked.start, linked.end),
+        );
+      },
+    );
+  }
 
   Widget resultTool(String label, IconData icon, VoidCallback? action) =>
       IconButton(
@@ -105371,6 +105430,18 @@ class _StudyScreenState extends State<StudyScreen>
                 itemBuilder: (context, index) {
                   final verse = matches[index];
                   final key = normalize(verse.reference);
+                  final stripped =
+                      (!showHebrewVowels || !showHebrewCantillation) &&
+                          library.rightToLeft.contains(
+                            resultEditions[verse.key] ?? edition,
+                          )
+                      ? stripHebrewMarksMapped(
+                          verse.text,
+                          vowels: showHebrewVowels,
+                          cantillation: showHebrewCantillation,
+                        )
+                      : null;
+                  final excerptHits = highlight?.ranges(verse) ?? const [];
                   // Sem seleção por hover: passar o mouse sobre os
                   // resultados não rola nem troca a coluna central;
                   // só o clique seleciona (como no BibleWorks).
@@ -105400,8 +105471,24 @@ class _StudyScreenState extends State<StudyScreen>
                               fontSize: fontSize,
                             ),
                             verseExcerpt(
-                              verse.text,
-                              highlight?.ranges(verse) ?? const [],
+                              stripped?.text ?? verse.text,
+                              stripped == null
+                                  ? excerptHits
+                                  : [
+                                      for (final hit in excerptHits)
+                                        (
+                                          start:
+                                              stripped.offsets[hit.start.clamp(
+                                                0,
+                                                stripped.offsets.length - 1,
+                                              )],
+                                          end:
+                                              stripped.offsets[hit.end.clamp(
+                                                0,
+                                                stripped.offsets.length - 1,
+                                              )],
+                                        ),
+                                    ],
                             ),
                             textDirection: library.rightToLeft.contains(edition)
                                 ? TextDirection.rtl
@@ -107854,7 +107941,12 @@ class _StudyScreenState extends State<StudyScreen>
                                           vertical: 2,
                                         ),
                                         child: originalScriptText(
-                                          token,
+                                          stripHebrewMarks(
+                                            token,
+                                            vowels: showHebrewVowels,
+                                            cantillation:
+                                                showHebrewCantillation,
+                                          ),
                                           style: const TextStyle(fontSize: 18),
                                         ),
                                       ),
@@ -108111,7 +108203,16 @@ class _StudyScreenState extends State<StudyScreen>
                             children: [
                               for (final word in parallel.words)
                                 ChoiceChip(
-                                  label: originalScriptText(word.form),
+                                  label: originalScriptText(
+                                    library.rightToLeft.contains(name)
+                                        ? stripHebrewMarks(
+                                            word.form,
+                                            vowels: showHebrewVowels,
+                                            cantillation:
+                                                showHebrewCantillation,
+                                          )
+                                        : word.form,
+                                  ),
                                   selected: identical(selectedWord, word),
                                   onSelected: (_) => inspectWord(
                                     parallel,
