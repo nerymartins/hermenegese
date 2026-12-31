@@ -106493,6 +106493,20 @@ class _StudyScreenState extends State<StudyScreen>
     }
     // Token é o tema do lexema (forma truncada/sufixo subtraído).
     if (tokenCons.length >= 2 && lexCons.startsWith(tokenCons)) return true;
+    // Mater lectionis (grafia plena/defectiva em Qumran): consoantes
+    // do lexema em ordem no token (דרשׁ → דרוש), ou vice-versa.
+    bool subsequence(String needle, String haystack) {
+      var i = 0;
+      for (final c in haystack.split('')) {
+        if (i < needle.length && needle[i] == c) i++;
+      }
+      return i == needle.length;
+    }
+
+    if ((tokenCons.length - lexCons.length).abs() <= 2 &&
+        (subsequence(lexCons, tokenCons) || subsequence(tokenCons, lexCons))) {
+      return true;
+    }
     // Final fraca do lexema (ה/א/י/ו) substituída no token por sufixo
     // flexional/pronominal: עָשָׂה→עֲשׂוֹת (infinitivo construto),
     // מַעֲשֶׂה→מַעֲשַׂי (sufixo pronominal). Sem isto a etiqueta do DSS
@@ -107775,6 +107789,198 @@ class _StudyScreenState extends State<StudyScreen>
     final showOtherScript =
         editionEnabled(otherEdition) && visibleEditions.contains(otherEdition);
 
+    // Linha do manuscrito (interativa como nas versões bíblicas):
+    // usada para o script principal e para a paralela (QSM/QSMT),
+    // na mesma rolagem, como os cartões das edições paralelas.
+    Widget manuscriptLine(
+      int index,
+      bool transliterated,
+      bool showHeadingSection,
+    ) {
+      final record = manuscript[index];
+      final showHeading =
+          !chapterView ||
+          index == 0 ||
+          manuscript[index - 1].fragmentoLinha.split(':').first !=
+              record.fragmentoLinha.split(':').first;
+      final tokens = record.textoPreservado
+          .split(RegExp(r'\s+'))
+          .where((token) => token.isNotEmpty)
+          .toList();
+      final lexemes = record.lex
+          .split(RegExp(r'\s+'))
+          .where((entry) => entry.isNotEmpty)
+          .toList();
+      final verse = Verse(
+        '${record.sigla} ${record.fragmentoLinha}',
+        record.textoPreservado,
+      );
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (showHeading && showHeadingSection) ...[
+            const SizedBox(height: 14),
+            Text(
+              fragmentLabel(record.fragmentoLinha) +
+                  (record.referenciaBiblica.isEmpty
+                      ? ''
+                      : ' · ${record.referenciaBiblica}'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 6),
+          ],
+          Container(
+            color: index + 1 == selectedLine ? const Color(0xffe6f2ee) : null,
+            child: Directionality(
+              textDirection: transliterated
+                  ? TextDirection.ltr
+                  : TextDirection.rtl,
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 2,
+                alignment: WrapAlignment.start,
+                children: [
+                  Text(
+                    '${lineNumbers[index]}'
+                    '${record.reconstrucao == 'sim' ? ' [reconstrução]' : ''}'
+                    '${record.incerteza.isEmpty ? '' : ' (${record.incerteza})'}',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Color(0xff8a8a7a),
+                    ),
+                  ),
+                  for (final (ti, token) in tokens.indexed)
+                    Builder(
+                      builder: (context) {
+                        final rawLex = ti < lexemes.length ? lexemes[ti] : '';
+                        // Lexema deslocado em relação ao token
+                        // (ex.: `אל` com `לְ`): ignorar lexema e
+                        // morfologia dessa ocorrência.
+                        final lexValid =
+                            rawLex.isNotEmpty &&
+                            qumranLexemeFitsToken(token, rawLex);
+                        final lex = lexValid ? rawLex : '';
+                        final word = Word(
+                          token,
+                          lex.isEmpty ? token : lex,
+                          '',
+                          lexValid ? qumranMorphology(record, ti) : '',
+                        );
+                        void copyTerm(String value) {
+                          Clipboard.setData(ClipboardData(text: value));
+                          message('Copiado: $value');
+                        }
+
+                        Future<void> showCopyMenu(Offset position) async {
+                          final overlay =
+                              Overlay.of(context).context.findRenderObject()
+                                  as RenderBox?;
+                          final chosen = await showMenu<String>(
+                            context: context,
+                            position: RelativeRect.fromRect(
+                              position & const Size(1, 1),
+                              Offset.zero & (overlay?.size ?? Size.zero),
+                            ),
+                            items: [
+                              PopupMenuItem(
+                                value: token,
+                                child: Text('Copiar $token'),
+                              ),
+                              if (lex.isNotEmpty && lex != token)
+                                PopupMenuItem(
+                                  value: lex,
+                                  child: Text('Copiar lema $lex'),
+                                ),
+                              // Nova opção: pesquisar o lema ou o token
+                              if (token.isNotEmpty)
+                                PopupMenuItem(
+                                  value: 'pesquisar:$token',
+                                  child: Text('Pesquisar $token'),
+                                ),
+                              if (lex.isNotEmpty && lex != token)
+                                PopupMenuItem(
+                                  value: 'pesquisar:$lex',
+                                  child: Text('Pesquisar lema $lex'),
+                                ),
+                            ],
+                          );
+                          if (chosen != null) {
+                            // Se for opção de pesquisa, executa a busca
+                            // imediatamente no texto qumran.
+                            if (chosen.startsWith('pesquisar:')) {
+                              final query = chosen.substring(
+                                'pesquisar:'.length,
+                              );
+                              searchQumranToken(query);
+                            } else {
+                              copyTerm(chosen);
+                            }
+                          }
+                        }
+
+                        // Sem tooltip no hover: a caixa escura é
+                        // desnecessária (a análise já aparece no
+                        // painel ao passar o mouse).
+                        return GestureDetector(
+                          onSecondaryTapDown: (details) =>
+                              showCopyMenu(details.globalPosition),
+                          onLongPressStart: (details) =>
+                              showCopyMenu(details.globalPosition),
+                          onDoubleTap: () => searchQumranLemma(
+                            token,
+                            lex.isEmpty ? token : lex,
+                          ),
+                          child: MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            onEnter: (_) => inspectWord(
+                              verse,
+                              qumranEdition,
+                              word,
+                              tapped: false,
+                            ),
+                            child: InkWell(
+                              onTap: () => inspectWord(
+                                verse,
+                                qumranEdition,
+                                word,
+                                tapped: true,
+                              ),
+                              onDoubleTap: () => searchQumranLemma(
+                                token,
+                                lex.isEmpty ? token : lex,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 2,
+                                  vertical: 2,
+                                ),
+                                child: originalScriptText(
+                                  transliterated
+                                      ? transliterateQumranToken(
+                                          token,
+                                          lex.isEmpty ? null : lex,
+                                        )
+                                      : stripHebrewMarks(
+                                          token,
+                                          vowels: showHebrewVowels,
+                                          cantillation: showHebrewCantillation,
+                                        ),
+                                  style: const TextStyle(fontSize: 18),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -107808,236 +108014,37 @@ class _StudyScreenState extends State<StudyScreen>
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-            itemCount: visibleCount,
+            itemCount:
+                visibleCount * (showOtherScript ? 2 : 1) +
+                (showOtherScript && visibleCount > 0 ? 1 : 0),
             itemBuilder: (context, position) {
-              final index = firstIndex + position;
-              final record = manuscript[index];
-              final showHeading =
-                  !chapterView ||
-                  index == 0 ||
-                  manuscript[index - 1].fragmentoLinha.split(':').first !=
-                      record.fragmentoLinha.split(':').first;
-              final tokens = record.textoPreservado
-                  .split(RegExp(r'\s+'))
-                  .where((token) => token.isNotEmpty)
-                  .toList();
-              final verse = Verse(
-                '${record.sigla} ${record.fragmentoLinha}',
-                record.textoPreservado,
-              );
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (showHeading) ...[
-                    const SizedBox(height: 14),
-                    Text(
-                      fragmentLabel(record.fragmentoLinha) +
-                          (record.referenciaBiblica.isEmpty
-                              ? ''
-                              : ' · ${record.referenciaBiblica}'),
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 6),
-                  ],
-                  Container(
-                    color: index + 1 == selectedLine
-                        ? const Color(0xffe6f2ee)
-                        : null,
-                    child: Directionality(
-                      textDirection: primaryTransliterated
-                          ? TextDirection.ltr
-                          : TextDirection.rtl,
-                      child: Wrap(
-                        spacing: 6,
-                        runSpacing: 2,
-                        alignment: WrapAlignment.start,
-                        children: [
-                          Text(
-                            '${lineNumbers[index]}'
-                            '${record.reconstrucao == 'sim' ? ' [reconstrução]' : ''}'
-                            '${record.incerteza.isEmpty ? '' : ' (${record.incerteza})'}',
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Color(0xff8a8a7a),
-                            ),
-                          ),
-                          for (final (ti, token) in tokens.indexed)
-                            Builder(
-                              builder: (context) {
-                                final rawLex = ti < record.lex.split(' ').length
-                                    ? record.lex.split(' ')[ti]
-                                    : '';
-                                // Lexema deslocado em relação ao token
-                                // (ex.: `אל` com `לְ`): ignorar lexema e
-                                // morfologia dessa ocorrência.
-                                final lexValid =
-                                    rawLex.isNotEmpty &&
-                                    qumranLexemeFitsToken(token, rawLex);
-                                final lex = lexValid ? rawLex : '';
-                                final word = Word(
-                                  token,
-                                  lex.isEmpty ? token : lex,
-                                  '',
-                                  lexValid ? qumranMorphology(record, ti) : '',
-                                );
-                                void copyTerm(String value) {
-                                  Clipboard.setData(ClipboardData(text: value));
-                                  message('Copiado: $value');
-                                }
-
-                                Future<void> showCopyMenu(
-                                  Offset position,
-                                ) async {
-                                  final overlay =
-                                      Overlay.of(context).context
-                                              .findRenderObject()
-                                          as RenderBox?;
-                                  final chosen = await showMenu<String>(
-                                    context: context,
-                                    position: RelativeRect.fromRect(
-                                      position & const Size(1, 1),
-                                      Offset.zero &
-                                          (overlay?.size ?? Size.zero),
-                                    ),
-                                    items: [
-                                      PopupMenuItem(
-                                        value: token,
-                                        child: Text('Copiar $token'),
-                                      ),
-                                      if (lex.isNotEmpty && lex != token)
-                                        PopupMenuItem(
-                                          value: lex,
-                                          child: Text('Copiar lema $lex'),
-                                        ),
-                                      // Nova opção: pesquisar o lema ou o token
-                                      if (token.isNotEmpty)
-                                        PopupMenuItem(
-                                          value: 'pesquisar:$token',
-                                          child: Text('Pesquisar $token'),
-                                        ),
-                                      if (lex.isNotEmpty && lex != token)
-                                        PopupMenuItem(
-                                          value: 'pesquisar:$lex',
-                                          child: Text('Pesquisar lema $lex'),
-                                        ),
-                                    ],
-                                  );
-                                  if (chosen != null) {
-                                    // Se for opção de pesquisa, executa a busca
-                                    // imediatamente no texto qumran.
-                                    if (chosen.startsWith('pesquisar:')) {
-                                      final query = chosen.substring(
-                                        'pesquisar:'.length,
-                                      );
-                                      searchQumranToken(query);
-                                    } else {
-                                      copyTerm(chosen);
-                                    }
-                                  }
-                                }
-
-                                // Sem tooltip no hover: a caixa escura é
-                                // desnecessária (a análise já aparece no
-                                // painel ao passar o mouse).
-                                return GestureDetector(
-                                  onSecondaryTapDown: (details) =>
-                                      showCopyMenu(details.globalPosition),
-                                  onLongPressStart: (details) =>
-                                      showCopyMenu(details.globalPosition),
-                                  onDoubleTap: () => searchQumranLemma(
-                                    token,
-                                    lex.isEmpty ? token : lex,
-                                  ),
-                                  child: MouseRegion(
-                                    cursor: SystemMouseCursors.click,
-                                    onEnter: (_) => inspectWord(
-                                      verse,
-                                      qumranEdition,
-                                      word,
-                                      tapped: false,
-                                    ),
-                                    child: InkWell(
-                                      onTap: () => inspectWord(
-                                        verse,
-                                        qumranEdition,
-                                        word,
-                                        tapped: true,
-                                      ),
-                                      onDoubleTap: () => searchQumranLemma(
-                                        token,
-                                        lex.isEmpty ? token : lex,
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 2,
-                                          vertical: 2,
-                                        ),
-                                        child: originalScriptText(
-                                          primaryTransliterated
-                                              ? transliterateQumranToken(
-                                                  token,
-                                                  lex.isEmpty ? null : lex,
-                                                )
-                                              : stripHebrewMarks(
-                                                  token,
-                                                  vowels: showHebrewVowels,
-                                                  cantillation:
-                                                      showHebrewCantillation,
-                                                ),
-                                          style: const TextStyle(fontSize: 18),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                        ],
-                      ),
+              if (showOtherScript && position == visibleCount) {
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 18, 0, 8),
+                  child: Text(
+                    '${editionCode(otherEdition)} · $otherEdition',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: accent,
                     ),
                   ),
-                ],
+                );
+              }
+              if (showOtherScript && position > visibleCount) {
+                return manuscriptLine(
+                  firstIndex + position - visibleCount - 1,
+                  !primaryTransliterated,
+                  false,
+                );
+              }
+              return manuscriptLine(
+                firstIndex + position,
+                primaryTransliterated,
+                true,
               );
             },
           ),
         ),
-        if (showOtherScript) ...[
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
-            child: Text(
-              '${editionCode(otherEdition)} · $otherEdition',
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                color: accent,
-              ),
-            ),
-          ),
-          SizedBox(
-            height: 150,
-            child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
-              itemCount: visibleCount,
-              itemBuilder: (context, position) {
-                final record = manuscript[firstIndex + position];
-                final otherTransliterated = !primaryTransliterated;
-                return Directionality(
-                  textDirection: otherTransliterated
-                      ? TextDirection.ltr
-                      : TextDirection.rtl,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: SelectableText(
-                      '${lineNumbers[firstIndex + position]} '
-                      '${qumranRecordText(record, otherTransliterated)}',
-                      style: const TextStyle(fontSize: 16),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
       ],
     );
   }

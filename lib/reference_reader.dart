@@ -666,6 +666,20 @@ bool _qumranLexemeFitsToken(String token, String lexeme) {
     return true;
   }
   if (tokenCons.length >= 2 && lexCons.startsWith(tokenCons)) return true;
+  // Mater lectionis (grafia plena/defectiva): as consoantes do lexema
+  // aparecem em ordem no token (דרשׁ → דרוש), ou vice-versa.
+  bool subsequence(String needle, String haystack) {
+    var i = 0;
+    for (final c in haystack.split('')) {
+      if (i < needle.length && needle[i] == c) i++;
+    }
+    return i == needle.length;
+  }
+
+  if ((tokenCons.length - lexCons.length).abs() <= 2 &&
+      (subsequence(lexCons, tokenCons) || subsequence(tokenCons, lexCons))) {
+    return true;
+  }
   const weakFinals = {'ה', 'א', 'י', 'ו'};
   if (lexCons.length >= 3 && weakFinals.contains(lexCons[lexCons.length - 1])) {
     final stem = lexCons.substring(0, lexCons.length - 1);
@@ -704,8 +718,16 @@ bool _qumranLexemeFitsToken(String token, String lexeme) {
 /// Palavras anotadas de um registro do DSS para a busca por lema na
 /// edição de Qumran (Lemma=Fits? lexema do DSS : token).
 List<Word> _qumranRecordWords(QumranRecord record) {
-  final tokens = record.textoPreservado.split(' ');
-  final lexemes = record.lex.split(' ');
+  // Token/lexema alinham pelas sequências não vazias: o texto
+  // preservado tem espaços duplos nas lacunas, o lexema não.
+  final tokens = record.textoPreservado
+      .split(RegExp(r'\s+'))
+      .where((t) => t.isNotEmpty)
+      .toList();
+  final lexemes = record.lex
+      .split(RegExp(r'\s+'))
+      .where((t) => t.isNotEmpty)
+      .toList();
   return [
     for (var i = 0; i < tokens.length; i++)
       if (tokens[i].isNotEmpty)
@@ -877,8 +899,14 @@ String qumranRecordText(QumranRecord record, bool transliterate) =>
 
 String _qumranRecordText(QumranRecord record, bool transliterate) {
   if (!transliterate) return record.textoPreservado;
-  final tokens = record.textoPreservado.split(' ');
-  final lexemes = record.lex.split(' ');
+  final tokens = record.textoPreservado
+      .split(RegExp(r'\s+'))
+      .where((t) => t.isNotEmpty)
+      .toList();
+  final lexemes = record.lex
+      .split(RegExp(r'\s+'))
+      .where((t) => t.isNotEmpty)
+      .toList();
   return [
     for (var i = 0; i < tokens.length; i++)
       if (tokens[i].isNotEmpty)
