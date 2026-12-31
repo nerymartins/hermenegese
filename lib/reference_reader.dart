@@ -570,6 +570,8 @@ Future<List<QumranRecord>> loadQumranRecords() async {
 }
 
 const qumranEdition = 'Textos de Qumran · ETCBC/DSS';
+const qumranTransliteratedEdition =
+    'Textos de Qumran · Transliteração acadêmica (QSMT)';
 
 /// Edição Qumran pesquisável: linhas com referência bíblica
 /// (ex.: "Gen 1:28") agrupadas por versículo canônico em português e
@@ -669,9 +671,172 @@ List<Word> _qumranRecordWords(QumranRecord record) {
   ];
 }
 
+/// Transliteração acadêmica (SBL) de uma palavra hebraica vocalizada
+/// (a do lexema no DSS): consoantes com diacríticos e vogais dos
+/// pontos. Begadkefat segue a lenição tibérica: פּ p / פ f,
+/// בּ b / ב v, כּ k / כ ḵ conforme o dagesh presente na vocalização.
+const _sblVowels = {
+  '\u05b0': 'ə',
+  '\u05b1': 'ă',
+  '\u05b2': 'ŏ',
+  '\u05b3': 'ĕ',
+  '\u05b4': 'i',
+  '\u05b5': 'ē',
+  '\u05b6': 'e',
+  '\u05b7': 'a',
+  '\u05b8': 'ā',
+  '\u05b9': 'ō',
+  '\u05bb': 'ō',
+};
+
+String _sblConsonant(String letter, {bool dagesh = true, bool sin = false}) =>
+    switch (letter) {
+      'א' => 'ʾ',
+      'ב' => dagesh ? 'b' : 'v',
+      'ג' => 'g',
+      'ד' => 'd',
+      'ה' => 'h',
+      'ו' => 'w',
+      'ז' => 'z',
+      'ח' => 'ḥ',
+      'ט' => 'ṭ',
+      'י' => 'y',
+      'כ' => dagesh ? 'k' : 'ḵ',
+      'ל' => 'l',
+      'מ' => 'm',
+      'נ' => 'n',
+      'ס' => 's',
+      'ע' => 'ʿ',
+      'פ' => dagesh ? 'p' : 'f',
+      'צ' => 'ṣ',
+      'ק' => 'q',
+      'ר' => 'r',
+      'ש' => sin ? 'ś' : 'š',
+      'ת' => 't',
+      _ => letter,
+    };
+
+/// Segmentos (consoante, vogais seguintes, dagesh, sin) de uma forma
+/// vocalizada, ignorando cantilina e pontos não vocálicos.
+List<({String letter, String vowels, bool dagesh, bool sin, int raw})>
+_parseVocalizedHebrew(String text) {
+  const finals = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
+  final runes = text.runes.toList();
+  final letters = <String>[];
+  final vowels = <String>[];
+  final dagesh = <bool>[];
+  final sin = <bool>[];
+  final raws = <int>[];
+  var rawCount = 0;
+  for (var i = 0; i < runes.length; i++) {
+    final rune = runes[i];
+    final ch = String.fromCharCode(rune);
+    // וֹ/וּ e יִ após consoante são vogais (ō/û/î), não consoantes.
+    if (letters.isNotEmpty &&
+        ((ch == 'ו' &&
+                i + 1 < runes.length &&
+                (runes[i + 1] == 0x05b9 || runes[i + 1] == 0x05bb)) ||
+            (ch == 'ו' && i + 1 < runes.length && runes[i + 1] == 0x05bc) ||
+            (ch == 'י' && i + 1 < runes.length && runes[i + 1] == 0x05b4))) {
+      vowels[vowels.length - 1] += ch == 'י'
+          ? 'î'
+          : runes[i + 1] == 0x05bc
+          ? 'û'
+          : 'ō';
+      rawCount++;
+      i++; // pula o ponto vocálico já incorporado (ֹ/ּ/ִ)
+      continue;
+    }
+    if (rune >= 0x05d0 && rune <= 0x05ea) {
+      letters.add(finals[ch] ?? ch);
+      vowels.add('');
+      dagesh.add(i + 1 < runes.length && runes[i + 1] == 0x05bc);
+      sin.add(false);
+      raws.add(rawCount++);
+    } else if (rune == 0x05bc) {
+      // dagesh já registrado pela consoante anterior
+    } else if (rune == 0x05e8 && letters.isNotEmpty) {
+      sin[letters.length - 1] = true; // ponto sin (שׂ)
+    } else if (_sblVowels[ch] case final vowel? when letters.isNotEmpty) {
+      vowels[vowels.length - 1] += vowel;
+    }
+  }
+  return [
+    for (var i = 0; i < letters.length; i++)
+      (
+        letter: letters[i],
+        // Shewa final de palavra é muda (סֶרֶךְ → sereḵ, não *sereḵə).
+        vowels: (i == letters.length - 1 && vowels[i] == 'ə') ? '' : vowels[i],
+        dagesh: dagesh[i],
+        sin: sin[i],
+        raw: raws[i],
+      ),
+  ];
+}
+
+String _transliterateQumranToken(String token, String? lexeme) {
+  if (token.contains('\u05be')) {
+    return token
+        .split('\u05be')
+        .map((part) => _transliterateQumranToken(part, lexeme))
+        .join('-');
+  }
+  final tokenCons = _hebrewConsonantsOnly(token).split('');
+  if (lexeme == null || lexeme.isEmpty) {
+    return [for (final c in tokenCons) _sblConsonant(c)].join();
+  }
+  final segments = _parseVocalizedHebrew(lexeme);
+  // Alinha pelas consoantes cruas do lexema (incl. ו/י vocálicos,
+  // que viram vogal no segmento anterior): טוֹב casa com טוֹב.
+  final lexCons = _hebrewConsonantsOnly(lexeme).split('');
+  var common = 0;
+  while (common < tokenCons.length &&
+      common < lexCons.length &&
+      tokenCons[common] == lexCons[common]) {
+    common++;
+  }
+  final buffer = StringBuffer();
+  for (var i = 0; i < segments.length; i++) {
+    final seg = segments[i];
+    if (seg.raw >= common) break;
+    final consonant = _sblConsonant(
+      seg.letter,
+      dagesh: seg.dagesh,
+      sin: seg.sin,
+    );
+    buffer.write(consonant);
+    // Dagesh forte (após vogal) dobra a consoante: הַיַּחַד → hayyaḥad.
+    if (seg.dagesh && i > 0 && segments[i - 1].vowels.isNotEmpty) {
+      buffer.write(consonant);
+    }
+    buffer.write(seg.vowels);
+  }
+  for (var i = common; i < tokenCons.length; i++) {
+    buffer.write(_sblConsonant(tokenCons[i]));
+  }
+  return buffer.toString();
+}
+
+String _qumranRecordText(QumranRecord record, bool transliterate) {
+  if (!transliterate) return record.textoPreservado;
+  final tokens = record.textoPreservado.split(' ');
+  final lexemes = record.lex.split(' ');
+  return [
+    for (var i = 0; i < tokens.length; i++)
+      if (tokens[i].isNotEmpty)
+        _transliterateQumranToken(
+          tokens[i],
+          i < lexemes.length && _qumranLexemeFitsToken(tokens[i], lexemes[i])
+              ? lexemes[i]
+              : null,
+        ),
+  ].join(' ');
+}
+
 Map<String, Verse> buildQumranEdition(
   List<QumranRecord> records, {
   Map<String, ({String sigla, String fragment, int line})>? targets,
+  bool transliterate = false,
 }) {
   // versículo -> manuscrito -> linhas, na ordem do corpus: cada
   // manuscrito vira um parágrafo corrido, como um texto no BibleWorks.
@@ -705,7 +870,7 @@ Map<String, Verse> buildQumranEdition(
       if (!extras.containsKey(key)) {
         extras[key] = Verse(
           reference,
-          record.textoPreservado,
+          _qumranRecordText(record, transliterate),
           _qumranRecordWords(record),
         );
         targets?[key] = target;
@@ -739,7 +904,7 @@ Map<String, Verse> buildQumranEdition(
         canonicalRefs[key]!,
         [
           for (final ms in grouped[key]!.entries)
-            '${ms.key} ${ms.value.map((r) => r.textoPreservado).join(' ')}',
+            '${ms.key} ${ms.value.map((r) => _qumranRecordText(r, transliterate)).join(' ')}',
         ].join('\n\n'),
         [
           for (final ms in grouped[key]!.entries)

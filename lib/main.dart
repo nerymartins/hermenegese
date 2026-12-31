@@ -102084,6 +102084,16 @@ class _StudyScreenState extends State<StudyScreen>
           'dados reformatados para leitura, navegação e busca';
       library.rightToLeft.add(qumranEdition);
       readingAddresses.remove(qumranEdition);
+      // QSMT logo abaixo da QSM: mesma edição transliterada (SBL).
+      library.editions[qumranTransliteratedEdition] = buildQumranEdition(
+        qumranRecords!,
+        transliterate: true,
+      );
+      library.sources[qumranTransliteratedEdition] =
+          'ETCBC/dss v2.0.6 · transliteração acadêmica (SBL) a partir da '
+          'vocalização do lexema no DSS · CC BY-NC 4.0 · '
+          'DOI 10.5281/zenodo.25013402';
+      readingAddresses.remove(qumranTransliteratedEdition);
     } catch (_) {
       // Qumran é opcional; a biblioteca abre sem ele.
     }
@@ -105430,6 +105440,7 @@ class _StudyScreenState extends State<StudyScreen>
     'Bíblia Portuguesa Mundial',
     wlcEdition,
     qumranEdition,
+    qumranTransliteratedEdition,
     bhtEdition,
     rp2005Edition,
     bgtEdition,
@@ -105449,7 +105460,11 @@ class _StudyScreenState extends State<StudyScreen>
   Future<void> configureSearchEdition() async {
     final options = <String>[
       if (editionEnabled(qumranEdition)) qumranEdition,
-      ...enabledEditions.where((name) => name != qumranEdition),
+      if (editionEnabled(qumranTransliteratedEdition))
+        qumranTransliteratedEdition,
+      ...enabledEditions.where(
+        (name) => name != qumranEdition && name != qumranTransliteratedEdition,
+      ),
     ];
     final selected = searchEditions.where(editionEnabled).toSet();
     if (selected.isEmpty && editionEnabled(edition)) selected.add(edition);
@@ -105480,7 +105495,9 @@ class _StudyScreenState extends State<StudyScreen>
                           // (BPM, WEB, WLC, BHT, NTB, PAT, QSM…):
                           // "WTT" não é função/categoria das demais.
                           title: Text('${editionCode(name)} · $name'),
-                          subtitle: name == wlcEdition || name == bhtEdition
+                          subtitle: name == qumranTransliteratedEdition
+                              ? const Text('Transliteração acadêmica')
+                              : name == wlcEdition || name == bhtEdition
                               ? const Text('Texto hebraico')
                               : null,
                           onChanged: (value) => refresh(() {
@@ -105702,6 +105719,7 @@ class _StudyScreenState extends State<StudyScreen>
     'Grego · Patriarcal de 1904': 'PAT',
     acfEdition: 'ACF',
     qumranEdition: 'QSM',
+    qumranTransliteratedEdition: 'QSMT',
   };
 
   String editionCode(String name) {
