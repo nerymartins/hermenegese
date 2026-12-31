@@ -105272,45 +105272,6 @@ class _StudyScreenState extends State<StudyScreen>
                   searchToolsBar(),
                   wildcardPreview(),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    key: ValueKey((edition, book)),
-                    initialValue: book ?? '',
-                    isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Livro'),
-                    items: [
-                      const DropdownMenuItem(
-                        value: '',
-                        child: Text('Todos os livros'),
-                      ),
-                      for (final name in searchBooks)
-                        DropdownMenuItem(
-                          value: name,
-                          child: Text(name, overflow: TextOverflow.ellipsis),
-                        ),
-                    ],
-                    onChanged: (value) =>
-                        setSearchBook(value == '' ? null : value),
-                  ),
-                  const SizedBox(height: 8),
-                  SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment(value: '', label: Text('Todas')),
-                      ButtonSegment(value: 'AT', label: Text('AT')),
-                      ButtonSegment(value: 'NT', label: Text('NT')),
-                    ],
-                    showSelectedIcon: false,
-                    selected: {testament ?? ''},
-                    onSelectionChanged: (selection) {
-                      setState(() {
-                        testament = selection.single.isEmpty
-                            ? null
-                            : selection.single;
-                        updateSelection(preserveReading: true);
-                      });
-                      saveSearchPreference();
-                    },
-                  ),
-                  const SizedBox(height: 12),
                   const SizedBox(height: 4),
                   if (limits case final scope?)
                     Text('Limites · ${scope.source}'),
@@ -105323,6 +105284,9 @@ class _StudyScreenState extends State<StudyScreen>
                           commandInput.clear();
                           search.clear();
                           mode = SearchMode.passage;
+                          book = null;
+                          testament = null;
+                          limits = null;
                           updateSelection(preserveReading: true);
                         });
                         saveSearchPreference();
