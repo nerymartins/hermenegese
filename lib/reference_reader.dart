@@ -805,6 +805,21 @@ _parseVocalizedHebrew(String text) {
   for (var i = 0; i < runes.length; i++) {
     final rune = runes[i];
     final ch = String.fromCharCode(rune);
+    // Mater final: יִ após hiriq (= î, ex.: בְּרֵאשִׁית bərēʾšît) e
+    // ה final após a/ā (= â, ex.: מֶרְכָּבָה markāvâ) são vogais.
+    final isLastConsonant = !runes
+        .skip(i + 1)
+        .any((r) => r >= 0x05d0 && r <= 0x05ea);
+    if (letters.isNotEmpty &&
+        ((ch == 'י' && vowels.last == 'i') ||
+            (ch == 'ה' &&
+                isLastConsonant &&
+                (vowels.last == 'a' || vowels.last == 'ā')))) {
+      vowels[vowels.length - 1] = ch == 'י' ? 'î' : 'â';
+      marks[marks.length - 1] += ch;
+      rawCount++;
+      continue;
+    }
     // וֹ/וּ e יִ após consoante são vogais (ō/û/î), não consoantes.
     if (letters.isNotEmpty &&
         ((ch == 'ו' &&
@@ -842,12 +857,28 @@ _parseVocalizedHebrew(String text) {
       marks[marks.length - 1] += ch;
     }
   }
+  // Como no BHT (hebrew-transliteration/havarotjs): o shewa é
+  // transliterado ə quando pronunciado e omitido quando silencioso —
+  // no fim da palavra (exceto monossílabo: בְּ → bə, não *b) e diante
+  // de consoante sem vogal ou geminada após vogal curta.
+  bool shewaVocal(int i) {
+    if (vowels[i] != 'ə') return true;
+    if (letters.length == 1) return true;
+    if (i == letters.length - 1) return false;
+    if (vowels[i + 1].isEmpty) return false;
+    if (dagesh[i + 1] &&
+        i > 0 &&
+        const {'a', 'e', 'i'}.contains(vowels[i - 1])) {
+      return false;
+    }
+    return true;
+  }
+
   return [
     for (var i = 0; i < letters.length; i++)
       (
         letter: letters[i],
-        // Shewa final de palavra é muda (סֶרֶךְ → sereḵ, não *sereḵə).
-        vowels: (i == letters.length - 1 && vowels[i] == 'ə') ? '' : vowels[i],
+        vowels: shewaVocal(i) ? vowels[i] : '',
         dagesh: dagesh[i],
         sin: sin[i],
         raw: raws[i],
