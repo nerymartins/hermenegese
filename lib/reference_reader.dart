@@ -789,7 +789,9 @@ String _sblConsonant(String letter, {bool dagesh = true, bool sin = false}) =>
 
 /// Segmentos (consoante, vogais seguintes, dagesh, sin) de uma forma
 /// vocalizada, ignorando cantilina e pontos não vocálicos.
-List<({String letter, String vowels, bool dagesh, bool sin, int raw})>
+List<
+  ({String letter, String vowels, bool dagesh, bool sin, int raw, String marks})
+>
 _parseVocalizedHebrew(String text) {
   const finals = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
   final runes = text.runes.toList();
@@ -798,6 +800,7 @@ _parseVocalizedHebrew(String text) {
   final dagesh = <bool>[];
   final sin = <bool>[];
   final raws = <int>[];
+  final marks = <String>[];
   var rawCount = 0;
   for (var i = 0; i < runes.length; i++) {
     final rune = runes[i];
@@ -814,6 +817,7 @@ _parseVocalizedHebrew(String text) {
           : runes[i + 1] == 0x05bc
           ? 'û'
           : 'ō';
+      marks[marks.length - 1] += ch + String.fromCharCode(runes[i + 1]);
       rawCount++;
       i++; // pula o ponto vocálico já incorporado (ֹ/ּ/ִ)
       continue;
@@ -824,12 +828,18 @@ _parseVocalizedHebrew(String text) {
       dagesh.add(i + 1 < runes.length && runes[i + 1] == 0x05bc);
       sin.add(false);
       raws.add(rawCount++);
+      marks.add('');
     } else if (rune == 0x05bc) {
-      // dagesh já registrado pela consoante anterior
+      // dagesh já registrado pela consoante anterior; guarda a marca
+      if (marks.isNotEmpty) marks[marks.length - 1] += ch;
     } else if (rune == 0x05e8 && letters.isNotEmpty) {
       sin[letters.length - 1] = true; // ponto sin (שׂ)
+      marks[marks.length - 1] += ch;
     } else if (_sblVowels[ch] case final vowel? when letters.isNotEmpty) {
       vowels[vowels.length - 1] += vowel;
+      marks[marks.length - 1] += ch;
+    } else if (rune >= 0x0591 && rune <= 0x05c7 && marks.isNotEmpty) {
+      marks[marks.length - 1] += ch;
     }
   }
   return [
@@ -841,8 +851,61 @@ _parseVocalizedHebrew(String text) {
         dagesh: dagesh[i],
         sin: sin[i],
         raw: raws[i],
+        marks: marks[i],
       ),
   ];
+}
+
+/// Forma vocalizada (hebraica) de um token de Qumran a partir do
+/// lexema etiquetado no DSS: as marcas do lexema são aplicadas às
+/// consoantes do token casadas por subsequência (prefixos, sufixos
+/// e *matres lectionis* do token ficam sem marca). É a vocalização
+/// editorial da QSM — o manuscrito em si é consonantal.
+String vocalizeQumranToken(String token, String? lexeme) {
+  if (lexeme == null || lexeme.isEmpty) return token;
+  if (token.contains('\u05be')) {
+    return token
+        .split('\u05be')
+        .map((part) => vocalizeQumranToken(part, lexeme))
+        .join('\u05be');
+  }
+  final tokenChars = [
+    for (final rune in token.runes)
+      if (rune >= 0x05d0 && rune <= 0x05ea) String.fromCharCode(rune),
+  ];
+  final tokenCons = _hebrewConsonantsOnly(token).split('');
+  final lexCons = _hebrewConsonantsOnly(lexeme).split('');
+  // Casa as consoantes do lexema no token, em ordem.
+  final positions = <int>[];
+  var from = 0;
+  for (final cons in lexCons) {
+    var found = -1;
+    for (var i = from; i < tokenCons.length; i++) {
+      if (tokenCons[i] == cons) {
+        found = i;
+        break;
+      }
+    }
+    if (found < 0) return token;
+    positions.add(found);
+    from = found + 1;
+  }
+  final segments = _parseVocalizedHebrew(lexeme);
+  final segmentByRaw = {for (final seg in segments) seg.raw: seg};
+  final buffer = StringBuffer();
+  var rawIndexAt = {for (var i = 0; i < positions.length; i++) positions[i]: i};
+  for (var t = 0; t < tokenChars.length; t++) {
+    final raw = rawIndexAt[t];
+    if (raw == null) {
+      buffer.write(tokenChars[t]);
+    } else if (segmentByRaw[raw] case final seg?) {
+      buffer.write(tokenChars[t]);
+      buffer.write(seg.marks);
+    }
+    // Consoante vocalizada já incorporada nas marcas do segmento
+    // anterior (וֹ/וּ/יִ): nada a escrever.
+  }
+  return buffer.toString();
 }
 
 String _transliterateQumranToken(String token, String? lexeme) {
@@ -898,7 +961,6 @@ String qumranRecordText(QumranRecord record, bool transliterate) =>
     _qumranRecordText(record, transliterate);
 
 String _qumranRecordText(QumranRecord record, bool transliterate) {
-  if (!transliterate) return record.textoPreservado;
   final tokens = record.textoPreservado
       .split(RegExp(r'\s+'))
       .where((t) => t.isNotEmpty)
@@ -910,12 +972,21 @@ String _qumranRecordText(QumranRecord record, bool transliterate) {
   return [
     for (var i = 0; i < tokens.length; i++)
       if (tokens[i].isNotEmpty)
-        _transliterateQumranToken(
-          tokens[i],
-          i < lexemes.length && _qumranLexemeFitsToken(tokens[i], lexemes[i])
-              ? lexemes[i]
-              : null,
-        ),
+        transliterate
+            ? _transliterateQumranToken(
+                tokens[i],
+                i < lexemes.length &&
+                        _qumranLexemeFitsToken(tokens[i], lexemes[i])
+                    ? lexemes[i]
+                    : null,
+              )
+            : vocalizeQumranToken(
+                tokens[i],
+                i < lexemes.length &&
+                        _qumranLexemeFitsToken(tokens[i], lexemes[i])
+                    ? lexemes[i]
+                    : null,
+              ),
   ].join(' ');
 }
 

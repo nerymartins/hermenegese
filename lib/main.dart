@@ -107995,7 +107995,10 @@ class _StudyScreenState extends State<StudyScreen>
                                           lex.isEmpty ? null : lex,
                                         )
                                       : stripHebrewMarks(
-                                          token,
+                                          vocalizeQumranToken(
+                                            token,
+                                            lex.isEmpty ? null : lex,
+                                          ),
                                           vowels: showHebrewVowels,
                                           cantillation: showHebrewCantillation,
                                         ),
