@@ -109455,9 +109455,9 @@ class _StudyScreenState extends State<StudyScreen>
       final form = original.replaceAll(RegExp(r'[,\s]+$'), '');
       if (!selectedTransliteration) return form;
       if (!isHebrew) return transliterateGreek(form);
-      return vocalized != null && vocalized.isNotEmpty
-          ? vocalized
-          : transliterateHebrewConsonants(form);
+      // Padrão do projeto (BHT/SBL): shewa vocal = ə, silencioso
+      // omitido, lenição e matres — não a transliteração do Strong.
+      return transliterateHebrewAcademic(form);
     }
 
     final greekCitation =
@@ -109743,7 +109743,9 @@ class _StudyScreenState extends State<StudyScreen>
                           'Lema ${lexicalSpelling(displayLemma, vocalized: word.transliteration)}',
                           if (!selectedTransliteration &&
                               word.transliteration.isNotEmpty)
-                            word.transliteration,
+                            isHebrew
+                                ? transliterateHebrewAcademic(displayLemma)
+                                : word.transliteration,
                         ].join(' · '),
                         () => searchLexicalForm(word),
                       ),

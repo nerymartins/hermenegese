@@ -987,6 +987,12 @@ String _transliterateQumranToken(String token, String? lexeme) {
 String transliterateQumranToken(String token, String? lexeme) =>
     _transliterateQumranToken(token, lexeme);
 
+/// Transliteração acadêmica (SBL, padrão BHT deste projeto) de uma
+/// forma hebraica vocalizada — usada também para o lema no painel,
+/// em vez da transliteração do Strong (shewa em sobrescrito ᵉ).
+String transliterateHebrewAcademic(String vocalized) =>
+    _transliterateQumranToken(vocalized, vocalized);
+
 /// Texto de um registro do DSS, hebraico ou transliterado (QSMT).
 String qumranRecordText(QumranRecord record, bool transliterate) =>
     _qumranRecordText(record, transliterate);
