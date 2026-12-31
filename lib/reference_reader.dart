@@ -590,13 +590,92 @@ final _qumranReferencePattern = RegExp(r'^(.*) (\d+):(\d+)$');
   return (book: match.group(1)!, chapter: chapter, verse: verse);
 }
 
+String _hebrewConsonantsOnly(String text) {
+  // Formas finais normalizadas para mediais (ם→מ, ן→נ, ך→כ…):
+  // o lexema סְרַךְ casa com o token סרכנא (כ medial + sufixo).
+  const finals = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
+  return [
+    for (final rune in text.runes)
+      if (rune >= 0x05d0 && rune <= 0x05ea)
+        finals[String.fromCharCode(rune)] ?? String.fromCharCode(rune),
+  ].join();
+}
+
+/// O lexema do DSS corresponde ao token? (igual, com prefixo/sufixo,
+/// ou tema com final fraca substituída por sufixo flexional —
+/// עָשָׂה→עֲשׂוֹת, מַעֲשֶׂה→מַעֲשַׂי.) Sem isto a busca por lema
+/// (duplo clique '.lema' do BibleWorks) não encontra nada em Qumran.
+bool _qumranLexemeFitsToken(String token, String lexeme) {
+  final tokenCons = _hebrewConsonantsOnly(token);
+  final lexCons = _hebrewConsonantsOnly(lexeme);
+  if (tokenCons.isEmpty || lexCons.isEmpty) return false;
+  if (tokenCons == lexCons) return true;
+  if (lexCons.length < 2) return false;
+  if (tokenCons.startsWith(lexCons) || tokenCons.endsWith(lexCons)) {
+    return true;
+  }
+  if (tokenCons.length >= 2 && lexCons.startsWith(tokenCons)) return true;
+  const weakFinals = {'ה', 'א', 'י', 'ו'};
+  if (lexCons.length >= 3 && weakFinals.contains(lexCons[lexCons.length - 1])) {
+    final stem = lexCons.substring(0, lexCons.length - 1);
+    if (stem.length >= 2 && tokenCons.startsWith(stem)) {
+      const endings = {
+        'ות',
+        'ת',
+        'ה',
+        'י',
+        'יו',
+        'יך',
+        'יה',
+        'יהם',
+        'יהן',
+        'ו',
+        'ם',
+        'ן',
+        'ינו',
+        'יכה',
+        'כם',
+        'כן',
+        'הם',
+        'הן',
+        'נו',
+        'ני',
+        'את',
+        'תי',
+        'הו',
+      };
+      if (endings.contains(tokenCons.substring(stem.length))) return true;
+    }
+  }
+  return false;
+}
+
+/// Palavras anotadas de um registro do DSS para a busca por lema na
+/// edição de Qumran (Lemma=Fits? lexema do DSS : token).
+List<Word> _qumranRecordWords(QumranRecord record) {
+  final tokens = record.textoPreservado.split(' ');
+  final lexemes = record.lex.split(' ');
+  return [
+    for (var i = 0; i < tokens.length; i++)
+      if (tokens[i].isNotEmpty)
+        Word(
+          tokens[i],
+          (i < lexemes.length && _qumranLexemeFitsToken(tokens[i], lexemes[i]))
+              ? lexemes[i]
+              : tokens[i],
+          '',
+          '',
+        ),
+  ];
+}
+
 Map<String, Verse> buildQumranEdition(
   List<QumranRecord> records, {
   Map<String, ({String sigla, String fragment, int line})>? targets,
 }) {
   // versículo -> manuscrito -> linhas, na ordem do corpus: cada
   // manuscrito vira um parágrafo corrido, como um texto no BibleWorks.
-  final grouped = <String, Map<String, List<String>>>{};
+  final grouped = <String, Map<String, List<QumranRecord>>>{};
   final canonicalRefs = <String, String>{};
   final extras = <String, Verse>{};
   final lineCounters = <String, int>{};
@@ -612,7 +691,7 @@ Map<String, Verse> buildQumranEdition(
       final canonical = '$book ${match.group(2)}:${match.group(3)}';
       final key = normalize(canonical);
       (grouped[key] ??= {})[record.sigla] ??= [];
-      grouped[key]![record.sigla]!.add(record.textoPreservado);
+      grouped[key]![record.sigla]!.add(record);
       canonicalRefs[key] = canonical;
       targets?.putIfAbsent(key, () => target);
     } else {
@@ -624,7 +703,11 @@ Map<String, Verse> buildQumranEdition(
       final reference = '${record.sigla} $label:$line';
       final key = normalize(reference);
       if (!extras.containsKey(key)) {
-        extras[key] = Verse(reference, record.textoPreservado);
+        extras[key] = Verse(
+          reference,
+          record.textoPreservado,
+          _qumranRecordWords(record),
+        );
         targets?[key] = target;
       }
     }
@@ -656,8 +739,12 @@ Map<String, Verse> buildQumranEdition(
         canonicalRefs[key]!,
         [
           for (final ms in grouped[key]!.entries)
-            '${ms.key} ${ms.value.join(' ')}',
+            '${ms.key} ${ms.value.map((r) => r.textoPreservado).join(' ')}',
         ].join('\n\n'),
+        [
+          for (final ms in grouped[key]!.entries)
+            for (final record in ms.value) ..._qumranRecordWords(record),
+        ],
       ),
     ...extras,
   };

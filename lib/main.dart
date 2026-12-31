@@ -105125,6 +105125,9 @@ class _StudyScreenState extends State<StudyScreen>
             [qumranEdition, wlcEdition, bhtEdition].where(editionEnabled),
           );
       }
+      if (editionEnabled(qumranEdition)) {
+        searchEditions.add(qumranEdition);
+      }
       search.text = lexeme;
       command = null;
       mode = SearchMode.lemma;
