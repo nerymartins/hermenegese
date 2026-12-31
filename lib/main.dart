@@ -105846,6 +105846,26 @@ class _StudyScreenState extends State<StudyScreen>
   void changeReadingEdition(String version) {
     if (version == edition && version == readingEdition && currentVerse != null)
       return;
+    // QSM <-> QSMT: mesmo manuscrito/linha, só muda o script. Sem
+    // isto, a troca caía no equivalente bíblico (Gênesis 1:1).
+    if ((version == qumranTransliteratedEdition &&
+            readingEdition == qumranEdition) ||
+        (version == qumranEdition &&
+            readingEdition == qumranTransliteratedEdition)) {
+      setState(() {
+        edition = version;
+        readingSource = null;
+        onlineReading = false;
+        book = null;
+        limits = null;
+        if (readingEditions != null && !readingEditions!.contains(version)) {
+          readingEditions = [...readingEditions!, version];
+        }
+        updateSelection(preserveReading: true);
+      });
+      saveSearchPreference();
+      return;
+    }
     final current = currentVerse;
     final corpus = library.editions[version]!;
     final sameVerse = current == null
@@ -107744,6 +107764,16 @@ class _StudyScreenState extends State<StudyScreen>
     final visibleCount = manuscript.isEmpty
         ? 0
         : (chapterView ? manuscript.length : 1);
+    // Script principal conforme a edição ativa; o outro (QSM abaixo
+    // da QSMT e vice-versa) aparece como paralelo logo abaixo.
+    final primaryTransliterated = readingEdition == qumranTransliteratedEdition;
+    final otherEdition = primaryTransliterated
+        ? qumranEdition
+        : qumranTransliteratedEdition;
+    // Como a BHT para o WLC: a paralela só aparece se estiver entre
+    // as versões exibidas (padrão: logo abaixo, via ordem padrão).
+    final showOtherScript =
+        editionEnabled(otherEdition) && visibleEditions.contains(otherEdition);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -107814,7 +107844,9 @@ class _StudyScreenState extends State<StudyScreen>
                         ? const Color(0xffe6f2ee)
                         : null,
                     child: Directionality(
-                      textDirection: TextDirection.rtl,
+                      textDirection: primaryTransliterated
+                          ? TextDirection.ltr
+                          : TextDirection.rtl,
                       child: Wrap(
                         spacing: 6,
                         runSpacing: 2,
@@ -107941,12 +107973,17 @@ class _StudyScreenState extends State<StudyScreen>
                                           vertical: 2,
                                         ),
                                         child: originalScriptText(
-                                          stripHebrewMarks(
-                                            token,
-                                            vowels: showHebrewVowels,
-                                            cantillation:
-                                                showHebrewCantillation,
-                                          ),
+                                          primaryTransliterated
+                                              ? transliterateQumranToken(
+                                                  token,
+                                                  lex.isEmpty ? null : lex,
+                                                )
+                                              : stripHebrewMarks(
+                                                  token,
+                                                  vowels: showHebrewVowels,
+                                                  cantillation:
+                                                      showHebrewCantillation,
+                                                ),
                                           style: const TextStyle(fontSize: 18),
                                         ),
                                       ),
@@ -107964,15 +108001,57 @@ class _StudyScreenState extends State<StudyScreen>
             },
           ),
         ),
+        if (showOtherScript) ...[
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
+            child: Text(
+              '${editionCode(otherEdition)} · $otherEdition',
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                color: accent,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 150,
+            child: ListView.builder(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+              itemCount: visibleCount,
+              itemBuilder: (context, position) {
+                final record = manuscript[firstIndex + position];
+                final otherTransliterated = !primaryTransliterated;
+                return Directionality(
+                  textDirection: otherTransliterated
+                      ? TextDirection.ltr
+                      : TextDirection.rtl,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: SelectableText(
+                      '${lineNumbers[firstIndex + position]} '
+                      '${qumranRecordText(record, otherTransliterated)}',
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ],
     );
   }
 
   Widget readingContent() {
+    // QSM e QSMT têm navegação própria por manuscrito (independe da
+    // referência bíblica corrente).
+    if (readingEdition == qumranEdition ||
+        readingEdition == qumranTransliteratedEdition) {
+      return qumranContent();
+    }
     final verse = currentVerse;
     if (verse == null)
       return const Center(child: Text('Selecione um versículo na pesquisa.'));
-    if (readingEdition == qumranEdition) return qumranContent();
     final highlight = activeHighlight();
     // Ordem padrão na web: traduções online primeiro (NAA, NASB20) e
     // depois as edições locais —

@@ -612,9 +612,11 @@ String stripHebrewMarks(
   String text, {
   bool vowels = true,
   bool cantillation = true,
-}) =>
-    stripHebrewMarksMapped(text, vowels: vowels, cantillation: cantillation)
-        .text;
+}) => stripHebrewMarksMapped(
+  text,
+  vowels: vowels,
+  cantillation: cantillation,
+).text;
 
 const qumranEdition = 'Textos de Qumran · ETCBC/DSS';
 const qumranTransliteratedEdition =
@@ -863,6 +865,15 @@ String _transliterateQumranToken(String token, String? lexeme) {
   }
   return buffer.toString();
 }
+
+/// Transliteração acadêmica (SBL) de um token de Qumran usando a
+/// vocalização do lexema do DSS quando ele casa com o token.
+String transliterateQumranToken(String token, String? lexeme) =>
+    _transliterateQumranToken(token, lexeme);
+
+/// Texto de um registro do DSS, hebraico ou transliterado (QSMT).
+String qumranRecordText(QumranRecord record, bool transliterate) =>
+    _qumranRecordText(record, transliterate);
 
 String _qumranRecordText(QumranRecord record, bool transliterate) {
   if (!transliterate) return record.textoPreservado;
