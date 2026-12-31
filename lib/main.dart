@@ -105866,6 +105866,38 @@ class _StudyScreenState extends State<StudyScreen>
       saveSearchPreference();
       return;
     }
+    // Saída de Qumran (QSM/QSMT) para uma versão bíblica: garante a
+    // troca da coluna central (sem o updateSelection recolocar a
+    // QSM como fonte pela edição do último resultado da busca).
+    if ((readingEdition == qumranEdition ||
+            readingEdition == qumranTransliteratedEdition) &&
+        version != qumranEdition &&
+        version != qumranTransliteratedEdition) {
+      final corpus = library.editions[version]!;
+      final current = currentVerse;
+      final target = (current != null && corpus.containsKey(current.key))
+          ? corpus[current.key]!
+          : corpus.values.first;
+      setState(() {
+        edition = version;
+        readingSource = null;
+        onlineReading = false;
+        book = null;
+        limits = null;
+        if (readingEditions != null && !readingEditions!.contains(version)) {
+          readingEditions = [...readingEditions!, version];
+        }
+        updateSelection(preserveReading: true);
+      });
+      navigateReading(target, version: version);
+      setState(() {
+        edition = version;
+        readingSource = null;
+        reference = target.key;
+      });
+      saveSearchPreference();
+      return;
+    }
     final current = currentVerse;
     final corpus = library.editions[version]!;
     final sameVerse = current == null
@@ -107197,9 +107229,9 @@ class _StudyScreenState extends State<StudyScreen>
         selectedIcon: const Icon(Icons.menu_book),
       ),
       editionSelector(
-        label: 'QSM',
-        tooltip: 'Versão de pesquisa · $qumranEdition',
-        selected: qumranEdition,
+        label: editionCode(readingEdition),
+        tooltip: 'Versão de pesquisa · $readingEdition',
+        selected: readingEdition,
       ),
       readingSelector<String>(
         label: selectedMs == null ? 'Manuscrito' : qumranFullName(selectedMs),
@@ -107276,7 +107308,9 @@ class _StudyScreenState extends State<StudyScreen>
   }
 
   Widget readingNavigation(Verse? verse) {
-    if (readingEdition == qumranEdition && qumranRecords != null) {
+    if ((readingEdition == qumranEdition ||
+            readingEdition == qumranTransliteratedEdition) &&
+        qumranRecords != null) {
       return qumranNavigation();
     }
     final index = editionEnabled(readingEdition)
